@@ -1,0 +1,279 @@
+{% doc %}
+  @prompt
+    Create a new section called "Problem Solver Finder" for my Shopify theme. It should look like a troubleshooting/FAQ list that helps customers find the right product category based on their problem.
+    
+    Structure:
+    
+    A heading (default: "Not sure where to start?") with two small pill/badge labels next to it that I can edit (e.g. "AEO: Question Match", "CRO: Reduces Bounce") — these are optional and can be hidden via a toggle.
+    A subheading text line below (default: "Tell us the problem — we'll point you to the right section.")
+    A white card containing a list of rows, each with:
+    A small emoji or icon on the left
+    Problem text (e.g. "I want smartphone mirroring & a bigger screen")
+    A right-aligned bold link with an arrow (e.g. "→ Head Units") that links out to a specific collection URL
+    Each row should be a block so I can add/remove/reorder rows in the theme editor, and each block needs editable fields for: icon/emoji, problem text, link label, and a collection picker (or URL field) for the destination link.
+    Rows should have a thin divider line between them, and the whole card should have rounded corners and a subtle shadow.
+    The whole row (not just the link text) should be clickable and go to the selected collection.
+    Make it fully responsive — stack nicely on mobile with the arrow/link wrapping under the text if needed.
+    Use my theme's existing color scheme and font settings so it matches the rest of the store.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-problem-finder-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    color: {{ block.settings.text_color }};
+    font-family: inherit;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__intro {
+    margin-bottom: 20px;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__heading-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__heading {
+    margin: 0;
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.heading_size }}px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 9px;
+    border: 1px solid {{ block.settings.badge_border_color }};
+    border-radius: 999px;
+    background: {{ block.settings.badge_background_color }};
+    color: {{ block.settings.badge_text_color }};
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__subheading {
+    margin: 0;
+    color: {{ block.settings.subheading_color }};
+    font-size: {{ block.settings.subheading_size }}px;
+    line-height: 1.45;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__card {
+    overflow: hidden;
+    width: 100%;
+    background: {{ block.settings.card_background_color }};
+    border: 1px solid {{ block.settings.card_border_color }};
+    border-radius: {{ block.settings.card_radius }}px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 18px 22px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .2s ease;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__row + .ai-problem-finder-{{ ai_gen_id }}__row {
+    border-top: 1px solid {{ block.settings.divider_color }};
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__row:hover,
+  .ai-problem-finder-{{ ai_gen_id }}__row:focus-visible {
+    background: {{ block.settings.row_hover_color }};
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__icon {
+    display: grid;
+    flex: 0 0 34px;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: {{ block.settings.icon_background_color }};
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__problem {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: {{ block.settings.row_text_size }}px;
+    line-height: 1.4;
+  }
+
+  .ai-problem-finder-{{ ai_gen_id }}__link {
+    flex: 0 0 auto;
+    color: {{ block.settings.link_color }};
+    font-size: {{ block.settings.row_text_size }}px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: right;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-problem-finder-{{ ai_gen_id }}__heading {
+      font-size: {{ block.settings.heading_size | times: 0.85 }}px;
+    }
+
+    .ai-problem-finder-{{ ai_gen_id }}__row {
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .ai-problem-finder-{{ ai_gen_id }}__link {
+      margin-top: 2px;
+      text-align: left;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-problem-finder-{{ ai_gen_id }}__row {
+      flex-wrap: wrap;
+    }
+
+    .ai-problem-finder-{{ ai_gen_id }}__problem {
+      flex: 1 1 calc(100% - 50px);
+    }
+
+    .ai-problem-finder-{{ ai_gen_id }}__link {
+      flex: 1 1 100%;
+      margin-left: 46px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-problem-finder-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-problem-finder-{{ ai_gen_id }}__intro">
+    <div class="ai-problem-finder-{{ ai_gen_id }}__heading-line">
+      <h2 class="ai-problem-finder-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>
+      {% if block.settings.show_badges %}
+        <div class="ai-problem-finder-{{ ai_gen_id }}__badges">
+          {% if block.settings.badge_one != blank %}<span class="ai-problem-finder-{{ ai_gen_id }}__badge">{{ block.settings.badge_one | escape }}</span>{% endif %}
+          {% if block.settings.badge_two != blank %}<span class="ai-problem-finder-{{ ai_gen_id }}__badge">{{ block.settings.badge_two | escape }}</span>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <p class="ai-problem-finder-{{ ai_gen_id }}__subheading">{{ block.settings.subheading | escape }}</p>
+  </div>
+
+  <div class="ai-problem-finder-{{ ai_gen_id }}__card">
+    {% for i in (1..6) %}
+      {% liquid
+        assign enabled_key = 'row_' | append: i | append: '_enabled'
+        assign icon_key = 'row_' | append: i | append: '_icon'
+        assign problem_key = 'row_' | append: i | append: '_problem'
+        assign label_key = 'row_' | append: i | append: '_label'
+        assign collection_key = 'row_' | append: i | append: '_collection'
+        assign url_key = 'row_' | append: i | append: '_url'
+        assign enabled = block.settings[enabled_key]
+        assign destination = block.settings[collection_key].url
+        if destination == blank
+          assign destination = block.settings[url_key]
+        endif
+      %}
+      {% if enabled and block.settings[problem_key] != blank and destination != blank %}
+        <a class="ai-problem-finder-{{ ai_gen_id }}__row" href="{{ destination }}">
+          <span class="ai-problem-finder-{{ ai_gen_id }}__icon" aria-hidden="true">{{ block.settings[icon_key] | escape }}</span>
+          <span class="ai-problem-finder-{{ ai_gen_id }}__problem">{{ block.settings[problem_key] | escape }}</span>
+          <span class="ai-problem-finder-{{ ai_gen_id }}__link">{{ block.settings[label_key] | escape }} <span aria-hidden="true">→</span></span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Problem Solver Finder",
+  "settings": [
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Not sure where to start?" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Tell us the problem — we'll point you to the right section." },
+    { "type": "checkbox", "id": "show_badges", "label": "Show badges", "default": true },
+    { "type": "text", "id": "badge_one", "label": "Badge one", "default": "AEO: Question Match" },
+    { "type": "text", "id": "badge_two", "label": "Badge two", "default": "CRO: Reduces Bounce" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Rows" },
+    { "type": "paragraph", "content": "Enable each row you need. Collection takes priority over the optional URL." },
+    { "type": "checkbox", "id": "row_1_enabled", "label": "Show row 1", "default": true },
+    { "type": "text", "id": "row_1_icon", "label": "Row 1 icon", "default": "📱" },
+    { "type": "text", "id": "row_1_problem", "label": "Row 1 problem", "default": "I want smartphone mirroring & a bigger screen" },
+    { "type": "text", "id": "row_1_label", "label": "Row 1 link label", "default": "Head Units" },
+    { "type": "collection", "id": "row_1_collection", "label": "Row 1 collection" },
+    { "type": "url", "id": "row_1_url", "label": "Row 1 fallback URL" },
+    { "type": "checkbox", "id": "row_2_enabled", "label": "Show row 2", "default": true },
+    { "type": "text", "id": "row_2_icon", "label": "Row 2 icon", "default": "🔊" },
+    { "type": "text", "id": "row_2_problem", "label": "Row 2 problem", "default": "I want better sound in my vehicle" },
+    { "type": "text", "id": "row_2_label", "label": "Row 2 link label", "default": "Car Audio" },
+    { "type": "collection", "id": "row_2_collection", "label": "Row 2 collection" },
+    { "type": "url", "id": "row_2_url", "label": "Row 2 fallback URL" },
+    { "type": "checkbox", "id": "row_3_enabled", "label": "Show row 3", "default": true },
+    { "type": "text", "id": "row_3_icon", "label": "Row 3 icon", "default": "🛠️" },
+    { "type": "text", "id": "row_3_problem", "label": "Row 3 problem", "default": "I need reliable power for accessories" },
+    { "type": "text", "id": "row_3_label", "label": "Row 3 link label", "default": "Power & Wiring" },
+    { "type": "collection", "id": "row_3_collection", "label": "Row 3 collection" },
+    { "type": "url", "id": "row_3_url", "label": "Row 3 fallback URL" },
+    { "type": "checkbox", "id": "row_4_enabled", "label": "Show row 4", "default": false },
+    { "type": "text", "id": "row_4_icon", "label": "Row 4 icon", "default": "🚐" },
+    { "type": "text", "id": "row_4_problem", "label": "Row 4 problem", "default": "I am upgrading my caravan setup" },
+    { "type": "text", "id": "row_4_label", "label": "Row 4 link label", "default": "Caravan" },
+    { "type": "collection", "id": "row_4_collection", "label": "Row 4 collection" },
+    { "type": "url", "id": "row_4_url", "label": "Row 4 fallback URL" },
+    { "type": "checkbox", "id": "row_5_enabled", "label": "Show row 5", "default": false },
+    { "type": "text", "id": "row_5_icon", "label": "Row 5 icon", "default": "⛵" },
+    { "type": "text", "id": "row_5_problem", "label": "Row 5 problem", "default": "I need audio or electronics for my boat" },
+    { "type": "text", "id": "row_5_label", "label": "Row 5 link label", "default": "Marine" },
+    { "type": "collection", "id": "row_5_collection", "label": "Row 5 collection" },
+    { "type": "url", "id": "row_5_url", "label": "Row 5 fallback URL" },
+    { "type": "checkbox", "id": "row_6_enabled", "label": "Show row 6", "default": false },
+    { "type": "text", "id": "row_6_icon", "label": "Row 6 icon", "default": "✨" },
+    { "type": "text", "id": "row_6_problem", "label": "Row 6 problem", "default": "I want to add finishing touches" },
+    { "type": "text", "id": "row_6_label", "label": "Row 6 link label", "default": "Accessories" },
+    { "type": "collection", "id": "row_6_collection", "label": "Row 6 collection" },
+    { "type": "url", "id": "row_6_url", "label": "Row 6 fallback URL" },
+    { "type": "header", "content": "Style" },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 20, "max": 48, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "subheading_size", "label": "Subheading size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "row_text_size", "label": "Row text size", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_radius", "label": "Card radius", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 12 },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#282828" },
+    { "type": "color", "id": "subheading_color", "label": "Subheading", "default": "#4a4a4a" },
+    { "type": "color", "id": "card_background_color", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border_color", "label": "Card border", "default": "#e1e5e7" },
+    { "type": "color", "id": "divider_color", "label": "Dividers", "default": "#e1e5e7" },
+    { "type": "color", "id": "row_hover_color", "label": "Row hover", "default": "#f1f8fb" },
+    { "type": "color", "id": "link_color", "label": "Links", "default": "#176b89" },
+    { "type": "color", "id": "icon_background_color", "label": "Icon background", "default": "#e8f4f8" },
+    { "type": "color", "id": "badge_background_color", "label": "Badge background", "default": "#e8f4f8" },
+    { "type": "color", "id": "badge_border_color", "label": "Badge border", "default": "#9bcddd" },
+    { "type": "color", "id": "badge_text_color", "label": "Badge text", "default": "#174d62" }
+  ],
+  "presets": [{ "name": "Problem Solver Finder" }],
+  "tag": null,
+  "class": "problem-solver-finder-block"
+}
+{% endschema %}

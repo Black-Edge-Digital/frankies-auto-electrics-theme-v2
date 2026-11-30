@@ -1,0 +1,20 @@
+{% if menu != blank %}
+  <div class="pd-header-subnav">
+    {% if section.settings.more_title != blank %}
+      <div class="pd-header-subnav__heading">
+        {% if section.settings.more_banner != blank %}
+          {% render 'pd-image', image: section.settings.more_banner %}
+        {% endif %}
+        <span>{{ section.settings.more_title }}</span>
+      </div>
+    {% endif %}
+    <div class="pd-header-subnav-items">
+      {% for link in menu.links %}
+        <div class="pd-header-subnav-item a">
+          {% render 'pd-header-nav--icons', nav_title: link.title %}
+          <a class="pd-header-subnav-item__link" href="{{ link.url }}">{{ link.title }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

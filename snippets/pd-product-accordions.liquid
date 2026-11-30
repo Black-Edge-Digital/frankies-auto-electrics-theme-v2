@@ -1,0 +1,64 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ data.mobile_padding_top }}px;
+    padding-bottom: {{ data.mobile_padding_bottom }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ data.desktop_padding_top }}px;
+      padding-bottom: {{ data.desktop_padding_bottom }}px;
+    } 
+  }
+{% endstyle %}
+
+{% assign product_metafield = product.metafields.custom %}
+
+{%- if product.description != blank 
+  or product_metafield._product_accordion_product_details != blank 
+  or product_metafield._product_accordion_installation != blank 
+-%}
+  <div class="product-accordions section-{{ section.id }}-padding">
+    <div class="product-accordions__wrapper">
+      <div class="product-accordions__frame">
+        {%- if product.description != blank -%}
+          {%- render 'pd-product-accordion-item',
+            title: 'Product features',
+            description: product.description,
+            check_desc: true
+          -%}
+        {%- endif -%}
+        {%- if product_metafield._product_accordion_product_details != blank -%}
+          {%- render 'pd-product-accordion-item',
+            title: 'Product details',
+            description: product_metafield._product_accordion_product_details,
+            check_desc: false
+          -%}
+        {%- endif -%}
+        {%- if product_metafield._product_accordion_installation != blank -%}
+          {%- render 'pd-product-accordion-item',
+            title: 'Installation',
+            description: product_metafield._product_accordion_installation,
+            check_desc: false
+          -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<script>
+  const accordionHeaders = document.querySelectorAll('.product-accordions .product-accordions__item-header');
+  accordionHeaders.forEach(accordionHeader => {
+    accordionHeader?.addEventListener('click', (e) => {
+      const target = e.currentTarget;
+      target.closest('.product-accordions__item').classList.toggle('active');
+      const accordionContent = target.nextElementSibling;
+      if (accordionContent.style.maxHeight) {
+        accordionContent.style.maxHeight = null;
+      } else {
+        accordionContent.style.maxHeight = `${accordionContent.scrollHeight}px`;
+      }
+    });
+  });
+</script>

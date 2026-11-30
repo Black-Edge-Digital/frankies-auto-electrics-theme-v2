@@ -1,0 +1,670 @@
+{% comment %}
+  Section: BFCM 2026 v3 banner
+  File: sections/bfcm-2026-v3.liquid
+{% endcomment %}
+<section id="bfcm3-{{ section.id }}" class="bfcm3" aria-label="Black Friday and Cyber Monday event banner">
+  <div class="bfcm3-wrap">
+    <div class="env"></div>
+
+    <div class="col col-left">
+      <p class="kicker">{{ section.settings.kicker | escape }}</p>
+      <h2 class="headline" aria-label="{{ section.settings.headline_1 | escape }} {{ section.settings.headline_2 | escape }}">
+        <span class="hl-1">{{ section.settings.headline_1 | escape }}</span>
+        <span class="hl-2">{{ section.settings.headline_2 | escape }}</span>
+      </h2>
+      <p class="tagline">{{ section.settings.tagline | escape }}</p>
+
+      <a class="cta" href="{{ section.settings.button_link }}">
+        <span class="cta-label">{{ section.settings.button_label | escape }}</span>
+        <svg class="cta-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="col col-right">
+      <img class="scene" src="{{ 'bfcm-scene.webp' | asset_url }}" width="1140" height="332" alt="" aria-hidden="true" loading="eager" decoding="async">
+      <div class="floor"></div>
+
+      <div class="product-wrap">
+        <img class="product" src="{{ 'bfcm-gonq-pro.webp' | asset_url }}" width="900" height="239" alt="" loading="eager" decoding="async">
+        <img class="product-reflect" src="{{ 'bfcm-gonq-pro.webp' | asset_url }}" width="900" height="239" alt="" aria-hidden="true" loading="eager" decoding="async">
+
+        <div class="product-meta">
+          <img class="gnet-logo" src="{{ 'logo-gnet.webp' | asset_url }}" width="88" height="40" alt="GNET" decoding="async">
+          <div class="p-text">
+            <div class="p-name">{{ section.settings.product_name | escape }}</div>
+            <div class="p-spec">{{ section.settings.product_spec_1 | escape }}</div>
+            <div class="p-spec">{{ section.settings.product_spec_2 | escape }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="trust-item">
+        <svg class="ti-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8 12l2.4 2.4L16.5 9" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="ti-text">
+          <div class="ti-title">{{ section.settings.trust_1_title | escape }}</div>
+          <div class="ti-sub">{{ section.settings.trust_1_text | escape }}</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <svg class="ti-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10 4h4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12 4v8" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M6 8h12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M8 12l-3 7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 12l3 7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 15h6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div class="ti-text">
+          <div class="ti-title">{{ section.settings.trust_2_title | escape }}</div>
+          <div class="ti-sub">{{ section.settings.trust_2_text | escape }}</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <svg class="ti-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="8" width="14" height="8.5" rx="1.5" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M16.5 12.5H19a2 2 0 0 1 2 2v2h-3.5a2 2 0 0 1-2-2v-2z" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="17.5" r="1.5" stroke="#ffffff" stroke-width="1.6"/>
+          <circle cx="17.5" cy="17.5" r="1.5" stroke="#ffffff" stroke-width="1.6"/>
+        </svg>
+        <div class="ti-text">
+          <div class="ti-title">{{ section.settings.trust_3_title | escape }}</div>
+          <div class="ti-sub">{{ section.settings.trust_3_text | escape }}</div>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <svg class="ti-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4" width="10" height="14" rx="2" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M17 9v6a3 3 0 0 0 3 3h0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="8.5" cy="17.5" r="1.2" stroke="#ffffff" stroke-width="1.6"/>
+        </svg>
+        <div class="ti-text">
+          <div class="ti-title">{{ section.settings.trust_4_title | escape }}</div>
+          <div class="ti-sub">{{ section.settings.trust_4_text | escape }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brands">
+      <div class="arc" aria-hidden="true"></div>
+      <div class="brand-strip">
+        <div class="bitem">
+          <img src="{{ 'logo-gnet.webp' | asset_url }}" alt="GNET" width="110" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-blaupunkt.webp' | asset_url }}" alt="Blaupunkt" width="140" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-thunder.webp' | asset_url }}" alt="Thunder" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-uniden.svg' | asset_url }}" alt="Uniden" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-axis-car-audio.webp' | asset_url }}" alt="Axis" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-midland.webp' | asset_url }}" alt="Midland" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-kenwood.webp' | asset_url }}" alt="Kenwood" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-pioneer.webp' | asset_url }}" alt="Pioneer" width="120" height="30" decoding="async">
+        </div>
+        <div class="bitem">
+          <img src="{{ 'logo-aerpro.webp' | asset_url }}" alt="Aerpro" width="120" height="30" decoding="async">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <style>
+  #bfcm3-{{ section.id }}{
+    --bg0:#02060c;
+    --bg1:#061426;
+    --blue:#2fb6ff;
+    --blue-mid:#1e9bff;
+    --blue-deep:#0f84ff;
+    --white:#ffffff;
+    --soft:#e6eef5;
+    --muted:#c8d2dc;
+    --heading: var(--font-heading-family, 'Akko'), 'Montserrat','Helvetica Neue', Arial, sans-serif;
+    color: var(--soft);
+    background: radial-gradient(120% 120% at 50% 0%, #081220 0%, var(--bg1) 42%, var(--bg0) 100%);
+    overflow: hidden;
+  }
+  #bfcm3-{{ section.id }} .bfcm3-wrap{
+    position: relative;
+    width: min(1320px, 100% - 32px);
+    margin: 0 auto;
+    min-height: clamp(560px, 52vw, 760px);
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    align-items: end;
+    gap: clamp(20px, 3.2vw, 48px);
+    padding: clamp(14px, 2.4vw, 28px) 0 clamp(18px, 2.6vw, 30px);
+  }
+  #bfcm3-{{ section.id }} .env{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* Backlight glow behind product, lower and right biased */
+  #bfcm3-{{ section.id }} .env::before{
+    content:"";
+    position: absolute;
+    right: -4%;
+    top: 24%;
+    width: 62%;
+    height: 60%;
+    background:
+      radial-gradient(70% 60% at 76% 64%, rgba(30,155,255,0.65) 0%, rgba(30,155,255,0.38) 26%, rgba(30,155,255,0.12) 58%, rgba(30,155,255,0.00) 72%);
+    filter: blur(1.5px);
+  }
+  /* Subtle vignette */
+  #bfcm3-{{ section.id }} .env::after{
+    content:"";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 120% at 50% 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.3) 100%);
+    pointer-events:none;
+  }
+
+  #bfcm3-{{ section.id }} .col{
+    position: relative;
+    z-index: 2;
+  }
+  #bfcm3-{{ section.id }} .col-left{
+    align-self: start;
+    padding-top: clamp(6px, 1.6vw, 18px);
+  }
+  #bfcm3-{{ section.id }} .kicker{
+    margin: 0 0 clamp(10px, 1.2vw, 14px);
+    font-family: var(--heading);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(230,238,245,0.85);
+    font-size: clamp(11px, 1.3vw, 14px);
+  }
+  #bfcm3-{{ section.id }} .headline{
+    margin: 0 0 clamp(12px, 1.6vw, 16px);
+    line-height: 0.95;
+    font-family: var(--heading);
+    font-style: italic;
+    font-weight: 800;
+  }
+  #bfcm3-{{ section.id }} .headline .hl-1{
+    display: block;
+    font-size: clamp(32px, 7.6vw, 112px);
+    color: var(--white);
+    text-shadow:
+      0 0 18px rgba(255,255,255,0.28),
+      0 2px 8px rgba(255,255,255,0.28);
+  }
+  #bfcm3-{{ section.id }} .headline .hl-2{
+    display: block;
+    font-size: clamp(32px, 7.6vw, 112px);
+    background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+      0 0 18px rgba(47,182,255,0.48),
+      0 0 6px rgba(47,182,255,0.5);
+  }
+  #bfcm3-{{ section.id }} .tagline{
+    margin: 0 0 clamp(14px, 2.2vw, 22px);
+    font-family: var(--heading);
+    font-weight: 300;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-size: clamp(11px, 1.6vw, 15px);
+  }
+  #bfcm3-{{ section.id }} .cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 2px solid rgba(47,182,255,0.95);
+    background: rgba(3,10,18,0.55);
+    color: #eaf6ff;
+    font-family: var(--heading);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    box-shadow:
+      inset 0 0 0 1px rgba(47,182,255,0.2),
+      0 0 28px rgba(30,155,255,0.55),
+      0 0 10px rgba(30,155,255,0.5);
+    transition: box-shadow .2s ease, transform .2s ease, background-color .2s ease;
+    animation: bfcm3-glow 5.5s ease-in-out infinite;
+  }
+  #bfcm3-{{ section.id }} .cta:hover{
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px rgba(47,182,255,0.24),
+      0 0 36px rgba(47,182,255,0.7),
+      0 0 12px rgba(47,182,255,0.6);
+  }
+  #bfcm3-{{ section.id }} .cta:focus-visible{
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba(47,182,255,0.35),
+      0 0 0 6px rgba(47,182,255,0.18);
+  }
+  #bfcm3-{{ section.id }} .cta-arrow{ color:#eaf6ff; }
+
+  @keyframes bfcm3-glow{
+    0%,100%{ box-shadow: inset 0 0 0 1px rgba(47,182,255,0.18), 0 0 24px rgba(30,155,255,0.48), 0 0 8px rgba(30,155,255,0.45); }
+    50%{ box-shadow: inset 0 0 0 1px rgba(47,182,255,0.25), 0 0 40px rgba(47,182,255,0.75), 0 0 14px rgba(47,182,255,0.62); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #bfcm3-{{ section.id }} .cta{ animation: none; }
+  }
+
+  /* Right column visuals */
+  #bfcm3-{{ section.id }} .col-right{
+    position: relative;
+    min-height: clamp(300px, 35vw, 460px);
+  }
+  #bfcm3-{{ section.id }} .scene{
+    position: absolute;
+    top: clamp(-14px, -2vw, -20px);
+    right: 0;
+    width: min(1140px, 100%);
+    height: auto;
+    opacity: 0.96;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floor glow and horizon line */
+  #bfcm3-{{ section.id }} .floor{
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: clamp(52px, 6vw, 72px);
+    height: clamp(140px, 18vw, 240px);
+    pointer-events: none;
+    background:
+      radial-gradient(120% 100% at 70% 100%, rgba(30,155,255,0.75) 0%, rgba(30,155,255,0.35) 20%, rgba(30,155,255,0.12) 40%, rgba(30,155,255,0.00) 62%),
+      radial-gradient(60% 80% at 70% 96%, rgba(47,182,255,0.92) 0%, rgba(47,182,255,0.55) 10%, rgba(47,182,255,0.00) 28%);
+  }
+  #bfcm3-{{ section.id }} .floor::after{
+    content:"";
+    position:absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(47,182,255,0) 0%, rgba(47,182,255,0.9) 24%, rgba(47,182,255,1) 50%, rgba(47,182,255,0.9) 76%, rgba(47,182,255,0) 100%);
+    box-shadow: 0 0 16px rgba(47,182,255,0.9), 0 0 32px rgba(47,182,255,0.5);
+    filter: blur(.2px);
+  }
+
+  #bfcm3-{{ section.id }} .product-wrap{
+    position: absolute;
+    right: 0;
+    bottom: clamp(18px, 2vw, 28px);
+    width: min(900px, 100%);
+  }
+  #bfcm3-{{ section.id }} .product,
+  #bfcm3-{{ section.id }} .product-reflect{
+    display: block;
+    width: clamp(520px, 45vw, 860px);
+    max-width: 100%;
+    height: auto;
+    margin-left: auto;
+    position: relative;
+    z-index: 2;
+  }
+  #bfcm3-{{ section.id }} .product{
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+  }
+  #bfcm3-{{ section.id }} .product-reflect{
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    transform: scaleY(-1);
+    opacity: 0.26;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(255,255,255,0.5), rgba(255,255,255,0.12) 32%, rgba(255,255,255,0) 58%);
+            mask-image: linear-gradient(to bottom, rgba(255,255,255,0.5), rgba(255,255,255,0.12) 32%, rgba(255,255,255,0) 58%);
+    filter: blur(0.6px);
+    pointer-events: none;
+  }
+
+  #bfcm3-{{ section.id }} .product-meta{
+    position: absolute;
+    right: clamp(12px, 1.8vw, 22px);
+    bottom: clamp(98px, 12vw, 160px);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 16px);
+    z-index: 3;
+    text-align: left;
+  }
+  #bfcm3-{{ section.id }} .gnet-logo{
+    width: clamp(54px, 6.4vw, 86px);
+    height: auto;
+  }
+  #bfcm3-{{ section.id }} .p-text{
+    font-family: var(--heading);
+    line-height: 1.15;
+  }
+  #bfcm3-{{ section.id }} .p-name{
+    font-weight: 700;
+    color: #ffffff;
+    font-size: clamp(20px, 2.2vw, 32px);
+  }
+  #bfcm3-{{ section.id }} .p-spec{
+    color: rgba(230,238,245,0.92);
+    font-weight: 400;
+    font-size: clamp(12.5px, 1.25vw, 16px);
+  }
+
+  /* Trust row */
+  #bfcm3-{{ section.id }} .trust{
+    position: relative;
+    z-index: 3;
+    margin-top: clamp(18px, 2.4vw, 28px);
+    padding-top: clamp(6px, 0.8vw, 10px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  #bfcm3-{{ section.id }} .trust-item{
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(12px, 1.6vw, 16px) clamp(10px, 1.6vw, 16px);
+    position: relative;
+  }
+  #bfcm3-{{ section.id }} .trust-item:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%);
+  }
+  #bfcm3-{{ section.id }} .ti-title{
+    font-family: var(--heading);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: clamp(12px, 1.46vw, 15px);
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  #bfcm3-{{ section.id }} .ti-sub{
+    font-size: clamp(12.5px, 1.2vw, 14px);
+    color: rgba(230,238,245,0.88);
+    font-weight: 300;
+  }
+  #bfcm3-{{ section.id }} .ti-ic{
+    display:block;
+    width: clamp(22px, 1.8vw, 24px);
+    height: auto;
+  }
+
+  /* Brand strip with glowing arc */
+  #bfcm3-{{ section.id }} .brands{
+    position: relative;
+    margin-top: clamp(14px, 2vw, 20px);
+    padding-bottom: clamp(8px, 1.4vw, 12px);
+    overflow: hidden;
+  }
+  #bfcm3-{{ section.id }} .arc{
+    position: relative;
+    height: clamp(72px, 8.5vw, 96px);
+    pointer-events: none;
+    margin: 0;
+    background:
+      radial-gradient(120% 180% at 50% 100%,
+        rgba(47,182,255,0) 0%,
+        rgba(47,182,255,0) 86%,
+        rgba(47,182,255,0.95) 88%,
+        rgba(47,182,255,0.45) 92%,
+        rgba(47,182,255,0) 96%);
+    filter: blur(.25px);
+  }
+  #bfcm3-{{ section.id }} .brand-strip{
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(2,6,12,0.9) 35%, rgba(2,6,12,1) 100%);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    align-items: center;
+    gap: 0;
+    padding: clamp(10px, 1.4vw, 14px) 0;
+  }
+  #bfcm3-{{ section.id }} .brand-strip .bitem{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 46px;
+    padding: 2px 0;
+  }
+  #bfcm3-{{ section.id }} .brand-strip .bitem:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%);
+  }
+  #bfcm3-{{ section.id }} .brand-strip img{
+    max-height: clamp(22px, 2.4vw, 34px);
+    max-width: 86%;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 990px){
+    #bfcm3-{{ section.id }} .bfcm3-wrap{
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    #bfcm3-{{ section.id }} .col-right{
+      min-height: unset;
+      margin-top: clamp(8px, 3vw, 18px);
+    }
+    #bfcm3-{{ section.id }} .product-wrap{
+      position: relative;
+      right: auto;
+      bottom: auto;
+      margin: 0 auto;
+      width: 100%;
+    }
+    #bfcm3-{{ section.id }} .product,
+    #bfcm3-{{ section.id }} .product-reflect{
+      margin-right: auto;
+      margin-left: auto;
+      width: min(96%, 620px);
+    }
+    #bfcm3-{{ section.id }} .product-reflect{ opacity: 0.24; filter: blur(0.7px); }
+    #bfcm3-{{ section.id }} .product-meta{
+      position: relative;
+      right: auto;
+      bottom: auto;
+      margin: clamp(8px, 3vw, 14px) auto 0;
+      justify-content: center;
+      text-align: center;
+    }
+    #bfcm3-{{ section.id }} .p-text{ text-align: left; }
+    #bfcm3-{{ section.id }} .p-name{ font-size: clamp(20px, 6vw, 28px); }
+    #bfcm3-{{ section.id }} .floor{
+      bottom: clamp(38px, 7vw, 54px);
+    }
+    #bfcm3-{{ section.id }} .trust{
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+    #bfcm3-{{ section.id }} .brand-strip{
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 10px;
+    }
+    #bfcm3-{{ section.id }} .brand-strip .bitem::after{ display: none; }
+  }
+
+  /* No horizontal overflow */
+  #bfcm3-{{ section.id }} *, #bfcm3-{{ section.id }} img, #bfcm3-{{ section.id }} svg{ max-width: 100%; box-sizing: border-box; }
+
+  /* Layout match to Frank's mock: full width trust row and brand strip, two line headline */
+  #bfcm3-{{ section.id }} .bfcm3-wrap{ grid-template-columns: 1fr 1fr; align-items: center; row-gap: 0; }
+  #bfcm3-{{ section.id }} .trust,
+  #bfcm3-{{ section.id }} .brands{ grid-column: 1 / -1; }
+  #bfcm3-{{ section.id }} .headline .hl-1,
+  #bfcm3-{{ section.id }} .headline .hl-2{ display: block; white-space: nowrap; font-size: clamp(30px, 5.5vw, 82px); line-height: 1.02; }
+  #bfcm3-{{ section.id }} .scene{ width: 128%; max-width: none; right: -10%; top: -36px; }
+  #bfcm3-{{ section.id }} .ti-title{ white-space: nowrap; }
+  @media (max-width: 990px){
+    #bfcm3-{{ section.id }} .bfcm3-wrap{ grid-template-columns: 1fr; }
+    #bfcm3-{{ section.id }} .headline .hl-1,
+    #bfcm3-{{ section.id }} .headline .hl-2{ font-size: clamp(28px, 8.6vw, 56px); }
+    #bfcm3-{{ section.id }} .scene{ width: 112%; right: -6%; top: -10px; }
+    #bfcm3-{{ section.id }} .ti-title{ white-space: normal; }
+  }
+  #bfcm3-{{ section.id }} .product-reflect{ display: none !important; }
+  #bfcm3-{{ section.id }} .product{ -webkit-box-reflect: below 4px linear-gradient(to bottom, rgba(0,0,0,0) 52%, rgba(0,0,0,0.28) 100%); }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "BFCM 2026 v3 banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "THE FRANKIE'S PERFORMANCE EVENT"
+    },
+    {
+      "type": "text",
+      "id": "headline_1",
+      "label": "Headline line 1",
+      "default": "BLACK FRIDAY"
+    },
+    {
+      "type": "text",
+      "id": "headline_2",
+      "label": "Headline line 2",
+      "default": "& CYBER MONDAY"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "UPGRADE | PROTECT | CONNECT"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP THE EVENT"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/black-friday-cyber-monday-deals-2026"
+    },
+    {
+      "type": "text",
+      "id": "product_name",
+      "label": "Product name",
+      "default": "G-ONQ Pro"
+    },
+    {
+      "type": "text",
+      "id": "product_spec_1",
+      "label": "Product spec 1",
+      "default": "2CH QHD Dash Cam"
+    },
+    {
+      "type": "text",
+      "id": "product_spec_2",
+      "label": "Product spec 2",
+      "default": "STARVIS 2"
+    },
+    {
+      "type": "text",
+      "id": "trust_1_title",
+      "label": "Trust 1 title",
+      "default": "GENUINE PRODUCTS"
+    },
+    {
+      "type": "text",
+      "id": "trust_1_text",
+      "label": "Trust 1 text",
+      "default": "Australian Warranty"
+    },
+    {
+      "type": "text",
+      "id": "trust_2_title",
+      "label": "Trust 2 title",
+      "default": "EXPERT INSTALLATION"
+    },
+    {
+      "type": "text",
+      "id": "trust_2_text",
+      "label": "Trust 2 text",
+      "default": "By our certified team"
+    },
+    {
+      "type": "text",
+      "id": "trust_3_title",
+      "label": "Trust 3 title",
+      "default": "FAST AUS DELIVERY"
+    },
+    {
+      "type": "text",
+      "id": "trust_3_text",
+      "label": "Trust 3 text",
+      "default": "Nationwide"
+    },
+    {
+      "type": "text",
+      "id": "trust_4_title",
+      "label": "Trust 4 title",
+      "default": "REAL SUPPORT"
+    },
+    {
+      "type": "text",
+      "id": "trust_4_text",
+      "label": "Trust 4 text",
+      "default": "From automotive experts"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BFCM 2026 v3 banner"
+    }
+  ]
+}
+{% endschema %}

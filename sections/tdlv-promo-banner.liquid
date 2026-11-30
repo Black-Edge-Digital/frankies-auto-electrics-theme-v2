@@ -1,0 +1,694 @@
+{% comment %}
+  Promo Heading Section
+  - Minimalist, typography-focused promotional banner
+  - Supports inline color highlights using <em>, <strong>, <mark> tags
+  - Optional product grid on the right (when left-aligned)
+{% endcomment %}
+
+{%- liquid
+  assign section_id = 'PromoHeading-' | append: section.id
+  assign show_products = section.settings.show_products
+  assign text_width = section.settings.text_width
+  
+  if section.settings.text_align == 'center'
+    assign show_products = false
+  endif
+-%}
+
+{%- capture product_image_srcsize_desktop -%}min(100vw, {{ settings.container_width }}px) * 0.15{%- endcapture -%}
+{%- capture product_image_srcsize_mobile -%}45vw{%- endcapture -%}
+
+{%- capture Content -%}
+<div class="promo-heading {% if section.settings.section_layout == 'full' %}promo-heading--full{% endif %}" id="{{ section_id }}">
+  <div class="#container @width:{{ section.settings.section_layout | default: 'default' }}">
+    
+    {% if show_products and section.settings.collection != blank %}
+      {%- comment -%} Two-column layout with products {%- endcomment -%}
+      <div class="promo-heading__grid">
+        <div class="promo-heading__text-column">
+    {% endif %}
+
+    <div class="promo-heading__inner">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          
+          {%- when 'headline' -%}
+            <h2 class="promo-heading__title" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </h2>
+
+          {%- when 'text_line' -%}
+            <p class="promo-heading__text {% if block.settings.is_cta %}promo-heading__text--cta{% endif %}" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </p>
+
+          {%- when 'spacer' -%}
+            <div class="promo-heading__spacer" style="--spacer-height: {{ block.settings.height }}px;" {{ block.shopify_attributes }}></div>
+
+          {%- when 'countdown' -%}
+            {%- if block.settings.date != blank -%}
+              {%- liquid
+                assign date_parts = block.settings.date | split: '-'
+                assign month = date_parts[0]
+                assign day = date_parts[1]
+                assign year = date_parts[2]
+                assign formatted_date = day | append: '-' | append: month | append: '-' | append: year
+                assign target = formatted_date | date: '%s'
+                assign now = 'now' | date: '%s'
+                assign diff = target | minus: now
+                
+                if diff > 0
+                  assign days_left = diff | divided_by: 86400
+                  assign hours_left = diff | modulo: 86400 | divided_by: 3600
+                else
+                  assign days_left = 0
+                  assign hours_left = 0
+                endif
+              -%}
+              
+              <div class="promo-heading__countdown" {{ block.shopify_attributes }}>
+                <span class="promo-heading__countdown-bracket">[</span>
+                <span class="promo-heading__countdown-content">
+                  <span class="promo-heading__countdown-number">{{ days_left | at_least: 0 | prepend: '00' | slice: -2, 2 }}</span>
+                  <span class="promo-heading__countdown-label">{{ block.settings.days_label }}</span>
+                  <span class="promo-heading__countdown-number promo-heading__countdown-number--alt">{{ hours_left | at_least: 0 | prepend: '00' | slice: -2, 2 }}</span>
+                  <span class="promo-heading__countdown-label">{{ block.settings.hours_label }}</span>
+                  <span class="promo-heading__countdown-suffix">{{ block.settings.suffix_text }}</span>
+                </span>
+                <span class="promo-heading__countdown-bracket">]</span>
+              </div>
+            {%- endif -%}
+
+          {%- when 'button' -%}
+            {%- if block.settings.text != blank -%}
+              <div class="promo-heading__button" {{ block.shopify_attributes }}>
+                {% render 'button',
+                  text: block.settings.text,
+                  link: block.settings.link,
+                  tier: block.settings.style,
+                  tag: 'a'
+                %}
+              </div>
+            {%- endif -%}
+
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {% if show_products and section.settings.collection != blank %}
+        </div>
+        
+        {%- comment -%} Products column {%- endcomment -%}
+        <div class="promo-heading__products-column">
+          <div class="promo-heading__products-grid">
+            {%- assign products_collection = section.settings.collection.products -%}
+            {%- if section.settings.show_only_available -%}
+              {%- assign products_collection = products_collection | where: 'available' -%}
+            {%- endif -%}
+            
+            {%- for product in products_collection limit: section.settings.products_count -%}
+              <div class="promo-heading__product-card">
+                {% render 'product-card', 
+                  product: product,
+                  image_srcsize_desktop: product_image_srcsize_desktop,
+                  image_srcsize_mobile: product_image_srcsize_mobile
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+          
+          {%- if section.settings.show_view_all and section.settings.collection != blank -%}
+            <div class="promo-heading__view-all">
+              {% render 'button', text: section.settings.view_all_text, default: 'View all deals', link: section.settings.collection.url, tier: 'primary', tag: 'a' %}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{%- endcapture -%}
+
+{% render 'section-body',
+  content: Content,
+  color_scheme: section.settings.color_scheme,
+  spaced: true
+%}
+
+<style>
+  #{{ section_id }}.promo-heading {
+    --promo-highlight-1: {{ section.settings.highlight_color_1 }};
+    --promo-highlight-2: {{ section.settings.highlight_color_2 }};
+    --promo-highlight-3: {{ section.settings.highlight_color_3 }};
+    --text-width: {{ text_width }}%;
+    --products-columns: {{ section.settings.products_per_row }};
+    padding: {{ section.settings.padding_top }}px {{ section.settings.padding_side }}px {{ section.settings.padding_bottom }}px;
+  }
+
+  /* Two-column grid layout */
+  #{{ section_id }} .promo-heading__grid {
+    display: grid;
+    grid-template-columns: var(--text-width) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    #{{ section_id }} .promo-heading__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  #{{ section_id }} .promo-heading__text-column {
+    min-width: 0;
+  }
+
+  #{{ section_id }} .promo-heading__products-column {
+    min-width: 0;
+  }
+
+  #{{ section_id }} .promo-heading__products-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--products-columns), 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    #{{ section_id }} .promo-heading__products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  #{{ section_id }} .promo-heading__product-card {
+    min-width: 0;
+  }
+
+  #{{ section_id }} .promo-heading__view-all {
+    display: none;
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    #{{ section_id }} .promo-heading__view-all {
+      display: block;
+    }
+  }
+
+  /* Text content styles */
+  #{{ section_id }} .promo-heading__inner {
+    display: flex;
+    flex-direction: column;
+    {% if section.settings.text_align == 'center' %}
+      align-items: center;
+      text-align: center;
+    {% else %}
+      align-items: flex-start;
+      text-align: left;
+    {% endif %}
+  }
+
+  #{{ section_id }} .promo-heading__title {
+    font-family: var(--heading-font-family, inherit);
+    font-size: clamp(1.25rem, 3vw, {{ section.settings.headline_size }}px);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin: 0 0 0.5em;
+  }
+
+  #{{ section_id }} .promo-heading__text {
+    font-size: clamp(0.95rem, 2vw, {{ section.settings.text_size }}px);
+    line-height: 1.6;
+    margin: 0 0 0.25em;
+    opacity: 0.95;
+  }
+
+  #{{ section_id }} .promo-heading__text--cta {
+    margin-top: 1em;
+    font-weight: 500;
+  }
+
+  #{{ section_id }} .promo-heading__spacer {
+    height: var(--spacer-height, 16px);
+  }
+
+  /* Highlight colors using HTML tags */
+  #{{ section_id }} em,
+  #{{ section_id }} i {
+    color: var(--promo-highlight-1);
+    font-style: normal;
+  }
+
+  #{{ section_id }} strong,
+  #{{ section_id }} b {
+    color: var(--promo-highlight-2);
+    font-weight: inherit;
+  }
+
+  #{{ section_id }} mark,
+  #{{ section_id }} u {
+    color: var(--promo-highlight-3);
+    background: none;
+    text-decoration: none;
+  }
+
+  /* Countdown styles */
+  #{{ section_id }} .promo-heading__countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 1em;
+    font-size: clamp(0.9rem, 2vw, {{ section.settings.countdown_size }}px);
+  }
+
+  #{{ section_id }} .promo-heading__countdown-bracket {
+    opacity: 0.5;
+    font-weight: 300;
+  }
+
+  #{{ section_id }} .promo-heading__countdown-content {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+  }
+
+  #{{ section_id }} .promo-heading__countdown-number {
+    color: var(--promo-highlight-3);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #{{ section_id }} .promo-heading__countdown-number--alt {
+    color: var(--promo-highlight-1);
+  }
+
+  #{{ section_id }} .promo-heading__countdown-label {
+    opacity: 0.9;
+  }
+
+  #{{ section_id }} .promo-heading__countdown-suffix {
+    opacity: 0.9;
+  }
+
+  #{{ section_id }} .promo-heading__button {
+    margin-top: 1.5em;
+  }
+
+  /* Left border accent (optional) */
+  {% if section.settings.show_left_border %}
+  #{{ section_id }} .promo-heading__inner {
+    border-left: 2px solid var(--promo-highlight-1);
+    padding-left: 1.5rem;
+  }
+    {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Promo Heading",
+  "tag": "section",
+  "class": "promo-heading-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "main",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "label": "Section width",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "container"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "center", "label": "Center (full width)" },
+        { "value": "left", "label": "Left (with products)" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "text_width",
+      "label": "Text column width",
+      "min": 30,
+      "max": 60,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "info": "Only applies with left alignment"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_left_border",
+      "label": "Show left accent border",
+      "default": false,
+      "info": "Best used with left alignment"
+    },
+    {
+      "type": "header",
+      "content": "Products (Left layout only)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Show products on right",
+      "default": true,
+      "info": "Only shows when text is left-aligned"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "label": "Products per row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "show_only_available",
+      "label": "Show only available products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all text",
+      "default": "View all deals"
+    },
+    {
+      "type": "header",
+      "content": "Highlight Colors"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color_1",
+      "label": "Highlight 1 (italic/em)",
+      "default": "#ffd369",
+      "info": "Use <em> or <i> tags"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color_2",
+      "label": "Highlight 2 (bold/strong)",
+      "default": "#ff6b9d",
+      "info": "Use <strong> or <b> tags"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color_3",
+      "label": "Highlight 3 (mark/underline)",
+      "default": "#4ecdc4",
+      "info": "Use <mark> or <u> tags"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "headline_size",
+      "label": "Headline size",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Body text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 17,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "countdown_size",
+      "label": "Countdown size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "Padding sides",
+      "min": 16,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "headline",
+      "name": "Headline",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<em>LIMITED-TIME</em> <strong>NEW</strong> YEAR PRICING",
+          "info": "Use italic for yellow, bold for pink, underline for blue"
+        }
+      ]
+    },
+    {
+      "type": "text_line",
+      "name": "Text Line",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<em>No</em> rush. <em>No</em> noise.",
+          "info": "Use italic for yellow, bold for pink, underline for blue"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_cta",
+          "label": "Style as call-to-action",
+          "default": false,
+          "info": "Adds extra spacing above"
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        {
+          "type": "range",
+          "id": "height",
+          "label": "Height",
+          "min": 8,
+          "max": 48,
+          "step": 4,
+          "default": 16,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "date",
+          "label": "End date",
+          "default": "01-15-2026",
+          "info": "Format: MM-DD-YYYY"
+        },
+        {
+          "type": "text",
+          "id": "days_label",
+          "label": "Days label",
+          "default": "days"
+        },
+        {
+          "type": "text",
+          "id": "hours_label",
+          "label": "Hours label",
+          "default": "hours"
+        },
+        {
+          "type": "text",
+          "id": "suffix_text",
+          "label": "Suffix text",
+          "default": "remaining"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Button text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "primary", "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "link", "label": "Link" }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Heading",
+      "blocks": [
+        {
+          "type": "headline",
+          "settings": {
+            "text": "<em>LIMITED-TIME</em> <strong>NEW</strong> YEAR PRICING"
+          }
+        },
+        {
+          "type": "spacer",
+          "settings": {
+            "height": 12
+          }
+        },
+        {
+          "type": "text_line",
+          "settings": {
+            "text": "<em>No</em> rush. <em>No</em> noise."
+          }
+        },
+        {
+          "type": "text_line",
+          "settings": {
+            "text": "Just the right <u>time to do</u> it properly."
+          }
+        },
+        {
+          "type": "text_line",
+          "settings": {
+            "text": "<strong>New</strong> Year pricing ends soon.",
+            "is_cta": true
+          }
+        },
+        {
+          "type": "spacer",
+          "settings": {
+            "height": 8
+          }
+        },
+        {
+          "type": "countdown",
+          "settings": {
+            "date": "01-15-2026",
+            "days_label": "days",
+            "hours_label": "hours",
+            "suffix_text": "remaining"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button',
+                    text: section.settings.view_all_text | default: 'View all deals',
+                    link: section.settings.collection.url,
+                    tier: 'primary',
+                    tag: 'a'
+                  %}
+  to: "{% render 'button', text: section.settings.view_all_text, default: 'View all
+    deals', link: section.settings.collection.url, tier: 'primary', tag: 'a' %}"
+  position: 5428..5580
+{% endcomment %}

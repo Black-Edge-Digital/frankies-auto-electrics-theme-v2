@@ -1,0 +1,122 @@
+{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+  {%- capture stores -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'store' -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="fxm__store" href="{{ block.settings.link }}">
+            <span class="fxm__store-media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: widths: '320,480,640,900', sizes: '(min-width: 920px) 30vw, 92vw', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+            </span>
+            <span class="fxm__store-copy">
+              <strong>{{ block.settings.name | escape }}</strong>
+              {%- if block.settings.address != blank -%}<span>{{ block.settings.address | escape }}</span>{%- endif -%}
+              {%- if block.settings.phone != blank -%}<span>{{ block.settings.phone | escape }}</span>{%- endif -%}
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if stores contains '<li' -%}
+    <section class="fxm fxm--stores">
+      <div class="fxm__frame fxm__sec">
+        <div class="fxm__stores-head">
+          {%- if section.settings.kicker != blank -%}<p class="fxm__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+          <h2 class="fxm__h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+        <ul class="fxm__stores-grid" role="list">{{ stores }}</ul>
+      </div>
+    </section>
+    {% render 'fae-christmas-base' %}
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+.fxm--stores{background:var(--cream)}
+.fxm__stores-head{margin-bottom:1.4rem}
+.fxm .fxm__stores-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.fxm__store{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .2s ease,box-shadow .2s ease}
+.fxm__store:hover{border-color:var(--red);box-shadow:0 8px 22px rgba(18,38,58,.12)}
+.fxm__store-media{display:block;min-height:150px;background:linear-gradient(135deg,#1f4f78,#12263a);overflow:hidden}
+.fxm .fxm__store-media img{display:block;width:100%;height:100%;object-fit:cover}
+.fxm__store-copy{display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:1rem 1.1rem}
+.fxm__store-copy strong{color:var(--navy);font-size:1.15rem}
+.fxm__store-copy span{color:var(--muted);font-size:.92rem;line-height:1.4}
+@media(max-width:919px){.fxm .fxm__stores-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:499px){.fxm__store{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas stores",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Visit us in store"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your local auto electrics and car audio specialists."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Store name"
+        },
+        {
+          "type": "text",
+          "id": "address",
+          "label": "Address"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Christmas stores"
+    }
+  ]
+}
+{% endschema %}

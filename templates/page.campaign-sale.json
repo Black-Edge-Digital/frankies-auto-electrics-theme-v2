@@ -1,0 +1,220 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "campaign": {
+      "type": "campaign-sale",
+      "blocks": {
+        "trust_experts": {
+          "type": "trust",
+          "settings": {
+            "icon": "award",
+            "text": "Automotive experts"
+          }
+        },
+        "trust_delivery": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_install": {
+          "type": "trust",
+          "settings": {
+            "icon": "wrench",
+            "text": "Workshop installation"
+          }
+        },
+        "trust_genuine": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Genuine products"
+          }
+        },
+        "path_sound": {
+          "type": "path",
+          "settings": {
+            "title": "Upgrade my sound",
+            "text": "Head units, speakers, amps and subs.",
+            "button_label": "Shop car audio"
+          }
+        },
+        "path_drive": {
+          "type": "path",
+          "settings": {
+            "title": "Protect my drive",
+            "text": "Dash cams for every journey.",
+            "button_label": "Shop dash cams"
+          }
+        },
+        "path_setup": {
+          "type": "path",
+          "settings": {
+            "title": "Power my setup",
+            "text": "Batteries, chargers and accessories.",
+            "button_label": "Shop power"
+          }
+        },
+        "path_adventure": {
+          "type": "path",
+          "settings": {
+            "title": "Gear up for adventure",
+            "text": "Driving lights, UHF radios and 4WD gear.",
+            "button_label": "Shop 4WD gear"
+          }
+        },
+        "deal_1": {
+          "type": "deal",
+          "settings": {
+            "badge": "Save now",
+            "title": "Select a featured product",
+            "button_label": "View deal"
+          }
+        },
+        "deal_2": {
+          "type": "deal",
+          "settings": {
+            "badge": "Hot deal",
+            "title": "Select a featured product",
+            "button_label": "View deal"
+          }
+        },
+        "deal_3": {
+          "type": "deal",
+          "settings": {
+            "badge": "Limited",
+            "title": "Select a featured product",
+            "button_label": "View deal"
+          }
+        },
+        "deal_4": {
+          "type": "deal",
+          "settings": {
+            "badge": "Save now",
+            "title": "Select a featured product",
+            "button_label": "View deal"
+          }
+        },
+        "deal_5": {
+          "type": "deal",
+          "settings": {
+            "badge": "Hot deal",
+            "title": "Select a featured product",
+            "button_label": "View deal"
+          }
+        },
+        "promo_bundle": {
+          "type": "promo",
+          "settings": {
+            "heading": "Bundle & <strong>save</strong>"
+          }
+        },
+        "promo_stock": {
+          "type": "promo",
+          "settings": {
+            "heading": "Limited stock <strong>deals</strong>"
+          }
+        },
+        "category_1": {"type":"category","settings":{"title":"Head units"}},
+        "category_2": {"type":"category","settings":{"title":"Car speakers"}},
+        "category_3": {"type":"category","settings":{"title":"Dash cams"}},
+        "category_4": {"type":"category","settings":{"title":"Batteries"}},
+        "category_5": {"type":"category","settings":{"title":"Battery chargers"}},
+        "category_6": {"type":"category","settings":{"title":"UHF radio"}},
+        "category_7": {"type":"category","settings":{"title":"Driving lights"}},
+        "category_8": {"type":"category","settings":{"title":"4WD gear"}},
+        "brand_1": {"type":"brand","settings":{"name":"Pioneer"}},
+        "brand_2": {"type":"brand","settings":{"name":"Kenwood"}},
+        "brand_3": {"type":"brand","settings":{"name":"Uniden"}},
+        "brand_4": {"type":"brand","settings":{"name":"Hertz"}},
+        "brand_5": {"type":"brand","settings":{"name":"CTEK"}},
+        "brand_6": {"type":"brand","settings":{"name":"GME"}},
+        "brand_7": {"type":"brand","settings":{"name":"Thinkware"}},
+        "brand_8": {"type":"brand","settings":{"name":"Projecta"}},
+        "price_1": {"type":"price","settings":{"label":"Under $50"}},
+        "price_2": {"type":"price","settings":{"label":"$50 - $99"}},
+        "price_3": {"type":"price","settings":{"label":"$100 - $199"}},
+        "price_4": {"type":"price","settings":{"label":"$200 - $499"}},
+        "price_5": {"type":"price","settings":{"label":"$500 - $999"}},
+        "price_6": {"type":"price","settings":{"label":"$1,000+"}}
+      },
+      "block_order": [
+        "trust_experts",
+        "trust_delivery",
+        "trust_install",
+        "trust_genuine",
+        "path_sound",
+        "path_drive",
+        "path_setup",
+        "path_adventure",
+        "deal_1",
+        "deal_2",
+        "deal_3",
+        "deal_4",
+        "deal_5",
+        "promo_bundle",
+        "promo_stock",
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6",
+        "category_7",
+        "category_8",
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8",
+        "price_1",
+        "price_2",
+        "price_3",
+        "price_4",
+        "price_5",
+        "price_6"
+      ],
+      "settings": {
+        "hero_overlay": 35,
+        "hero_height": 600,
+        "hero_mobile_height": 560,
+        "eyebrow": "Frankie's Auto Electrics",
+        "heading": "Massive Sale",
+        "subheading": "<p>Big savings on the gear you want, while stocks last.</p>",
+        "hero_button_label": "Shop deals",
+        "path_heading": "Find your",
+        "path_heading_accent": "perfect gear",
+        "path_text": "<p>Choose how you shop and get straight to the right products.</p>",
+        "deals_heading": "Hot",
+        "deals_heading_accent": "deals",
+        "deals_text": "<p>Our biggest savings for a limited time, while stock lasts.</p>",
+        "deal_columns": 5,
+        "category_heading": "Shop by",
+        "category_heading_accent": "category",
+        "brand_heading": "Top brands",
+        "brand_heading_accent": "on sale",
+        "price_heading": "Deal by",
+        "price_heading_accent": "price",
+        "show_newsletter": true,
+        "newsletter_heading": "Get campaign updates",
+        "newsletter_text": "Be first to hear about new deals, hot offers and stock updates.",
+        "newsletter_placeholder": "Enter your email address...",
+        "newsletter_button": "Subscribe",
+        "newsletter_success": "Thanks for subscribing!"
+      }
+    }
+  },
+  "order": ["campaign"]
+}

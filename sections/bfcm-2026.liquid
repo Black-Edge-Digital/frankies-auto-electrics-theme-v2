@@ -1,0 +1,779 @@
+{% comment %}
+  Section: Black Friday and Cyber Monday 2026
+  File: sections/bfcm-2026.liquid
+{% endcomment %}
+
+<section id="bfcm-{{ section.id }}" class="bfcm" data-section-id="{{ section.id }}">
+  <style>
+    #bfcm-{{ section.id }} {
+      --navy-1: #065163;
+      --navy-2: #091c25;
+      --accent: #3EAFE1;
+      --accent-dark: #409ec7;
+      --sale: #e53935;
+      --body: #282828;
+      --body-2: #383838;
+      --bg: #ffffff;
+      --bg-alt: #f7f7f7;
+      --invert-text: #ffffff;
+      --invert-a: rgba(22, 74, 111, 1);
+      --invert-b: rgba(17, 23, 47, 1);
+      --radius-pill: 999px;
+      --radius-card: 16px;
+      --shadow-card: 0 10px 30px rgba(0,0,0,0.1);
+      --border-card: 1px solid rgba(9,28,37,0.14);
+      --focus: 0 0 0 3px rgba(62,175,225,0.4);
+      font-family: {{ settings.type_body_font.family | default: 'Akko' }}, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--body);
+      background: var(--bg);
+    }
+
+    #bfcm-{{ section.id }} .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    #bfcm-{{ section.id }} .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--invert-text);
+    }
+    #bfcm-{{ section.id }} .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      {% if section.settings.hero_image != blank %}
+        background-image:
+          linear-gradient(rgba(9,28,37,0.6), rgba(9,28,37,0.9)),
+          url({{ section.settings.hero_image | img_url: '2048x' }});
+        background-size: cover;
+        background-position: center;
+      {% else %}
+        background-image:
+          linear-gradient(90deg, rgba(9,28,37,0.88) 28%, rgba(9,28,37,0.55) 70%, rgba(9,28,37,0.75) 100%),
+          radial-gradient(circle at 20% 10%, var(--invert-a) 1%, var(--invert-b) 100%),
+          url(https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p1_xtrak50pro_accx50_hero_2048.jpg?v=1795515471);
+        background-size: cover;
+        background-position: center right;
+      {% endif %}
+      z-index: 0;
+    }
+    @media (max-width: 500px) {
+      #bfcm-{{ section.id }} .hero::before {
+        {% if section.settings.hero_image_mobile != blank %}
+          background-image:
+            linear-gradient(rgba(9,28,37,0.5), rgba(9,28,37,0.9)),
+            url({{ section.settings.hero_image_mobile | img_url: '1080x' }});
+          background-size: cover;
+          background-position: center;
+        {% endif %}
+      }
+    }
+
+    #bfcm-{{ section.id }} .hero .content {
+      position: relative;
+      z-index: 1;
+      padding: 124px 0 112px;
+      display: grid;
+      gap: 20px;
+      text-align: left;
+    }
+
+    #bfcm-{{ section.id }} .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    #bfcm-{{ section.id }} .logo-desktop {
+      display: block;
+      width: 235px;
+      height: auto;
+    }
+    #bfcm-{{ section.id }} .logo-mobile {
+      display: none;
+      width: 180px;
+      height: auto;
+    }
+
+    #bfcm-{{ section.id }} h1 {
+      margin: 8px 0 0 0;
+      font-family: {{ settings.type_heading_font.family | default: 'Akko' }}, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 68px;
+      line-height: 1.02;
+      letter-spacing: -0.005em;
+      font-weight: 800;
+    }
+
+    #bfcm-{{ section.id }} p.subline {
+      margin: 4px 0 0 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.96);
+    }
+    #bfcm-{{ section.id }} p.subline + p.subline {
+      margin-top: 6px;
+    }
+
+    #bfcm-{{ section.id }} .cta {
+      margin-top: 18px;
+      display: inline-flex;
+    }
+
+    #bfcm-{{ section.id }} .btn-primary {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 26px;
+      border-radius: var(--radius-pill);
+      font-family: {{ settings.type_heading_font.family | default: 'Akko' }}, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      line-height: 1;
+      text-decoration: none;
+      transition: background-color .2s ease, transform .1s ease, box-shadow .2s ease;
+    }
+    #bfcm-{{ section.id }} .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    #bfcm-{{ section.id }} .btn-primary:focus {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    /* Deals strip */
+    #bfcm-{{ section.id }} .deals {
+      padding: 44px 0 18px;
+      background: var(--bg);
+    }
+
+    #bfcm-{{ section.id }} .strip-wrap {
+      position: relative;
+    }
+
+    #bfcm-{{ section.id }} .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    #bfcm-{{ section.id }} .strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
+      gap: 22px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding: 2px 0 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    #bfcm-{{ section.id }} .nav {
+      position: absolute;
+      top: 50%;
+      left: -8px;
+      right: -8px;
+      display: none;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #bfcm-{{ section.id }} .nav button {
+      pointer-events: auto;
+      background: rgba(9,28,37,0.92);
+      color: #fff;
+      border: 0;
+      border-radius: var(--radius-pill);
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform .12s ease, background .2s ease, box-shadow .2s ease;
+    }
+    #bfcm-{{ section.id }} .nav button:hover {
+      transform: translateY(-1px);
+      background: rgba(9,28,37,1);
+    }
+    #bfcm-{{ section.id }} .nav button:focus {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+    #bfcm-{{ section.id }} .nav svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    #bfcm-{{ section.id }} .card {
+      background: #fff;
+      border: var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+
+    #bfcm-{{ section.id }} .card a.card-link {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      color: inherit;
+      text-decoration: none;
+      height: 100%;
+      outline: none;
+    }
+    #bfcm-{{ section.id }} .card a.card-link:focus-visible {
+      box-shadow: var(--focus);
+    }
+
+    #bfcm-{{ section.id }} .media {
+      position: relative;
+      background: var(--bg-alt);
+      aspect-ratio: 4 / 3;
+      display: block;
+      overflow: hidden;
+    }
+    #bfcm-{{ section.id }} .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    #bfcm-{{ section.id }} .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 28, 37, 0.94);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    #bfcm-{{ section.id }} .info {
+      padding: 16px 16px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    #bfcm-{{ section.id }} .title {
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--body-2);
+      margin: 0;
+      min-height: 2.6em;
+    }
+
+    #bfcm-{{ section.id }} .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #bfcm-{{ section.id }} .price-now {
+      color: var(--sale);
+      font-size: 20px;
+      font-weight: 800;
+    }
+    #bfcm-{{ section.id }} .price-was {
+      color: #4a4a4a;
+      font-size: 14px;
+      text-decoration: line-through;
+    }
+
+
+    #bfcm-{{ section.id }} .hero .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    @media (min-width: 1024px) {
+      #bfcm-{{ section.id }} .hero .content {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 42%);
+        align-items: center;
+        column-gap: 40px;
+      }
+    }
+    #bfcm-{{ section.id }} .hero-copy {
+      display: grid;
+      gap: 20px;
+    }
+    #bfcm-{{ section.id }} .hero-photos {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    #bfcm-{{ section.id }} .hero-photos figure {
+      margin: 0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    #bfcm-{{ section.id }} .hero-photos figure:first-child {
+      grid-row: 1 / span 2;
+    }
+    #bfcm-{{ section.id }} .hero-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+    }
+    @media (max-width: 1023px) {
+      #bfcm-{{ section.id }} .hero-photos {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        gap: 8px;
+      }
+      #bfcm-{{ section.id }} .hero-photos figure:first-child {
+        grid-row: auto;
+      }
+      #bfcm-{{ section.id }} .hero-photos figure {
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    /* Desktop 1440 */
+    @media (min-width: 1024px) {
+      #bfcm-{{ section.id }} .hero .content {
+        padding: 140px 0 120px;
+      }
+      #bfcm-{{ section.id }} h1 {
+        font-size: 70px;
+      }
+      #bfcm-{{ section.id }} .strip {
+        grid-auto-columns: calc((100% - 66px) / 4);
+        gap: 22px;
+      }
+      #bfcm-{{ section.id }} .nav {
+        display: flex;
+      }
+    }
+
+    /* Mobile 390 */
+    @media (max-width: 500px) {
+      #bfcm-{{ section.id }} .inner {
+        padding: 0 16px;
+      }
+      #bfcm-{{ section.id }} .hero .content {
+        text-align: center;
+        padding: 72px 0 64px;
+        gap: 18px;
+      }
+      #bfcm-{{ section.id }} .logo-desktop {
+        display: none;
+      }
+      #bfcm-{{ section.id }} .logo-mobile {
+        display: inline-block;
+        margin: 0 auto;
+      }
+      #bfcm-{{ section.id }} h1 {
+        font-size: 36px;
+      }
+      #bfcm-{{ section.id }} p.subline {
+        font-size: 15px;
+      }
+      #bfcm-{{ section.id }} .cta {
+        justify-content: center;
+      }
+      #bfcm-{{ section.id }} .btn-primary {
+        padding: 16px 22px;
+      }
+      #bfcm-{{ section.id }} .deals {
+        padding: 28px 0 10px;
+      }
+      #bfcm-{{ section.id }} .strip {
+        grid-auto-columns: 88%;
+        gap: 16px;
+      }
+      #bfcm-{{ section.id }} .title {
+        font-size: 15px;
+      }
+      #bfcm-{{ section.id }} .price-now {
+        font-size: 18px;
+      }
+    }
+  </style>
+
+  <div class="hero">
+    <div class="inner content">
+      <div class="hero-copy">
+      {% if section.settings.show_logo %}
+        <div class="logo-wrap">
+          <img
+            class="logo-desktop"
+            src="https://cdn.shopify.com/s/files/1/0640/9528/9437/files/Frankies_Logo_-_Editable_1.png"
+            alt="Frankies Auto Electrics and Car Audio. Serving the Illawarra for over 30 years"
+            title="Frankies Auto Electrics and Car Audio. Serving the Illawarra for over 30 years"
+            width="235"
+            height="64"
+            loading="eager">
+          <img
+            class="logo-mobile"
+            src="https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092"
+            alt="Frankies Auto Electrics and Car Audio. Serving the Illawarra for over 30 years"
+            title="Frankies Auto Electrics and Car Audio. Serving the Illawarra for over 30 years"
+            width="180"
+            height="48">
+        </div>
+      {% endif %}
+
+      <h1>{{ section.settings.hero_heading }}</h1>
+
+      {% if section.settings.hero_subline != blank %}
+        <p class="subline">{{ section.settings.hero_subline }}</p>
+      {% endif %}
+      {% if section.settings.hero_subline_2 != blank %}
+        <p class="subline">{{ section.settings.hero_subline_2 }}</p>
+      {% endif %}
+
+      <div class="cta">
+        <a class="btn-primary" href="/collections/black-friday-cyber-monday-deals">Shop the deals</a>
+      </div>
+      </div>
+      <div class="hero-photos" aria-hidden="false">
+        <figure>
+          <img src="https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p1_xtrak50pro_accx50_hero_2048.jpg?v=1795515471" alt="Uniden XTRAK 50 PRO and ACCX50 pack" width="800" height="800" loading="eager">
+        </figure>
+        <figure>
+          <img src="https://cdn.shopify.com/s/files/1/0640/9528/9437/files/TDR02095.jpg?v=1788303859" alt="Thunder TDR02095 12V 9500lbs 4WD winch" width="600" height="600" loading="eager">
+        </figure>
+        <figure>
+          <img src="https://cdn.shopify.com/s/files/1/0640/9528/9437/files/1_59e4df0d-3931-444d-99b2-49af4a7e07e2.webp?v=1785152029" alt="Midland PRO911 UHF radio" width="600" height="600" loading="eager">
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="deals">
+    <div class="inner">
+      <h2 class="visually-hidden">Black Friday and Cyber Monday deals</h2>
+      <div class="strip-wrap" data-strip>
+        <div class="strip" role="list" aria-label="Deals list">
+          {% assign approved = "uniden-xtrak-50-pro-uhf-handheld-accx50-car-kit-bundle,uniden-x80-compact-uhf-radio-at380-antenna-pack,thunder-tdr02095-12v-9500lbs-4wd-winch,midland-pro911-12-24v-active-noise-cancelling-compact-uhf-cb-mobile-radio,calibre-elite-9wl-9-inch-floating-wireless-carplay-android-auto-dab-receiver,thunder-tdr04001" | split: "," %}
+          {% assign rendered_count = 0 %}
+          {% assign rendered_handles = "" %}
+
+          {% if section.settings.deals_collection != blank %}
+            {% for product in section.settings.deals_collection.products %}
+              {% if approved contains product.handle %}
+                {% capture approved_image %}
+                  {% case product.handle %}
+                    {% when "uniden-xtrak-50-pro-uhf-handheld-accx50-car-kit-bundle" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p1_xtrak50pro_accx50_hero_2048.jpg?v=1795515471
+                    {% when "uniden-x80-compact-uhf-radio-at380-antenna-pack" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p2_x80_at380_hero_2048.jpg?v=1795515501
+                    {% when "thunder-tdr02095-12v-9500lbs-4wd-winch" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/TDR02095.jpg?v=1788303859
+                    {% when "midland-pro911-12-24v-active-noise-cancelling-compact-uhf-cb-mobile-radio" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/1_59e4df0d-3931-444d-99b2-49af4a7e07e2.webp?v=1785152029
+                    {% when "calibre-elite-9wl-9-inch-floating-wireless-carplay-android-auto-dab-receiver" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/ELITE-9WL.webp?v=1785138984
+                    {% when "thunder-tdr04001" %}
+                      https://cdn.shopify.com/s/files/1/0640/9528/9437/files/TDR04001-3.jpg?v=1788307585
+                  {% endcase %}
+                {% endcapture %}
+                {% assign on_sale = false %}
+                {% if product.compare_at_price_max > product.price_min %}
+                  {% assign on_sale = true %}
+                {% endif %}
+
+                <article class="card" role="listitem">
+                  <a class="card-link" href="{{ product.url }}" aria-label="{{ product.title }}">
+                    <div class="media">
+                      <img
+                        src="{{ approved_image | strip }}"
+                        alt="{{ product.title | escape }}"
+                        loading="lazy"
+                        width="600"
+                        height="450">
+                      {% unless product.available %}
+                        <span class="badge">Sold out</span>
+                      {% endunless %}
+                    </div>
+                    <div class="info">
+                      <h3 class="title">{{ product.title }}</h3>
+                      <div class="price-row">
+                        <span class="price-now">{{ product.price | money }}</span>
+                        {% if on_sale %}
+                          <span class="price-was">Was {{ product.compare_at_price_max | money }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                {% assign rendered_count = rendered_count | plus: 1 %}
+                {% assign rendered_handles = rendered_handles | append: ',' | append: product.handle | append: ',' %}
+                {% if rendered_count >= section.settings.max_products %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          {% if rendered_count < section.settings.max_products %}
+            {% for block in section.blocks %}
+              {% if block.type == 'deal_product' and rendered_count < section.settings.max_products %}
+                {% assign handle = block.settings.product_handle | strip %}
+                {% if handle != blank and rendered_handles contains handle %}{% continue %}{% endif %}
+                {% if handle != blank %}
+                  {% assign product = all_products[handle] %}
+                  {% if product %}
+                    {% assign on_sale = false %}
+                    {% if product.compare_at_price_max > product.price_min %}
+                      {% assign on_sale = true %}
+                    {% endif %}
+                    <article class="card" role="listitem" {{ block.shopify_attributes }}>
+                      <a class="card-link" href="{{ product.url }}" aria-label="{{ product.title }}">
+                        <div class="media">
+                          <img
+                            src="{{ block.settings.product_image_url | strip }}"
+                            alt="{{ block.settings.product_alt | default: product.title | escape }}"
+                            loading="lazy"
+                            width="600"
+                            height="450">
+                          {% unless product.available %}
+                            <span class="badge">Sold out</span>
+                          {% endunless %}
+                        </div>
+                        <div class="info">
+                          <h3 class="title">{{ product.title }}</h3>
+                          <div class="price-row">
+                            <span class="price-now">{{ product.price | money }}</span>
+                            {% if on_sale %}
+                              <span class="price-was">Was {{ product.compare_at_price_max | money }}</span>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </a>
+                    </article>
+                    {% assign rendered_count = rendered_count | plus: 1 %}
+                    {% assign rendered_handles = rendered_handles | append: ',' | append: handle | append: ',' %}
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <div class="nav" aria-hidden="false">
+          <button type="button" class="prev" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button type="button" class="next" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L12.17 12z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var section = document.querySelector('#bfcm-{{ section.id }}');
+      if (!section) return;
+      var strip = section.querySelector('.strip');
+      var prev = section.querySelector('.nav .prev');
+      var next = section.querySelector('.nav .next');
+      if (!strip || !prev || !next) return;
+
+      function scrollByCard(dir) {
+        var card = strip.querySelector('.card');
+        var gap = parseInt(getComputedStyle(strip).gap) || 20;
+        var amount = card ? card.getBoundingClientRect().width + gap : 320;
+        strip.scrollBy({ left: dir * amount, behavior: 'smooth' });
+      }
+      prev.addEventListener('click', function() { scrollByCard(-1); });
+      next.addEventListener('click', function() { scrollByCard(1); });
+
+      function updateArrows() {
+        var nav = section.querySelector('.nav');
+        if (!nav) return;
+        if (window.matchMedia('(max-width: 500px)').matches) {
+          nav.style.display = 'none';
+        } else {
+          nav.style.display = 'flex';
+        }
+      }
+      updateArrows();
+      window.addEventListener('resize', updateArrows);
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "BFCM 2026 hero and deals",
+  "tag": "section",
+  "class": "section-bfcm-2026",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Black Friday and Cyber Monday"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subline",
+      "label": "Subline one",
+      "default": "Ends Monday 30 November 2026. Thunder, Uniden, Axis and Midland."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subline_2",
+      "label": "Subline two",
+      "default": "Prices are below usual RRP while stock lasts."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Hero background image mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show Frankies logo",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "deals_collection",
+      "label": "Deals collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Maximum products shown",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "deal_product",
+      "name": "Deal product",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "Product handle",
+          "info": "Use the exact handle"
+        },
+        {
+          "type": "text",
+          "id": "product_image_url",
+          "label": "Official product image URL"
+        },
+        {
+          "type": "text",
+          "id": "product_alt",
+          "label": "Image alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BFCM 2026 hero and deals",
+      "settings": {
+        "hero_heading": "Black Friday and Cyber Monday",
+        "hero_subline": "Ends Monday 30 November 2026. Thunder, Uniden, Axis and Midland.",
+        "hero_subline_2": "Prices are below usual RRP while stock lasts.",
+        "show_logo": true,
+        "max_products": 6
+      },
+      "blocks": [
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "uniden-xtrak-50-pro-uhf-handheld-accx50-car-kit-bundle",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p1_xtrak50pro_accx50_hero_2048.jpg?v=1795515471",
+            "product_alt": "Uniden XTRAK 50 PRO ACCX50 pack"
+          }
+        },
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "uniden-x80-compact-uhf-radio-at380-antenna-pack",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/p2_x80_at380_hero_2048.jpg?v=1795515501",
+            "product_alt": "Uniden X80 AT380 pack"
+          }
+        },
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "thunder-tdr02095-12v-9500lbs-4wd-winch",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/TDR02095.jpg?v=1788303859",
+            "product_alt": "Thunder TDR02095 12V 9500lbs 4WD Winch"
+          }
+        },
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "midland-pro911-12-24v-active-noise-cancelling-compact-uhf-cb-mobile-radio",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/1_59e4df0d-3931-444d-99b2-49af4a7e07e2.webp?v=1785152029",
+            "product_alt": "Midland PRO911 UHF radio"
+          }
+        },
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "calibre-elite-9wl-9-inch-floating-wireless-carplay-android-auto-dab-receiver",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/ELITE-9WL.webp?v=1785138984",
+            "product_alt": "Calibre ELITE 9WL"
+          }
+        },
+        {
+          "type": "deal_product",
+          "settings": {
+            "product_handle": "thunder-tdr04001",
+            "product_image_url": "https://cdn.shopify.com/s/files/1/0640/9528/9437/files/TDR04001-3.jpg?v=1788307585",
+            "product_alt": "Thunder TDR04001 snatch strap"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% comment %} Installed on unpublished draft 27 Nov 2026. {% endcomment %}

@@ -1,0 +1,41 @@
+{%- liquid
+  assign s = section.settings
+  assign transform = 'none'
+  if s.uppercase_headings
+    assign transform = 'uppercase'
+  endif
+-%}
+<style>
+  .landing-section {
+    --landing-accent: {{ s.accent }};
+    --landing-accent-text: {{ s.accent_text }};
+    {%- if s.accent_link != blank %}
+    --landing-accent-link: {{ s.accent_link }};
+    {%- endif %}
+    --landing-dark: {{ s.dark }};
+    --landing-soft: {{ s.soft }};
+    --landing-star: {{ s.star }};
+    --landing-radius: {{ s.radius }}px;
+    --landing-transform: {{ transform }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Landing: brand styles",
+  "tag": "div",
+  "limit": 1,
+  "settings": [
+    {"type":"paragraph","content":"Sets the colours used by every Landing section on this page. Place it anywhere on the template."},
+    {"type":"color","id":"accent","label":"Accent colour","default":"#ed1b2f"},
+    {"type":"color","id":"accent_text","label":"Text on accent","default":"#ffffff"},
+    {"type":"color","id":"accent_link","label":"Link and icon accent on light backgrounds","info":"Optional. Use a darker shade when the accent is light, so links stay readable on white. Leave empty to use the accent colour"},
+    {"type":"color","id":"dark","label":"Dark background","default":"#0b0b0c"},
+    {"type":"color","id":"soft","label":"Light grey background","default":"#f4f4f5"},
+    {"type":"color","id":"star","label":"Star rating colour","default":"#f5a623"},
+    {"type":"range","id":"radius","label":"Corner radius","min":0,"max":24,"step":1,"unit":"px","default":8},
+    {"type":"checkbox","id":"uppercase_headings","label":"Uppercase headings","default":true}
+  ],
+  "presets": [{"name":"Landing: brand styles"}]
+}
+{% endschema %}

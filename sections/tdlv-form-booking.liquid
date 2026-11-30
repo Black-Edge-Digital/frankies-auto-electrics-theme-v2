@@ -1,0 +1,1469 @@
+{% comment %}
+  sections/form-booking.liquid
+  Inline appointment form that pushes content down on "Book Now"
+{% endcomment %}
+
+<style>    
+    /* Hide the Shopify Forms app block - but allow showing via .shopify-form-visible class */
+    shopify-forms-embed,
+    [data-forms-id],
+    [id*="forms_inline"] {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      overflow: hidden !important;
+      position: absolute !important;
+      pointer-events: none !important;
+    }
+    
+    /* When showing the form as modal */
+    .shopify-form-visible,
+    .shopify-form-visible shopify-forms-embed {
+      display: block !important;
+      visibility: visible !important;
+      height: auto !important;
+      overflow: visible !important;
+      position: fixed !important;
+      pointer-events: auto !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 99999 !important;
+      background: white !important;
+      padding: 20px !important;
+      border-radius: 10px !important;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.3) !important;
+      max-width: 600px !important;
+      width: 90% !important;
+      max-height: 90vh !important;
+      overflow-y: auto !important;
+    }
+    
+    #shopify-form-overlay {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background: rgba(0,0,0,0.5) !important;
+      z-index: 99998 !important;
+    }
+    
+    .appointment-booking {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .appointment-booking__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      background: #f7f8fa;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .appointment-booking__field {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+    }
+    .appointment-booking__field label {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .appointment-booking__field input,
+    .appointment-booking__field select {
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      width: 100%;
+      background-color: #fff;
+      transition: all 0.2s ease;
+    }
+    .appointment-booking__field input:hover,
+    .appointment-booking__field select:hover {
+      border-color: #9ca3af;
+    }
+    .appointment-booking__field input:focus,
+    .appointment-booking__field select:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    .appointment-booking__button {
+      padding: 0.75rem 2rem;
+      background-color: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      min-width: 150px;
+      align-self: flex-end;
+      position: relative;
+    }
+    .appointment-booking__button:hover:not(:disabled) {
+      background-color: #4338ca;
+      transform: translateY(-1px);
+    }
+    .appointment-booking__button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .appointment-booking__arrow {
+      position: absolute;
+      left: 50%;
+      bottom: -20px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #4f46e5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .appointment-booking__arrow.visible {
+      opacity: 1;
+    }
+    .appointment-booking__hint {
+      position: absolute;
+      left: 50%;
+      bottom: -45px;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      color: #6b7280;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .appointment-booking__hint.visible {
+      opacity: 1;
+    }
+    .ignition-message {
+      display: none;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-top: 0.75rem;
+      padding: 0.5rem 1rem;
+      background-color: #f3f4f6;
+      border-radius: 0.375rem;
+      width: 100%;
+      font-weight: 500;
+    }
+    .ignition-message.visible {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Inline form hidden by default */
+    #booking-form-{{ section.id }} {
+      display: none;
+      padding: 2rem 1.5rem;
+      background: #fff;
+      border-radius: .75rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      margin: 2rem auto;
+      max-width: 800px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      position: relative;
+      z-index: 10;
+    }
+    #booking-form-{{ section.id }}.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .booking-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .booking-form__group {
+      flex: 1 1 45%;
+      display: flex;
+      flex-direction: column;
+    }
+    .booking-form__group label {
+      margin-bottom: .25rem;
+      font-weight: 500;
+      font-size: .9rem;
+    }
+    .booking-form__group input,
+    .booking-form__group select {
+      padding: .5rem;
+      border: 1px solid #ccc;
+      border-radius: .5rem;
+      font-size: 1rem;
+    }
+    .booking-form__submit {
+      margin: 2rem auto 0;
+      display: block;
+      padding: .75rem 2rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .booking-form__submit:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .booking-form__submit.loading {
+      padding-right: 3.5rem;
+      background-color: #4338ca;
+    }
+    .booking-form__submit.loading::after {
+      content: "";
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #ffffff;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    .booking-form__submit.success {
+      background-color: #059669;
+    }
+    @keyframes spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+    .booking-form__message {
+      text-align: center;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      display: none;
+    }
+    .booking-form__message.success {
+      display: block;
+      background-color: #dcfce7;
+      color: #059669;
+    }
+    .booking-form__message.error {
+      display: block;
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+    @media (max-width: 768px) {
+      .appointment-booking {
+        padding: 0 0.5rem;
+      }
+      .appointment-booking__bar {
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1rem;
+        align-items: stretch;
+      }
+      .appointment-booking__field {
+        max-width: none;
+      }
+      .appointment-booking__button {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+      .ignition-message {
+        margin-top: 1rem;
+      }
+    }
+  </style>
+  
+  <section id="appointment-booking-{{ section.id }}" class="appointment-booking">
+    <div class="appointment-booking__bar">
+      <div class="appointment-booking__field">
+        <label for="appointment_date_{{ section.id }}">{{ section.settings.date_label }}</label>
+        <input
+          type="date"
+          id="appointment_date_{{ section.id }}"
+          name="codesafe#appointment_date"
+          required
+        />
+      </div>
+      <div class="appointment-booking__field">
+        <label for="shop_location_{{ section.id }}">{{ section.settings.location_label }}</label>
+        <select id="shop_location_{{ section.id }}" name="codesafe#shop_location" required>
+          <option value="" disabled selected>— Select —</option>
+          {% for block in section.blocks %}
+            <option value="{{ block.settings.location_name }}">
+              {{ block.settings.location_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <button
+        id="book-now-btn-{{ section.id }}"
+        type="button"
+        class="appointment-booking__button"
+        disabled
+      >
+        {{ section.settings.button_text }}
+        <div class="appointment-booking__arrow"></div>
+        <div class="appointment-booking__hint">Click to open booking form</div>
+      </button>
+      <div id="ignition-message-{{ section.id }}" class="ignition-message">
+        ⓘ Please choose your preferred ignition type above to proceed
+      </div>
+    </div>
+  
+    <div id="booking-form-{{ section.id }}">
+      <h2 style="text-align:center; font-size:1.75rem; margin-bottom:1rem;">
+        Booking Installation Form
+      </h2>
+      <form 
+        action="https://forms.shopifyapps.com/api/v2/form_submission" 
+        method="POST" 
+        class="booking-form"
+        id="booking-form-437771"
+      >
+        <input type="hidden" name="form_instance_id" value="437771" />
+        <input type="hidden" name="codesafe#ignition_type" value="Test Product Alpha" />
+        <input type="hidden" name="shopify_domain" value="97fb12-d8.myshopify.com" />
+        <input type="hidden" name="authenticity_token" value="{{ authenticity_token }}" />
+        
+        <!-- Personal Info -->
+        <div class="booking-form__group">
+          <label for="first_name_{{ section.id }}">First name</label>
+          <input 
+            type="text" 
+            id="first_name_{{ section.id }}" 
+            name="first_name"
+            placeholder="Enter your first name" 
+            required 
+          />
+        </div>
+        <div class="booking-form__group">
+          <label for="last_name_{{ section.id }}">Last name</label>
+          <input 
+            type="text" 
+            id="last_name_{{ section.id }}" 
+            name="last_name"
+            placeholder="Enter your last name" 
+            required 
+          />
+        </div>
+        <div class="booking-form__group">
+          <label for="email_{{ section.id }}">Email</label>
+          <input 
+            type="email" 
+            id="email_{{ section.id }}" 
+            name="email"
+            placeholder="Enter your email" 
+            required 
+          />
+        </div>
+        <div class="booking-form__group">
+          <label for="phone_{{ section.id }}">Phone</label>
+          <input 
+            type="tel" 
+            id="phone_{{ section.id }}" 
+            name="phone_number"
+            placeholder="Enter your phone number" 
+            required 
+          />
+        </div>
+
+        <!-- Vehicle Details -->
+        <div style="flex:1 1 100%; text-align:center; font-weight:500; margin-top:1.5rem;">
+          Vehicle Details
+        </div>
+        <div class="booking-form__group">
+          <label for="car_make_{{ section.id }}">Car Make</label>
+          <select id="car_make_{{ section.id }}" name="tdlv#car_make" required>
+            <option value="" disabled selected>Select make</option>
+          </select>
+        </div>
+        <div class="booking-form__group">
+          <label for="car_model_{{ section.id }}">Car Model</label>
+          <select id="car_model_{{ section.id }}" name="rdc#car_model" required disabled>
+            <option value="" disabled selected>Select model</option>
+          </select>
+        </div>
+        <div class="booking-form__group">
+          <label for="rego_{{ section.id }}">Registration number</label>
+          <input 
+            type="text" 
+            id="rego_{{ section.id }}" 
+            name="custom#rego"
+            placeholder="Enter vehicle registration" 
+            required 
+            style="text-transform: uppercase;"
+          />
+        </div>
+
+        <button type="submit" class="booking-form__submit">
+          Confirm My Appointment
+        </button>
+
+        <div class="booking-form__message"></div>
+      </form>
+    </div>
+  </section>
+  
+  <script>
+    (function() {
+      console.log('[TDLV Form Booking] Script start');
+      try {
+        console.log('[TDLV Form Booking] Script loaded');
+      } catch(e) {
+        console.error('[TDLV Form Booking] Initial error:', e);
+      }
+    })();
+    
+    document.addEventListener('DOMContentLoaded', function(){
+      const FORM_LOG = '[TDLV Form Booking]';
+      console.log(FORM_LOG, 'Initializing Form Booking section...');
+      
+      // Initialize variables
+      var openBtn = document.getElementById('book-now-btn-{{ section.id }}');
+      var formEl  = document.getElementById('booking-form-{{ section.id }}');
+      var dateInput = document.getElementById('appointment_date_{{ section.id }}');
+      var locationSelect = document.getElementById('shop_location_{{ section.id }}');
+      var carMakeSelect = document.getElementById('car_make_{{ section.id }}');
+      var carModelSelect = document.getElementById('car_model_{{ section.id }}');
+      var bookingForm = document.getElementById('booking-form-437771');
+      
+      // Check if required elements exist
+      console.log(FORM_LOG, 'Elements found:', {
+        openBtn: !!openBtn,
+        formEl: !!formEl,
+        dateInput: !!dateInput,
+        locationSelect: !!locationSelect,
+        bookingForm: !!bookingForm
+      });
+      
+      if (!bookingForm) {
+        console.error(FORM_LOG, 'bookingForm element not found! ID: booking-form-437771');
+        return;
+      }
+      
+      var submitBtn = bookingForm.querySelector('.booking-form__submit');
+      var messageEl = bookingForm.querySelector('.booking-form__message');
+      var ignitionTypeInput = bookingForm.querySelector('input[name="codesafe#ignition_type"]');
+      var isFormVisible = false;
+  
+      // Wait for Shopify form to be ready
+      let shopifyFormReady = false;
+      let shopifyFormContext = null; // Can be shadowRoot or direct DOM element
+
+      // Function to find Shopify form with multiple strategies
+      function findShopifyForm() {
+        // Strategy 1: Look for shopify-forms-embed (the actual web component name)
+        const shopifyFormsEmbeds = document.querySelectorAll('shopify-forms-embed');
+        for (const embed of shopifyFormsEmbeds) {
+          if (embed.shadowRoot) {
+            const form = embed.shadowRoot.querySelector('form');
+            if (form) {
+              console.log(FORM_LOG, 'Found form via shopify-forms-embed shadow DOM');
+              return { type: 'shadow', context: embed.shadowRoot, form: form };
+            }
+          }
+        }
+        
+        // Strategy 2: Look for any element with data-forms-id
+        const formsElements = document.querySelectorAll('[data-forms-id]');
+        for (const formsEl of formsElements) {
+          // Check for shopify-forms-embed inside
+          const formEmbed = formsEl.querySelector('shopify-forms-embed');
+        if (formEmbed?.shadowRoot) {
+            const form = formEmbed.shadowRoot.querySelector('form');
+            if (form) {
+              console.log(FORM_LOG, 'Found form via data-forms-id > shopify-forms-embed');
+              return { type: 'shadow', context: formEmbed.shadowRoot, form: form };
+            }
+          }
+          
+          // Also check for form-embed (older version)
+          const oldFormEmbed = formsEl.querySelector('form-embed');
+          if (oldFormEmbed?.shadowRoot) {
+            const form = oldFormEmbed.shadowRoot.querySelector('form');
+          if (form) {
+              console.log(FORM_LOG, 'Found form via data-forms-id > form-embed');
+              return { type: 'shadow', context: oldFormEmbed.shadowRoot, form: form };
+            }
+          }
+          
+          // Check if the form is rendered directly in the DOM
+          const directForm = formsEl.querySelector('form');
+          if (directForm) {
+            console.log(FORM_LOG, 'Found form directly in DOM');
+            return { type: 'direct', context: formsEl, form: directForm };
+          }
+        }
+        
+        return null;
+      }
+
+      // Create an observer instance
+      const observer = new MutationObserver((mutations, obs) => {
+        // Only run if not already found
+        if (shopifyFormReady) {
+          obs.disconnect();
+          return;
+        }
+        
+        const result = findShopifyForm();
+        
+        if (result) {
+          shopifyFormContext = result;
+            shopifyFormReady = true;
+          console.log(FORM_LOG, 'Shopify form is ready, type:', result.type);
+          
+          // Log all available fields (just once)
+          const allInputs = result.context.querySelectorAll('input, select, textarea');
+          console.log(FORM_LOG, 'Available form fields:', allInputs.length);
+          allInputs.forEach(input => {
+            if (input.id) {
+              console.log(FORM_LOG, `  - id="${input.id}" name="${input.name}"`);
+            }
+          });
+            
+            // Initialize all form fields
+            handleIgnitionTypeChange();
+            
+          // Stop observing
+            obs.disconnect();
+        }
+      });
+
+      // Start observing
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+
+      // Also try to find form immediately and after delays
+      [500, 1500, 3000].forEach(delay => {
+        setTimeout(() => {
+          if (!shopifyFormReady) {
+            const result = findShopifyForm();
+            if (result) {
+              shopifyFormContext = result;
+              shopifyFormReady = true;
+              console.log(FORM_LOG, `Shopify form found after ${delay}ms, type:`, result.type);
+              
+              const allInputs = result.context.querySelectorAll('input, select, textarea');
+              console.log(FORM_LOG, 'Available form fields:', allInputs.length);
+              
+              handleIgnitionTypeChange();
+              observer.disconnect();
+            }
+          }
+        }, delay);
+      });
+      
+      // Timeout fallback
+      setTimeout(() => {
+        if (!shopifyFormReady) {
+          console.warn(FORM_LOG, 'Timeout: Shopify form not found after 5s, will use API fallback on submit');
+          shopifyFormReady = true; // Allow form submission via API
+          observer.disconnect();
+        }
+      }, 5000);
+
+      // Helper function to find and set field value in Shopify form
+      function updateShopifyFormField(name, value) {
+        if (!shopifyFormContext) {
+          console.log(FORM_LOG, 'Shopify form context not ready yet');
+          return;
+        }
+
+        const context = shopifyFormContext.context;
+
+        // Map field names to their actual IDs in the form
+        const fieldMap = {
+          '[CodeSafe] Ignition Type': 'codesafe#ignition_type',
+          '[CodeSafe] Appointment Date': 'codesafe#appointment_date',
+          '[CodeSafe] Shop Location': 'codesafe#shop_location',
+          'first_name': 'first_name',
+          'last_name': 'last_name',
+          'email': 'email',
+          'phone_number': 'phone_number',
+          '[CodeSafe] Car Make': 'codesafe#car_make',
+          '[CodeSafe] Car Model': 'codesafe#car_model',
+          'REGO': 'custom#rego'
+        };
+
+        const fieldId = fieldMap[name];
+        console.log(FORM_LOG, 'Looking for field:', name, '-> fieldId:', fieldId);
+        
+        // Try multiple strategies to find the field
+        let input = null;
+        
+        // Strategy 1: By name attribute
+        input = context.querySelector(`[name="${name}"]`);
+        if (!input && fieldId) input = context.querySelector(`[name="${fieldId}"]`);
+        
+        // Strategy 2: By id
+        if (!input && fieldId) {
+          try {
+            input = context.querySelector(`#${CSS.escape(fieldId)}`);
+          } catch (e) {}
+        }
+        
+        // Strategy 3: Partial match
+        if (!input) input = context.querySelector(`[name*="${name}"]`);
+        if (!input && fieldId) input = context.querySelector(`[name*="${fieldId}"]`);
+        
+        // Strategy 4: Look for label text and find associated input
+        if (!input) {
+          const labels = context.querySelectorAll('label');
+          for (const label of labels) {
+            if (label.textContent.trim().toLowerCase().includes(name.toLowerCase())) {
+              const forId = label.getAttribute('for');
+              if (forId) {
+                input = context.querySelector(`#${CSS.escape(forId)}`);
+              }
+              if (!input) {
+                input = label.querySelector('input, select, textarea');
+              }
+              if (!input) {
+                input = label.parentElement.querySelector('input, select, textarea');
+              }
+              if (input) break;
+            }
+          }
+        }
+          
+          if (input) {
+          console.log(FORM_LOG, `Found field "${name}", setting value:`, value);
+          
+          // Use native setter for React compatibility
+          const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          if (nativeInputValueSetter) {
+            nativeInputValueSetter.call(input, value);
+          } else {
+            input.value = value;
+          }
+          
+          // Dispatch React-compatible events
+          input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true, composed: true }));
+        } else {
+          console.log(FORM_LOG, `Field "${name}" NOT FOUND in Shopify form`);
+        }
+      }
+
+      // Handle ignition type selection
+      function handleIgnitionTypeChange() {
+        if (!shopifyFormReady) {
+          console.log('Form not ready yet, waiting...');
+          return;
+        }
+
+        const selectedOption = document.querySelector('input[name="ignition_option"]:checked');
+        console.log('Selected option:', selectedOption);
+        
+        if (selectedOption) {
+          const value = selectedOption.value;
+          console.log('Updating ignition type with value:', value);
+          updateShopifyFormField('[CodeSafe] Ignition Type', value);
+        }
+      }
+
+      // Add change listener to all ignition options
+      document.querySelectorAll('input[name="ignition_option"]').forEach(radio => {
+        radio.addEventListener('change', handleIgnitionTypeChange);
+      });
+
+      // Add real-time update listeners with form ready check
+      function addFieldListener(elementId, fieldName, isSelect = false) {
+        const element = document.getElementById(elementId);
+        if (element) {
+          const eventType = isSelect ? 'change' : 'input';
+          element.addEventListener(eventType, function() {
+            if (shopifyFormReady) {
+              console.log(`Updating ${fieldName} with value:`, this.value);
+              updateShopifyFormField(fieldName, this.value);
+            }
+          });
+        }
+      }
+
+      // Setup all field listeners
+      const fieldMappings = {
+        'appointment_date': {
+          name: '[CodeSafe] Appointment Date',
+          isSelect: false
+        },
+        'shop_location': {
+          name: '[CodeSafe] Shop Location',
+          isSelect: true
+        },
+        'first_name': {
+          name: 'first_name',
+          isSelect: false
+        },
+        'last_name': {
+          name: 'last_name',
+          isSelect: false
+        },
+        'email': {
+          name: 'email',
+          isSelect: false
+        },
+        'phone': {
+          name: 'phone_number',
+          isSelect: false
+        },
+        'car_make': {
+          name: 'Car Make',
+          isSelect: true
+        },
+        'car_model': {
+          name: 'Car Model',
+          isSelect: false
+        },
+        'rego': {
+          name: 'REGO',
+          isSelect: false
+        }
+      };
+
+      Object.entries(fieldMappings).forEach(([baseId, config]) => {
+        const elementId = `${baseId}_{{ section.id }}`;
+        addFieldListener(elementId, config.name, config.isSelect);
+      });
+
+      // Special handling for date input
+      dateInput.addEventListener('change', function() {
+        if (shopifyFormReady) {
+          const formattedDate = this.value;
+          console.log('Date selected:', formattedDate);
+          updateShopifyFormField('[CodeSafe] Appointment Date', formattedDate);
+        }
+      });
+
+      // Special handling for location select
+      locationSelect.addEventListener('change', function() {
+        if (shopifyFormReady) {
+          const selectedLocation = this.value;
+          console.log('Location selected:', selectedLocation);
+          updateShopifyFormField('[CodeSafe] Shop Location', selectedLocation);
+        }
+      });
+
+      // Validation function
+      function validateFields() {
+        const isDateValid = dateInput.value && new Date(dateInput.value + 'T00:00:00') >= new Date(todayFormatted + 'T00:00:00');
+        const isLocationValid = locationSelect.value !== '';
+        const isIgnitionSelected = document.querySelector('input[name="ignition_option"]:checked') !== null;
+        const ignitionMessage = document.getElementById('ignition-message-{{ section.id }}');
+        
+        console.log(FORM_LOG, 'Book Now button validation:', {
+          isDateValid,
+          dateValue: dateInput.value,
+          isLocationValid,
+          locationValue: locationSelect.value,
+          isIgnitionSelected,
+          buttonDisabled: !(isDateValid && isLocationValid && isIgnitionSelected)
+        });
+        
+        // Show/hide ignition message based on ignition selection only
+        if (isIgnitionSelected) {
+          ignitionMessage.classList.remove('visible');
+        } else {
+          ignitionMessage.classList.add('visible');
+        }
+        
+        // Enable/disable button based on all validations
+        openBtn.disabled = !(isDateValid && isLocationValid && isIgnitionSelected);
+
+        // Update fields in shadow form if valid
+        if (isDateValid && isLocationValid && isIgnitionSelected && shopifyFormReady) {
+          updateShopifyFormField('[CodeSafe] Appointment Date', dateInput.value);
+          updateShopifyFormField('[CodeSafe] Shop Location', locationSelect.value);
+          const selectedIgnition = document.querySelector('input[name="ignition_option"]:checked').value;
+          updateShopifyFormField('[CodeSafe] Ignition Type', selectedIgnition);
+        }
+      }
+
+      // Set minimum date to today
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yyyy = today.getFullYear();
+      const todayFormatted = yyyy + '-' + mm + '-' + dd;
+      dateInput.min = todayFormatted;
+
+      // Add validation listeners
+      dateInput.addEventListener('change', validateFields);
+      locationSelect.addEventListener('change', validateFields);
+      
+      // Add listeners for ignition type selection
+      document.addEventListener('change', function(e) {
+        if (e.target.matches('input[name="ignition_option"]')) {
+          validateFields();
+        }
+      });
+      
+      // Initial validation
+      validateFields();
+
+      // Toggle form visibility
+      openBtn.addEventListener('click', function(){
+        isFormVisible = !isFormVisible;
+        
+        if (isFormVisible) {
+          // Show form
+          formEl.style.display = 'block';
+          openBtn.textContent = '{{ section.settings.button_close_text }}';
+          // Use requestAnimationFrame to ensure display: block has taken effect
+          requestAnimationFrame(() => {
+            formEl.classList.add('visible');
+          });
+        } else {
+          // Hide form
+          formEl.classList.remove('visible');
+          openBtn.textContent = '{{ section.settings.button_text }}';
+          // Wait for transition to complete before hiding
+          setTimeout(() => {
+            formEl.style.display = 'none';
+          }, 300);
+        }
+
+        // Toggle arrow and hint
+        const arrow = openBtn.querySelector('.appointment-booking__arrow');
+        const hint = openBtn.querySelector('.appointment-booking__hint');
+        
+        if (isFormVisible) {
+          arrow.classList.add('visible');
+          hint.classList.add('visible');
+        } else {
+          arrow.classList.remove('visible');
+          hint.classList.remove('visible');
+        }
+      });
+
+      // Add hover effect for hint
+      openBtn.addEventListener('mouseenter', function() {
+        if (!isFormVisible) {
+          const hint = this.querySelector('.appointment-booking__hint');
+          hint.classList.add('visible');
+        }
+      });
+
+      openBtn.addEventListener('mouseleave', function() {
+        if (!isFormVisible) {
+          const hint = this.querySelector('.appointment-booking__hint');
+          hint.classList.remove('visible');
+        }
+      });
+
+      // Form submission handler
+      bookingForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        console.log(FORM_LOG, 'Form submission started');
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        messageEl.className = 'booking-form__message';
+        messageEl.textContent = '';
+
+        try {
+          // Get our form values
+          const ignitionValue = document.querySelector('input[name="ignition_option"]:checked')?.value || '';
+          const appointmentDate = document.getElementById('appointment_date_{{ section.id }}').value;
+          const shopLocation = document.getElementById('shop_location_{{ section.id }}').value;
+          const firstName = document.getElementById('first_name_{{ section.id }}').value;
+          const lastName = document.getElementById('last_name_{{ section.id }}').value;
+          const email = document.getElementById('email_{{ section.id }}').value;
+          // Format phone: just clean it up, don't add country code (Shopify form has country selector)
+          let phone = document.getElementById('phone_{{ section.id }}').value;
+          phone = phone.replace(/\s+/g, '').replace(/^(\+?61|0)/, ''); // Remove spaces, leading +61 or 0
+          console.log(FORM_LOG, 'Phone formatted (no country code):', phone);
+          const carMake = document.getElementById('car_make_{{ section.id }}').value;
+          const carModel = document.getElementById('car_model_{{ section.id }}').value;
+          const rego = document.getElementById('rego_{{ section.id }}').value;
+          
+          console.log(FORM_LOG, 'Form values:', { ignitionValue, appointmentDate, shopLocation, firstName, lastName, email, phone, carMake, carModel, rego });
+
+          // Find the Shopify form fresh at submission time
+          let context = null;
+          let shopifyForm = null;
+          
+          // Look for shopify-forms-embed with shadow root
+          const shopifyFormsEmbeds = document.querySelectorAll('shopify-forms-embed');
+          console.log(FORM_LOG, 'Found shopify-forms-embed elements:', shopifyFormsEmbeds.length);
+          
+          for (const embed of shopifyFormsEmbeds) {
+            if (embed.shadowRoot) {
+              const form = embed.shadowRoot.querySelector('form');
+              if (form) {
+                context = embed.shadowRoot;
+                shopifyForm = form;
+                console.log(FORM_LOG, 'Found Shopify form in shadow root');
+                break;
+              }
+            }
+          }
+          
+          if (!context || !shopifyForm) {
+            throw new Error('Could not find the Shopify form. Please refresh the page and try again.');
+          }
+          
+          // Log all available inputs
+          const allInputs = context.querySelectorAll('input, select, textarea');
+          console.log(FORM_LOG, 'Available form fields in Shopify form:');
+          allInputs.forEach(input => {
+            console.log(FORM_LOG, `  - id="${input.id}" name="${input.name}"`);
+          });
+          
+          // Helper function to find and set field value by ID (Shopify uses IDs)
+          // Uses React-compatible value setting to trigger state updates
+          const setFieldValue = (fieldId, value) => {
+            // Shopify form uses IDs like "codesafe#ignition_type", "first_name", etc.
+            let input = context.querySelector(`#${CSS.escape(fieldId)}`);
+            
+            // Fallback: try by name
+            if (!input) input = context.querySelector(`[name="${fieldId}"]`);
+            
+            if (input) {
+              console.log(FORM_LOG, `Setting "${fieldId}" = "${value}"`);
+              
+              // Special handling for phone field - needs proper Australian format
+              let valueToSet = value;
+              if (fieldId === 'phone_number') {
+                const currentValue = input.value;
+                console.log(FORM_LOG, `Phone field current value: "${currentValue}"`);
+                
+                // Clean the phone number - remove spaces and non-digits
+                let cleanPhone = value.replace(/\D/g, '');
+                
+                // Handle Australian mobile numbers:
+                // If starts with 0 (e.g., 0412345678), remove the leading 0
+                // If starts with 61 (e.g., 61412345678), remove the 61
+                if (cleanPhone.startsWith('0')) {
+                  cleanPhone = cleanPhone.substring(1); // 0412345678 -> 412345678
+                } else if (cleanPhone.startsWith('61')) {
+                  cleanPhone = cleanPhone.substring(2); // 61412345678 -> 412345678
+                }
+                
+                // Get the country code from the current value (e.g., "+61")
+                const countryCodeMatch = currentValue.match(/^(\+\d+)/);
+                if (countryCodeMatch) {
+                  // Format: +61412345678 (no space)
+                  valueToSet = countryCodeMatch[1] + cleanPhone;
+                  console.log(FORM_LOG, `Phone formatted with country code: "${valueToSet}"`);
+                } else {
+                  valueToSet = cleanPhone;
+                  console.log(FORM_LOG, `Phone without country code: "${valueToSet}"`);
+                }
+              }
+              
+              // Focus the input first (React often needs this)
+              input.focus();
+              
+              // Clear existing value first (but we'll set the full value including prefix)
+              input.value = '';
+              
+              // Use native setter to bypass React's controlled component check
+              const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+              const nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+              
+              if (input.tagName === 'TEXTAREA' && nativeTextAreaValueSetter) {
+                nativeTextAreaValueSetter.call(input, valueToSet);
+              } else if (nativeInputValueSetter) {
+                nativeInputValueSetter.call(input, valueToSet);
+              } else {
+                input.value = valueToSet;
+              }
+              
+              // Trigger React's onChange by dispatching input event
+              // React listens for 'input' events on controlled components
+              const inputEvent = new Event('input', { 
+                bubbles: true, 
+                cancelable: true,
+                composed: true
+              });
+              
+              // Also try InputEvent which React might prefer
+              const inputEvent2 = new InputEvent('input', {
+                bubbles: true,
+                cancelable: true,
+                composed: true,
+                inputType: 'insertText',
+                data: valueToSet
+              });
+              
+              // Try change event too
+              const changeEvent = new Event('change', { 
+                bubbles: true, 
+                cancelable: true,
+                composed: true
+              });
+              
+              // Dispatch in order that React expects
+              input.dispatchEvent(inputEvent);
+              input.dispatchEvent(inputEvent2);
+              input.dispatchEvent(changeEvent);
+              
+              // Blur to trigger validation
+              input.blur();
+              input.dispatchEvent(new Event('blur', { bubbles: true, composed: true }));
+              
+              // Small delay to let React process
+              return new Promise(resolve => setTimeout(resolve, 50));
+            } else {
+              console.warn(FORM_LOG, `Field "${fieldId}" NOT FOUND`);
+              return Promise.resolve();
+            }
+          };
+
+          // Set values in the Shopify form using the field IDs from the shadow DOM
+          // Wait for each field to be set (they're now async)
+          console.log(FORM_LOG, 'Setting all form values...');
+          await setFieldValue('codesafe#ignition_type', ignitionValue);
+          await setFieldValue('codesafe#appointment_date', appointmentDate);
+          await setFieldValue('codesafe#shop_location', shopLocation);
+          await setFieldValue('first_name', firstName);
+          await setFieldValue('last_name', lastName);
+          await setFieldValue('email', email);
+          await setFieldValue('phone_number', phone);
+          await setFieldValue('codesafe#car_make', carMake);
+          await setFieldValue('codesafe#car_model', carModel);
+          await setFieldValue('custom#rego', rego);
+
+          // Wait a moment for React to process all the value changes
+          console.log(FORM_LOG, 'Waiting for React to process form values, then submitting...');
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          
+          // Check form validation state
+          const validationInputs = context.querySelectorAll('input, select, textarea');
+          console.log(FORM_LOG, 'Checking form validation state...');
+          validationInputs.forEach(input => {
+            if (input.id) {
+              const isValid = !input.hasAttribute('aria-invalid') || input.getAttribute('aria-invalid') === 'false';
+              const value = input.value;
+              console.log(FORM_LOG, `  ${input.id}: value="${value}" valid=${isValid}`);
+            }
+          });
+          
+          // Find the submit button
+          const submitButton = context.querySelector('button[type="submit"]');
+          console.log(FORM_LOG, 'Submit button found:', !!submitButton);
+          console.log(FORM_LOG, 'Submit button disabled?', submitButton?.disabled, submitButton?.getAttribute('aria-disabled'));
+          
+          // Check if form has any validation errors
+          const errorElements = context.querySelectorAll('[aria-invalid="true"], .error, [class*="error"]');
+          if (errorElements.length > 0) {
+            console.warn(FORM_LOG, `Found ${errorElements.length} validation errors:`, errorElements);
+          }
+          
+          if (!submitButton) {
+            throw new Error('Could not find submit button in Shopify form');
+          }
+          
+          // Force enable if disabled
+          if (submitButton.disabled || submitButton.getAttribute('aria-disabled') === 'true') {
+            console.log(FORM_LOG, 'Enabling submit button...');
+            submitButton.disabled = false;
+            submitButton.removeAttribute('disabled');
+            submitButton.setAttribute('aria-disabled', 'false');
+          }
+          
+          // Monitor network requests BEFORE attempting submission
+          let submissionDetected = false;
+          let submissionSuccess = false;
+          
+          const originalFetch = window.fetch;
+          window.fetch = function(...args) {
+            const url = args[0];
+            if (typeof url === 'string' && url.includes('form_submission')) {
+              console.log(FORM_LOG, '=== FORM SUBMISSION REQUEST DETECTED ===');
+              console.log(FORM_LOG, 'URL:', url);
+              submissionDetected = true;
+              
+              // Call original fetch and monitor response
+              return originalFetch.apply(this, args).then(response => {
+                console.log(FORM_LOG, '=== FORM SUBMISSION RESPONSE ===');
+                console.log(FORM_LOG, 'Status:', response.status);
+                console.log(FORM_LOG, 'OK:', response.ok);
+                
+                if (response.ok) {
+                  submissionSuccess = true;
+                  console.log(FORM_LOG, '✅ FORM SUBMITTED SUCCESSFULLY!');
+                  submitBtn.classList.remove('loading');
+                  submitBtn.classList.add('success');
+                  submitBtn.textContent = 'Appointment Booked!';
+                  messageEl.textContent = 'Thank you! Your appointment has been booked successfully.';
+                  messageEl.classList.add('success');
+                  
+                  // Reset after delay
+                  setTimeout(() => {
+                    bookingForm.reset();
+                    formEl.style.display = 'none';
+                    isFormVisible = false;
+                    openBtn.textContent = '{{ section.settings.button_text }}';
+                    submitBtn.classList.remove('success');
+                    submitBtn.textContent = 'Confirm My Appointment';
+                    messageEl.className = 'booking-form__message';
+                  }, 3000);
+                } else {
+                  response.clone().text().then(text => {
+                    console.error(FORM_LOG, '❌ FORM SUBMISSION FAILED');
+                    console.error(FORM_LOG, 'Response:', text);
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    messageEl.textContent = 'Sorry, there was an error submitting your form. Please try again.';
+                    messageEl.classList.add('error');
+                  });
+                }
+                
+                // Restore original fetch
+                window.fetch = originalFetch;
+                return response;
+              }).catch(error => {
+                console.error(FORM_LOG, 'Fetch error:', error);
+                window.fetch = originalFetch;
+                throw error;
+              });
+            }
+            return originalFetch.apply(this, args);
+          };
+          
+          // Also monitor XMLHttpRequest (some forms use this instead of fetch)
+          const originalXHROpen = XMLHttpRequest.prototype.open;
+          const originalXHRSend = XMLHttpRequest.prototype.send;
+          
+          XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+            this._url = url;
+            return originalXHROpen.apply(this, [method, url, ...rest]);
+          };
+          
+          XMLHttpRequest.prototype.send = function(...args) {
+            if (this._url && this._url.includes('form_submission')) {
+              console.log(FORM_LOG, '=== FORM SUBMISSION REQUEST DETECTED (XHR) ===');
+              console.log(FORM_LOG, 'URL:', this._url);
+              submissionDetected = true;
+              
+              this.addEventListener('load', function() {
+                console.log(FORM_LOG, '=== FORM SUBMISSION RESPONSE (XHR) ===');
+                console.log(FORM_LOG, 'Status:', this.status);
+                if (this.status >= 200 && this.status < 300) {
+                  submissionSuccess = true;
+                  console.log(FORM_LOG, '✅ FORM SUBMITTED SUCCESSFULLY!');
+                  submitBtn.classList.remove('loading');
+                  submitBtn.classList.add('success');
+                  submitBtn.textContent = 'Appointment Booked!';
+                  messageEl.textContent = 'Thank you! Your appointment has been booked successfully.';
+                  messageEl.classList.add('success');
+                }
+              });
+            }
+            return originalXHRSend.apply(this, args);
+          };
+          
+          // Try submission - use multiple methods to ensure React picks it up
+          console.log(FORM_LOG, 'Attempting form submission...');
+          console.log(FORM_LOG, 'Monitoring network requests for form_submission...');
+          
+          // Method 1: Native click (most reliable for React)
+          console.log(FORM_LOG, 'Trying native click()...');
+          submitButton.click();
+          
+          // Method 2: If native click didn't work, try focus + enter key
+          setTimeout(() => {
+            if (!submissionDetected) {
+              console.log(FORM_LOG, 'Trying focus + Enter key...');
+              submitButton.focus();
+              const enterEvent = new KeyboardEvent('keydown', {
+                key: 'Enter',
+                code: 'Enter',
+                keyCode: 13,
+                which: 13,
+                bubbles: true,
+                cancelable: true
+              });
+              submitButton.dispatchEvent(enterEvent);
+            }
+          }, 500);
+          
+          // Method 3: Try triggering form submit event
+          setTimeout(() => {
+            if (!submissionDetected) {
+              console.log(FORM_LOG, 'Trying form.requestSubmit()...');
+              const shopifyForm = context.querySelector('form');
+              if (shopifyForm && shopifyForm.requestSubmit) {
+                shopifyForm.requestSubmit(submitButton);
+              } else if (shopifyForm) {
+                // Fallback for older browsers
+                const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
+                shopifyForm.dispatchEvent(submitEvent);
+              }
+            }
+          }, 1000);
+          
+          // Also watch for success indicator in DOM
+          let checkCount = 0;
+          const checkInterval = setInterval(() => {
+            checkCount++;
+            
+            // Check for success state
+            const successIndicator = context.querySelector('[data-current-step="success"], [class*="success"], [data-testid="success"]');
+            
+            if (successIndicator) {
+              clearInterval(checkInterval);
+              console.log(FORM_LOG, '✅ Success indicator found in DOM!');
+              if (!submissionDetected) {
+                submitBtn.classList.remove('loading');
+                submitBtn.classList.add('success');
+                submitBtn.textContent = 'Appointment Booked!';
+                messageEl.textContent = 'Thank you! Your appointment has been booked successfully.';
+                messageEl.classList.add('success');
+              }
+            } else if (checkCount > 100) { // 10 seconds timeout
+              clearInterval(checkInterval);
+              if (!submissionDetected) {
+                console.warn(FORM_LOG, '⚠️ No submission detected after 10 seconds');
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                messageEl.textContent = 'Submission status unknown. Please check if your booking was received.';
+                messageEl.classList.add('error');
+              }
+            }
+          }, 100);
+
+        } catch (error) {
+          // Show error message
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+          messageEl.textContent = error.message || 'Sorry, something went wrong. Please try again.';
+          messageEl.classList.add('error');
+          console.error(FORM_LOG, 'Form submission error:', error.message);
+          console.error(FORM_LOG, 'Full error:', error);
+        }
+      });
+
+      // Helper function to format phone number (remove spaces)
+      function formatPhoneNumber(phone) {
+        return phone.replace(/\s+/g, '');
+      }
+
+      // Add phone input handler
+      const phoneInput = document.getElementById('phone_{{ section.id }}');
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+          // Remove spaces and non-digits as they type
+          let formattedNumber = this.value.replace(/\D/g, '');
+          
+          // Update input value
+          this.value = formattedNumber;
+          
+          // Validate phone number
+          const isValid = isValidAustralianPhone(formattedNumber);
+          this.setCustomValidity(isValid ? '' : 'Please enter a valid Australian phone number');
+          
+          if (shopifyFormReady && isValid) {
+            // Don't add +61 - the Shopify form's country selector handles that
+            console.log(FORM_LOG, 'Phone updated:', formattedNumber);
+            updateShopifyFormField('phone_number', formattedNumber);
+          }
+        });
+      }
+
+      // Add phone validation function
+      function isValidAustralianPhone(phone) {
+        // Remove all non-digit characters
+        const cleanPhone = phone.replace(/\D/g, '');
+        
+        // Australian mobile numbers should be 9 or 10 digits
+        // When we add the +61 prefix later, it will be 11 or 12 digits total
+        return cleanPhone.length === 9 || cleanPhone.length === 10;
+      }
+
+      // Car make and model data
+      const carModelMap = {
+        "ACURA": ["TSX"],
+        "ALFA ROMEO": ["GIULIA", "GIULIETTA", "MITO", "STELVIO"],
+        "AUDI": ["A1", "A3", "A4", "A5", "A6", "A7", "Q2", "Q3", "Q5", "Q7", "TT"],
+        "BMW": ["1-SERIES", "2-SERIES", "2-SERIES ACTIVE TOURER", "2-SERIES GRAN TOURER", "3-SERIES", "4-SERIES", "5-SERIES", "6-SERIES", "7-SERIES", "I3", "I8", "M2", "X1", "X2", "X3", "X4", "X5", "X6", "Z4"],
+        "BUICK": ["CASCADA", "ENCORE", "ENVISION"],
+        "CADILLAC": ["CTS", "SRX"],
+        "CHEVROLET": ["ASTRA", "AVEO", "CAMARO", "COLORADO", "CRUZE", "EQUINOX", "GRAND VITARA SZ", "MALIBU", "ORLANDO", "S-10", "SONIC", "SPARK", "SS", "TRACKER", "TRAILBLAZER", "TRAX", "VOLT"],
+        "CHRYSLER": ["200", "300", "300C", "ASPEN", "GRAND-VOYAGER", "SEBRING", "TOWN AND COUNTRY"],
+        "CITRON": ["BERLINGO", "C-ELYSE", "C-ZERO", "C1", "C2", "C3", "C3 AIRCROSS", "C3 PICASSO", "C3 PLURIEL", "C4", "C4 AIRCROSS", "C4 CACTUS", "C4 PICASSO", "C4 SPACETOURER", "C5", "C5 AIRCROSS", "C6", "C8", "DISPATCH", "DS 3", "DS 3 CROSSBACK", "DS 4", "DS 5", "DS 7 CROSSBACK", "GRAND C4 PICASSO", "GRAND C4 SPACETOURER", "JUMPER", "JUMPY", "RELAY", "SPACETOURER", "XSARA PICASSO"],
+        "CUPRA": ["ATECA", "BORN", "FORMENTOR", "LEON", "TAVASCAN"],
+        "DACIA": ["DOKKER", "DOKKER STEPWAY", "DUSTER", "JOGGER", "LODGY", "LODGY STEPWAY", "LOGAN", "SANDERO", "SANDERO STEPWAY", "SPRING"],
+        "DAEWOO": ["REXTON"],
+        "DAIHATSU": ["MATERIA", "MIRA", "SIGRA", "SIRION", "TERIOS", "YRV"],
+        "DODGE": ["AVENGER", "CALIBER", "CARAVAN", "CHALLENGER", "CHARGER", "DAKOTA", "DART", "DURANGO", "GRAND-CARAVAN", "JOURNEY", "MAGNUM", "NITRO", "RAM", "VIPER"],
+        "FIAT": ["124", "500", "500C", "500E", "500L", "500X", "600", "600E", "ABARTH 500", "ABARTH 500E", "DUCATO", "E-DUCATO", "GRANDE PUNTO", "LINEA", "PANDA", "PUNTO", "PUNTO EVO", "SEDICI", "TALENTO", "TIPO"],
+        "FORD": ["B-MAX", "C-MAX", "E-TOURNEO CUSTOM", "E-TRANSIT BUSS", "ECOSPORT", "EDGE", "ENDURA", "FALCON", "FIESTA", "FOCUS", "GALAXY", "KA+", "KUGA", "MONDEO", "MUSTANG", "MUSTANG MACH-E", "PUMA", "RANGER", "S-MAX", "TOURNEO", "TOURNEO COURIER", "TOURNEO CUSTOM", "TOURNERO", "TRANSIT", "TRANSIT BUSS", "TRANSIT CONNECT", "TRANSIT COURIER", "TRANSIT CUSTOM", "TRANSIT TOURNEO CONNECT"],
+        "GMC": ["TERRAIN"],
+        "HOLDEN": ["BARINA", "CASCADA", "COLORADO 7", "COMMODORE", "CRUZE", "SPARK", "TRAILBLAZER", "TRAX", "VOLT"],
+        "HONDA": ["ACCORD", "BALLADE", "BR-V", "BREEZE", "CITY", "CIVIC", "CLARITY", "CR-V", "CR-Z", "E", "FIT", "FREED", "HR-V", "INSIGHT", "INSPIRE", "JAZZ", "MOBILIO", "ODYSSEY", "PASSPORT", "PILOT", "RIDGELINE", "SPIRIOR", "STEPWGN"],
+        "HYUNDAI": ["ACCENT", "ASLAN", "AVANTE", "AZERA", "BAYON", "CARGO", "CELESTA", "CRETA", "ELANTRA", "ENCINO", "EON", "EQUUS", "GENESIS", "GENESIS G80", "GRAND I10", "GRAND SANTA FE", "GRAND STAREX", "GRANDEUR", "H-1", "H300", "H350", "HB20", "I10", "I20", "I30", "I35", "I40", "I800", "ILOAD", "IMAX", "IONIQ", "IONIQ 5", "IONIQ 6", "IX20", "IX25", "IX35", "IX55", "KAUAI", "KONA", "KONA ELECTRIC", "KX3", "MAXCRUZ", "MISTRA", "NEXO", "PALISADE", "SANTA FE", "SANTRO", "SOLARIS", "SOLATI", "SONATA", "STAREX", "STARIA", "TUCSON", "VELOSTER", "VENUE", "VERACRUZ", "VERNA"],
+        "ISUZU": ["AMIGO", "COMO", "D-MAX", "MU-X", "PANTHER", "RODEO", "TROOPER", "VEHICROSS"],
+        "IVECO": ["DAILY", "EDAILY"],
+        "JEEP": ["CHEROKEE", "COMMANDER", "COMPASS", "GLADIATOR", "GRAND-CHEROKEE", "LIBERTY", "PATRIOT", "RENEGADE", "WRANGLER"],
+        "KGM": ["KORANDO", "KORANDO E-MOTION", "MUSSO", "REXTON", "REXTON SPORTS", "TIVOLI"],
+        "KIA": ["CADENZA", "CARENS", "CARNIVAL", "CEED", "CERATO", "EV6", "FORTE", "GRAND CARNIVAL", "K2", "K3", "K5", "K7", "KX CROSS", "KX1", "KX3", "KX5", "MORNING", "NIRO", "NIRO EV", "OPTIMA", "PEGAS", "PICANTO", "PRIDE", "PRO_CEE'D", "PROCEED", "RIO", "RONDO", "SEDONA", "SELTOS", "SOLUTO", "SONET", "SORENTO", "SOUL", "SPORTAGE", "STINGER", "STONIC", "TELLURIDE", "VENGA", "XCEED"],
+        "LANCIA": ["YPSILON"],
+        "LAND ROVER": ["DEFENDER", "DEFENDER 110", "DEFENDER 130", "DEFENDER 90", "DISCOVERY", "DISCOVERY SPORT", "RANGE ROVER", "RANGE ROVER EVOQUE", "RANGE ROVER SPORT", "RANGE ROVER VELAR"],
+        "LEXUS": ["ES", "GS", "IS", "NX"],
+        "MAN": ["ETGE", "TGE"],
+        "MARUTI SUZUKI": ["A-STAR", "ALTO 800", "ALTO K10"],
+        "MASERATI": ["GHIBLI", "LEVANTE", "QUATTROPORTE"],
+        "MAZDA": ["323", "626", "ATENZA", "BT-50", "CX-5", "CX-7", "CX-9", "DEMIO", "MAZDA 2", "MAZDA 3", "MAZDA 5", "MAZDA 6", "MAZDA 8", "MPV", "MX-5", "PREMACY", "RX-8", "TRIBUTE"],
+        "MERCEDES": ["A-CLASS", "B-CLASS", "C-CLASS", "CITAN", "CL-CLASS", "CLA", "CLK-CLASS", "CLS", "E-CLASS", "EQC", "ESPRINTER", "G-CLASS", "GLA", "GLC", "GLE", "GLK-CLASS", "GLS", "M-CLASS", "R-CLASS", "S-CLASS", "SL", "SLK-CLASS", "SPRINTER", "V-CLASS", "VIANO", "VITO", "X-CLASS"],
+        "MINI": ["2011 - 2015 (R58)", "CLUBMAN", "COOPER", "COUNTRYMAN", "PACEMAN", "ROADSTER"],
+        "MITSUBISHI": ["ASX", "DELICA D:3", "DELICA VAN", "EXPRESS", "OUTLANDER", "OUTLANDER PHEV"],
+        "NISSAN": ["350Z", "370Z", "AD", "ALMERA", "ALTIMA", "ARIYA", "ARMADA", "CUBE", "DUALIS", "E-NV200", "EVALIA", "FRONTIER", "GT-R", "INTERSTAR", "JUKE", "KICKS", "LEAF", "LIVINA", "MAGNITE", "MARCH", "MAXIMA", "MICRA", "MICRA C+C", "MURANO", "NAVARA", "NOTE", "NOTE AURA", "NOTE AUTECH CROSSOVER", "NP300", "NV150 AD", "NV1500", "NV200", "NV2500", "NV300", "NV350", "NV3500", "NV400", "PATHFINDER", "PATROL", "PRIMASTAR", "PULSAR", "QASHQAI", "QUEST", "ROGUE", "ROGUE SPORT", "SAKURA", "SENTRA", "SERENA", "SERENA E-POWER", "SKYLINE", "STAGEA", "SYLPHY", "TEANA", "TIIDA", "TITAN", "TOWNSTAR", "WINGROAD", "X-TRAIL", "XTERRA"],
+        "OPEL": ["ADAM", "AGILA", "AMPERA", "ASTRA", "CALIBRA", "CASCADA", "COMBO", "CORSA", "CROSSLAND", "CROSSLAND X", "GRANDLAND", "INSIGNIA", "KARL", "MERIVA", "MOKKA", "MOVANO", "SIGNUM", "TIGRA", "TIGRA TWIN TOP", "VECTRA", "VIVARO", "VIVARO-E", "ZAFIRA", "ZAFIRA LIFE", "ZAFIRA TOURER", "ZAFIRA-E LIFE"],
+        "PEUGEOT": ["1007", "108", "2008", "206", "207", "208", "3008", "301", "306", "307", "308", "407", "408", "5008", "508", "607", "807", "BOXER", "EXPERT", "PARTNER", "RCZ", "RIFTER", "TRAVELLER"],
+        "PONTIAC": ["VIBE"],
+        "RAM": ["1500", "2500", "3500", "C/V", "PROMASTER", "PROMASTER CITY", "PROMASTER EV"],
+        "RENAULT": ["ALASKAN", "ARKANA", "AUSTRAL", "CAPTUR", "CLIO", "ESPACE", "EXPRESS", "GRAND SCENIC", "KADJAR", "KANGOO", "KOLEOS", "LAGUNA", "MASTER", "MEGANE", "MEGANE E-TECH", "SCENIC", "TALISMAN", "TRAFIC", "TWINGO", "ZOE"],
+        "SAAB": ["9-5"],
+        "SCANIA": ["G-SERIES", "L-SERIES", "P-SERIES", "PGRT (R-SERIES)", "R-SERIES", "S-SERIES", "XT-RANGE"],
+        "SCION": ["FR-S", "IA", "IM", "IQ", "TC", "XA", "XB", "XD"],
+        "SEAT": ["ALHAMBRA", "ALTEA", "ARONA", "ATECA", "EXEO", "IBIZA", "LEON", "MII", "TOLEDO"],
+        "SKODA": ["CITIGO", "CITIGO-E IV", "ENYAQ IV", "FABIA", "KAMIQ", "KAROQ", "KODIAQ", "KUSHAQ", "OCTAVIA", "PRAKTIK", "RAPID", "ROOMSTER", "SCALA", "SLAVIA", "SUPERB", "YETI"],
+        "SMART": ["FORFOUR", "FORTWO"],
+        "SSANGYONG": ["ACTYON", "KORANDO", "KORANDO E-MOTION", "KYRON", "LUVI", "MUSSO", "MUSSO SPORTS", "REXTON", "REXTON SPORTS", "RODIUS", "STAVIC", "TIVOLAN", "TIVOLI"],
+        "SUBARU": ["BRZ", "CROSSTREK", "FORESTER", "IMPREZA", "LEGACY", "LEVORG", "OUTBACK", "WRX", "XV CROSSTREK"],
+        "SUZUKI": ["ACROSS", "AERIO", "ALTO", "BALENO", "BREZZA", "CELERIO", "CIAZ", "DZIRE", "EQUATOR", "ERTIGA", "ESCUDO", "FRONX", "GRAND NOMADE", "GRAND VITARA", "IGNIS", "JIMNY", "KIZASHI", "LANDY", "LIANA", "MR WAGON", "S-CROSS", "S-PRESSO", "SPLASH", "SWACE", "SWIFT", "SWIFT DZIRE", "SX4", "VITARA", "VITARA BREZZA", "WAGON R", "XL-7", "XL6", "XL7"],
+        "TOYOTA": ["4-RUNNER", "ALLION", "ALPHARD", "ALTEZZA", "AQUA", "AURION", "AURIS", "AVALON", "AVENSIS", "AVENSIS VERSO", "AYGO", "AYGO X", "BZ4X", "C-HR", "CALYA", "CAMRY", "CELICA", "COROLLA", "COROLLA CROSS", "COROLLA LEVIN", "COROLLA VERSO", "CROWN", "ECHO", "ESQUIRE", "ESTIMA", "ETIOS", "FJ CRUISER", "FORTUNER", "FRONTLANDER", "GRAND HIGHLANDER", "GT86", "HARRIER", "HIACE", "HIGHLANDER", "HILUX", "INNOVA", "IQ", "IST", "IZOA", "LAND CRUISER", "LAND CRUISER PRADO", "MATRIX", "MIRAI", "MR2", "NAV1", "NOAH", "PLATZ", "PREMIO", "PREVIA", "PRIUS", "PRIUS C", "PROACE", "PROACE CITY", "PROACE VERSO", "RAV4", "SEQUOIA", "SIENNA", "SIENTA", "SUPRA", "SW4", "TACOMA", "TARAGO", "TUNDRA", "URBAN CRUISER", "VENZA", "VERSO", "VERSO-S", "VIOS", "VITZ", "VOLTZ", "VOXY", "WILDLANDER", "WISH", "YARIS", "ZELAS"],
+        "VAUXHALL": ["ADAM", "AMPERA", "ASTRA", "CALIBRA", "CASCADA", "COMBO", "CORSA", "CROSSLAND", "CROSSLAND X", "INSIGNIA", "KARL", "MERIVA", "MOKKA", "MOVANO", "SIGNUM", "TIGRA", "TIGRA TWIN TOP", "VECTRA", "VIVA", "VIVARO", "VXR8", "ZAFIRA", "ZAFIRA LIFE", "ZAFIRA TOURER"],
+        "VOLKSWAGEN": ["ALHAMBRA", "AMAROK", "AMEO", "ARTEON", "ATLAS", "BEETLE", "BORA", "C-TREK", "CADDY", "CALIFORNIA", "CARAVELLE", "CRAFTER", "E-THARU", "E-UP!", "EOS", "GOL", "GOLF", "GOLF PLUS", "GOLF SPORTSVAN", "ID. BUZZ", "ID.3", "ID.4", "ID.5", "ID.6", "ID.7", "JETTA", "LAMANDO", "LAVIDA", "MAGOTAN", "MULTIVAN", "NIVUS", "PASSAT", "PHIDEON", "POLO", "POLO VIVO", "SAGITAR", "SANTANA", "SAVEIRO", "SCIROCCO", "SHARAN", "T-CROSS", "T-ROC", "TACQUA", "TAIGO", "TALAGON", "TAOS", "TAVENDOR", "TAYRON", "TERAMONT", "TERAMONT X", "THARU", "TIGUAN", "TIGUAN ALLSPACE", "TOUAREG", "TOURAN", "TRANSPORTER", "UP!", "VENTO", "VILORAN", "VIRTUS", "VOYAGE"],
+        "VOLVO": ["C30", "C40", "C70", "FH TRUCK", "FM TRUCK", "FMX TRUCK", "S40", "S60", "S80", "S90", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90"]
+      };
+
+      // Populate car makes dropdown
+      Object.keys(carModelMap).sort().forEach(make => {
+        const option = document.createElement('option');
+        option.value = make;
+        option.textContent = make;
+        carMakeSelect.appendChild(option);
+      });
+
+      // Special handling for car make select
+      carMakeSelect.addEventListener('change', function() {
+        // Update car models dropdown
+        carModelSelect.innerHTML = '<option value="" disabled selected>Select model</option>';
+        carModelSelect.disabled = true;
+
+        if (this.value) {
+          const models = carModelMap[this.value];
+          models.sort().forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.textContent = model;
+            carModelSelect.appendChild(option);
+          });
+          carModelSelect.disabled = false;
+        }
+
+        // Update shadow form if ready
+        if (shopifyFormReady) {
+          const selectedMake = this.value;
+          console.log('Car make selected:', selectedMake);
+          updateShopifyFormField('[CodeSafe] Car Make', selectedMake);
+        }
+      });
+
+      // Car model event listener
+      carModelSelect.addEventListener('change', function() {
+        if (shopifyFormReady) {
+          const selectedModel = this.value;
+          console.log('Car model selected:', selectedModel);
+          updateShopifyFormField('[CodeSafe] Car Model', selectedModel);
+        }
+      });
+    });
+  </script>
+  
+  {% schema %}
+  {
+    "name": "Form Booking",
+    "settings": [
+      {
+        "type": "text",
+        "id": "date_label",
+        "label": "Date field label",
+        "default": "Select appointment date:"
+      },
+      {
+        "type": "text",
+        "id": "location_label",
+        "label": "Location field label",
+        "default": "Select shop location:"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Open button text",
+        "default": "Book Now"
+      },
+      {
+        "type": "text",
+        "id": "button_close_text",
+        "label": "Close button text",
+        "default": "Cancel"
+      },
+      {
+        "type": "text",
+        "id": "submit_text",
+        "label": "Submit button text",
+        "default": "Submit"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "location",
+        "name": "Store location",
+        "settings": [
+          {
+            "type": "text",
+            "id": "location_name",
+            "label": "Location name",
+            "default": "Frankies Albion Park"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Form Booking (Inline)",
+        "category": "Custom",
+        "blocks": [
+          { "type": "location", "settings": { "location_name": "Frankies Albion Park" } },
+          { "type": "location", "settings": { "location_name": "Frankies South Nowra" } }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+  

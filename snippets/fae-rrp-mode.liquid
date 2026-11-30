@@ -1,0 +1,23 @@
+{% doc %}
+Returns true when the product RRP exceeds the current selling price.
+@param {product} [product] Product whose RRP is recorded
+@param {variant} [variant] Variant used for the selling price
+@param {boolean} [reference_only] Preserve restricted pricing
+{% enddoc %}
+{%- liquid
+  assign rrp_product = product | default: variant.product
+  assign rrp_target = variant | default: rrp_product
+  assign rrp_field = rrp_product.metafields.custom.rrp
+  assign rrp_currency = cart.currency.iso_code | default: shop.currency
+  assign rrp_cents = 0
+  if rrp_field.type == 'number_decimal'
+    assign rrp_cents = rrp_field.value | times: 100 | round
+  elsif rrp_field.type == 'money'
+    if rrp_field.value.currency_code == rrp_currency
+      assign rrp_cents = rrp_field.value.amount | times: 100 | round
+    endif
+  endif
+  if reference_only != true and rrp_currency == 'AUD' and rrp_target.price_varies != true and rrp_cents > rrp_target.price and rrp_target.price > 0
+    echo 'true'
+  endif
+-%}

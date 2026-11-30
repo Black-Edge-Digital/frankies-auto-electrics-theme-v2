@@ -1,0 +1,417 @@
+{%- comment -%}
+  GNET landing page. Built 24 Nov 2026 from the approved mockup.
+  Prices, links and images are read live from the GNET products by handle.
+{%- endcomment -%}
+{%- liquid
+  assign p_onx = all_products['gnet-g-onx-2ch-dash-cam-1080p-front-and-rear']
+  assign p_onw = all_products['gnet-g-onw-2ch-dash-cam']
+  assign p_on2 = all_products['gnet-g-on2-pro-dashcam-gps-wifi']
+  assign p_onq = all_products['gnet-g-onq-pro-2ch-qhd-dash-cam']
+  assign p_dfs = all_products['gnet-d-force-s1-4ch-dash-cam']
+  assign p_hw = all_products['gnet-3m-hardwire-power-cable-dash-cam']
+  assign p_obd = all_products['gnet-obd-ii-power-cable-dash-cam-parking-mode']
+  assign p_cig = all_products['gnet-cigarette-lighter-power-cable']
+  assign p_sd32 = all_products['gnet-32gb-microsd-memory-card']
+  assign p_sd64 = all_products['gnet-64gb-microsd-memory-card']
+  assign p_r6 = all_products['gnet-6mrearcable']
+  assign p_r9 = all_products['gnet-9mrearcable-9m-rear-camera-cable']
+  assign p_gps = all_products['gnet-externalgps']
+
+  assign min_qhd = p_on2.price | at_most: p_onq.price
+  assign min_power = p_hw.price | at_most: p_obd.price
+  assign min_card = p_sd32.price | at_most: p_sd64.price
+  assign min_rear = p_r6.price | at_most: p_r9.price | at_most: p_gps.price
+  assign min_2ch = p_onx.price | at_most: p_onw.price | at_most: p_on2.price | at_most: p_onq.price
+  assign shop_url = '/collections/gnet'
+  assign book_url = '/pages/book-installation'
+-%}
+<style>
+  .fgl{--ink:#0D1014;--ink2:#161B22;--red:#E1262D;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);color:#1a1a1a;max-width:1240px;margin:0 auto;padding:24px 16px 56px;font-size:16px;line-height:1.55}
+  .fgl *{box-sizing:border-box}
+  .fgl a{color:inherit}
+  .fgl h1,.fgl h2,.fgl h3{margin:0;line-height:1.15;text-transform:none;letter-spacing:0}
+  .fgl-hero{background:var(--ink);border-radius:20px;overflow:hidden;color:#fff}
+  .fgl-hero__in{display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding:44px 36px 36px}
+  .fgl-hero__copy{flex:1 1 340px;min-width:0}
+  .fgl-eyebrow{color:var(--red);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .fgl-hero h1{color:#fff;font-size:44px;font-weight:700;margin-top:14px}
+  .fgl-hero__lead{color:var(--muted);font-size:18px;margin-top:18px;max-width:520px}
+  .fgl-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .fgl-btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;color:#fff!important;border:1px solid rgba(255,255,255,.45);background:transparent}
+  .fgl-btn--red{background:var(--red);border-color:var(--red)}
+  .fgl-hero__call{color:var(--muted);font-size:14px;margin-top:18px}
+  .fgl-hero__call a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+  .fgl-hero__media{flex:1 1 300px;min-width:0;max-width:480px}
+  .fgl-hero__img{background:#F2F2F2;border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+  .fgl-hero__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .fgl-hero__cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;font-size:15px}
+  .fgl-hero__cap a{text-decoration:none}
+  .fgl-trust{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--ink2)}
+  .fgl-trust div{flex:1 1 200px;padding:18px 24px;border-right:1px solid var(--line)}
+  .fgl-trust b{display:block;color:#fff;font-size:15px}
+  .fgl-trust span{color:var(--muted);font-size:13px}
+  .fgl-toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  .fgl-toc a{padding:8px 14px;border:1px solid #d9d9d9;border-radius:999px;text-decoration:none;font-size:14px}
+  .fgl-sec{margin-top:48px;scroll-margin-top:120px}
+  .fgl-sec>h2{font-size:28px;font-weight:700;margin-bottom:18px}
+  .fgl-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .fgl-tile{display:block;text-decoration:none;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden;background:#fff}
+  .fgl-tile__img{background:#f4f4f5;aspect-ratio:4/3}
+  .fgl-tile__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .fgl-tile__b{padding:12px 14px}
+  .fgl-tile__t{font-weight:700}
+  .fgl-tile__p{color:var(--red);font-weight:700;margin-top:2px}
+  .fgl-tile__n{color:#666;font-size:14px}
+  .fgl-range{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .fgl-card{scroll-snap-align:start;border:1px solid #e5e5e5;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .fgl-card__img{position:relative;background:#f4f4f5;height:240px}
+  .fgl-card__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .fgl-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .fgl-card__b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .fgl-card__t{font-weight:700;font-size:18px;text-decoration:none}
+  .fgl-card__p{font-weight:700;font-size:20px}
+  .fgl-card__n{color:#555;font-size:14px}
+  .fgl-card dl{margin:6px 0 0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+  .fgl-card dt{color:#777}
+  .fgl-card dd{margin:0}
+  .fgl-card .fgl-btn{margin-top:auto;align-self:flex-start;color:#fff!important;padding:10px 18px;font-size:15px}
+  .fgl-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .fgl-row{display:flex;gap:14px;align-items:center;border:1px solid #e5e5e5;border-radius:14px;padding:10px;text-decoration:none;background:#fff}
+  .fgl-row__img{flex:0 0 76px;height:76px;background:#f4f4f5;border-radius:10px;overflow:hidden}
+  .fgl-row__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .fgl-row__t{font-weight:700}
+  .fgl-row__n{color:#666;font-size:14px}
+  .fgl-row__p{margin-left:auto;font-weight:700;white-space:nowrap;padding-left:8px}
+  .fgl-tablewrap{overflow-x:auto;border:1px solid #e5e5e5;border-radius:14px}
+  .fgl-table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+  .fgl-table th,.fgl-table td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+  .fgl-table thead th{background:var(--ink);color:#fff}
+  .fgl-table thead th a{color:#fff}
+  .fgl-table tbody th{background:#fafafa;font-weight:600;white-space:nowrap}
+  .fgl-note{color:#555;font-size:14px;margin-top:10px}
+  .fgl-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .fgl-fig{margin:0}
+  .fgl-fig img{width:100%;height:auto;border-radius:14px;display:block;background:#111}
+  .fgl-fig figcaption{font-size:14px;color:#555;margin-top:8px}
+  .fgl-box{border:1px solid #e5e5e5;border-radius:14px;padding:20px;background:#fff}
+  .fgl-box h3{font-size:19px;margin-bottom:8px}
+  .fgl-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+  .fgl-steps li{counter-increment:s;display:flex;gap:14px;border:1px solid #e5e5e5;border-radius:14px;padding:16px}
+  .fgl-steps li:before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .fgl-steps b{display:block}
+  .fgl-quote{margin:0;border-left:4px solid var(--red);background:#fafafa;border-radius:0 14px 14px 0;padding:18px 20px}
+  .fgl-quote p{margin:0;font-size:17px}
+  .fgl-quote cite{display:block;margin-top:10px;color:#666;font-style:normal;font-size:14px}
+  .fgl-faq details{border:1px solid #e5e5e5;border-radius:12px;margin-bottom:10px;background:#fff}
+  .fgl-faq summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none}
+  .fgl-faq summary::-webkit-details-marker{display:none}
+  .fgl-faq summary:after{content:"+";float:right;color:var(--red);font-size:20px;line-height:1}
+  .fgl-faq details[open] summary:after{transform:rotate(45deg)}
+  .fgl-faq details p{margin:0;padding:0 18px 16px}
+  .fgl-final{background:var(--ink);color:#fff;border-radius:20px;padding:40px 32px}
+  .fgl-final h2{color:#fff;font-size:34px;font-weight:700}
+  .fgl-final__lead{color:var(--muted);font-size:17px;margin-top:12px;max-width:620px}
+  .fgl-stores{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+  .fgl-store{flex:1 1 260px;min-width:0;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .fgl-store b{display:block;font-size:18px}
+  .fgl-store address{font-style:normal;color:var(--muted);font-size:15px;margin-top:8px}
+  .fgl-store a{display:inline-block;color:#fff;font-size:20px;font-weight:700;margin-top:12px;text-decoration:none}
+  .fgl-store div{color:var(--muted);font-size:14px;margin-top:6px}
+  @media (max-width:989px){.fgl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.fgl-rows{grid-template-columns:1fr}}
+  @media (max-width:749px){
+    .fgl{padding:16px 12px 40px}
+    .fgl-hero__in{padding:28px 20px 24px;gap:22px}
+    .fgl-hero h1{font-size:32px}
+    .fgl-hero__lead{font-size:16px}
+    .fgl-sec>h2{font-size:24px}
+    .fgl-two{grid-template-columns:1fr}
+    .fgl-tiles{gap:10px}
+    .fgl-final{padding:28px 20px}
+    .fgl-final h2{font-size:27px}
+    .fgl-trust div{padding:14px 18px}
+  }
+</style>
+
+<div class="fgl" id="fgl-top">
+  <section class="fgl-hero" aria-label="GNET dash cams at Frankies">
+    <div class="fgl-hero__in">
+      <div class="fgl-hero__copy">
+        <div class="fgl-eyebrow">GNET dash cams at Frankies</div>
+        <h1>Every drive on record. Fitted by local auto electricians.</h1>
+        <p class="fgl-hero__lead">Front and rear GNET cameras from {{ min_2ch | money_without_trailing_zeros }}, hardwired for parking mode at our Albion Park Rail and South Nowra workshops, or order online.</p>
+        <div class="fgl-btns">
+          <a class="fgl-btn fgl-btn--red" href="{{ shop_url }}">Shop GNET</a>
+          <a class="fgl-btn" href="{{ book_url }}">Book fitting</a>
+        </div>
+        <p class="fgl-hero__call">Rather talk to a person? Albion Park Rail <a href="tel:0242572636">(02) 4257 2636</a>. South Nowra <a href="tel:0244235254">(02) 4423 5254</a>.</p>
+      </div>
+      {%- if p_onq.id -%}
+      <div class="fgl-hero__media">
+        <a class="fgl-hero__img" href="{{ p_onq.url }}" style="display:block">
+          {{ p_onq.featured_image | image_url: width: 900 | image_tag: alt: p_onq.featured_image.alt, loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 480px, 100vw' }}
+        </a>
+        <div class="fgl-hero__cap"><a href="{{ p_onq.url }}">G-ONQ Pro. QHD front and rear.</a><b>{{ p_onq.price | money_without_trailing_zeros }}</b></div>
+      </div>
+      {%- endif -%}
+    </div>
+    <div class="fgl-trust">
+      <div><b>Local auto electricians</b><span>Illawarra workshops</span></div>
+      <div><b>Two stores</b><span>Albion Park Rail and South Nowra</span></div>
+      <div><b>Parking mode set up</b><span>Hardwired by our team</span></div>
+      <div><b>Afterpay, Zip or PayPal</b><span>At checkout</span></div>
+    </div>
+  </section>
+
+  <nav class="fgl-toc" aria-label="On this page">
+    <a href="#fgl-type">Shop by type</a>
+    <a href="#fgl-range">The GNET range</a>
+    <a href="#fgl-extras">Finish the fit</a>
+    <a href="#fgl-compare">Compare the cameras</a>
+    <a href="#fgl-footage">See what it records</a>
+    <a href="#fgl-why">Why buy from Frankies</a>
+    <a href="#fgl-guide">Choosing a dash cam</a>
+    <a href="#fgl-reviews">Customer reviews</a>
+    <a href="#fgl-faq">Questions</a>
+    <a href="#fgl-visit">Visit or call</a>
+  </nav>
+
+  <section class="fgl-sec" id="fgl-type">
+    <h2>Shop by type</h2>
+    <div class="fgl-tiles">
+      <a class="fgl-tile" href="{{ shop_url }}">
+        <div class="fgl-tile__img">{{ p_on2.featured_image | image_url: width: 500 | image_tag: alt: p_on2.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">QHD, our sharpest</div><div class="fgl-tile__p">From {{ min_qhd | money_without_trailing_zeros }}</div><div class="fgl-tile__n">G-ON2 Pro and G-ONQ Pro</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_onx.url }}">
+        <div class="fgl-tile__img">{{ p_onx.featured_image | image_url: width: 500 | image_tag: alt: p_onx.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Full HD front and rear</div><div class="fgl-tile__p">{{ p_onx.price | money_without_trailing_zeros }}</div><div class="fgl-tile__n">G-ONX</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_onw.url }}">
+        <div class="fgl-tile__img">{{ p_onw.featured_image | image_url: width: 500 | image_tag: alt: p_onw.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Touch screen camera</div><div class="fgl-tile__p">{{ p_onw.price | money_without_trailing_zeros }}</div><div class="fgl-tile__n">G-ONW</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_dfs.url }}">
+        <div class="fgl-tile__img">{{ p_dfs.featured_image | image_url: width: 500 | image_tag: alt: p_dfs.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Trucks, four cameras</div><div class="fgl-tile__p">{{ p_dfs.price | money_without_trailing_zeros }}</div><div class="fgl-tile__n">D-FORCE S1</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_hw.url }}">
+        <div class="fgl-tile__img">{{ p_hw.featured_image | image_url: width: 500 | image_tag: alt: p_hw.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Parking mode power</div><div class="fgl-tile__p">From {{ min_power | money_without_trailing_zeros }}</div><div class="fgl-tile__n">Hardwire and OBD II</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_sd64.url }}">
+        <div class="fgl-tile__img">{{ p_sd64.featured_image | image_url: width: 500 | image_tag: alt: p_sd64.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Memory cards</div><div class="fgl-tile__p">From {{ min_card | money_without_trailing_zeros }}</div><div class="fgl-tile__n">Genuine GNET microSD</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_r6.url }}">
+        <div class="fgl-tile__img">{{ p_r6.featured_image | image_url: width: 500 | image_tag: alt: p_r6.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Rear cables and GPS</div><div class="fgl-tile__p">From {{ min_rear | money_without_trailing_zeros }}</div><div class="fgl-tile__n">6 metre, 9 metre and External GPS</div></div>
+      </a>
+      <a class="fgl-tile" href="{{ p_cig.url }}">
+        <div class="fgl-tile__img">{{ p_cig.featured_image | image_url: width: 500 | image_tag: alt: p_cig.featured_image.alt, loading: 'lazy' }}</div>
+        <div class="fgl-tile__b"><div class="fgl-tile__t">Cigarette lighter power</div><div class="fgl-tile__p">{{ p_cig.price | money_without_trailing_zeros }}</div><div class="fgl-tile__n">12V or 24V, 3 metre</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="fgl-sec" id="fgl-range">
+    <h2>The GNET range</h2>
+    <div class="fgl-range">
+      {%- for i in (1..5) -%}
+        {%- case i -%}
+          {%- when 1 -%}{%- assign c = p_onq -%}{%- assign c_t = 'GNET G-ONQ Pro' -%}{%- assign c_b = 'Most detail' -%}{%- assign c_n = 'QHD 2560 x 1440 front and rear, SONY STARVIS 2 with HDR' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Reading plates at both ends' -%}{%- assign c_l2 = 'Parking' -%}{%- assign c_v2 = 'When hardwired' -%}
+          {%- when 2 -%}{%- assign c = p_on2 -%}{%- assign c_t = 'GNET G-ON2 Pro' -%}{%- assign c_b = '' -%}{%- assign c_n = 'QHD front, Full HD rear, SONY STARVIS 2 with HDR' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Extra detail up front' -%}{%- assign c_l2 = 'Parking' -%}{%- assign c_v2 = 'When hardwired' -%}
+          {%- when 3 -%}{%- assign c = p_onw -%}{%- assign c_t = 'GNET G-ONW' -%}{%- assign c_b = '' -%}{%- assign c_n = 'Full HD front and rear with a 1.9 inch touch screen' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Setting up on the camera' -%}{%- assign c_l2 = 'Parking' -%}{%- assign c_v2 = 'Time lapse, when hardwired' -%}
+          {%- when 4 -%}{%- assign c = p_onx -%}{%- assign c_t = 'GNET G-ONX' -%}{%- assign c_b = 'Entry price' -%}{%- assign c_n = 'Full HD front and rear, STARVIS low light imaging' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Everyday cover' -%}{%- assign c_l2 = 'Parking' -%}{%- assign c_v2 = 'Time lapse, motion and impact' -%}
+          {%- when 5 -%}{%- assign c = p_dfs -%}{%- assign c_t = 'GNET D-FORCE S1' -%}{%- assign c_b = '' -%}{%- assign c_n = 'Four Full HD cameras with a 12.3 inch monitor, for trucks' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Trucks and commercial vehicles' -%}{%- assign c_l2 = 'Fit' -%}{%- assign c_v2 = 'Quoted after we see the truck' -%}
+        {%- endcase -%}
+        {%- if c.id -%}
+        <article class="fgl-card">
+          <a class="fgl-card__img" href="{{ c.url }}" style="display:block">
+            {%- if c_b != '' -%}<span class="fgl-badge">{{ c_b }}</span>{%- endif -%}
+            {{ c.featured_image | image_url: width: 600 | image_tag: alt: c.featured_image.alt, loading: 'lazy' }}
+          </a>
+          <div class="fgl-card__b">
+            <a class="fgl-card__t" href="{{ c.url }}">{{ c_t }}</a>
+            <div class="fgl-card__p">{{ c.price | money_without_trailing_zeros }}</div>
+            <div class="fgl-card__n">{{ c_n }}</div>
+            <dl><dt>{{ c_l1 }}</dt><dd>{{ c_v1 }}</dd><dt>{{ c_l2 }}</dt><dd>{{ c_v2 }}</dd></dl>
+            <a class="fgl-btn fgl-btn--red" href="{{ c.url }}">View {{ c_t | remove: 'GNET ' }}</a>
+          </div>
+        </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="fgl-sec" id="fgl-extras">
+    <h2>Finish the fit</h2>
+    <div class="fgl-rows">
+      {%- for i in (1..8) -%}
+        {%- case i -%}
+          {%- when 1 -%}{%- assign c = p_hw -%}{%- assign c_t = 'GNET 3 Metre Hardwire Power Cable' -%}{%- assign c_n = 'Permanent power for parking mode' -%}
+          {%- when 2 -%}{%- assign c = p_obd -%}{%- assign c_t = 'GNET OBD II Power Cable' -%}{%- assign c_n = 'Parking mode on compatible vehicles' -%}
+          {%- when 3 -%}{%- assign c = p_cig -%}{%- assign c_t = 'GNET Cigarette Lighter Power Cable' -%}{%- assign c_n = 'Powers the camera while you drive' -%}
+          {%- when 4 -%}{%- assign c = p_sd32 -%}{%- assign c_t = 'GNET 32GB microSD Card' -%}{%- assign c_n = 'Genuine GNET card' -%}
+          {%- when 5 -%}{%- assign c = p_sd64 -%}{%- assign c_t = 'GNET 64GB microSD Card' -%}{%- assign c_n = 'Genuine GNET card, twice the room of the 32GB' -%}
+          {%- when 6 -%}{%- assign c = p_r6 -%}{%- assign c_t = 'GNET 6 Metre Rear Camera Cable' -%}{%- assign c_n = 'For longer wagons, vans and utes' -%}
+          {%- when 7 -%}{%- assign c = p_r9 -%}{%- assign c_t = 'GNET 9 Metre Rear Camera Cable' -%}{%- assign c_n = 'For vans, wagons and larger vehicles' -%}
+          {%- when 8 -%}{%- assign c = p_gps -%}{%- assign c_t = 'GNET External GPS Adapter' -%}{%- assign c_n = 'Adds location and speed to your footage' -%}
+        {%- endcase -%}
+        {%- if c.id -%}
+        <a class="fgl-row" href="{{ c.url }}">
+          <div class="fgl-row__img">{{ c.featured_image | image_url: width: 200 | image_tag: alt: c.featured_image.alt, loading: 'lazy' }}</div>
+          <div><div class="fgl-row__t">{{ c_t }}</div><div class="fgl-row__n">{{ c_n }}</div></div>
+          <div class="fgl-row__p">{{ c.price | money_without_trailing_zeros }}</div>
+        </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="fgl-sec" id="fgl-compare">
+    <h2>Compare the cameras</h2>
+    <div class="fgl-tablewrap">
+      <table class="fgl-table">
+        <thead><tr><th scope="col"></th>
+          <th scope="col"><a href="{{ p_onx.url }}">G-ONX</a></th>
+          <th scope="col"><a href="{{ p_onw.url }}">G-ONW</a></th>
+          <th scope="col"><a href="{{ p_on2.url }}">G-ON2 Pro</a></th>
+          <th scope="col"><a href="{{ p_onq.url }}">G-ONQ Pro</a></th>
+          <th scope="col"><a href="{{ p_dfs.url }}">D-FORCE S1</a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>{{ p_onx.price | money_without_trailing_zeros }}</td><td>{{ p_onw.price | money_without_trailing_zeros }}</td><td>{{ p_on2.price | money_without_trailing_zeros }}</td><td>{{ p_onq.price | money_without_trailing_zeros }}</td><td>{{ p_dfs.price | money_without_trailing_zeros }}</td></tr>
+          <tr><th scope="row">Cameras</th><td>2, front and rear</td><td>2, front and rear</td><td>2, front and rear</td><td>2, front and rear</td><td>4, front, rear, left and right</td></tr>
+          <tr><th scope="row">Front</th><td>1920 x 1080</td><td>1920 x 1080</td><td>2560 x 1440</td><td>2560 x 1440</td><td>1920 x 1080</td></tr>
+          <tr><th scope="row">Rear</th><td>1920 x 1080</td><td>1920 x 1080</td><td>1920 x 1080</td><td>2560 x 1440</td><td>1920 x 1080</td></tr>
+          <tr><th scope="row">Sensor</th><td>STARVIS</td><td>SONY STARVIS, HDR</td><td>SONY STARVIS 2, HDR</td><td>SONY STARVIS 2, HDR</td><td>SONY STARVIS, Real HDR</td></tr>
+          <tr><th scope="row">View</th><td>140 degrees</td><td>About 140 degrees</td><td>140 degrees</td><td>140 degrees</td><td>140 degrees</td></tr>
+          <tr><th scope="row">Video</th><td>Ask us</td><td>H.264</td><td>H.265</td><td>H.265</td><td>H.265</td></tr>
+          <tr><th scope="row">Screen</th><td>Ask us</td><td>1.9 inch touch screen</td><td>Ask us</td><td>Ask us</td><td>12.3 inch monitor</td></tr>
+          <tr><th scope="row">Parking</th><td>Time lapse, motion and impact</td><td>Time lapse</td><td>Yes, with Low Battery Protection</td><td>Yes, with Low Battery Protection</td><td>1 fps time lapse</td></tr>
+          <tr><th scope="row">Phone app</th><td>Wi-Fi dongle</td><td>Wi-Fi dongle</td><td>Wi-Fi dongle</td><td>Wi-Fi dongle</td><td>Ask us</td></tr>
+          <tr><th scope="row">GPS</th><td>External, optional</td><td>External, optional</td><td>External GPS</td><td>External GPS</td><td>External, sold separately</td></tr>
+          <tr><th scope="row">Power</th><td>12V to 24V</td><td>Ask us</td><td>12V to 24V</td><td>12V to 24V</td><td>12V to 24V</td></tr>
+          <tr><th scope="row">Best for</th><td>Everyday cover</td><td>Setting up on screen</td><td>Extra detail up front</td><td>Detail at both ends</td><td>Trucks and fleets</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fgl-note">Specs from our own product pages. Ask us about anything else and we will match a camera to your vehicle.</p>
+  </section>
+
+  <section class="fgl-sec" id="fgl-footage">
+    <h2>See what it records</h2>
+    <div class="fgl-two">
+      {%- assign img_fr = images['frontrear_1.gif'] -%}
+      {%- assign img_ni = images['night_1.gif'] -%}
+      <figure class="fgl-fig">
+        {%- if img_fr != blank -%}<img src="{{ img_fr | image_url: width: 720 }}" width="720" height="405" loading="lazy" alt="Diagram of a car from above with a 140 degree view from the front and rear cameras">{%- endif -%}
+        <figcaption>Front and rear, 140 degree view</figcaption>
+      </figure>
+      <figure class="fgl-fig">
+        {%- if img_ni != blank -%}<img src="{{ img_ni | image_url: width: 720 }}" width="720" height="405" loading="lazy" alt="Night dash cam footage of a highway shown on a phone screen">{%- endif -%}
+        <figcaption>At night, SONY STARVIS</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="fgl-sec" id="fgl-why">
+    <h2>Why buy from Frankies</h2>
+    <div class="fgl-two">
+      <div class="fgl-box"><h3>Fitted by auto electricians</h3><p>We run the cables out of sight, aim both cameras, hardwire for parking mode and set Low Battery Protection to look after your battery. At Albion Park Rail or South Nowra.</p></div>
+      <div class="fgl-box"><h3>Advice before you buy</h3><p>Tell us the car and how you use it. We match the camera, card and power cable, and check what is in the box with you at the counter.</p></div>
+      <div class="fgl-box"><h3>Support close to home</h3><p>Manufacturer warranty, handled by Frankies. Your rights under the Australian Consumer Law apply. Keep your receipt and come to us with any question.</p></div>
+      <div class="fgl-box"><h3>Genuine GNET, easy to pay</h3><p>Pay with Afterpay, Zip or PayPal at checkout.</p></div>
+    </div>
+  </section>
+
+  <section class="fgl-sec" id="fgl-guide">
+    <h2>Choosing a dash cam</h2>
+    <ol class="fgl-steps">
+      <li><div><b>Front only or front and rear</b>Every GNET we sell records the road behind as well as ahead. Trucks can cover all four sides with the D-FORCE S1.</div></li>
+      <li><div><b>How much detail</b>Full HD suits everyday driving. QHD gives more detail for reading numberplates. The G-ON2 Pro is QHD up front, the G-ONQ Pro is QHD at both ends.</div></li>
+      <li><div><b>Parking mode</b>To keep recording after you lock up, the camera needs permanent power from a hardwire or OBD II cable. A cigarette lighter cable runs it while you drive.</div></li>
+      <li><div><b>Location and speed</b>The GNET External GPS adds location and speed to your footage.</div></li>
+      <li><div><b>The right card</b>Use a genuine GNET microSD card. We tell you which size suits your camera.</div></li>
+      <li><div><b>Fit it yourself or book it in</b>Plug in power is a simple job. Hardwiring for parking mode is where our workshop earns its keep.</div></li>
+    </ol>
+  </section>
+
+  <section class="fgl-sec" id="fgl-reviews">
+    <h2>Customer reviews</h2>
+    <div class="fgl-two">
+      <blockquote class="fgl-quote"><p>I had a fantastic experience! The service was excellent &hellip; Plus, the prices are great!</p><cite>Ray Smith, review on our homepage</cite></blockquote>
+      <blockquote class="fgl-quote"><p>Always happy and confident with my experience at Frankies Auto Electrics. &hellip; The customer service here is also quite great, making the whole process more simple and less of a hassle.</p><cite>Jai Pralica, review on our homepage</cite></blockquote>
+    </div>
+  </section>
+
+  {%- capture faq_q1 -%}Which GNET dash cam should I buy?{%- endcapture -%}
+  {%- capture faq_a1 -%}The G-ONX is Full HD front and rear and is our entry model. The G-ONW adds a touch screen. The G-ON2 Pro moves the front camera up to QHD, and the G-ONQ Pro is QHD at both ends. For a truck, the D-FORCE S1 records four cameras. Ask us and we will match one to your vehicle.{%- endcapture -%}
+  {%- capture faq_q2 -%}How sharp is the footage?{%- endcapture -%}
+  {%- capture faq_a2 -%}The sharpest GNET cameras we sell record QHD 2560 x 1440. That is the G-ONQ Pro front and rear, and the G-ON2 Pro at the front.{%- endcapture -%}
+  {%- capture faq_q3 -%}Does parking mode work with the car switched off?{%- endcapture -%}
+  {%- capture faq_a3 -%}Yes, once the camera is wired to permanent power with a GNET hardwire cable, or a GNET OBD II cable on compatible vehicles. A cigarette lighter cable powers the camera while you drive.{%- endcapture -%}
+  {%- capture faq_q4 -%}How does it look after my battery?{%- endcapture -%}
+  {%- capture faq_a4 -%}Low Battery Protection stops recording at the cut off voltage you choose, to help protect your battery. We set this for you when we fit the camera.{%- endcapture -%}
+  {%- capture faq_q5 -%}How do I add GPS?{%- endcapture -%}
+  {%- capture faq_a5 -%}Add the GNET External GPS for location and speed on your footage. Packs can vary, so we check what is in your box with you at the counter.{%- endcapture -%}
+  {%- capture faq_q6 -%}Which memory card should I use?{%- endcapture -%}
+  {%- capture faq_a6 -%}A genuine GNET microSD card. We sell 32GB and 64GB cards, and the D-FORCE S1 comes with a card in the kit. Ask us which size suits your camera.{%- endcapture -%}
+  {%- capture faq_q7 -%}Can I watch the footage on my phone?{%- endcapture -%}
+  {%- capture faq_a7 -%}Yes. Plug a GNET Wi-Fi dongle into the camera and use the GNET app on your phone.{%- endcapture -%}
+  {%- capture faq_q8 -%}Can you fit it for me?{%- endcapture -%}
+  {%- capture faq_a8 -%}Yes. We fit GNET dash cams at Albion Park Rail and South Nowra. We hide the cables, aim both cameras and hardwire for parking mode. Book online or call either store.{%- endcapture -%}
+
+  <section class="fgl-sec fgl-faq" id="fgl-faq">
+    <h2>Questions</h2>
+    <details><summary>{{ faq_q1 }}</summary><p>{{ faq_a1 }}</p></details>
+    <details><summary>{{ faq_q2 }}</summary><p>{{ faq_a2 }}</p></details>
+    <details><summary>{{ faq_q3 }}</summary><p>{{ faq_a3 }}</p></details>
+    <details><summary>{{ faq_q4 }}</summary><p>{{ faq_a4 }}</p></details>
+    <details><summary>{{ faq_q5 }}</summary><p>{{ faq_a5 }}</p></details>
+    <details><summary>{{ faq_q6 }}</summary><p>{{ faq_a6 }}</p></details>
+    <details><summary>{{ faq_q7 }}</summary><p>{{ faq_a7 }}</p></details>
+    <details><summary>{{ faq_q8 }}</summary><p>{{ faq_a8 }} <a href="{{ book_url }}">Book fitting</a>.</p></details>
+  </section>
+
+  <section class="fgl-sec" id="fgl-visit" aria-label="Visit or call">
+    <div class="fgl-final">
+      <h2>Pick your GNET. We will do the rest.</h2>
+      <p class="fgl-final__lead">Order online, or book it in and drive away with the cables hidden and parking mode set up.</p>
+      <div class="fgl-btns">
+        <a class="fgl-btn fgl-btn--red" href="{{ shop_url }}">Shop GNET</a>
+        <a class="fgl-btn" href="{{ book_url }}">Book fitting</a>
+        <a class="fgl-btn" href="tel:0242572636">Call (02) 4257 2636</a>
+      </div>
+      <div class="fgl-stores">
+        <div class="fgl-store"><b>Albion Park Rail</b><address>69 Princes Highway, Albion Park Rail NSW 2527</address><a href="tel:0242572636">(02) 4257 2636</a><div>Monday to Friday 8am to 5pm</div><div>Saturday 8am to 4pm</div><div>Sunday 9am to 4pm</div></div>
+        <div class="fgl-store"><b>South Nowra</b><address>4/142 Princes Highway, South Nowra NSW 2541</address><a href="tel:0244235254">(02) 4423 5254</a><div>Monday to Friday 8am to 5pm</div><div>Saturday 8am to 4pm</div><div>Sunday closed</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": {{ faq_q1 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a1 | json }}}},
+    {"@type": "Question", "name": {{ faq_q2 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a2 | json }}}},
+    {"@type": "Question", "name": {{ faq_q3 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a3 | json }}}},
+    {"@type": "Question", "name": {{ faq_q4 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a4 | json }}}},
+    {"@type": "Question", "name": {{ faq_q5 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a5 | json }}}},
+    {"@type": "Question", "name": {{ faq_q6 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a6 | json }}}},
+    {"@type": "Question", "name": {{ faq_q7 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a7 | json }}}},
+    {"@type": "Question", "name": {{ faq_q8 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a8 | json }}}}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "GNET landing",
+  "tag": "section",
+  "class": "fae-gnet-landing",
+  "settings": []
+}
+{% endschema %}

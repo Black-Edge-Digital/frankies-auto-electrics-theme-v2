@@ -1,0 +1,403 @@
+{%- assign page_header_text = '' -%}
+
+{%- if section.settings.show_collection_description -%}
+  {%- assign page_header_text = collection.description -%}
+{%- endif -%}
+
+{%- comment -%}
+  Move the description out of page-header so it can be rendered
+  separately below as a "Read more" preview, and render the title
+  ourselves so it always shows — even on collections that don't
+  have a description and don't have a sibling title section.
+{%- endcomment -%}
+{%- assign accordion_description = page_header_text -%}
+{%- assign page_header_text = '' -%}
+{%- assign header_title = '' -%}
+
+{% render 'page-header',
+  heading: header_title,
+  bg_image: section.settings.bg_image,
+  bg_image_mobile: section.settings.bg_image_mobile,
+  text: page_header_text,
+  bg_image_overlay: section.settings.bg_image_overlay,
+  bg_image_size: section.settings.image_size,
+  bg_image_mobile_size: section.settings.mobile_image_size,
+  text_position: section.settings.text_position,
+  color_scheme: section.settings.color_scheme,
+  blocks: section.blocks,
+  preserve_aspect_ratio: section.settings.preserve_aspect_ratio,
+%}
+
+{%- assign more_label = section.settings.description_accordion_label | default: 'Read more' -%}
+{%- assign less_label = section.settings.description_accordion_less_label | default: 'Show less' -%}
+{%- assign preview_lines = section.settings.description_preview_lines | default: 3 -%}
+{%- assign preview_lines_mobile = section.settings.description_preview_lines_mobile | default: 2 -%}
+{%- assign title_alignment = section.settings.title_alignment | default: 'center' -%}
+
+{%- comment -%}
+  A section called "Collection header" should always show the
+  collection's title. No toggle, no conditions — if the section
+  is on the page, the title appears.
+{%- endcomment -%}
+{%- if collection.title != blank or accordion_description != blank -%}
+  <div class="#container @width:default collection-header-block">
+    {%- if collection.title != blank -%}
+      <h1 class="collection-header-block__title" style="text-align: {{ title_alignment }};">
+        {{ collection.title }}
+      </h1>
+    {%- endif -%}
+
+    {%- if accordion_description != blank -%}
+      <div
+        class="collection-description"
+        data-collection-description
+        style="--cd-clamp: {{ preview_lines }}; --cd-clamp-mobile: {{ preview_lines_mobile }};"
+      >
+        <div class="collection-description__content #rte-block" data-collection-description-content>
+          {{ accordion_description }}
+        </div>
+        <button
+          type="button"
+          class="collection-description__toggle"
+          data-collection-description-toggle
+          aria-expanded="false"
+          hidden
+        >
+          <span class="collection-description__toggle-label" data-more-label>{{ more_label }}</span>
+          <span class="collection-description__toggle-label" data-less-label hidden>{{ less_label }}</span>
+          <span class="collection-description__toggle-icon" aria-hidden="true">
+            {% render 'icon', name: 'angle-down' %}
+          </span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% style %}
+  .collection-header-block {
+    margin-top: var(--glob-size-3, 24px);
+    margin-bottom: var(--glob-size-3, 24px);
+  }
+  .collection-header-block__title {
+    font-weight: 600;
+    margin: 0 0 var(--glob-size-3, 16px);
+    line-height: 1.2;
+  }
+  .collection-description {
+    position: relative;
+  }
+  .collection-description__content {
+    color: rgba(0, 0, 0, 0.78);
+    line-height: 1.6;
+    overflow: hidden;
+    position: relative;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--cd-clamp-mobile, 2);
+    transition: -webkit-line-clamp 0.25s ease;
+  }
+  @media (min-width: 750px) {
+    .collection-description__content {
+      -webkit-line-clamp: var(--cd-clamp, 3);
+    }
+  }
+  .collection-description.is-expanded .collection-description__content {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+  .collection-description:not(.is-expanded) .collection-description__content::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.95) 90%,
+      var(--color-bg, #fff) 100%
+    );
+    bottom: 0;
+    content: '';
+    height: 2.4em;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+  }
+  .collection-description__toggle {
+    align-items: center;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-weight: 500;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .collection-description__toggle:hover {
+    opacity: 0.8;
+  }
+  .collection-description__toggle-icon {
+    align-items: center;
+    display: inline-flex;
+    height: 14px;
+    transition: transform 0.25s ease;
+    width: 14px;
+  }
+  .collection-description__toggle-icon svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+  .collection-description.is-expanded .collection-description__toggle-icon {
+    transform: rotate(180deg);
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    var wrappers = document.querySelectorAll('[data-collection-description]');
+    if (!wrappers.length) return;
+
+    wrappers.forEach(function (wrapper) {
+      var content = wrapper.querySelector('[data-collection-description-content]');
+      var toggle = wrapper.querySelector('[data-collection-description-toggle]');
+      if (!content || !toggle) return;
+
+      var moreLabel = toggle.querySelector('[data-more-label]');
+      var lessLabel = toggle.querySelector('[data-less-label]');
+
+      function checkOverflow() {
+        var isOverflowing = content.scrollHeight > content.clientHeight + 1;
+        if (wrapper.classList.contains('is-expanded')) {
+          toggle.hidden = false;
+        } else {
+          toggle.hidden = !isOverflowing;
+        }
+      }
+
+      function setExpanded(expanded) {
+        wrapper.classList.toggle('is-expanded', expanded);
+        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        if (moreLabel && lessLabel) {
+          moreLabel.hidden = expanded;
+          lessLabel.hidden = !expanded;
+        }
+      }
+
+      toggle.addEventListener('click', function () {
+        setExpanded(!wrapper.classList.contains('is-expanded'));
+      });
+
+      checkOverflow();
+      window.addEventListener('resize', checkOverflow);
+
+      if ('fonts' in document) {
+        document.fonts.ready.then(checkOverflow);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+    "name": "Collection header",
+    "settings": [
+        {
+            "type": "paragraph",
+            "content": "You can change page title size in 'Typography' theme settings"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme"
+        },
+        {
+            "type": "image_picker",
+            "id": "bg_image",
+            "label": "Background image",
+            "info": "t:g.media.resolution_recommendations.full_screen_metafields"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image_mobile",
+          "label": "Mobile background image",
+          "info": "Will be used instead of desktop background image on smaller screens"
+        },
+        {
+            "type": "paragraph",
+            "content": "t:g.info.page_header_image_sizing"
+        },
+        {
+            "type": "select",
+            "id": "image_size",
+            "label": "t:g.media.image_size.label",
+            "options": [
+                {
+                    "value": "origin",
+                    "label": "Original"
+                },
+                {
+                    "value": "250px",
+                    "label": "250px"
+                },
+                {
+                    "value": "350px",
+                    "label": "350px"
+                },
+                {
+                    "value": "450px",
+                    "label": "450px"
+                },
+                {
+                    "value": "550px",
+                    "label": "550px"
+                }
+            ],
+            "default": "250px"
+        },
+        {
+            "type": "select",
+            "id": "mobile_image_size",
+            "label": "t:g.media.image_size.mobile_label",
+            "options": [
+                {
+                    "value": "origin",
+                    "label": "Original"
+                },
+                {
+                    "value": "250px",
+                    "label": "250px"
+                },
+                {
+                    "value": "350px",
+                    "label": "350px"
+                },
+                {
+                    "value": "450px",
+                    "label": "450px"
+                },
+                {
+                    "value": "550px",
+                    "label": "550px"
+                }
+            ],
+            "default": "250px"
+        },
+        {
+            "type": "checkbox",
+            "id": "preserve_aspect_ratio",
+            "label": "Preserve aspect ratio (no cropping)",
+            "default": false,
+            "info": "Shows the full image without cropping. Height automatically adjusts to match the image's natural aspect ratio. Best for banner images."
+        },
+        {
+            "type": "range",
+            "id": "bg_image_overlay",
+            "min": 0,
+            "max": 90,
+            "step": 5,
+            "unit": "%",
+            "label": "Background image overlay opacity",
+            "default": 30,
+            "info": "Has no effect if text is placed outside of an image"
+        },
+        {
+            "type": "select",
+            "id": "text_position",
+            "label": "Text position",
+            "options": [
+                {
+                    "value": "inside",
+                    "label": "Inside of an image"
+                },
+                {
+                    "value": "outside",
+                    "label": "Outside of an image"
+                }
+            ],
+            "default": "outside",
+            "info": "Has no effect if there is no background image"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_collection_description",
+            "label": "Show collection description",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Collection title"
+        },
+        {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title alignment",
+            "options": [
+                { "value": "left", "label": "Left" },
+                { "value": "center", "label": "Center" },
+                { "value": "right", "label": "Right" }
+            ],
+            "default": "center"
+        },
+        {
+            "type": "header",
+            "content": "Description preview",
+            "info": "Shows a short preview of the collection description with a 'Read more' toggle to reveal the rest. The collection title is not included."
+        },
+        {
+            "type": "range",
+            "id": "description_preview_lines",
+            "label": "Preview lines (desktop)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default": 3
+        },
+        {
+            "type": "range",
+            "id": "description_preview_lines_mobile",
+            "label": "Preview lines (mobile)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "text",
+            "id": "description_accordion_label",
+            "label": "Expand label",
+            "default": "Read more"
+        },
+        {
+            "type": "text",
+            "id": "description_accordion_less_label",
+            "label": "Collapse label",
+            "default": "Show less"
+        }
+    ],
+    "blocks": [      
+        {
+            "type": "timer",
+            "name": "Countdown",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "date",
+                    "label": "End date",
+                    "info": "Format: mm-dd-yyyy",
+                    "default": "04-03-2024"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "hide_on_complete",
+                    "label": "Hide timer on complete"
+                }
+            ]
+        },
+    ]
+}
+{% endschema %}

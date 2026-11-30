@@ -1,0 +1,29 @@
+{% comment %}
+  Props:
+    eyebrow: {String}
+    heading: {String}
+    align: {String} 'center' | 'split', default: 'center'
+    link_label: {String}
+    link_url: {String}
+    link_style: {String} 'link' | 'button', default: 'link'
+    note: {String} shown on the right when there is no link
+{% endcomment %}
+{%- if heading != blank or eyebrow != blank -%}
+  <div class="landing-heading landing-heading--{{ align | default: 'center' }}">
+    <div>
+      {%- if eyebrow != blank -%}<p class="landing-eyebrow">{{ eyebrow }}</p>{%- endif -%}
+      {%- if heading != blank -%}<h2 class="landing-heading__title">{{ heading }}</h2>{%- endif -%}
+    </div>
+    {%- if link_label != blank -%}
+      {%- if link_style == 'button' -%}
+        {%- render 'landing-button', label: link_label, url: link_url, size: 'small', arrow: true -%}
+      {%- else -%}
+        <a class="landing-heading__link" href="{{ link_url | default: '#' }}">
+          {{- link_label }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    {%- elsif note != blank -%}
+      <p class="landing-heading__note">{{ note }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

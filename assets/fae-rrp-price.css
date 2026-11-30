@@ -1,0 +1,177 @@
+.fae-verified-rrp-reference,
+.fae-verified-rrp-saving {
+  flex-basis: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fae-verified-rrp-reference {
+  margin-top: 0.4rem;
+}
+.fae-verified-rrp-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em;
+  margin: 0;
+  color: #595959;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.fae-verified-rrp-amount s {
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+.fae-verified-rrp-saving {
+  margin-top: 0.35rem;
+}
+.fae-verified-rrp-badge {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.35em 0.65em;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--color-g-text, #282828);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.\#price:has(> .fae-verified-rrp-reference) .\#price-item.\@regular {
+  font-weight: 750;
+}
+.fae-rrp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 380px) {
+  .fae-verified-rrp-badge {
+    font-size: 0.8rem;
+    padding-inline: 0.45em;
+  }
+}
+
+/* Red RRP and red selling price, Frank 17 Nov 2026. Colour only. */
+.\#price .\#price-item.\@regular .\#price-value {
+  color: #D0021B !important;
+}
+.\#price .fae-verified-rrp-amount,
+.\#price .fae-verified-rrp-amount s {
+  color: #D0021B !important;
+}
+.\#price .fae-verified-rrp-amount s {
+  text-decoration-line: line-through;
+  text-decoration-color: #D0021B;
+}
+
+/* Cards and quick view: wrap the price row, saving badge on its own line, never clipped. */
+.\#product-card-price,
+.\#product-quick-view-info-block .\#price {
+  min-width: 0;
+  max-width: 100%;
+}
+.\#product-card-price .\#price,
+.\#product-quick-view-info-block .\#price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+  min-width: 0;
+  max-width: 100%;
+}
+.\#product-card-price .\#price-inner {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.\#product-card-price .fae-verified-rrp-reference,
+.\#product-card-price .fae-verified-rrp-saving,
+.\#product-quick-view-info-block .fae-verified-rrp-reference,
+.\#product-quick-view-info-block .fae-verified-rrp-saving {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.\#product-card-price .fae-verified-rrp-reference {
+  margin-top: 0.15rem;
+}
+.\#product-card-price .fae-verified-rrp-saving {
+  margin-top: 0.25rem;
+}
+.\#product-card-price .fae-verified-rrp-badge,
+.\#product-quick-view-info-block .fae-verified-rrp-badge {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 749px) {
+  .\#product-card-price .fae-verified-rrp-amount {
+    font-size: 0.8rem;
+  }
+  .\#product-card-price .fae-verified-rrp-badge {
+    font-size: 0.75rem;
+    padding: 0.25em 0.5em;
+  }
+}
+
+/* Fix 3: the card dl inherits column direction from core.css.
+   Set the main axis explicitly; percentage flex bases must be horizontal. */
+.\#product-card .\#product-card-price > .\#price:has(> .fae-verified-rrp-saving) {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.25rem 0.35em;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  text-align: center;
+}
+.\#product-card .\#product-card-price > .\#price > .\#price-inner,
+.\#product-card .\#product-card-price > .\#price > .fae-verified-rrp-reference {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  justify-content: center;
+}
+.\#product-card .\#product-card-price .fae-verified-rrp-amount {
+  justify-content: center;
+  margin: 0;
+}
+.\#product-card .\#product-card-price > .\#price > .fae-verified-rrp-saving {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  text-align: center;
+}
+.\#product-card .\#product-card-price .fae-verified-rrp-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

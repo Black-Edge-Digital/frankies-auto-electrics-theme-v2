@@ -1,0 +1,353 @@
+{% comment %}
+    Renders a list of product's price (regular, sale)
+
+    Accepts:
+    - product: {Object} Product Liquid object (optional)
+    - variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+    - show_titles: {Boolean}
+    - display_compare: {Boolean}
+    - show_save_price: {Boolean}
+    - display_units: {Boolean} default: true
+    - center_align: {Boolean}
+
+    Usage:
+    {% render 'price', product: product %}
+{% endcomment %}
+{%- assign cn = '#price' -%}
+{%- capture fae_rrp_mode -%}{%- render 'fae-rrp-mode', product: product, variant: variant, reference_only: rdc_display_rrp -%}{%- endcapture -%}
+{%- assign fae_rrp_mode = fae_rrp_mode | strip -%}
+
+{%- capture Price_range -%}
+  <span class="{{ cn }}-value-range">&#8212;</span>
+{%- endcapture -%}
+{%- capture Price_from -%}
+  <span class="{{ cn }}-value-from">{{ settings.product_price_variable_min_prefix }}</span>
+{%- endcapture -%}
+
+{% liquid
+  
+  assign target = variant | default: product
+
+  if target == product
+    assign unit_target = product.selected_or_first_available_variant
+  else
+    assign unit_target = target
+  endif
+  
+  if target.selected_selling_plan_allocation
+    assign target = target.selected_selling_plan_allocation
+  endif
+
+  assign compare_price = false
+  assign save_price = false
+  assign highlight_price = highlight_price | default: true
+  assign placeholder_price = 1999
+  assign show_zeros = settings.product_price_trailing_zeros
+  assign show_free_price_string = settings.product_price_zero_use_string
+  
+  unless display_units == false
+    assign display_units = true
+  endunless
+
+  unless display_compare == false
+    assign display_compare = true
+  endunless
+
+  assign price_variable_display = settings.product_price_variable_display
+
+  if fae_rrp_mode == blank and display_compare and target.compare_at_price and target.price_varies != true and target.compare_at_price > target.price
+    assign compare_price = target.compare_at_price
+  endif
+
+  unless target.price
+    assign price = placeholder_price | money
+  else
+    if target.price_varies == true
+      if show_zeros
+        assign min_price = target.price_min | money
+        assign max_price = target.price_max | money
+      else
+        assign min_price = target.price_min | money_without_trailing_zeros
+        assign max_price = target.price_max | money_without_trailing_zeros
+      endif
+      if price_variable_display == 'range'
+        assign price = min_price | append: Price_range | append: max_price
+      endif
+      if price_variable_display == 'min'
+        assign price = Price_from | append: min_price
+        assign price = 'products.product.price.from_price_html' | t: price: min_price
+      endif
+    else
+      assign price = target.price
+      if show_zeros
+        assign price = price | money
+      else
+        assign price = price | money_without_trailing_zeros
+      endif
+      if show_free_price_string and target.price == 0
+        assign price = 'products.product.price.free_price' | t
+      endif
+    endif
+  endunless
+
+  if compare_price and show_save_price
+    assign save_price = compare_price | minus: target.price
+    assign save_pct = target.price | times: 100.0 | divided_by: compare_price
+    assign save_pct = 100 | minus: save_pct | round
+    if show_zeros
+      assign save_price = save_price | money
+    else
+      assign save_price = save_price | money_without_trailing_zeros
+    endif
+  endif
+
+  if compare_price
+    if show_zeros
+      assign compare_price = compare_price | money
+    else
+      assign compare_price = compare_price | money_without_trailing_zeros
+    endif
+  endif
+
+  # Get product ID
+  if product
+    assign product_id = product.id
+  elsif variant
+    assign product_id = variant.product.id
+  endif
+   
+
+  assign product_status = product.metafields.woo.stock_status | downcase | replace: '_', '' | replace: '-', '' | replace: ' ', ''
+  assign supplied_fitted = product.metafields.custom.supplied_fitted
+%}
+
+<div class="rdc_product_id" style="display: none;"{% if product_id %} data-value="{{ product_id }}"{% endif %}></div>
+<div class="rdccc rdc_compare_price" style="display: none;"{% if compare_price %} data-value="{{ compare_price | escape }}"{% endif %}></div>
+<div class="rdccc rdc_target_price" style="display: none;"{% if target.price %} data-value="{{ target.price }}"{% endif %}></div>
+<div class="rdccc rdc_price" style="display: none;"{% if price != blank %} data-value="{{ price | escape }}"{% endif %}></div>
+{% if target.price > 0 %}
+
+  {% comment %} {% if product.metafields.custom.sale_end_date and template.name == 'product' %}
+    <style>
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+        }
+      }
+      .pulsating-button {
+        /* Apply the animation here */
+        animation: pulse 1.5s infinite;
+      }
+      .\#product-meta .rdc-bfcm-btn {
+          display: block !important;
+      }
+      </style>
+      <div class="rdc-bfcm-btn" style="margin-bottom: 15px;">
+        <a href="/collections/eufy-sale" style="text-decoration: none; display: inline-block;">
+          <div style="background-color: rgb(204, 0, 0); border: 3px solid rgb(255, 68, 68); border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 10px; padding: 8px 15px; display: inline-block; color: rgb(255, 255, 255); font-family: Arial, sans-serif; text-transform: uppercase; text-align: center; cursor: pointer; transition: background-color 0.2s ease 0s; animation: 1.5s ease 0s infinite normal none running pulse;" onmouseover="this.style.backgroundColor='#aa0000';" onmouseout="this.style.backgroundColor='#cc0000';">
+            <div style="
+              font-size: 1.2em;
+              font-weight: 900;
+              line-height: 1.2;
+              letter-spacing: 1px;
+              color: inherit; 
+            ">
+              Eufy Sale!!
+            </div>
+            <div class="sale-countdown-badge" data-end-date="{{ product.metafields.custom.sale_end_date | date: '%s' }}" style="
+              font-size: 0.9em;
+              font-weight: 700;
+              line-height: 1.2;
+              opacity: 0.9;
+              color: yellow;
+            ">
+              <span class="countdown-text">Sale Ends in: </span>
+              <span class="countdown-timer" data-product-id="{{ product.id }}">
+                Loading...
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+  {% endif %} {% endcomment %}
+
+  {% comment %} {% if product.tags contains 'xmas' and template.name == 'product' %} {% endcomment %}
+  {% comment %} {% if product.tags contains 'febsale' and template.name == 'product' %}
+    <style>
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 93, 0, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+        }
+      }
+      .pulsating-button {
+        /* Apply the animation here */
+        animation: pulse 1.5s infinite;
+      }
+      .\#product-meta .rdc-bfcm-btn {
+          display: block !important;
+      }
+      .swiper .rdc-bfcm-btn {
+          display: none;
+      }
+    </style>
+    <div class="rdc-bfcm-btn" style="margin-bottom: 15px;">
+      <a href="/pages/frankies-boxing-day" style="text-decoration: none; display: inline-block;">
+        <div style="background-color:rgb(255, 93, 0); border: 3px solid rgb(255, 93, 0); border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 10px; padding: 8px 15px; display: inline-block; color: rgb(255, 255, 255); font-family: Arial, sans-serif; text-transform: uppercase; text-align: center; cursor: pointer; transition: background-color 0.2s ease 0s; animation: 1.5s ease 0s infinite normal none running pulse;" onmouseover="this.style.backgroundColor='#FF5D00';" onmouseout="this.style.backgroundColor='#FF5D00';">
+          <div style="
+            font-size: 1.2em;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            color: inherit; 
+          ">
+            BEAT THE HEAT. BRING THE BEAT.
+          </div>
+          <div style="
+            font-size: 0.8em; /* Adjusted for better visibility */
+            font-weight: 700;
+            line-height: 1.2;
+            opacity: 0.9;
+            color: yellow; /* Keeping your yellow color for contrast */
+          ">
+            LIMITED TIME! SHOP MORE &gt;&gt;
+          </div>
+        </div>
+      </a>
+    </div>
+  {% endif %} {% endcomment %}
+
+  <dl class="{{ cn }} {% if center_align == true %}@center{% endif %}"> 
+    <div class="{{ cn }}-inner">
+      <div class="rdccc rdcdisplayrrp_price" style="display: none;"{% if rdc_display_rrp %} data-display-rrp="{{ rdc_display_rrp | escape }}"{% endif %}{% if compare_price %} data-compare-price="{{ compare_price | escape }}"{% endif %}></div>
+      {%- if rdc_display_rrp != true -%}
+      <div class="{{ cn }}-item @regular {% if fae_rrp_mode == blank %}{% if target.compare_at_price > target.price or discount_code %}@on-sale{% endif %}{% endif %} {% if target.price_varies == true %}@variable{% endif %}">
+        <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+          {%- if compare_price -%}
+            {{ 'products.product.price.sale_price' | t }}
+          {%- else -%}
+            {{ 'sections.cart.headings.price' | t }}
+          {%- endif -%}
+        </dt>
+        <dd class="{{ cn }}-item-value">
+          <div class="rdccc notinsaveprice" style="display: none;"{% if compare_price %} data-value="{{ compare_price | escape }}"{% endif %}></div>
+          <div class="rdccc targetprice" style="display: none;"{% if target.price %} data-value="{{ target.price }}"{% endif %}></div>
+          <div class="rdccc pricee" style="display: none;"{% if price != blank %} data-value="{{ price | escape }}"{% endif %}></div>
+
+          {% comment %}
+          {% if product_id == 7941917507677 %}
+            <span class="{{ cn }}-value aa">{{ target.price | minus: 21081 | money }}</span>{% if product_status == 'instoreinstallation' %}<span class="instore-installation-price-text">- Supplied & Installed</span>{% endif %}
+          {% elsif product_id == 7941921341533 %}
+            <span class="{{ cn }}-value bb">{{ target.price | minus: 20000 | money }}</span>{% if product_status == 'instoreinstallation' %}<span class="instore-installation-price-text">- Supplied & Installed</span>{% endif %}
+          {% elsif product_id == 7942100254813 %}
+            <span class="{{ cn }}-value cc">{{ target.price | minus: 20000 | money }}</span>{% if product_status == 'instoreinstallation' %}<span class="instore-installation-price-text">- Supplied & Installed</span>{% endif %}
+          {% endcomment %}
+            
+            
+          {% if product.id == 7835741257821 or product.id == 7835741454429 or product.id == 7833822396509 or supplied_fitted == true %}
+            {% if product_status == 'instoreinstallation' or supplied_fitted == true and template.name == 'product' %}<span class="instore-installation-price-text reret" style="color: #282828; margin: 0;">From</span>{% endif %}
+            <span class="{{ cn }}-value rdccz {{ compare_price }}">{{ price }}</span>
+          {% else %}
+            <span class="{{ cn }}-value rdcll {{ supplied_fitted }}">{{ price }}</span>{% if product_status == 'instoreinstallation' %}<span class="instore-installation-price-text asd">- Supplied & Installed</span>{% endif %}
+          {% endif %}
+
+          {% if product.id == 7835741257821 or product.id == 7835741454429 or product.id == 7833822396509 or supplied_fitted == true %}
+            {% if compare_price == false %}
+              {% if product_status == 'instoreinstallation' or supplied_fitted == true and template.name == 'product' %}<span class="instore-installation-price-text asdd">- Supplied & Fitted</span>{% endif %}
+            {% endif %}
+          {% endif %}
+          
+        </dd>
+      </div>
+      {%- endif -%}
+
+      {% comment %} {% if product.id == 7835741257821 or product.id == 7835741454429 or product.id == 7833822396509 or supplied_fitted == true %}
+            {% if compare_price == false %}
+              {% if product_status == 'instoreinstallation' or supplied_fitted == true %}<span class="instore-installation-price-text asdd">- Supplied & Fitted</span>{% endif %}
+            {% endif %}
+      {% endif %} {% endcomment %}
+
+      {% if discount_code == true and fae_rrp_mode == blank %}
+
+        <div class="{{ cn }}-item @compare">
+          <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+            {{ 'products.product.price.regular_price' | t }}
+          </dt>
+          <dd class="{{ cn }}-item-value">
+            <span class="{{ cn }}-value">{{ price }}</span>
+          </dd>
+        </div>
+
+      {% endif %}
+      
+      {%- if compare_price and rdc_display_rrp -%}
+        <div class="{{ cn }}-item @compare gg">
+          <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %} aaaa">
+            {{ 'products.product.price.regular_price' | t }}
+          </dt>
+          <dd class="{{ cn }}-item-value">
+            <span style="color: #000;">{{ compare_price }}</span>
+          </dd>
+        </div>
+      {%- elsif compare_price == false and rdc_display_rrp -%}
+        <div class="{{ cn }}-item @compare hh">
+          <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+            {{ 'products.product.price.regular_price' | t }}
+          </dt>
+          <dd class="{{ cn }}-item-value bbbb">
+            <span style="color: #000;">{{ price }}</span>
+          </dd>
+        </div>
+      {%- elsif compare_price -%}
+        <div class="{{ cn }}-item @compare jj">
+          <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+            {{ 'products.product.price.regular_price' | t }}
+          </dt>
+          <dd class="{{ cn }}-item-value">
+            <span class="{{ cn }}-value zvvv">
+              {{ compare_price }}
+            </span>
+          </dd>
+        </div>
+
+        {% if product.id == 7835741257821 or product.id == 7835741323357 or product.id == 7833822396509 or supplied_fitted == true %}
+          {% if product_status == 'instoreinstallation' or supplied_fitted == true and template.name == 'product' %}<span class="instore-installation-price-text asddd">- Supplied & Fitted</span>{% endif %}
+        {% endif %}
+
+      {%- endif -%}
+    </div>
+    {%- if save_price and rdc_display_rrp != true -%}
+      <div class="{{ cn }}-item @save">
+          {% if save_pct > 1 %}
+            <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+              {{ 'products.product.price.save_price' | t }}
+            </dt>
+            <dd class="{{ cn }}-item-value">
+              <span class="{{ cn }}-pct">{{ save_pct }}%</span>
+            </dd>
+          {% else %}
+            <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
+              On Sale!
+            </dt>
+          {% endif %}
+      </div>
+    {%- endif -%}
+  
+    {% render 'fae-verified-rrp', product: product, variant: variant, reference_only: rdc_display_rrp %}
+
+    {% if display_units %}
+        {% render 'unit-price', variant: unit_target %}
+    {% endif %}
+  </dl>
+{% endif %}

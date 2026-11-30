@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "s_article-editorial",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "",
+            "show_author": true
+          }
+        },
+        "pull_quote": {
+          "type": "pull_quote",
+          "disabled": true,
+          "settings": {}
+        },
+        "content": {
+          "type": "content",
+          "settings": {
+            "font_scale": 100
+          }
+        },
+        "verdict": {
+          "type": "verdict",
+          "disabled": true,
+          "settings": {
+            "heading": "Ready to Hear the Difference?",
+            "body": "",
+            "btn_label": "Shop Now",
+            "btn_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "pull_quote",
+        "content",
+        "verdict"
+      ],
+      "settings": {
+        "content_width": 100,
+        "image_full_width": true,
+        "image_size": "450px",
+        "mobile_image_size": "450px"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

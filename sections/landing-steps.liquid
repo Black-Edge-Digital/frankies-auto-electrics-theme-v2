@@ -1,0 +1,129 @@
+{% render 'load-css', file: 'landing' %}
+{%- liquid
+  assign s = section.settings
+  assign step_count = 0
+  assign addon_count = 0
+  for block in section.blocks
+    if block.type == 'step'
+      assign step_count = step_count | plus: 1
+    else
+      assign addon_count = addon_count | plus: 1
+    endif
+  endfor
+-%}
+<div class="landing landing--{{ s.color_scheme }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="landing__wrap">
+    {%- render 'landing-heading',
+      eyebrow: s.eyebrow,
+      heading: s.heading,
+      align: s.heading_align,
+      note: s.note
+    -%}
+
+    {%- if step_count > 0 -%}
+      <ol class="landing-steps" style="--cols: {{ step_count | at_most: 5 }}; --img-h: {{ s.image_height }}px;">
+        {%- assign step_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- assign b = block.settings -%}
+            {%- assign step_index = step_index | plus: 1 -%}
+            <li class="landing-step" {{ block.shopify_attributes }}>
+              <div class="landing-step__media">
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 400, 600', sizes: '(min-width: 990px) 25vw, 50vw', alt: '' }}
+                {%- endif -%}
+              </div>
+              <div class="landing-step__head">
+                <span class="landing-step__num" aria-hidden="true">{% if step_index < 10 %}0{% endif %}{{ step_index }}</span>
+                <div>
+                  {%- if b.title != blank -%}<h3 class="landing-step__title">{{ b.title }}</h3>{%- endif -%}
+                  {%- if b.subtitle != blank -%}<p class="landing-step__subtitle">{{ b.subtitle }}</p>{%- endif -%}
+                  {%- if b.text != blank -%}<p class="landing-step__text">{{ b.text }}</p>{%- endif -%}
+                  {%- if b.link_label != blank -%}
+                    <a class="landing-step__link" href="{{ b.link | default: '#' }}">{{ b.link_label }} <span aria-hidden="true">&rarr;</span></a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if addon_count > 0 or s.button_label != blank -%}
+      <div class="landing-addons">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'addon' -%}
+            {%- liquid
+              assign b = block.settings
+              assign tag = 'div'
+              if b.link != blank
+                assign tag = 'a'
+              endif
+            -%}
+            <{{ tag }} class="landing-addon"{% if tag == 'a' %} href="{{ b.link }}"{% endif %} {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- elsif b.icon != 'none' -%}
+                {%- render 'landing-icon', name: b.icon -%}
+              {%- endif -%}
+              <span>
+                {{- b.title -}}
+                {%- if b.subtitle != blank -%}<span class="landing-addon__sub">{{ b.subtitle }}</span>{%- endif -%}
+              </span>
+            </{{ tag }}>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- render 'landing-button', label: s.button_label, url: s.button_link, style: 'accent', arrow: true -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: steps",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 12,
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"text","id":"heading","label":"Heading","default":"How it works"},
+    {"type":"select","id":"heading_align","label":"Heading layout","options":[{"value":"center","label":"Centered"},{"value":"split","label":"Left, with note on the right"}],"default":"split"},
+    {"type":"text","id":"note","label":"Heading note"},
+    {"type":"range","id":"image_height","label":"Step image height","min":80,"max":280,"step":10,"unit":"px","default":160},
+    {"type":"text","id":"button_label","label":"Button label","info":"Shown at the end of the add-on row"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"light"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {"type":"image_picker","id":"image","label":"Image","info":"Transparent PNG works best"},
+        {"type":"text","id":"title","label":"Title","default":"Step"},
+        {"type":"text","id":"subtitle","label":"Subtitle","info":"Short accent line, e.g. Control"},
+        {"type":"textarea","id":"text","label":"Text","default":"Short description of this step."},
+        {"type":"text","id":"link_label","label":"Link label"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    },
+    {
+      "type": "addon",
+      "name": "Add-on link",
+      "settings": [
+        {"type":"image_picker","id":"image","label":"Image"},
+        {"type":"select","id":"icon","label":"Icon","info":"Used when there is no image","default":"none","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"wrench","label":"Installation"},{"value":"cable","label":"Wiring"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"car","label":"Car"}]},
+        {"type":"text","id":"title","label":"Title","default":"Add-on"},
+        {"type":"text","id":"subtitle","label":"Subtitle"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: steps","blocks":[{"type":"step"},{"type":"step"},{"type":"step"},{"type":"step"}]}]
+}
+{% endschema %}

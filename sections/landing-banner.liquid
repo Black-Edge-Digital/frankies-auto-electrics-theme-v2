@@ -1,0 +1,125 @@
+{% render 'load-css', file: 'landing' %}
+{%- liquid
+  assign s = section.settings
+  assign overlay = s.overlay | divided_by: 100.0
+  assign desktop_class = 'landing-media__img'
+  if s.mobile_image != blank
+    assign desktop_class = 'landing-media__img landing-media__img--desktop'
+  endif
+  assign centered = false
+  if s.content_position == 'center'
+    assign centered = true
+  endif
+  assign has_aside = false
+  if centered == false
+    if section.blocks.size > 0 or s.side_logo != blank
+      assign has_aside = true
+    endif
+  endif
+-%}
+{%- capture points -%}
+  {%- if section.blocks.size > 0 -%}
+    <ul class="landing-points{% if centered %} landing-points--row{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="landing-point" {{ block.shopify_attributes }}>
+          {%- if b.icon_image != blank or b.icon != 'none' -%}
+            <span class="landing-point__icon">{%- render 'landing-icon', name: b.icon, image: b.icon_image -%}</span>
+          {%- endif -%}
+          <div>
+            {%- if b.title != blank -%}<h3 class="landing-point__title">{{ b.title }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<p class="landing-point__text">{{ b.text }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+<div
+  class="landing landing--dark landing-media landing-media--{{ s.content_position }}"
+  style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --min-h: {{ s.min_height }}px; --overlay: {{ overlay }}; --logo-w: {{ s.logo_width }}px;"
+>
+  {%- if s.image != blank or s.mobile_image != blank -%}
+    <div class="landing-media__bg">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: class: desktop_class, loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.mobile_image != blank -%}
+        {{ s.mobile_image | image_url: width: 1100 | image_tag: class: 'landing-media__img landing-media__img--mobile', loading: 'lazy', widths: '550, 750, 1100', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="landing-media__overlay"></div>
+
+  <div class="landing__wrap">
+    <div class="landing-media__grid{% if has_aside %} landing-media__grid--split{% endif %}">
+      <div class="landing-media__copy">
+        {%- if s.eyebrow != blank -%}<p class="landing-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}
+          <h2 class="landing-media__title{% if s.heading_size == 'medium' %} landing-media__title--medium{% endif %}">
+            {{- s.heading | newline_to_br -}}
+          </h2>
+        {%- endif -%}
+        {%- if s.text != blank -%}<div class="landing-media__text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.primary_label != blank or s.secondary_label != blank -%}
+          <div class="landing-actions">
+            {%- render 'landing-button', label: s.primary_label, url: s.primary_link, style: 'accent', arrow: true -%}
+            {%- render 'landing-button', label: s.secondary_label, url: s.secondary_link, style: 'ghost' -%}
+          </div>
+        {%- endif -%}
+        {%- if centered -%}{{ points }}{%- endif -%}
+      </div>
+
+      {%- if centered -%}
+      {%- elsif section.blocks.size > 0 -%}
+        {{ points }}
+      {%- elsif s.side_logo != blank -%}
+        {{ s.side_logo | image_url: width: 800 | image_tag: class: 'landing-media__side-logo', loading: 'lazy' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: image banner",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 5,
+  "settings": [
+    {"type":"header","content":"Images"},
+    {"type":"image_picker","id":"image","label":"Background image","info":"2200 x 900px recommended"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile background image","info":"Optional"},
+    {"type":"range","id":"overlay","label":"Overlay darkness","min":0,"max":90,"step":5,"unit":"%","default":80},
+    {"type":"select","id":"content_position","label":"Text position","options":[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}],"default":"left"},
+    {"type":"image_picker","id":"side_logo","label":"Side logo","info":"Shown opposite the text when there are no point blocks"},
+    {"type":"range","id":"logo_width","label":"Side logo width","min":80,"max":400,"step":10,"unit":"px","default":220},
+    {"type":"header","content":"Content"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"Banner heading"},
+    {"type":"select","id":"heading_size","label":"Heading size","options":[{"value":"large","label":"Large"},{"value":"medium","label":"Medium"}],"default":"large"},
+    {"type":"richtext","id":"text","label":"Text","default":"<p>Supporting text for this banner.</p>"},
+    {"type":"text","id":"primary_label","label":"Primary button label","default":"Shop now"},
+    {"type":"url","id":"primary_link","label":"Primary button link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button label"},
+    {"type":"url","id":"secondary_link","label":"Secondary button link"},
+    {"type":"header","content":"Section"},
+    {"type":"range","id":"min_height","label":"Minimum height","min":240,"max":800,"step":20,"unit":"px","default":460},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {"type":"select","id":"icon","label":"Icon","default":"check","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon image","info":"Replaces the icon above"},
+        {"type":"text","id":"title","label":"Title","default":"Point title"},
+        {"type":"textarea","id":"text","label":"Text","default":"Short supporting text."}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: image banner"}]
+}
+{% endschema %}

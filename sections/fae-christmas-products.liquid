@@ -1,0 +1,144 @@
+{%- liquid
+  assign starts_at = section.settings.starts_at
+  assign is_live = false
+  if request.design_mode
+    assign is_live = true
+  elsif starts_at != blank
+    assign start_seconds = starts_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if start_seconds > 0 and now_seconds >= start_seconds
+      assign is_live = true
+    endif
+  endif
+  assign shown = 0
+-%}
+{%- if is_live -%}
+  {%- capture cards -%}
+    {%- for block in section.blocks -%}
+      {%- if shown < 4 and block.type == 'product' and block.settings.approved and block.settings.product != blank -%}
+        {%- assign item = block.settings.product -%}
+        {%- assign offer = item.selected_or_first_available_variant -%}
+        {%- if item.available and offer.available and offer.price > 0 and item.featured_image != blank -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="fxm__card" href="{{ item.url }}?variant={{ offer.id }}">
+              <div class="fxm__card-media">
+                {{ item.featured_image | image_url: width: 900 | image_tag: widths: '240,360,540,720,900', sizes: '(min-width: 920px) 23vw, 46vw', alt: '', loading: 'lazy' }}
+              </div>
+              <div class="fxm__card-copy">
+                <span class="fxm__vendor">{{ item.vendor | escape }}</span>
+                <h3>{{ block.settings.label | default: item.title | escape }}</h3>
+                <span class="fxm__price"><span>{{ offer.price | money }}</span><span class="fxm__go" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    <section class="fxm fxm--products">
+      <div class="fxm__frame fxm__picks">
+        <div class="fxm__head">
+          <h2>{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
+        </div>
+        <ul class="fxm__grid" role="list">{{ cards }}</ul>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+.fxm{--red:#a3212f;--blue:#2a9ad9;--line:#d9e2ea;--muted:#5a6876;--text:#16212d;color:var(--text);font-family:inherit}
+.fxm *{box-sizing:border-box}
+.fxm a{color:inherit;text-decoration:none}
+.fxm a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fxm__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fxm__picks{padding-block:1.6rem 2.6rem}
+.fxm__head{margin-bottom:1.1rem}
+.fxm .fxm__head h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
+.fxm .fxm__head p{color:var(--muted);margin:.35rem 0 0;font-size:.96rem;line-height:1.45}
+.fxm .fxm__grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.fxm__card{height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.fxm__card:hover{border-color:var(--blue);box-shadow:0 8px 22px rgba(12,29,46,.12)}
+.fxm__card-media{aspect-ratio:1.5;background:#f7f8fa}
+.fxm .fxm__card-media img{width:100%;height:100%;object-fit:contain;display:block}
+.fxm__card-copy{display:flex;flex-direction:column;flex:1;gap:.35rem;padding:.9rem 1rem}
+.fxm__vendor{font-size:.8rem;font-weight:700;color:var(--blue)}
+.fxm .fxm__card h3{margin:0 0 .4rem;font-size:clamp(.92rem,1.2vw,1.05rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.fxm__price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:1.12rem;font-weight:800}
+.fxm__go{color:var(--red);font-weight:800;flex:none}
+@media(max-width:919px){
+.fxm__frame{width:calc(100% - 2rem)}
+.fxm .fxm__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:699px){
+.fxm__picks{padding-block:1.4rem 1.75rem}
+.fxm .fxm__grid{gap:.65rem}
+.fxm__card-copy{padding:.65rem .7rem}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas products",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good gear for the long way home."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Caption",
+      "default": "Popular upgrades and essentials for summer driving, road trips and beyond."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Title override"
+        },
+        {
+          "type": "checkbox",
+          "id": "approved",
+          "label": "Margin approved",
+          "default": false,
+          "info": "Tick only after the margin is checked. Unticked products stay hidden. Only the first four approved, in-stock products show."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Christmas products"
+    }
+  ]
+}
+{% endschema %}

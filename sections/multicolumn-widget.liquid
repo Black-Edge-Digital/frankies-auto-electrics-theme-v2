@@ -1,0 +1,67 @@
+<div class="#section-body @spaced @paint:full">
+  <div class="#container @width:default">
+    <section class="multicolumn-widget-section">
+      {% if section.settings.section_heading != blank %}
+        <h2>{{ section.settings.section_heading }}</h2>
+      {% endif %}
+    
+      <div class="multicolumn-widget">
+        {% for block in section.blocks %}
+          <div class="column">
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | image_url: 'medium' }}" alt="{{ block.settings.title | escape }}">
+            {% endif %}
+            <h3>{{ block.settings.title }}</h3>
+            <div class="rte">{{ block.settings.description }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Multicolumn Widget",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Our Features"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Multicolumn Widget",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

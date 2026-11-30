@@ -1,0 +1,75 @@
+{% render 'load-css', file: 'landing' %}
+{% render 'load-css', file: 'landing-extras' %}
+{%- assign s = section.settings -%}
+<div class="landing landing--{{ s.color_scheme }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="landing__wrap">
+    <div class="landing-about{% if s.image_position == 'right' %} landing-about--right{% endif %}">
+      <div class="landing-about__media">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 45vw, 100vw' }}
+        {%- endif -%}
+      </div>
+
+      <div class="landing-about__content">
+        {%- if s.eyebrow != blank -%}<p class="landing-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="landing-heading__title">{{ s.heading }}</h2>{%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="landing-stats" style="--cols: {{ section.blocks.size | at_most: 4 }};">
+            {%- for block in section.blocks -%}
+              {%- assign b = block.settings -%}
+              <li class="landing-stat" {{ block.shopify_attributes }}>
+                {%- render 'landing-icon', name: b.icon, image: b.icon_image -%}
+                <strong class="landing-stat__value">{{ b.value }}</strong>
+                {%- if b.label != blank -%}<span class="landing-stat__label">{{ b.label }}</span>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if s.text != blank -%}<div class="landing-about__text">{{ s.text }}</div>{%- endif -%}
+
+        {%- if s.button_label != blank -%}
+          <div class="landing-actions">
+            {%- render 'landing-button', label: s.button_label, url: s.button_link, style: 'accent', arrow: true -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: about with stats",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 8,
+  "settings": [
+    {"type":"image_picker","id":"image","label":"Image"},
+    {"type":"select","id":"image_position","label":"Image position","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}],"default":"left"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"text","id":"heading","label":"Heading","default":"About us"},
+    {"type":"richtext","id":"text","label":"Text","default":"<p>Tell customers what makes you different.</p>"},
+    {"type":"text","id":"button_label","label":"Button label"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"light"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {"type":"select","id":"icon","label":"Icon","default":"award","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon image","info":"Replaces the icon above"},
+        {"type":"text","id":"value","label":"Value","default":"30+ years"},
+        {"type":"text","id":"label","label":"Label","default":"Short description"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: about with stats","blocks":[{"type":"stat"},{"type":"stat"},{"type":"stat"},{"type":"stat"}]}]
+}
+{% endschema %}

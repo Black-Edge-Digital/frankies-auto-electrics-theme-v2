@@ -1,0 +1,50 @@
+{% liquid
+    comment
+        PROPS:
+        - slides: liquid node,
+        - initial_index: Number
+    endcomment
+
+    assign NS = 'product-gallery-slider'
+    assign cn = '#' | append: NS 
+
+    assign badges_scale = badges_scale | default: 100
+    assign badges_size = badges_scale | times: 0.01
+
+    assign badges = product.metafields.theme.custom_badges.value
+%}
+
+{% capture Badges %}
+    {% capture Badges_content %}
+        {% if badges != blank and badges.size > 0 %}
+            {% for badge in badges %}
+                <span class="#badge @type:custom">{{ badge | strip }}</span>
+            {% endfor %}
+        {% endif %}
+        {% if show_low_stock and product.selected_or_first_available_variant.inventory_quantity <= settings.stock_threshold and product.selected_or_first_available_variant.inventory_management and product.selected_or_first_available_variant.inventory_policy == 'deny' %}
+            <span class="#badge @type:low-stock">{{ 'products.product.low_stock' | t }}</span>              
+        {% endif %}
+    {% endcapture %}
+    {% if Badges_content != blank %}
+        <div class="{{ cn }}-badges">
+            {{ Badges_content }}
+        </div>
+    {% endif %}
+{% endcapture %}
+
+<div class="custom-badge-wrapper" style="display: none;">
+    
+    {{ Badges }}
+
+</div>
+
+<{{ NS }} class="{{ cn }} {% if mobile == true %}desktop-hidden{% endif %}" {% unless images_set %}listen-variants{% endunless %} section-id="{{ section.id }}">
+    {% render 'slideshow-blaze',
+        slides: slides,
+        initial_index: initial_index,
+        swipe_on_desktop: false,
+        show_pagination: true
+    %}
+</{{ NS }}>
+
+<script type="module" src="{{ NS | append: '.js' | asset_url  }}"></script>

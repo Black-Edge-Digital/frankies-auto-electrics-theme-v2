@@ -1,0 +1,112 @@
+{%- comment -%}
+  FAE Best Offer, 29 Oct 2026.
+  Rendered from sections/s_product.liquid inside the buy_buttons block.
+  1. Hertz and Audison products with woo.stock_status = instore show the in store message.
+  2. Active Hertz and Audison products get the "Make your best offer" button and popup form.
+     Active here means: rendered on the storefront (draft products are not), not on the
+     tdlv-nla-products template (no longer available), and not woo.stock_status = discontinued.
+  The form is a copy of the theme's contact popup (snippets/product-question.liquid inside
+  snippets/modal.liquid) and posts through the Shopify contact form route, so it is delivered
+  to the store's customer contact email set in Shopify admin.
+  Props: product, variant, is_instore, is_discontinued
+{%- endcomment -%}
+{%- liquid
+  assign fae_vendor = product.vendor | downcase | strip
+  assign fae_brand = false
+  if fae_vendor == 'hertz' or fae_vendor == 'audison'
+    assign fae_brand = true
+  endif
+
+  assign fae_offer = false
+  if fae_brand and product.template_suffix != 'tdlv-nla-products' and is_discontinued != true
+    assign fae_offer = true
+  endif
+
+  assign fae_variant = variant | default: product.selected_or_first_available_variant
+  assign fae_url = shop.url | append: product.url
+  assign fae_id = 'fae-best-offer-' | append: section.id
+  assign fae_form_id = fae_id | append: '-form'
+  assign fae_id_name = fae_id | append: '-name'
+  assign fae_id_email = fae_id | append: '-email'
+  assign fae_id_phone = fae_id | append: '-phone'
+  assign fae_id_postcode = fae_id | append: '-postcode'
+  assign fae_id_price = fae_id | append: '-price'
+  assign fae_id_note = fae_id | append: '-note'
+-%}
+
+{%- if fae_brand -%}
+  <style>
+    .fae-instore-note { margin: 14px 0 0; padding: 12px 14px; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; background: rgba(0,0,0,.03); font-size: 15px; line-height: 1.5; }
+    .fae-instore-note a { text-decoration: underline; word-break: break-word; }
+    .fae-best-offer-open { display: block; margin-top: 14px; }
+    .fae-best-offer-form .\#form-field { margin-block-end: var(--glob-size-4, 14px); }
+    .fae-best-offer-form .fae-required { color: inherit; }
+    .fae-best-offer-summary { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+    .fae-best-offer-intro { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+    .fae-best-offer-heading { margin: 0 0 10px; }
+  </style>
+
+  {%- if is_instore -%}
+    <div class="fae-instore-note" data-fae="instore-note">
+      <p><strong>In store only.</strong> This product is sold through our Albion Park Rail and South Nowra stores. Contact us for a quote: email <a href="mailto:sales@frankiesautoelectrics.com.au">sales@frankiesautoelectrics.com.au</a> or visit either store and our team will help you choose the right setup. Call Albion Park Rail on <a href="tel:+61242572636">(02) 4257 2636</a> or South Nowra on <a href="tel:+61244235254">(02) 4423 5254</a>.</p>
+    </div>
+  {%- endif -%}
+
+  {%- if fae_offer -%}
+    {%- capture Fae_offer_form -%}
+      <div class="#product-popup-content">
+        <div class="#product-popup-content-inner" style="--width: 100%;">
+          <div class="fae-best-offer-form">
+            <h2 class="fae-best-offer-heading">Make us your best offer</h2>
+            <p class="fae-best-offer-intro">Tell us the price you have in mind and your postcode, and our team will reply by email. Sending an offer does not commit you or us to a sale.</p>
+            <p class="fae-best-offer-summary">
+              <strong>{{ product.title | escape }}</strong>
+              {%- if fae_variant.sku != blank -%}<br>SKU: {{ fae_variant.sku | escape }}{%- endif -%}
+            </p>
+            <contact-form-submiter success-message="Thanks, we have received your offer. Our team will reply by email.">
+              {%- form 'contact', id: fae_form_id, data-element: 'contact-form', data-fae: 'best-offer-form' -%}
+                <input type="hidden" name="contact[subject]" value="Best Offer: {{ product.title | escape }}">
+                <input type="hidden" name="contact[Product title]" value="{{ product.title | escape }}">
+                <input type="hidden" name="contact[SKU]" value="{{ fae_variant.sku | escape }}">
+                <input type="hidden" name="contact[Product URL]" value="{{ fae_url | escape }}">
+
+                {%- capture Atts -%}type="text" name="contact[name]" required autocomplete="name" maxlength="100"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_name, as: 'input', input_atts: Atts, label: 'Name *' -%}
+
+                {%- capture Atts -%}type="email" name="contact[email]" required autocomplete="email" value="{% if customer %}{{ customer.email | escape }}{% endif %}"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_email, as: 'input', input_atts: Atts, label: 'Email *' -%}
+
+                {%- capture Atts -%}type="tel" name="contact[phone]" required autocomplete="tel" pattern="[0-9 +]{8,16}" title="Please enter a phone number we can call you on"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_phone, as: 'input', input_atts: Atts, label: 'Phone *' -%}
+
+                {%- capture Atts -%}type="text" name="contact[Postcode]" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" title="Please enter your 4 digit postcode"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_postcode, as: 'input', input_atts: Atts, label: 'Postcode *' -%}
+
+                {%- capture Atts -%}type="number" name="contact[Offered price]" required min="1" step="0.01" inputmode="decimal" title="Please enter your offer in dollars"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_price, as: 'input', input_atts: Atts, label: 'Your offer (AUD incl GST, freight not included) *' -%}
+
+                {%- capture Atts -%}name="contact[body]" rows="3" maxlength="1000"{%- endcapture -%}
+                {%- render 'form-field', id: fae_id_note, as: 'textarea', input_atts: Atts, label: 'Anything else we should know (optional)' -%}
+
+                {%- render 'button', text: 'Send my offer', type: 'submit', block: true -%}
+              {%- endform -%}
+            </contact-form-submiter>
+          </div>
+        </div>
+      </div>
+    {%- endcapture -%}
+
+    <div class="#product-popup fae-best-offer" data-fae="best-offer">
+      {% render 'modal',
+        content: Fae_offer_form,
+        id: fae_id,
+        show_close: true,
+        width: 'min(450px, 90vw)'
+      %}
+    </div>
+    <modal-open class="fae-best-offer-open" target="{{ fae_id }}" section-id="{{ section.id }}" data-fae="best-offer-open">
+      {%- render 'button', text: 'Make your best offer', tier: 'secondary', block: true, type: 'button' -%}
+    </modal-open>
+    <script type="module" src="{{ 'contact-form-submiter.js' | asset_url }}"></script>
+  {%- endif -%}
+{%- endif -%}

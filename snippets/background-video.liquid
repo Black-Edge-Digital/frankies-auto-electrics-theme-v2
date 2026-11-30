@@ -1,0 +1,60 @@
+{% comment %}
+ Props:
+ video
+ mobile_video: {Object} optional - separate video for mobile
+ height: {String} default: 100%
+ display_desktop_only: {boolean}
+{% endcomment %}
+{%- liquid
+assign NS = 'background-video'
+assign cn = '#' | append: NS
+
+# Determine if we have a separate mobile video
+assign has_mobile_video = false
+if mobile_video and mobile_video != video
+    assign has_mobile_video = true
+endif
+-%}
+{% render 'load-css', file: NS %}
+<div class="{{ cn }}-wrapper" style="--height: {{ height }};">
+ <{{ NS }} class="{{ cn }} {% if display_desktop_only and request.design_mode %} mobile-hidden {% endif %}"
+{% if display_desktop_only and request.design_mode == false %} desktop-only {% endif %}
+ section-id="{{ section.id }}"
+ {% if has_mobile_video %}data-has-mobile-video="true"{% endif %}
+ >
+    {%- if has_mobile_video -%}
+        {%- comment %} Desktop Video {%- endcomment -%}
+        <template data-element="template" data-device="desktop">
+            {%- if video.media_type == 'video' -%}
+                {{ video | video_tag: autoplay: true, loop: true, muted: true }}
+            {%- else -%}
+                <div data-element="player" data-plyr-provider="{{ video.type }}" data-plyr-embed-id="{{ video.id }}"></div>
+            {%- endif -%}
+        </template>
+        
+        {%- comment %} Mobile Video {%- endcomment -%}
+        <template data-element="template" data-device="mobile">
+            {%- if mobile_video.media_type == 'video' -%}
+                {{ mobile_video | video_tag: autoplay: true, loop: true, muted: true }}
+            {%- else -%}
+                <div data-element="player" data-plyr-provider="{{ mobile_video.type }}" data-plyr-embed-id="{{ mobile_video.id }}"></div>
+            {%- endif -%}
+        </template>
+    {%- else -%}
+        {%- comment %} Single Video for all devices {%- endcomment -%}
+        <template data-element="template">
+            {%- if video.media_type == 'video' -%}
+                {{ video | video_tag: autoplay: true, loop: true, muted: true }}
+            {%- else -%}
+                <div data-element="player" data-plyr-provider="{{ video.type }}" data-plyr-embed-id="{{ video.id }}"></div>
+            {%- endif -%}
+        </template>
+    {%- endif -%}
+    
+    <div data-element="content"></div>
+ </{{ NS }}>
+</div>
+<div class="{{ cn }}-spinner {% if display_desktop_only %}mobile-hidden{% endif %}">
+{% render 'spinner', size: 'sm', color: '#ffffff' %}
+</div>
+<script type="module" src="{{ NS | append: '.js' | asset_url }}"></script>

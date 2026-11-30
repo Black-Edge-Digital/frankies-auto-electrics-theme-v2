@@ -1,0 +1,37 @@
+.multicolumn-widget {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.multicolumn-widget .column {
+  flex: 1 1 48%;
+  box-sizing: border-box;
+  min-width: 300px;
+  padding: var(--glob-size-8);
+}
+
+.multicolumn-widget-section h3 {
+  font-family: Akko, sans-serif;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.multicolumn-widget img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Optional: Make columns stack on small screens */
+@media screen and (max-width: 768px) {
+  .multicolumn-widget {
+    flex-direction: column;
+  }
+
+  .multicolumn-widget .column {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,541 @@
+{% comment %}
+  sections/ignition-picker.liquid
+  A Shopify 2.0 section that lets the merchant pick exactly one ignition product.
+{% endcomment %}
+
+{%- if section.settings.section_layout == 'container' -%}
+  {%- assign container_class = true -%}
+{%- else -%}
+  {%- assign container_class = false -%}
+{%- endif -%}
+
+{%- if section.settings.section_layout == 'full' -%}
+  {%- assign full_width = true -%}
+{%- else -%}
+  {%- assign full_width = false -%}
+{%- endif -%}
+
+{% capture Content %}
+  <div class="ignition-picker-wrapper" id="ignition-picker-section">
+    <div class="ignition-picker">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="ignition-heading">
+          {% if section.settings.heading != blank %}
+            <div class="text-2xl font-bold mb-2">{{ section.settings.heading }}</div>
+          {% endif %}
+          {% if section.settings.description != blank %}
+            <div class="text-gray-700 mb-6">
+              {{ section.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="ignition-picker__grid">
+          {% for block in section.blocks %}
+            {% assign prod = all_products[block.settings.product] %}
+            <label class="ignition-picker__option">
+              <input
+                type="radio"
+                name="ignition_option"
+                data-form-field="[CodeSafe] Ignition Type"
+                value="{{ prod.title | default: block.id }}"
+              />
+              <div class="ignition-picker__media">
+                {% if block.settings.custom_image %}
+                  <img
+                    src="{{ block.settings.custom_image | img_url: '400x400', crop: 'center' }}"
+                    alt="{{ block.settings.custom_text | default: prod.title }}"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                {% elsif prod and prod.images.size > 0 %}
+                  <img
+                    src="{{ prod.images.first | img_url: '400x400', crop: 'center' }}"
+                    alt="{{ prod.title }}"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                {% else %}
+                  <!-- Debug info -->
+                  <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-family: monospace;">
+                    Product Title: {{ prod.title }}
+                    Images Count: {{ prod.images.size }}
+                    Product ID: {{ prod.id }}
+                  </div>
+                  <img
+                    src="https://via.placeholder.com/400x300?text=No+Product"
+                    alt="No product selected"
+                    class="w-full h-full object-cover"
+                  />
+                {% endif %}
+                <span class="ignition-picker__price-pill">
+                  {% if prod %}
+                    {{ prod.price_min | money }}
+                  {% else %}
+                    —
+                  {% endif %}
+                </span>
+                <div class="ignition-picker__checkmark">✓</div>
+              </div>
+              <div class="ignition-picker__label">
+                {% if block.settings.custom_text != blank %}
+                  {{ block.settings.custom_text }}
+                {% elsif prod %}
+                  {{ prod.title }}
+                {% else %}
+                  No product
+                {% endif %}
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endcapture %}
+
+{% render 'section-body',
+    content: Content,
+    container: section.settings.section_layout,
+    spaced: section_spaced,
+    curved: section_curved,
+    color_scheme: section.settings.color_scheme,
+    paint: 'none'
+%}
+
+<style>
+.ignition-picker-wrapper {
+  position: relative;
+  z-index: 10;
+  margin-top: -6rem;
+  /* padding-bottom: 2rem; */
+}
+
+  .ignition-heading {
+        box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2);
+    background-color: white;
+    border-radius: 14px;
+    line-height: 3em;
+    padding-top: 12px;
+    padding-bottom: 48px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+.ignition-picker {
+  position: relative;
+}
+
+.ignition-picker__grid {
+  padding: 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: -6rem;
+}
+.ignition-picker__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ignition-picker__option.loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.ignition-picker__option.loading .ignition-picker__media {
+  position: relative;
+}
+
+.ignition-picker__option.loading .ignition-picker__media::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
+.ignition-picker__option.loading .ignition-picker__media::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4f46e5;
+  border-radius: 50%;
+  z-index: 1;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ignition-picker__option:not(.loading):hover {
+  transform: translateY(-2px);
+}
+
+.ignition-picker__option input {
+  display: none;
+}
+.ignition-picker__media {
+  position: relative;
+  width: 100%;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
+}
+.ignition-picker__media.animate-gray {
+  animation: fadeToGray 0.5s forwards;
+}
+.ignition-picker__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  aspect-ratio: 4/3;
+  border-radius: 0.75rem;
+}
+.ignition-picker__price-pill {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  background: #ffce00;
+  color: #000;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: bold;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease;
+}
+.ignition-picker__option:hover .ignition-picker__price-pill,
+.ignition-picker__option input:checked + .ignition-picker__media .ignition-picker__price-pill {
+  opacity: 1;
+}
+.ignition-picker__checkmark {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+  transform: scale(0.8);
+}
+.ignition-picker__option input:checked + .ignition-picker__media .ignition-picker__checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+.ignition-picker__label {
+  margin-top: 1rem;
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 500;
+  color: #666;
+  transition: color 0.3s ease;
+}
+.ignition-picker__option:hover .ignition-picker__label,
+.ignition-picker__option input:checked ~ .ignition-picker__label {
+  color: #1a1a1a;
+}
+
+.ignition-picker__option:hover .ignition-picker__media {
+  filter: grayscale(0%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  opacity: 1;
+}
+
+.ignition-picker__option input:checked + .ignition-picker__media {
+  filter: grayscale(0%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  opacity: 1;
+  outline: 3px solid #007acc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .ignition-picker-wrapper {
+    margin-top: -4rem;
+    /* padding-bottom: 1.5rem; */
+  }
+  .ignition-heading {
+    line-height: 1.5rem;
+    text-align: center;
+  }
+  .ignition-picker__grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 2fr));
+    gap: 1rem;
+    padding: 1.5rem;
+    margin-top: -3rem;
+  }
+}
+
+@keyframes fadeToGray {
+  0% {
+    filter: grayscale(0%);
+  }
+  100% {
+    filter: grayscale(0%);
+  }
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const LOG_PREFIX = '[TDLV Ignition Picker]';
+    const options = document.querySelectorAll('.ignition-picker__media');
+    
+    console.log(LOG_PREFIX, 'Initializing...');
+    
+    // Set initial loading state
+    document.querySelectorAll('.ignition-picker__option').forEach(option => {
+      option.classList.add('loading');
+    });
+    
+    // Start with all options in color
+    options.forEach(option => {
+      option.style.filter = 'grayscale(0%)';
+    });
+
+    // Wait for Shopify form to be ready
+    let shopifyFormReady = false;
+    let imagesLoaded = false;
+    let shadowRoot = null;
+
+    // Function to start animation sequence
+    function startAnimationSequence() {
+      console.log(LOG_PREFIX, 'startAnimationSequence called - shopifyFormReady:', shopifyFormReady, 'imagesLoaded:', imagesLoaded);
+      if (shopifyFormReady && imagesLoaded) {
+        console.log(LOG_PREFIX, 'Both conditions met, removing loading state');
+        // Remove loading state
+        document.querySelectorAll('.ignition-picker__option').forEach(option => {
+          option.classList.remove('loading');
+        });
+
+        // Animate each option to gray sequentially
+        options.forEach((option, index) => {
+          setTimeout(() => {
+            option.classList.add('animate-gray');
+          }, (index + 1) * 400);
+        });
+      }
+    }
+
+    // Function to find Shopify form
+    function findShopifyForm() {
+      // Look for shopify-forms-embed (the actual web component)
+      const shopifyFormsEmbeds = document.querySelectorAll('shopify-forms-embed');
+      for (const embed of shopifyFormsEmbeds) {
+        if (embed.shadowRoot) {
+          const form = embed.shadowRoot.querySelector('form');
+          if (form) {
+            return embed.shadowRoot;
+          }
+        }
+      }
+      
+      // Fallback: look in data-forms-id elements
+      const formsElements = document.querySelectorAll('[data-forms-id]');
+      for (const formsEl of formsElements) {
+        const formEmbed = formsEl.querySelector('shopify-forms-embed') || formsEl.querySelector('form-embed');
+        if (formEmbed?.shadowRoot) {
+          const form = formEmbed.shadowRoot.querySelector('form');
+          if (form) {
+            return formEmbed.shadowRoot;
+          }
+        }
+      }
+      
+      return null;
+    }
+
+    // Create an observer instance for Shopify form
+    const observer = new MutationObserver((mutations, obs) => {
+      if (shopifyFormReady) {
+        obs.disconnect();
+        return;
+      }
+      
+      const foundShadowRoot = findShopifyForm();
+      if (foundShadowRoot) {
+        shadowRoot = foundShadowRoot;
+        shopifyFormReady = true;
+        console.log(LOG_PREFIX, 'Shopify form found and ready');
+        startAnimationSequence();
+        obs.disconnect();
+      }
+    });
+
+    // Start observing for Shopify form
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    // Also check at intervals in case observer misses it
+    [500, 1500, 2500].forEach(delay => {
+      setTimeout(() => {
+        if (!shopifyFormReady) {
+          const foundShadowRoot = findShopifyForm();
+          if (foundShadowRoot) {
+            shadowRoot = foundShadowRoot;
+            shopifyFormReady = true;
+            console.log(LOG_PREFIX, `Shopify form found after ${delay}ms`);
+            startAnimationSequence();
+            observer.disconnect();
+          }
+        }
+      }, delay);
+    });
+
+    // Timeout fallback - if Shopify form isn't found within 3 seconds, proceed anyway
+    setTimeout(() => {
+      if (!shopifyFormReady) {
+        console.warn(LOG_PREFIX, 'Timeout: Shopify form not found after 3s, proceeding without it');
+        shopifyFormReady = true;
+        observer.disconnect();
+        startAnimationSequence();
+      }
+    }, 3000);
+
+    // Wait for images to load
+    Promise.all(Array.from(document.querySelectorAll('.ignition-picker__media img')).map(img => {
+      if (img.complete) return Promise.resolve();
+      return new Promise(resolve => {
+        img.addEventListener('load', resolve);
+        img.addEventListener('error', resolve); // Handle error case as well
+      });
+    })).then(() => {
+      console.log(LOG_PREFIX, 'All images loaded');
+      imagesLoaded = true;
+      startAnimationSequence();
+    });
+  });
+
+  // Reset animation when section becomes visible
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const options = entry.target.querySelectorAll('.ignition-picker__media');
+          
+          // Reset all options to color
+          options.forEach(option => {
+            option.classList.remove('animate-gray');
+            option.style.filter = 'grayscale(0%)';
+          });
+
+          // Animate to gray sequentially
+          setTimeout(() => {
+            options.forEach((option, index) => {
+              setTimeout(() => {
+                option.classList.add('animate-gray');
+              }, index * 400);
+            });
+          }, 100);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.ignition-picker').forEach(picker => {
+      observer.observe(picker);
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Ignition Option Picker",
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "container"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Select Ignition Type:"
+    },
+    {
+      "type": "html",
+      "id": "description",
+      "label": "Description Text",
+      "default": "To Get Started – Simply select your vehicle's ignition type, choose a date and store that works best for you, click book now and someone from our team will contact you to confirm your booking."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Ignition Option",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Choose Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Optional)",
+          "info": "If not set, will use the product's first image"
+        },
+        {
+          "type": "text",
+          "id": "custom_text",
+          "label": "Custom Text (Optional)",
+          "info": "If not set, will use the product title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ignition Option Picker",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

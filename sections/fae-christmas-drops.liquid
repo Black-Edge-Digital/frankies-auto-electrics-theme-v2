@@ -1,0 +1,345 @@
+{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+  {%- liquid
+    assign start_epoch = section.settings.start_date | date: '%s' | plus: 0
+    assign now_epoch = 'now' | date: '%s' | plus: 0
+    assign current_day = 0
+    if start_epoch > 0 and now_epoch >= start_epoch
+      assign elapsed = now_epoch | minus: start_epoch
+      assign current_day = elapsed | divided_by: 86400 | plus: 1
+    endif
+    if request.design_mode
+      if section.settings.preview_day > 0
+        assign current_day = section.settings.preview_day
+      elsif current_day < 1
+        assign current_day = 1
+      endif
+    endif
+    if current_day > 24
+      assign current_day = 25
+    endif
+    assign today_block = false
+    assign next_block = false
+    assign next_day = 99
+    for block in section.blocks
+      assign d = block.settings.day
+      if d == current_day
+        assign today_block = block
+      elsif d > current_day and d < next_day
+        assign next_day = d
+        assign next_block = block
+      endif
+    endfor
+  -%}
+  <section id="santas-drops" class="fxm fxm--drops">
+    <div class="fxm__frame fxm__sec">
+      <div class="fxm__drops-top">
+        <div>
+          {%- if section.settings.kicker != blank -%}<p class="fxm__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+          <h2 class="fxm__h2">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.subheading != blank -%}<p class="fxm__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+        </div>
+        {%- for drop in section.blocks -%}
+          {%- if drop.settings.day == current_day -%}
+            {%- liquid
+              assign t_product = drop.settings.product
+              if t_product == blank and drop.settings.collection != blank
+                assign t_product = drop.settings.collection.products.first
+              endif
+              assign t_handle = t_product.handle
+              if t_handle == blank
+                assign t_handle = t_product
+              endif
+              if t_handle != blank
+                assign loaded_product = all_products[t_handle]
+                if loaded_product != blank
+                  assign t_product = loaded_product
+                endif
+              endif
+              assign t_title = drop.settings.title
+              if t_title == blank
+                assign t_title = t_product.title
+              endif
+              assign t_image = drop.settings.image
+              if t_image == blank
+                assign t_image = t_product.featured_media.preview_image
+              endif
+              if t_image == blank
+                assign t_image = t_product.featured_image
+              endif
+              assign t_url = drop.settings.link
+              if t_url == blank
+                assign t_url = t_product.url
+              endif
+            -%}
+            <div class="fxm__today" {{ drop.shopify_attributes }}>
+              <div class="fxm__today-copy">
+                <span class="fxm__today-label">{{ section.settings.featured_label | escape }}</span>
+                <strong>{{ t_title | escape }}</strong>
+                {%- if drop.settings.text != blank -%}<span class="fxm__today-text">{{ drop.settings.text | escape }}</span>{%- endif -%}
+                {%- if t_product != blank -%}
+                  <span class="fxm__today-price">
+                    {%- if t_product.price_varies -%}From&nbsp;{%- endif -%}
+                    {{ t_product.price_min | money }}
+                  </span>
+                {%- endif -%}
+                {%- if t_url != blank -%}<a class="fxm__btn" href="{{ t_url }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
+              </div>
+              {%- if t_image != blank -%}
+                <div class="fxm__today-media">{{ t_image | image_url: width: 600 | image_tag: widths: '240,360,480,600', sizes: '(min-width: 920px) 20vw, 40vw', alt: t_title, loading: 'lazy' }}</div>
+              {%- else -%}
+                <div class="fxm__today-media fxm__today-media--placeholder">
+                  {{ 'product-1' | placeholder_svg_tag }}
+                </div>
+              {%- endif -%}
+            </div>
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <ol class="fxm__days" role="list">
+        {%- for i in (1..24) -%}
+          {%- liquid
+            assign cell_url = ''
+            for block in section.blocks
+              if block.settings.day == i
+                assign cell_product = block.settings.product
+                if cell_product == blank and block.settings.collection != blank
+                  assign cell_product = block.settings.collection.products.first
+                endif
+                if block.settings.link != blank
+                  assign cell_url = block.settings.link
+                else
+                  assign cell_url = cell_product.url
+                endif
+                break
+              endif
+            endfor
+            assign cell_label = i | prepend: '0' | slice: -2, 2
+          -%}
+          <li>
+            {%- if i <= current_day and cell_url != blank -%}
+              <a class="fxm__day{% if i == current_day %} is-today{% endif %}" href="{{ cell_url }}">{{ cell_label }}</a>
+            {%- else -%}
+              <span class="fxm__day{% if i == current_day %} is-today{% endif %}{% if i > current_day %} is-locked{% endif %}">{{ cell_label }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+
+      {%- if next_block != false -%}
+        <p class="fxm__next">
+          <span>{{ section.settings.next_label | escape }} <strong>{{ next_day | prepend: '0' | slice: -2, 2 }} {{ section.settings.month_label | escape }}</strong></span>
+          {%- if next_block.settings.hint != blank -%}<span>{{ section.settings.hint_label | escape }} {{ next_block.settings.hint | escape }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+  </section>
+  {% render 'fae-christmas-base' %}
+{%- endif -%}
+
+<style>
+.fxm--drops{background:var(--cream);scroll-margin-top:5rem}
+.fxm__drops-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center}
+.fxm__today{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,38%);gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem}
+.fxm__today-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+.fxm__today-label{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fxm__today-copy strong{color:var(--navy);font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.2}
+.fxm__today-text{color:var(--muted);font-size:.95rem;line-height:1.45}
+.fxm__today-price{color:var(--navy);font-size:1.05rem;font-weight:800;line-height:1.2}
+.fxm__today-copy .fxm__btn{margin-top:.4rem}
+.fxm .fxm__today-media img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain}
+.fxm__today-media--placeholder{color:#c8beb0}
+.fxm .fxm__today-media--placeholder svg{display:block;width:100%;height:140px}
+.fxm .fxm__days{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.5rem}
+.fxm__day{display:grid;place-items:center;min-height:46px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums;transition:border-color .2s ease}
+a.fxm__day:hover{border-color:var(--red)}
+.fxm__day.is-today{background:var(--red);border-color:var(--red);color:#fff}
+.fxm__day.is-locked{background:#f4eee5;color:#a99d8c}
+.fxm .fxm__next{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:center;margin:1rem 0 0;padding:.85rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.95rem}
+.fxm__next strong{color:var(--navy)}
+@media(max-width:919px){.fxm__drops-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){
+.fxm .fxm__days{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fxm__today{grid-template-columns:minmax(0,1fr);padding:1rem}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas 24 Drops",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Day 1 starts (ISO 8601)",
+      "default": "2026-12-01T00:00:00+11:00",
+      "info": "Each day unlocks at midnight Sydney time from this moment."
+    },
+    {
+      "type": "range",
+      "id": "preview_day",
+      "label": "Editor preview day",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 0,
+      "info": "Only used inside the theme editor to preview a day. Does nothing on the live store."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "1 to 24 December"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Santa’s 24 Drops."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "A different special behind each door."
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Today label",
+      "default": "Today’s drop"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Today button",
+      "default": "View deal"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "Next drop label",
+      "default": "Next drop"
+    },
+    {
+      "type": "text",
+      "id": "month_label",
+      "label": "Month text",
+      "default": "Dec"
+    },
+    {
+      "type": "text",
+      "id": "hint_label",
+      "label": "Hint label",
+      "default": "Hint:"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "drop",
+      "name": "Daily drop",
+      "settings": [
+        {
+          "type": "range",
+          "id": "day",
+          "label": "Day",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Leave blank to use the selected or collection product title."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Short description"
+        },
+        {
+          "type": "paragraph",
+          "content": "Choose a Product for full control, or choose a Collection to use its first product. For an automatic bestseller, set that collection’s sorting to Best selling in Shopify Admin. A selected Product always overrides the Collection."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product override",
+          "info": "Optional. When selected, this product is used instead of the collection bestseller."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Bestseller collection",
+          "info": "Used only when Product override is empty. Set this collection’s sorting to Best selling."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Leave blank to use the selected or collection product photo."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave blank to link to the selected or collection product."
+        },
+        {
+          "type": "text",
+          "id": "hint",
+          "label": "Hint shown the day before"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Christmas 24 Drops",
+      "blocks": [
+        { "type": "drop", "settings": { "day": 1 } },
+        { "type": "drop", "settings": { "day": 2 } },
+        { "type": "drop", "settings": { "day": 3 } },
+        { "type": "drop", "settings": { "day": 4 } },
+        { "type": "drop", "settings": { "day": 5 } },
+        { "type": "drop", "settings": { "day": 6 } },
+        { "type": "drop", "settings": { "day": 7 } },
+        { "type": "drop", "settings": { "day": 8 } },
+        { "type": "drop", "settings": { "day": 9 } },
+        { "type": "drop", "settings": { "day": 10 } },
+        { "type": "drop", "settings": { "day": 11 } },
+        { "type": "drop", "settings": { "day": 12 } },
+        { "type": "drop", "settings": { "day": 13 } },
+        { "type": "drop", "settings": { "day": 14 } },
+        { "type": "drop", "settings": { "day": 15 } },
+        { "type": "drop", "settings": { "day": 16 } },
+        { "type": "drop", "settings": { "day": 17 } },
+        { "type": "drop", "settings": { "day": 18 } },
+        { "type": "drop", "settings": { "day": 19 } },
+        { "type": "drop", "settings": { "day": 20 } },
+        { "type": "drop", "settings": { "day": 21 } },
+        { "type": "drop", "settings": { "day": 22 } },
+        { "type": "drop", "settings": { "day": 23 } },
+        { "type": "drop", "settings": { "day": 24 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,66 @@
+<script>
+  const isTargetProductPage = window.location.href.includes('/products/test-product-alpha');
+
+  if (isTargetProductPage) {
+    const snowWrapper = document.createElement('div');
+    snowWrapper.className = 'custom-snow-wrapper';
+    document.body.appendChild(snowWrapper);
+
+    const flakeCount = 40; // Keep it light and subtle
+
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+
+      // Random styles
+      const size = Math.random() * 8 + 4; // 4px to 12px
+      const left = Math.random() * 100; // vw
+      const delay = Math.random() * 10; // s
+      const duration = Math.random() * 10 + 10; // 10s to 20s
+      const opacity = Math.random() * 0.5;
+
+      flake.style.cssText = `
+        left: ${left}vw;
+        font-size: ${size}px;
+        animation-delay: ${delay}s;
+        animation-duration: ${duration}s;
+        opacity: ${opacity};
+      `;
+
+      snowWrapper.appendChild(flake);
+    }
+  }
+</script>
+
+<style type="text/css">
+.custom-snow-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2em;
+  color: white;
+  user-select: none;
+  animation-name: soft-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes soft-fall {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(calc(10vw - 5vw)) translateY(100vh);
+  }
+}
+</style>

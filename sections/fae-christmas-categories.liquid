@@ -1,0 +1,106 @@
+{%- liquid
+  assign starts_at = section.settings.starts_at
+  assign is_live = false
+  if request.design_mode
+    assign is_live = true
+  elsif starts_at != blank
+    assign start_seconds = starts_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if start_seconds > 0 and now_seconds >= start_seconds
+      assign is_live = true
+    endif
+  endif
+-%}
+{%- if is_live -%}
+  {%- capture tiles -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'collection_link' and block.settings.collection != blank -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="fxm__tile" href="{{ block.settings.collection.url }}">
+            <span>{{ block.settings.label | default: block.settings.collection.title | escape }}</span>
+            <span class="fxm__go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if tiles contains '<li' -%}
+    <section class="fxm fxm--categories">
+      <nav class="fxm__frame fxm__shop" aria-label="{{ section.settings.heading | escape }}">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <ul class="fxm__tiles" role="list">{{ tiles }}</ul>
+      </nav>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+.fxm{--red:#a3212f;--blue:#2a9ad9;--line:#d9e2ea;--text:#16212d;color:var(--text);font-family:inherit}
+.fxm *{box-sizing:border-box}
+.fxm a{color:inherit;text-decoration:none}
+.fxm a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fxm__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fxm__shop{padding-block:2.6rem 1.6rem}
+.fxm .fxm__shop h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 1rem}
+.fxm .fxm__tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem}
+.fxm__tile{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:56px;padding:.8rem 1rem;background:#fff;border:1px solid var(--line);border-radius:8px;font-weight:700;color:var(--text);transition:border-color .2s ease,color .2s ease}
+.fxm__tile:hover{border-color:var(--blue);color:var(--red)}
+.fxm__go{color:var(--red);font-weight:800;flex:none}
+@media(max-width:699px){
+.fxm__frame{width:calc(100% - 2rem)}
+.fxm__shop{padding-block:1.8rem 1rem}
+.fxm .fxm__tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.fxm__tile{min-height:50px;padding:.7rem .75rem;font-size:.92rem}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas category links",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the Christmas edit"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_link",
+      "name": "Category link",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label override",
+          "info": "Leave blank to use the collection title."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [
+    {
+      "name": "Christmas category links"
+    }
+  ]
+}
+{% endschema %}

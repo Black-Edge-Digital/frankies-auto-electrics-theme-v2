@@ -1,0 +1,346 @@
+{%- if product.id == 7832962170973 -%}
+    {%- assign upsell_meta = product.metafields.tdlv.similar_products -%}
+    {%- assign NS = 'product-bundle' -%}
+    {%- assign cn = '#' | append: NS -%}
+    {%- assign product_form_id = 'alternatives-product-bundle-form' -%}
+
+    {%- if upsell_meta.value and upsell_meta.value != blank -%}
+        <div id="oos-inline-upsell" class="oos-inline-upsell" hidden aria-hidden="true">
+            <product-form section-id="template--alternatives" multiple-products>
+                {%- form 'product', product, id: product_form_id, autocomplete: 'off', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    <product-bundle class="{{ cn }}" section-id="template--alternatives" subtotal="0" selected-count="0">
+                        <div class="{{ cn }}-grid">
+                            {%- for up in upsell_meta.value limit: 3 -%}
+                                {%- if up and up != blank -%}
+                                    {%- assign first_available = up.variants | where: 'available', true | first -%}
+                                    {%- assign input_id = "alternative-product-" | append: up.id -%}
+                                    
+                                    <div class="{{ cn }}-item" data-element="product-bundle-item" data-product-id="{{ up.id }}">
+                                        {%- if forloop.first -%}
+                                            <div class="alternative-header">
+                                                <h3 class="alternative-title">Suggested Alternative: Same Use, Better Price</h3>
+                                            </div>
+                                        {%- endif -%}
+                                        
+                                        <div class="#product-card-min">
+                                            
+                                            <div class="#product-card-min-image">
+                                                <div class="#media @border-radius:inner @animate-loading" style="--image-fit: cover;">
+                                                    <a class="stretched-link" href="{{ up.url }}" aria-label="View details"></a>
+                                                    {%- if up.featured_image -%}
+                                                        <img class="#media-image" alt="{{ up.title | escape }}" 
+                                                             width="100" height="100" loading="lazy" 
+                                                             style="--image-position: ; --image-ar-height: 100; --image-ar-width: 100; --image-mobile-ar-height: 100; --image-mobile-ar-width: 100;" 
+                                                             onload="lazyImageOnLoad(this)" 
+                                                             src="{{ up.featured_image | image_url: width: 100 }}" 
+                                                             srcset="{{ up.featured_image | image_url: width: 100 }}, {{ up.featured_image | image_url: width: 200 }} 2x, {{ up.featured_image | image_url: width: 300 }} 3x"
+                                                             loaded="">
+                                                    {%- else -%}
+                                                        <div class="#media-image-loading-placeholder"></div>
+                                                    {%- endif -%}
+                                                    <div class="#media-image-loading-placeholder"></div>
+                                                </div>
+                                            </div>
+                                            <div class="#product-card-min-info">
+                                                <div class="#product-card-min-body">
+                                                    <div class="#product-card-min-heading">
+                                                        <h5 class="#product-card-min-title">
+                                                            <a class="unstyled-link" href="{{ up.url }}">{{ up.title }}</a>
+                                                        </h5>
+                                                    </div>
+                                                </div>
+                                                <div class="#product-card-min-footer">
+                                                    <div class="#product-card-min-price-wrapper">
+                                                        <div class="#product-card-min-price">
+                                                            {%- if first_available -%}
+                                                                {%- if first_available.compare_at_price > first_available.price -%}
+                                                                    <span class="original-price" style="text-decoration: line-through;">
+                                                                        {{ first_available.compare_at_price | money }}
+                                                                    </span>
+                                                                    <span class="sale-price">
+                                                                        {{ first_available.price | money }}
+                                                                    </span>
+                                                                {%- else -%}
+                                                                    {{ first_available.price | money }}
+                                                                {%- endif -%}
+                                                            {%- else -%}
+                                                                {{ up.price | money }}
+                                                            {%- endif -%}
+                                                        </div>
+                                                    </div>
+                                                    {%- if first_available -%}
+                                                        <button class="alternative-add-to-cart #button @tier:primary @display-style:solid" 
+                                                                type="button" 
+                                                                data-variant-id="{{ first_available.id }}" 
+                                                                data-product-title="{{ up.title | escape }}">
+                                                            Add to cart
+                                                        </button>
+                                                    {%- else -%}
+                                                        <button class="alternative-add-to-cart #button @tier:secondary @display-style:solid" 
+                                                                type="button" disabled>
+                                                            Out of stock
+                                                        </button>
+                                                    {%- endif -%}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </div>
+                    </product-bundle>
+                {%- endform -%}
+            </product-form>
+        </div>
+    {%- endif -%}
+
+    <style>
+        .oos-inline-upsell[hidden] { display: none !important; }
+        
+        /* Bundle container styling to match your design */
+        .oos-inline-upsell {
+            margin: 2rem 0;
+        }
+        
+        /* Header styling at the top of the entire section */
+        .alternative-header {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 0;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .alternative-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            text-align: left;
+        }
+        
+        /* Adjust the first product card to connect with header */
+        .oos-inline-upsell .#product-bundle-item:first-child .#product-card-min {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-top: none;
+        }
+        
+        /* Individual add to cart buttons for each alternative */
+        .alternative-add-to-cart {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+            white-space: nowrap;
+            margin-top: 0.5rem;
+        }
+        
+        .alternative-add-to-cart:hover:not(:disabled) {
+            background: #0056b3;
+        }
+        
+        .alternative-add-to-cart:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        /* Adjust footer layout for individual buttons */
+        .oos-inline-upsell .#product-card-min-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .alternative-add-to-cart {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+    (function() {
+        const inlineUpsell = document.getElementById('oos-inline-upsell');
+        if (!inlineUpsell) return;
+
+        let isInlineVisible = false;
+
+        const showInlineUpsell = () => {
+            if (isInlineVisible) return;
+            inlineUpsell.hidden = false;
+            inlineUpsell.setAttribute('aria-hidden', 'false');
+            isInlineVisible = true;
+        };
+
+        const hideInlineUpsell = () => {
+            if (!isInlineVisible) return;
+            inlineUpsell.hidden = true;
+            inlineUpsell.setAttribute('aria-hidden', 'true');
+            isInlineVisible = false;
+        };
+
+        // Individual add to cart functionality
+        async function addVariantToCart(variantId, qty = 1) {
+            try {
+                const response = await fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        id: parseInt(variantId),
+                        quantity: parseInt(qty)
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to add to cart');
+                }
+
+                const result = await response.json();
+                document.dispatchEvent(new CustomEvent('cart:updated', { detail: result }));
+                window.dispatchEvent(new CustomEvent('cart:updated', { detail: result }));
+                return result;
+            } catch (error) {
+                console.error('Add to cart error:', error);
+                throw error;
+            }
+        }
+
+        inlineUpsell.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.alternative-add-to-cart');
+            if (!btn || btn.disabled) return;
+            
+            e.preventDefault();
+            
+            const variantId = btn.dataset.variantId;
+            const productTitle = btn.dataset.productTitle || 'Product';
+            
+            if (!variantId) {
+                console.error('No variant ID found');
+                return;
+            }
+
+            btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = 'Adding...';
+
+            try {
+                await addVariantToCart(variantId, 1);
+                btn.textContent = 'Added ✓';
+                btn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                btn.textContent = 'Try again';
+                btn.disabled = false;
+                btn.style.background = '#dc3545';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }
+        });
+
+        function isCurrentVariantOOS() {
+            const selectors = [
+                'form[action="/cart/add"] [name="id"]',
+                'form[action*="/cart/add"] [name="id"]',
+                '.product-form [name="id"]',
+                '[data-product-form] [name="id"]'
+            ];
+            
+            let select = null;
+            for (const selector of selectors) {
+                select = document.querySelector(selector);
+                if (select) break;
+            }
+            
+            if (!select) {
+                console.warn('Variant selector not found');
+                return false;
+            }
+
+            if (select.tagName === 'SELECT') {
+                const selectedOption = select.options[select.selectedIndex];
+                return selectedOption ? selectedOption.disabled : false;
+            } else if (select.tagName === 'INPUT') {
+                const checkedRadio = document.querySelector('input[name="id"]:checked');
+                if (checkedRadio) {
+                    return checkedRadio.disabled || checkedRadio.dataset.available === 'false';
+                }
+                return select.disabled || select.dataset.available === 'false';
+            }
+            
+            return false;
+        }
+
+        function bindVariantWatcher() {
+            const selectors = [
+                'form[action="/cart/add"] [name="id"]',
+                'form[action*="/cart/add"] [name="id"]',
+                '.product-form [name="id"]',
+                '[data-product-form] [name="id"]'
+            ];
+            
+            let select = null;
+            for (const selector of selectors) {
+                select = document.querySelector(selector);
+                if (select) break;
+            }
+            
+            if (!select) {
+                const productAvailable = {{ product.available | json }};
+                if (!productAvailable) {
+                    showInlineUpsell();
+                }
+                return;
+            }
+
+            const checkAndToggleInline = () => {
+                if (isCurrentVariantOOS()) {
+                    showInlineUpsell();
+                } else {
+                    hideInlineUpsell();
+                }
+            };
+
+            if (select.tagName === 'SELECT') {
+                select.addEventListener('change', checkAndToggleInline);
+            } else {
+                const variantInputs = document.querySelectorAll('input[name="id"]');
+                variantInputs.forEach(input => {
+                    input.addEventListener('change', checkAndToggleInline);
+                });
+            }
+            
+            document.addEventListener('variant:change', checkAndToggleInline);
+            checkAndToggleInline();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bindVariantWatcher);
+        } else {
+            bindVariantWatcher();
+        }
+
+        setTimeout(bindVariantWatcher, 1000);
+    })();
+    </script>
+{%- endif -%}

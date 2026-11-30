@@ -1,0 +1,40 @@
+{% doc %}
+Adds a separate product RRP reference without using native compare at pricing.
+@param {product} [product] Product whose exact pack RRP is recorded
+@param {variant} [variant] Variant used for the current selling price
+@param {boolean} [reference_only] Preserve restricted products without online pricing
+{% enddoc %}
+{% liquid
+  assign rrp_product = product | default: variant.product
+  assign rrp_target = variant | default: rrp_product
+  assign rrp_field = rrp_product.metafields.custom.rrp
+  assign rrp_currency = cart.currency.iso_code | default: shop.currency
+  assign rrp_cents = 0
+  if rrp_field.type == 'number_decimal'
+    assign rrp_cents = rrp_field.value | times: 100 | round
+  elsif rrp_field.type == 'money'
+    if rrp_field.value.currency_code == rrp_currency
+      assign rrp_cents = rrp_field.value.amount | times: 100 | round
+    endif
+  endif
+  assign rrp_show = false
+  if reference_only != true and rrp_currency == 'AUD' and rrp_target.price_varies != true and rrp_cents > rrp_target.price and rrp_target.price > 0
+    if rrp_product.metafields.custom.rrp_source.value != blank and rrp_product.metafields.custom.rrp_date.value != blank
+      assign rrp_show = true
+    endif
+  endif
+%}
+{% if rrp_show %}
+  {% liquid
+    assign rrp_amount = rrp_cents | money
+    assign rrp_below = rrp_cents | minus: rrp_target.price | divided_by: 100.0 | floor | times: 100 | money_without_trailing_zeros
+  %}
+  <div class="fae-verified-rrp-reference">
+    <dt class="fae-rrp-visually-hidden">{{ 'products.product.verified_rrp.full_label' | t }}</dt>
+    <dd class="fae-verified-rrp-amount"><span aria-hidden="true">{{ 'products.product.verified_rrp.label' | t }}</span> <s>{{ rrp_amount }}</s></dd>
+  </div>
+  <div class="fae-verified-rrp-saving">
+    <dt class="fae-rrp-visually-hidden">{{ 'products.product.verified_rrp.basis' | t }}</dt>
+    <dd class="fae-verified-rrp-badge">{{ 'products.product.verified_rrp.below' | t: amount: rrp_below }}</dd>
+  </div>
+{% endif %}

@@ -1,0 +1,175 @@
+{% comment %}
+    Props:
+        - heading
+        - t_heading
+        - subheading
+        - text
+        - container (width)
+        - text_position: inside | outside
+{% endcomment %}
+
+{%- liquid
+    assign NS = 'page-header'
+    assign cn = '#' | append: NS
+    if t_heading != blank
+        assign heading = t_heading | t
+    endif
+    assign container = container | default: 'default'
+
+    if bg_image == blank
+        assign text_position = 'outside'
+    endif
+
+    if color_scheme == settings.color_scheme
+        assign main_color_scheme = true
+    endif
+
+    if settings.theme_dark_mode == 'switch' or settings.theme_dark_mode == 'auto'
+        if color_scheme == settings.color_scheme
+            assign color_mode = 'main'
+        endif
+
+        if color_scheme == settings.color_scheme_dark
+            assign color_mode = 'dark'
+        endif
+
+        if settings.enable_sections_dark_mode and text_position == 'outside' and color_mode == 'main'
+            assign color_scheme = blank
+            assign color_mode = false
+        endif
+    endif
+
+    if main_color_scheme != true
+        if bg_image != blank and text_position == 'outside'
+            assign outside_image = true
+        endif
+        if bg_image == blank or outside_image
+            assign text_position = 'inner'
+        endif
+    endif
+-%}
+
+{% render 'load-css', file: NS %}
+
+
+{% capture Text %}
+    <div class="#container @width:{{ container }}">
+        {%- if settings.show_breadcrumb_nav -%}
+            {% render 'breadcrumbs' %}
+        {%- endif -%}
+        {% if settings.design_center_layout %}
+            {% assign hero_align = 'center' %}
+        {% endif %}
+        {% render 'hero',
+            heading: heading,
+            heading_tag: 'h1',
+            text: text,
+            align: hero_align,
+            heading_scale: settings.type_page_title_scale,
+            accent: settings.page_header_accent_heading
+        %}
+    </div> 
+{% endcapture %}
+
+{% capture Image %}
+    {% if bg_image != blank %}
+        {%- comment -%} Check preserve_aspect_ratio first - it takes priority {%- endcomment -%}
+        {% if preserve_aspect_ratio == true %}
+            {% assign use_preserve_aspect = true %}
+        {% else %}
+            {% assign use_preserve_aspect = false %}
+            {% if text_position == 'inside' %}
+                {% assign image_height = '100%' %}
+                {% assign mobile_image_height = '100%' %}
+            {% else %}
+                {% assign image_height = bg_image_size | default: '250px' %}
+                {% assign mobile_image_height = bg_image_mobile_size | default: '250px' %}
+                {% assign bg_image_overlay = nil %}
+            {% endif %}
+        {% endif %}
+        
+        <!-- DEBUG: preserve_aspect_ratio={{ preserve_aspect_ratio }}, use_preserve_aspect={{ use_preserve_aspect }}, text_position={{ text_position }} -->
+        
+        {% if use_preserve_aspect %}
+            {%- comment -%} Direct image rendering for preserve aspect ratio mode {%- endcomment -%}
+            <div class="{{ cn }}-media {{ cn }}-media--preserve-ratio">
+                <picture>
+                    {% if bg_image_mobile != blank %}
+                        <source 
+                            srcset="{{ bg_image_mobile | image_url: width: 600 }} 600w,
+                                    {{ bg_image_mobile | image_url: width: 800 }} 800w,
+                                    {{ bg_image_mobile | image_url: width: 1000 }} 1000w"
+                            sizes="100vw"
+                            media="(max-width: 767px)"
+                        >
+                    {% endif %}
+                    <img 
+                        src="{{ bg_image | image_url: width: 1800 }}"
+                        srcset="{{ bg_image | image_url: width: 800 }} 800w,
+                                {{ bg_image | image_url: width: 1200 }} 1200w,
+                                {{ bg_image | image_url: width: 1600 }} 1600w,
+                                {{ bg_image | image_url: width: 2000 }} 2000w,
+                                {{ bg_image | image_url: width: 2400 }} 2400w"
+                        sizes="100vw"
+                        alt="{{ bg_image.alt | escape }}"
+                        width="{{ bg_image.width }}"
+                        height="{{ bg_image.height }}"
+                        loading="eager"
+                        class="{{ cn }}-preserve-img"
+                    >
+                </picture>
+            </div>
+        {% else %}
+            <div class="{{ cn }}-media">
+              {% render 'media',
+                  image: bg_image,
+                  image_mobile: bg_image_mobile,
+                  height: image_height,
+                  height_mobile: mobile_image_height,
+                  type: 'height',
+                  overlay: bg_image_overlay,
+                  image_loading: 'eager'
+              %}
+            </div>
+        {% endif %}
+    {% endif %}
+{% endcapture %}
+
+<div class="{{ collection.handle }} {{ cn }} @text-position:{{ text_position }} {% if color_mode %}@color-mode:{{ color_mode }}{% endif %} {% if color_scheme != blank %}color-scheme-{{ color_scheme }}{% endif %} {% if bg_image_mobile %} responsive-header-height {% endif %}">
+    {% if Image != blank %}
+        {{ Image }}    
+    {% endif %}
+    <div class="{{ cn }}-text">
+        {{ Text }}
+    </div>  
+    
+    <div class="rdc-countdown">
+      {% if blocks %}
+        {% for block in blocks %}
+          <div
+            class="{{ cn }}-item {% if block.type == 'buttons' and hide_mobile_buttons %}mobile-hidden{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% case block.type %}
+              
+              {% when 'timer' %}
+                {% liquid
+                  if block.settings.hide_on_complete == true
+                    assign show_on_expire = false
+                  else
+                    assign show_on_expire = true
+                  endif
+                %}
+    
+                {% render 'countdown-timer',
+                  date: block.settings.date,
+                  show_on_expire: show_on_expire,
+                  show_time_fraction: true,
+                  digits_scale: 350
+                %}
+            {% endcase %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+</div>

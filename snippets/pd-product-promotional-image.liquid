@@ -1,0 +1,29 @@
+<div class="product-promotional-images__item">
+  {%- if link != blank -%}<a class="product-promotional-images__item-link" href="{{ link }}">Link</a>{%- endif -%}
+  {%- if heading != blank or desc != blank or button_label != blank -%}
+    <div class="product-promotional-images__item-wrapper">
+      <div class="product-promotional-images__item-image">
+        {%- render 'pd-image', image: image -%}
+      </div>
+      <div class="product-promotional-images__item-content">
+        {%- if heading != blank -%}
+          <div class="product-promotional-images__item-heading">
+              {{ heading | escape }}
+          </div>
+        {%- endif -%}
+        {%- if desc != blank -%}
+          <div class="product-promotional-images__item-desc">
+              {{ desc }}
+          </div>
+        {%- endif -%}
+        {%- if button_label != blank -%}
+          <span class="product-promotional-images__item-cta">
+              {{ button_label | escape }}
+          </span>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    {%- render 'pd-image', image: image -%}
+  {%- endif -%}
+</div>

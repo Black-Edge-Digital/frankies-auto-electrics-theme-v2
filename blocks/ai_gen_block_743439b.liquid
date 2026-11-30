@@ -1,0 +1,640 @@
+{% doc %}
+  @prompt
+    Create a responsive two-column hero image section that displays two images side by side on desktop and stacks vertically on mobile. Include customizable settings, it should somehow copy the original Hero Image settings, including option for object-fit and to display container or full-width.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-two-column-hero-{{ ai_gen_id }} {
+    {% if block.settings.layout == 'container' %}
+      max-width: {{ settings.container_width }}px;
+      margin: 0 auto;
+      padding: 0 20px;
+    {% endif %}
+  }
+
+  .ai-two-column-hero__wrapper-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.column_gap }}px;
+    width: 100%;
+  }
+
+  .ai-two-column-hero__column-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    {% if block.settings.image_height == 'adapt' %}
+      height: auto;
+    {% else %}
+      height: {{ block.settings.image_height }}px;
+    {% endif %}
+  }
+
+  .ai-two-column-hero__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: {{ block.settings.image_fit }};
+    {% if block.settings.image_height == 'adapt' %}
+      height: auto;
+    {% endif %}
+  }
+
+  .ai-two-column-hero__placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-two-column-hero__placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 400px;
+  }
+
+  .ai-two-column-hero__empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-two-column-hero__overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, {{ block.settings.image_overlay | divided_by: 100.0 }});
+    pointer-events: none;
+  }
+
+  .ai-two-column-hero__content-{{ ai_gen_id }} {
+    position: absolute;
+    {% case block.settings.text_position %}
+      {% when 'top-left' %}
+        top: 40px;
+        left: 40px;
+        text-align: left;
+      {% when 'top-center' %}
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      {% when 'top-right' %}
+        top: 40px;
+        right: 40px;
+        text-align: right;
+      {% when 'center-left' %}
+        top: 50%;
+        left: 40px;
+        transform: translateY(-50%);
+        text-align: left;
+      {% when 'center-center' %}
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      {% when 'center-right' %}
+        top: 50%;
+        right: 40px;
+        transform: translateY(-50%);
+        text-align: right;
+      {% when 'bottom-left' %}
+        bottom: 40px;
+        left: 40px;
+        text-align: left;
+      {% when 'bottom-center' %}
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      {% when 'bottom-right' %}
+        bottom: 40px;
+        right: 40px;
+        text-align: right;
+    {% endcase %}
+    max-width: 90%;
+    z-index: 2;
+  }
+
+  .ai-two-column-hero__heading-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px;
+    font-size: {{ block.settings.heading_size }}px;
+    line-height: 1.2;
+  }
+
+  .ai-two-column-hero__text-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    margin: 0 0 24px;
+    font-size: {{ block.settings.text_size }}px;
+    line-height: 1.5;
+  }
+
+  .ai-two-column-hero__button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .ai-two-column-hero__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    color: {{ block.settings.button_hover_text_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-two-column-hero__wrapper-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.mobile_gap }}px;
+    }
+
+    .ai-two-column-hero__column-{{ ai_gen_id }} {
+      {% if block.settings.mobile_height == 'adapt' %}
+        height: auto;
+      {% else %}
+        height: {{ block.settings.mobile_height }}px;
+      {% endif %}
+    }
+
+    .ai-two-column-hero__content-{{ ai_gen_id }} {
+      padding: 20px;
+      {% case block.settings.text_position %}
+        {% when 'top-left' %}
+          top: 20px;
+          left: 20px;
+        {% when 'top-center' %}
+          top: 20px;
+        {% when 'top-right' %}
+          top: 20px;
+          right: 20px;
+        {% when 'center-left' %}
+          left: 20px;
+        {% when 'center-right' %}
+          right: 20px;
+        {% when 'bottom-left' %}
+          bottom: 20px;
+          left: 20px;
+        {% when 'bottom-center' %}
+          bottom: 20px;
+        {% when 'bottom-right' %}
+          bottom: 20px;
+          right: 20px;
+      {% endcase %}
+    }
+
+    .ai-two-column-hero__heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+    }
+
+    .ai-two-column-hero__text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size | times: 0.9 }}px;
+    }
+  }
+
+  @media screen and (max-width: 491px) {
+    .rdc-two-column {
+      margin-bottom: -5px !important;
+    }
+  }
+
+{% endstyle %}
+ 
+<div
+  class="rdc-two-column ai-two-column-hero-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-two-column-hero__wrapper-{{ ai_gen_id }}">
+    <div class="ai-two-column-hero__column-{{ ai_gen_id }}">
+      {% if block.settings.image_left %}
+        <img
+          src="{{ block.settings.image_left | image_url: width: 2000 }}"
+          alt="{{ block.settings.image_left.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image_left.width }}"
+          height="{{ block.settings.image_left.height }}"
+          class="ai-two-column-hero__image-{{ ai_gen_id }}"
+        >
+      {% else %}
+        <div class="ai-two-column-hero__placeholder-{{ ai_gen_id }}">
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
+          <div class="ai-two-column-hero__empty-state-{{ ai_gen_id }}">
+            Add left image
+          </div>
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_overlay_left %}
+        <div class="ai-two-column-hero__overlay-{{ ai_gen_id }}"></div>
+      {% endif %}
+
+
+
+      {% if block.settings.show_content_left == true %}
+        <div class="dev-show-content-left">
+          {% if block.settings.heading_left != blank %}
+            <h2 class="ai-two-column-hero__heading-{{ ai_gen_id }}">{{ block.settings.heading_left }}</h2>
+          {% endif %}
+
+          {% if block.settings.text_left != blank %}
+            <div class="ai-two-column-hero__text-{{ ai_gen_id }}">{{ block.settings.text_left }}</div>
+          {% endif %}
+
+          {% if block.settings.button_link_left != blank %}
+            <a
+              href="{{ block.settings.button_link_left }}"
+              class="stretched-link"
+            >
+              {{ block.settings.button_label_left }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="ai-two-column-hero__column-{{ ai_gen_id }}">
+      {% if block.settings.image_right %}
+        <img
+          src="{{ block.settings.image_right | image_url: width: 2000 }}"
+          alt="{{ block.settings.image_right.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image_right.width }}"
+          height="{{ block.settings.image_right.height }}"
+          class="ai-two-column-hero__image-{{ ai_gen_id }}"
+        >
+      {% else %}
+        <div class="ai-two-column-hero__placeholder-{{ ai_gen_id }}">
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
+          <div class="ai-two-column-hero__empty-state-{{ ai_gen_id }}">
+            Add right image
+          </div>
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_overlay_right %}
+        <div class="ai-two-column-hero__overlay-{{ ai_gen_id }}"></div>
+      {% endif %}
+
+      {% if block.settings.show_content_right == true %}
+        <div class="dev-show-content-right">
+          {% if block.settings.heading_right != blank %}
+            <h2 class="ai-two-column-hero__heading-{{ ai_gen_id }}">{{ block.settings.heading_right }}</h2>
+          {% endif %}
+
+          {% if block.settings.text_right != blank %}
+            <div class="ai-two-column-hero__text-{{ ai_gen_id }}">{{ block.settings.text_right }}</div>
+          {% endif %}
+
+          {% if block.settings.button_link_right != blank %}
+            <a
+              href="{{ block.settings.button_link_right }}"
+              class="stretched-link"
+            >
+              {{ block.settings.button_label_right }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Two column hero",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout width",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile gap",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Image settings"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "Desktop height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "400",
+          "label": "Small"
+        },
+        {
+          "value": "550",
+          "label": "Medium"
+        },
+        {
+          "value": "700",
+          "label": "Large"
+        }
+      ],
+      "default": "550"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "250",
+          "label": "Small"
+        },
+        {
+          "value": "350",
+          "label": "Medium"
+        },
+        {
+          "value": "450",
+          "label": "Large"
+        }
+      ],
+      "default": "350"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Left column"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay_left",
+      "label": "Show overlay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content_left",
+      "label": "Show content",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading_left",
+      "label": "Heading",
+      "default": "Left Column"
+    },
+    {
+      "type": "textarea",
+      "id": "text_left",
+      "label": "Text",
+      "default": "Add your description here"
+    },
+    {
+      "type": "text",
+      "id": "button_label_left",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link_left",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Right column"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay_right",
+      "label": "Show overlay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content_right",
+      "label": "Show content",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading_right",
+      "label": "Heading",
+      "default": "Right Column"
+    },
+    {
+      "type": "textarea",
+      "id": "text_right",
+      "label": "Text",
+      "default": "Add your description here"
+    },
+    {
+      "type": "text",
+      "id": "button_label_right",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link_right",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Content style"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "center-left",
+          "label": "Center left"
+        },
+        {
+          "value": "center-center",
+          "label": "Center center"
+        },
+        {
+          "value": "center-right",
+          "label": "Center right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "center-center"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Text size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Hover background color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Hover text color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two column hero"
+    }
+  ]
+}
+{% endschema %}

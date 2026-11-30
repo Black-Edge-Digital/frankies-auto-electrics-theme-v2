@@ -1,0 +1,31 @@
+{%- comment -%}
+  fae-product-faq-schema
+  Outputs FAQPage JSON LD for a product.
+  Props:
+    - faqs: array from product.metafields.tvrc.faq.value
+            or product.metafields.custom.faq_schema.value.mainEntity
+    - mode: 'tvrc' (items use question and answer)
+            or 'schema' (items use name and acceptedAnswer.text)
+  Outputs nothing when no item has both a question and an answer.
+{%- endcomment -%}
+{%- if faqs and faqs.size > 0 -%}
+  {%- assign fae_sep = '' -%}
+  {%- capture fae_items -%}
+    {%- for item in faqs -%}
+      {%- if mode == 'tvrc' -%}
+        {%- assign fae_q = item.question | default: '' | strip_html | strip -%}
+        {%- assign fae_a = item.answer | default: '' | replace: '</p>', '</p> ' | newline_to_br | replace: '<br>', ' ' | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '  ', ' ' | strip -%}
+      {%- else -%}
+        {%- assign fae_q = item.name | default: '' | strip_html | strip -%}
+        {%- assign fae_a = item.acceptedAnswer.text | default: '' | replace: '</p>', '</p> ' | newline_to_br | replace: '<br>', ' ' | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '  ', ' ' | strip -%}
+      {%- endif -%}
+      {%- if fae_q != blank and fae_a != blank -%}
+        {{- fae_sep -}}{"@type":"Question","name":{{ fae_q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ fae_a | json }}}}
+        {%- assign fae_sep = ',' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if fae_items != blank -%}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ fae_items }}]}</script>
+  {%- endif -%}
+{%- endif -%}

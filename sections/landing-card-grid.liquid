@@ -1,0 +1,98 @@
+{% render 'load-css', file: 'landing' %}
+{% render 'load-css', file: 'landing-extras' %}
+{%- liquid
+  assign s = section.settings
+  assign columns = s.columns | plus: 0
+  assign columns_md = columns | at_most: 3
+  assign column_vw = 100 | divided_by: columns
+  assign sizes = '(min-width: 990px) ' | append: column_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+  if s.style == 'stacked'
+    assign sizes = '(min-width: 990px) ' | append: column_vw | append: 'vw, (min-width: 750px) 33vw, 100vw'
+  endif
+-%}
+<div class="landing landing--{{ s.color_scheme }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="landing__wrap">
+    {%- render 'landing-heading',
+      eyebrow: s.eyebrow,
+      heading: s.heading,
+      align: s.heading_align,
+      link_label: s.link_label,
+      link_url: s.link_url,
+      note: s.note
+    -%}
+    <ul
+      class="landing-cards landing-cards--{{ s.style }}"
+      style="--cols: {{ columns }}; --cols-md: {{ columns_md }}; --card-h: {{ s.card_height }}px; --img-h: {{ s.image_height }}px;"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign tag = 'div'
+          if b.link != blank
+            assign tag = 'a'
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <{{ tag }} class="landing-xcard landing-xcard--{{ s.style }}"{% if tag == 'a' %} href="{{ b.link }}"{% endif %}>
+            <div class="landing-xcard__media">
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '300, 400, 600, 800, 1000', sizes: sizes, alt: '' }}
+              {%- endif -%}
+            </div>
+            <div class="landing-xcard__body">
+              {%- if b.icon_image != blank or b.icon != 'none' -%}
+                <span class="landing-xcard__icon">{%- render 'landing-icon', name: b.icon, image: b.icon_image -%}</span>
+              {%- endif -%}
+              {%- if b.title != blank -%}<h3 class="landing-xcard__title">{{ b.title }}</h3>{%- endif -%}
+              {%- if b.text != blank -%}<p class="landing-xcard__text">{{ b.text }}</p>{%- endif -%}
+              {%- if b.link_label != blank -%}
+                <span class="landing-xcard__link">{{ b.link_label }} <span aria-hidden="true">&rarr;</span></span>
+              {%- endif -%}
+            </div>
+          </{{ tag }}>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: card grid",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 12,
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"text","id":"heading","label":"Heading","default":"Card grid"},
+    {"type":"select","id":"heading_align","label":"Heading layout","options":[{"value":"center","label":"Centered"},{"value":"split","label":"Left, with link or note on the right"}],"default":"split"},
+    {"type":"text","id":"link_label","label":"Heading link label"},
+    {"type":"url","id":"link_url","label":"Heading link"},
+    {"type":"text","id":"note","label":"Heading note","info":"Small text on the right when there is no link"},
+    {"type":"select","id":"style","label":"Card style","options":[{"value":"overlay","label":"Text over image"},{"value":"stacked","label":"Image above text"}],"default":"overlay"},
+    {"type":"select","id":"columns","label":"Columns on desktop","options":[{"value":"2","label":"2"},{"value":"3","label":"3"},{"value":"4","label":"4"},{"value":"5","label":"5"},{"value":"6","label":"6"}],"default":"4"},
+    {"type":"range","id":"card_height","label":"Card height","info":"Text over image style","min":180,"max":480,"step":20,"unit":"px","default":260},
+    {"type":"range","id":"image_height","label":"Image height","info":"Image above text style","min":120,"max":320,"step":10,"unit":"px","default":180},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"light"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {"type":"image_picker","id":"image","label":"Image"},
+        {"type":"select","id":"icon","label":"Icon","default":"none","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon image","info":"Replaces the icon above"},
+        {"type":"text","id":"title","label":"Title","default":"Card title"},
+        {"type":"textarea","id":"text","label":"Text","default":"Short supporting text."},
+        {"type":"text","id":"link_label","label":"Link label","info":"Optional"},
+        {"type":"url","id":"link","label":"Link","info":"Makes the whole card clickable"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: card grid","blocks":[{"type":"card"},{"type":"card"},{"type":"card"},{"type":"card"}]}]
+}
+{% endschema %}

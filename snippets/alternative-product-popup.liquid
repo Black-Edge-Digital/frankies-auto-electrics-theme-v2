@@ -1,0 +1,742 @@
+{%- liquid
+  assign alternative_products = product.metafields.tdlv.alternative_products.value
+  assign products_count = alternative_products.size
+  
+  # Check if current product is out of stock
+  assign product_status = product.metafields.woo.stock_status | downcase | replace: '_', '' | replace: '-', '' | replace: ' ', ''
+  assign is_oos = false
+  if product_status == 'outofstock'
+    assign is_oos = true
+  endif
+-%}
+
+{% if alternative_products and products_count > 0 and is_oos %}
+  <div id="alt-product-popup"
+       class="alt-popup"
+       data-product-id="{{ product.id }}"
+       data-total-slides="{{ products_count }}"
+       style="display:none;">
+    
+    <div class="alt-popup__card" role="dialog" aria-modal="true">
+      <button type="button" class="alt-popup__close" aria-label="Close">
+        {% render 'icon', name: 'x' %}
+      </button>
+
+      <!-- Header with badge and counter -->
+      <div class="alt-popup__header">
+        <div class="alt-popup__oos-notice">
+          <span class="alt-popup__oos-badge">Out of Stock</span>
+          <p class="alt-popup__oos-message">
+            Sorry, <strong>{{ product.title }}</strong> is currently unavailable.
+          </p>
+        </div>
+        <span class="alt-popup__badge">
+          {% render 'icon', name: 'star', load: true %}
+          <span>{% if products_count > 1 %}Check Out These Alternatives{% else %}Check Out This Alternative{% endif %}</span>
+        </span>
+        {% if products_count > 1 %}
+          <div class="alt-popup__counter">
+            <span class="alt-popup__counter-current">1</span>
+            <span class="alt-popup__counter-sep">/</span>
+            <span class="alt-popup__counter-total">{{ products_count }}</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Carousel container -->
+      <div class="alt-popup__carousel">
+        {% if products_count > 1 %}
+          <button type="button" class="alt-popup__nav alt-popup__nav--prev" aria-label="Previous product" data-nav="prev">
+            {% render 'icon', name: 'angle-left' %}
+          </button>
+        {% endif %}
+
+        <div class="alt-popup__slides-wrapper">
+          <div class="alt-popup__slides">
+            {% for alt_product in alternative_products %}
+              <div class="alt-popup__slide{% if forloop.first %} alt-popup__slide--active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+                {% if alt_product.featured_image %}
+                  <div class="alt-popup__image-wrapper">
+                    <img
+                      class="alt-popup__image"
+                      src="{{ alt_product.featured_image | image_url: width: 600 }}"
+                      alt="{{ alt_product.title | escape }}"
+                      width="600"
+                      height="600"
+                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    >
+                  </div>
+                {% endif %}
+
+                <div class="alt-popup__content">
+                  <h3 class="alt-popup__title">
+                    {{ alt_product.title }}
+                  </h3>
+
+                  <div class="alt-popup__price-wrapper">
+                    {% render 'price',
+                      product: alt_product,
+                      variant: alt_product.selected_or_first_available_variant,
+                      show_save_price: true,
+                      show_titles: true
+                    %}
+                  </div>
+
+                  {% unless alt_product.available %}
+                    <span class="alt-popup__stock alt-popup__stock--out">Out of stock</span>
+                  {% else %}
+                    <span class="alt-popup__stock alt-popup__stock--in">In stock</span>
+                  {% endunless %}
+
+                  <div class="alt-popup__actions">
+                    {% if alt_product.available %}
+                      <button type="button" 
+                              class="alt-popup__add-to-cart #button @tier:primary @block"
+                              data-variant-id="{{ alt_product.selected_or_first_available_variant.id }}"
+                              data-product-title="{{ alt_product.title | escape }}">
+                        {% render 'icon', name: 'cart', load: true %}
+                        Add to Cart
+                      </button>
+                    {% endif %}
+                    <a href="{{ alt_product.url }}" class="alt-popup__view-btn #button @tier:secondary @block">
+                      View Product Details
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        {% if products_count > 1 %}
+          <button type="button" class="alt-popup__nav alt-popup__nav--next" aria-label="Next product" data-nav="next">
+            {% render 'icon', name: 'angle-right' %}
+          </button>
+        {% endif %}
+      </div>
+
+      <!-- Dot indicators -->
+      {% if products_count > 1 %}
+        <div class="alt-popup__dots">
+          {% for alt_product in alternative_products %}
+            <button type="button" 
+                    class="alt-popup__dot{% if forloop.first %} alt-popup__dot--active{% endif %}" 
+                    data-dot-index="{{ forloop.index0 }}"
+                    aria-label="Go to product {{ forloop.index }}">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Footer with dismiss button -->
+      <div class="alt-popup__footer">
+        {% render 'button',
+          tag: 'button',
+          text: "No Thanks, I'll Wait for Restock",
+          tier: 'secondary',
+          block: true,
+          atts: 'data-alt-close type="button"'
+        %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var popup = document.getElementById('alt-product-popup');
+      if (!popup) return;
+
+      var totalSlides = parseInt(popup.dataset.totalSlides, 10);
+      var currentSlide = 0;
+      var slides = popup.querySelectorAll('.alt-popup__slide');
+      var dots = popup.querySelectorAll('.alt-popup__dot');
+      var counterCurrent = popup.querySelector('.alt-popup__counter-current');
+
+      function updateSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        
+        currentSlide = index;
+        
+        slides.forEach(function(slide, i) {
+          slide.classList.toggle('alt-popup__slide--active', i === currentSlide);
+        });
+        
+        dots.forEach(function(dot, i) {
+          dot.classList.toggle('alt-popup__dot--active', i === currentSlide);
+        });
+        
+        if (counterCurrent) {
+          counterCurrent.textContent = currentSlide + 1;
+        }
+      }
+
+      function openPopup() {
+        popup.style.display = 'flex';
+        requestAnimationFrame(function() {
+          popup.classList.add('alt-popup--visible');
+        });
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePopup() {
+        popup.classList.remove('alt-popup--visible');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          popup.style.display = 'none';
+        }, 300);
+      }
+
+      // Navigation
+      var prevBtn = popup.querySelector('[data-nav="prev"]');
+      var nextBtn = popup.querySelector('[data-nav="next"]');
+      
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+          updateSlide(currentSlide - 1);
+        });
+      }
+      
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+          updateSlide(currentSlide + 1);
+        });
+      }
+
+      // Dots
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          updateSlide(parseInt(this.dataset.dotIndex, 10));
+        });
+      });
+
+      // Close handlers
+      popup.querySelector('.alt-popup__close').addEventListener('click', closePopup);
+      popup.querySelector('[data-alt-close]').addEventListener('click', closePopup);
+      popup.addEventListener('click', function(e) {
+        if (e.target === popup) closePopup();
+      });
+
+      // Keyboard
+      document.addEventListener('keydown', function(e) {
+        if (!popup.classList.contains('alt-popup--visible')) return;
+        if (e.key === 'Escape') closePopup();
+        else if (e.key === 'ArrowLeft' && totalSlides > 1) updateSlide(currentSlide - 1);
+        else if (e.key === 'ArrowRight' && totalSlides > 1) updateSlide(currentSlide + 1);
+      });
+
+      // Touch/swipe
+      var touchStartX = 0;
+      var slidesWrapper = popup.querySelector('.alt-popup__slides-wrapper');
+      
+      if (slidesWrapper && totalSlides > 1) {
+        slidesWrapper.addEventListener('touchstart', function(e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        slidesWrapper.addEventListener('touchend', function(e) {
+          var diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 50) {
+            updateSlide(currentSlide + (diff > 0 ? 1 : -1));
+          }
+        }, { passive: true });
+      }
+
+      // Add to Cart functionality
+      popup.querySelectorAll('.alt-popup__add-to-cart').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var variantId = this.dataset.variantId;
+          var productTitle = this.dataset.productTitle;
+          var button = this;
+          var originalText = button.innerHTML;
+          
+          button.disabled = true;
+          button.innerHTML = 'Adding...';
+          
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              items: [{
+                id: parseInt(variantId),
+                quantity: 1
+              }]
+            })
+          })
+          .then(function(response) {
+            return response.json();
+          })
+          .then(function(data) {
+            button.innerHTML = '✓ Added!';
+            button.classList.add('alt-popup__add-to-cart--success');
+            
+            // Update cart count if there's a cart counter on the page
+            if (window.theme && window.theme.cart) {
+              window.theme.cart.update();
+            }
+            
+            // Dispatch event for other scripts to listen to
+            document.dispatchEvent(new CustomEvent('cart:item-added', { 
+              detail: { variantId: variantId, title: productTitle }
+            }));
+            
+            setTimeout(function() {
+              button.innerHTML = originalText;
+              button.classList.remove('alt-popup__add-to-cart--success');
+              button.disabled = false;
+            }, 2000);
+          })
+          .catch(function(error) {
+            console.error('Error adding to cart:', error);
+            button.innerHTML = 'Error - Try Again';
+            setTimeout(function() {
+              button.innerHTML = originalText;
+              button.disabled = false;
+            }, 2000);
+          });
+        });
+      });
+
+      setTimeout(openPopup, 5000);
+    });
+  </script>
+
+  <style>
+    .alt-popup {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--glob-gutter, 20px);
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .alt-popup--visible {
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .alt-popup__card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--color-g-bg, #fff);
+      color: var(--color-g-text, #333);
+      border-radius: var(--glob-border-radius-base, 8px);
+      box-shadow: var(--color-scheme-box-shadow, 0 10px 40px rgba(0,0,0,0.2));
+      position: relative;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .alt-popup--visible .alt-popup__card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .alt-popup__close {
+      position: absolute;
+      top: var(--glob-size-4, 16px);
+      right: var(--glob-size-4, 16px);
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-g-fg, #f5f5f5);
+      border: 1px solid var(--color-g-border, #e5e5e5);
+      border-radius: var(--glob-border-radius-base, 8px);
+      cursor: pointer;
+      color: var(--color-g-text, #333);
+      transition: background 0.2s ease, color 0.2s ease;
+      z-index: 10;
+    }
+
+    .alt-popup__close:hover {
+      background: var(--color-g-bg-d5, #eee);
+      color: var(--color-g-text, #000);
+    }
+
+    .alt-popup__close .\#icon {
+      --size: 1.25rem;
+    }
+
+    .alt-popup__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 20px 24px 12px;
+    }
+
+    .alt-popup__oos-notice {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .alt-popup__oos-badge {
+      display: inline-block;
+      background: var(--color-g-danger, #dc3545);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--glob-border-radius-pill, 50px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .alt-popup__oos-message {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--color-g-text, #333);
+      line-height: 1.4;
+    }
+
+    .alt-popup__oos-message strong {
+      color: var(--color-g-text, #000);
+    }
+
+    .alt-popup__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      background: var(--color-g-accent, #007bff);
+      color: var(--color-g-accent-front, #fff);
+      padding: 0.5em 1em;
+      border-radius: var(--glob-border-radius-pill, 50px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .alt-popup__badge .\#icon {
+      --size: 0.9em;
+    }
+
+    .alt-popup__counter {
+      display: flex;
+      align-items: center;
+      gap: 0.25em;
+      font-size: 0.875rem;
+      color: var(--color-g-text-alpha-60, #666);
+    }
+
+    .alt-popup__counter-current {
+      font-weight: 700;
+      color: var(--color-g-accent, #007bff);
+    }
+
+    .alt-popup__counter-total {
+      font-weight: 600;
+    }
+
+    /* Carousel */
+    .alt-popup__carousel {
+      position: relative;
+    }
+
+    .alt-popup__slides-wrapper {
+      overflow: hidden;
+    }
+
+    .alt-popup__slides {
+      position: relative;
+    }
+
+    .alt-popup__slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .alt-popup__slide--active {
+      opacity: 1;
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .alt-popup__nav {
+      position: absolute;
+      top: 140px;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-g-bg, #fff);
+      border: 1px solid var(--color-g-border, #e5e5e5);
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--color-g-text, #333);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+
+    .alt-popup__nav:hover {
+      background: var(--color-g-accent, #007bff);
+      color: var(--color-g-accent-front, #fff);
+      border-color: var(--color-g-accent, #007bff);
+    }
+
+    .alt-popup__nav .\#icon {
+      --size: 1rem;
+    }
+
+    .alt-popup__nav--prev {
+      left: 8px;
+    }
+
+    .alt-popup__nav--next {
+      right: 8px;
+    }
+
+    /* Dots */
+    .alt-popup__dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: var(--glob-size-3, 12px) var(--glob-size-6, 24px);
+    }
+
+    .alt-popup__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-g-text-alpha-20, #ccc);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .alt-popup__dot:hover {
+      background: var(--color-g-text-alpha-40, #999);
+    }
+
+    .alt-popup__dot--active {
+      background: var(--color-g-accent, #007bff);
+      width: 20px;
+      border-radius: 4px;
+    }
+
+    .alt-popup__image-wrapper {
+      padding: 0 48px;
+      margin-bottom: var(--glob-size-3, 12px);
+    }
+
+    .alt-popup__image {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: var(--glob-border-radius-base, 8px);
+      background: var(--color-g-fg, #f5f5f5);
+    }
+
+    .alt-popup__content {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .alt-popup__title {
+      margin: 0 0 var(--glob-size-2, 8px);
+      font-family: var(--glob-heading-family, inherit);
+      font-size: 1rem;
+      font-weight: var(--glob-heading-weight, 600);
+      color: var(--color-g-text, #333);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .alt-popup__price-wrapper {
+      margin-bottom: var(--glob-size-2, 8px);
+      text-align: center;
+    }
+
+    .alt-popup__price-wrapper .\#price {
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--glob-size-1, 4px) var(--glob-size-2, 8px);
+      margin: 0 auto;
+    }
+
+    .alt-popup__price-wrapper .\#price-inner {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--glob-size-1, 4px) var(--glob-size-2, 8px);
+      width: 100%;
+    }
+
+    .alt-popup__price-wrapper .\#price-item-heading {
+      display: none;
+    }
+
+    /* Regular price styling */
+    .alt-popup__price-wrapper .\#price-item.\@regular {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Sale price color */
+    .alt-popup__price-wrapper .\#price-item.\@on-sale {
+      color: var(--color-g-sale, #dc3545);
+    }
+
+    /* Compare price with strikethrough */
+    .alt-popup__price-wrapper .\#price-item.\@compare {
+      font-size: 1rem;
+    }
+
+    .alt-popup__price-wrapper .\#price-item.\@compare .\#price-value {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Savings badge - "You Save X%" */
+    .alt-popup__price-wrapper .\#price-item.\@save {
+      font-size: 0.85rem;
+      order: -1;
+      color: var(--color-g-sale, #dc3545);
+      width: 100%;
+      flex-basis: 100%;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alt-popup__price-wrapper .\#price-item.\@save .\#price-item-heading {
+      display: inline;
+      margin-right: 4px;
+    }
+
+    .alt-popup__price-wrapper .\#price-item.\@save .\#price-item-value {
+      display: inline;
+    }
+
+    /* Force all price elements to center */
+    .alt-popup__price-wrapper dl,
+    .alt-popup__price-wrapper dd,
+    .alt-popup__price-wrapper dt {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .alt-popup__stock {
+      display: inline-block;
+      padding: 0.3em 0.75em;
+      border-radius: var(--glob-border-radius-base, 6px);
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: var(--glob-size-3, 12px);
+    }
+
+    .alt-popup__stock--in {
+      background: var(--color-g-success, #198754);
+      color: #fff;
+    }
+
+    .alt-popup__stock--out {
+      background: var(--color-g-danger, #dc3545);
+      color: #fff;
+    }
+
+    .alt-popup__actions {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alt-popup__add-to-cart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .alt-popup__add-to-cart .\#icon {
+      --size: 1.1em;
+    }
+
+    .alt-popup__add-to-cart--success {
+      background: var(--color-g-success, #198754) !important;
+      border-color: var(--color-g-success, #198754) !important;
+    }
+
+    .alt-popup__view-btn {
+      font-size: 0.9em;
+    }
+
+    .alt-popup__footer {
+      padding: 0 24px 20px;
+    }
+
+    /* Mobile */
+    @media (max-width: 520px) {
+      .alt-popup {
+        padding: var(--glob-size-3, 12px);
+      }
+
+      .alt-popup__header {
+        padding: var(--glob-size-4, 16px) var(--glob-size-4, 16px) var(--glob-size-2, 8px);
+      }
+
+      .alt-popup__content {
+        padding: 0 20px;
+      }
+
+      .alt-popup__footer {
+        padding: 0 20px 16px;
+      }
+
+      .alt-popup__image-wrapper {
+        padding: 0 40px;
+      }
+
+      .alt-popup__title {
+        font-size: 0.9rem;
+      }
+
+      .alt-popup__image {
+        max-height: 140px;
+      }
+
+      .alt-popup__nav {
+        top: 100px;
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+
+      .alt-popup__nav .\#icon {
+        --size: 0.85rem;
+      }
+
+      .alt-popup__nav--prev {
+        left: 4px;
+      }
+
+      .alt-popup__nav--next {
+        right: 4px;
+      }
+    }
+  </style>
+{% endif %}

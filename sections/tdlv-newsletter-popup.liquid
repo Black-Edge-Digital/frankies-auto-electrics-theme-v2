@@ -1,0 +1,453 @@
+{% comment %}
+  TDLV Newsletter Popup Section
+  Save as: sections/tdlv-newsletter-popup.liquid
+{% endcomment %}
+
+<style>
+  .tdlv-newsletter-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .tdlv-newsletter-popup-overlay.active {
+    display: flex;
+  }
+
+  .tdlv-newsletter-popup-container {
+    position: relative;
+    max-width: {{ section.settings.modal_width }}px;
+    width: 100%;
+    background: {{ section.settings.bg_color }};
+    border-radius: {{ section.settings.border_radius }}px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: tdlvPopupSlideIn 0.3s ease-out;
+  }
+
+  @keyframes tdlvPopupSlideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .tdlv-newsletter-popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .tdlv-newsletter-popup-close:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.1);
+  }
+
+  .tdlv-newsletter-popup-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tdlv-newsletter-popup-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .tdlv-newsletter-popup-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: {{ section.settings.image_height }}px;
+  }
+
+  .tdlv-newsletter-popup-text {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .tdlv-newsletter-popup-container.image-only .tdlv-newsletter-popup-text {
+    display: none;
+  }
+
+  .tdlv-newsletter-popup-container.image-only .tdlv-newsletter-popup-image img {
+    max-height: none;
+  }
+
+  .tdlv-newsletter-popup-heading {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    color: {{ section.settings.text_color }};
+  }
+
+  .tdlv-newsletter-popup-description {
+    font-size: {{ section.settings.text_size }}px;
+    margin: 0 0 1.5rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.9;
+  }
+
+  .tdlv-newsletter-popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tdlv-newsletter-popup-input {
+    padding: 0.875rem 1rem;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: {{ section.settings.input_border_radius }}px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .tdlv-newsletter-popup-input:focus {
+    outline: none;
+    border-color: {{ section.settings.button_color }};
+  }
+
+  .tdlv-newsletter-popup-button {
+    padding: 1rem;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    border: none;
+    border-radius: {{ section.settings.input_border_radius }}px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tdlv-newsletter-popup-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .tdlv-newsletter-popup-success {
+    display: none;
+    padding: 1rem;
+    background: #4caf50;
+    color: white;
+    border-radius: {{ section.settings.input_border_radius }}px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .tdlv-newsletter-popup-heading {
+      font-size: calc({{ section.settings.heading_size }}px * 0.8);
+    }
+    
+    .tdlv-newsletter-popup-text {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<div class="tdlv-newsletter-popup-overlay" id="tdlv-newsletter-popup-{{ section.id }}">
+  <div class="tdlv-newsletter-popup-container{% if section.settings.image_only %} image-only{% endif %}">
+    <button class="tdlv-newsletter-popup-close" aria-label="Close popup">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M1 1L15 15M15 1L1 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="tdlv-newsletter-popup-content">
+      {% if section.settings.image != blank %}
+        <div class="tdlv-newsletter-popup-image">
+          {{ section.settings.image | image_url: width: 800 | image_tag }}
+        </div>
+      {% endif %}
+
+      <div class="tdlv-newsletter-popup-text">
+        {% if section.settings.heading != blank %}
+          <h2 class="tdlv-newsletter-popup-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <p class="tdlv-newsletter-popup-description">{{ section.settings.description }}</p>
+        {% endif %}
+
+        <form class="tdlv-newsletter-popup-form" id="tdlv-newsletter-form-{{ section.id }}">
+          <input 
+            type="email" 
+            name="email" 
+            class="tdlv-newsletter-popup-input"
+            placeholder="{{ section.settings.email_placeholder }}"
+            required
+          >
+          <button type="submit" class="tdlv-newsletter-popup-button">
+            {{ section.settings.button_text }}
+          </button>
+        </form>
+
+        <div class="tdlv-newsletter-popup-success" id="tdlv-newsletter-success-{{ section.id }}">
+          {{ section.settings.success_message }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const popup = document.getElementById('tdlv-newsletter-popup-{{ section.id }}');
+    const closeBtn = popup.querySelector('.tdlv-newsletter-popup-close');
+    const form = document.getElementById('tdlv-newsletter-form-{{ section.id }}');
+    const successMsg = document.getElementById('tdlv-newsletter-success-{{ section.id }}');
+    const cookieName = 'tdlv_newsletter_popup_closed_{{ section.id }}';
+    const delay = {{ section.settings.delay_seconds }} * 1000;
+
+    // Check if popup was already closed
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+    function setCookie(name, value, days) {
+      const date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/`;
+    }
+
+    // Show popup after delay
+    if (!getCookie(cookieName)) {
+      setTimeout(() => {
+        popup.classList.add('active');
+      }, delay);
+    }
+
+    // Close popup
+    function closePopup() {
+      popup.classList.remove('active');
+      setCookie(cookieName, 'true', {{ section.settings.days }});
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) closePopup();
+    });
+
+    // Handle form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      const email = formData.get('email');
+
+      try {
+        const response = await fetch('/contact#newsletter-form', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: `form_type=customer&email=${encodeURIComponent(email)}&contact[tags]=newsletter`
+        });
+
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+
+        setTimeout(() => {
+          closePopup();
+        }, 3000);
+
+      } catch (error) {
+        console.error('TDLV Newsletter signup error:', error);
+        alert('There was an error. Please try again.');
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TDLV Newsletter Popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Popup Image"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 200,
+      "max": 800,
+      "step": 50,
+      "default": 400,
+      "label": "Max Image Height (px)"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join Our Newsletter"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Get exclusive offers and updates delivered to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Thanks for subscribing! Check your email soon."
+    },
+    {
+      "type": "header",
+      "content": "Display Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_only",
+      "label": "Image Only Mode",
+      "info": "Hide text and show only the image",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 3,
+      "label": "Delay Before Showing (sec)"
+    },
+    {
+      "type": "range",
+      "id": "days",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "default": 30,
+      "label": "Don't Show Again For (days)"
+    },
+    {
+      "type": "header",
+      "content": "Style Settings"
+    },
+    {
+      "type": "range",
+      "id": "modal_width",
+      "min": 400,
+      "max": 800,
+      "step": 50,
+      "default": 600,
+      "label": "Modal Width (px)"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 12,
+      "label": "Border Radius (px)"
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8,
+      "label": "Input Border Radius (px)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "label": "Heading Size (px)"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "label": "Text Size (px)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "TDLV Newsletter Popup"
+    }
+  ]
+}
+{% endschema %}

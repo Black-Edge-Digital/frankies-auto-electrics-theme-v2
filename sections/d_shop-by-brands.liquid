@@ -1,0 +1,427 @@
+{%- liquid
+    assign columns = section.settings.columns
+    assign mobile_columns = section.settings.mobile_columns
+    assign layout = section.settings.layout
+    assign section_layout = section.settings.section_layout | default: 'full'
+    assign NS = 'moving-content'
+    assign cn = '#' | append: NS
+-%}
+
+{% render 'load-css', file: 'brand-card' %}
+
+{%- capture Brand_items -%}
+    {%- for block in section.blocks -%}
+        {%- if layout == 'scroll' -%}
+            <div
+                class="{{ cn }}-item"
+                {{ block.shopify_attributes }}
+            >
+                {% render 'brand-card',
+                    image: block.settings.image,
+                    title: block.settings.title,
+                    link: block.settings.link,
+                    collection: block.settings.collection,
+                    open_new_tab: block.settings.open_new_tab,
+                    logo_height: section.settings.logo_height,
+                    show_brand_name: section.settings.show_brand_name,
+                    show_card_background: section.settings.show_card_background
+                %}
+            </div>
+        {%- else -%}
+            <div {{ block.shopify_attributes }}>
+                {% render 'brand-card',
+                    image: block.settings.image,
+                    title: block.settings.title,
+                    link: block.settings.link,
+                    collection: block.settings.collection,
+                    open_new_tab: block.settings.open_new_tab,
+                    logo_height: section.settings.logo_height,
+                    show_brand_name: section.settings.show_brand_name,
+                    show_card_background: section.settings.show_card_background
+                %}
+            </div>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture Content -%}
+    {%- if layout == 'scroll' -%}
+        <div class="shop-by-brands-scroll">
+            {% render 'moving-content',
+                content: Brand_items,
+                stop_on_hover: section.settings.stop_on_hover,
+                direction: section.settings.moving_direction,
+                speed_mult: section.settings.speed_mult,
+                brands: true
+            %}
+        </div>
+    {%- elsif layout == 'carousel' -%}
+        {% render 'slideshow-inline-blaze',
+            slides: Brand_items,
+            slides_per_view: columns,
+            slides_per_view_mobile: section.settings.slides_per_view_mobile,
+            slide_by: section.settings.slide_every
+        %}
+    {%- else -%}
+        <div
+            class="shop-by-brands-grid"
+            style="--sbb-columns: {{ columns }}; --sbb-columns-mobile: {{ mobile_columns }};"
+        >
+            {{ Brand_items }}
+        </div>
+    {%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+    assign section_button_link = section.settings.section_button_url
+    if section_button_link == blank
+        assign section_button_link = '/pages/shop-by-brands'
+    endif
+-%}
+
+{% render 'section-body',
+    content: Content,
+    heading: section.settings.heading,
+    subheading: section.settings.subheading,
+    spaced: true,
+    container: section_layout,
+    color_scheme: section.settings.color_scheme,
+    button_label: section.settings.section_button_label,
+    button_link: section_button_link
+%}
+
+{% schema %}
+{
+    "name": "Shop by brands",
+    "tag": "section",
+    "class": "shop-by-brands-section",
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "t:g.common.label.heading",
+            "info": "t:g.info.heading_highlight",
+            "default": "Shop by <strong>Popular Brands</strong>"
+        },
+        {
+            "type": "text",
+            "id": "subheading",
+            "label": "Subheading",
+            "info": "t:g.hero.subheading_position.info",
+            "default": "Trusted names in car audio, lighting, and accessories"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color Scheme",
+            "default": "scheme_1"
+        },
+        {
+            "type": "header",
+            "content": "Layout"
+        },
+        {
+            "type": "select",
+            "id": "section_layout",
+            "label": "Section width",
+            "options": [
+                {
+                    "value": "full",
+                    "label": "Full width"
+                },
+                {
+                    "value": "container",
+                    "label": "Container"
+                }
+            ],
+            "default": "full",
+            "info": "Full width lets the logo strip run edge to edge. Container keeps everything within the page content area."
+        },
+        {
+            "type": "select",
+            "id": "layout",
+            "label": "Layout",
+            "options": [
+                {
+                    "value": "scroll",
+                    "label": "Infinite scroll"
+                },
+                {
+                    "value": "grid",
+                    "label": "Grid"
+                },
+                {
+                    "value": "carousel",
+                    "label": "Carousel"
+                }
+            ],
+            "default": "scroll"
+        },
+        {
+            "type": "checkbox",
+            "id": "stop_on_hover",
+            "label": "Pause scroll on hover",
+            "default": true,
+            "visible_if": "{{ section.settings.layout == 'scroll' }}"
+        },
+        {
+            "type": "select",
+            "id": "moving_direction",
+            "label": "Scroll direction",
+            "options": [
+                {
+                    "value": "normal",
+                    "label": "Right to left"
+                },
+                {
+                    "value": "reverse",
+                    "label": "Left to right"
+                }
+            ],
+            "default": "normal",
+            "visible_if": "{{ section.settings.layout == 'scroll' }}"
+        },
+        {
+            "type": "select",
+            "id": "speed_mult",
+            "label": "Scroll speed",
+            "options": [
+                {
+                    "value": "2",
+                    "label": "Slow"
+                },
+                {
+                    "value": "1",
+                    "label": "Normal"
+                },
+                {
+                    "value": "0.5",
+                    "label": "Fast"
+                }
+            ],
+            "default": "1",
+            "visible_if": "{{ section.settings.layout == 'scroll' }}"
+        },
+        {
+            "type": "range",
+            "id": "columns",
+            "label": "Desktop columns",
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "default": 6,
+            "visible_if": "{{ section.settings.layout == 'grid' or section.settings.layout == 'carousel' }}"
+        },
+        {
+            "type": "range",
+            "id": "mobile_columns",
+            "label": "Mobile columns",
+            "min": 2,
+            "max": 4,
+            "step": 1,
+            "default": 2,
+            "visible_if": "{{ section.settings.layout == 'grid' }}"
+        },
+        {
+            "type": "select",
+            "id": "slide_every",
+            "label": "Carousel slide per",
+            "options": [
+                {
+                    "value": "row",
+                    "label": "Row"
+                },
+                {
+                    "value": "item",
+                    "label": "Item"
+                }
+            ],
+            "default": "row",
+            "visible_if": "{{ section.settings.layout == 'carousel' }}"
+        },
+        {
+            "type": "range",
+            "id": "slides_per_view_mobile",
+            "label": "Carousel items visible on mobile",
+            "min": 1.2,
+            "max": 3,
+            "step": 0.1,
+            "default": 2.2,
+            "visible_if": "{{ section.settings.layout == 'carousel' }}"
+        },
+        {
+            "type": "header",
+            "content": "Logo display"
+        },
+        {
+            "type": "range",
+            "id": "logo_height",
+            "label": "Logo max height",
+            "min": 32,
+            "max": 96,
+            "step": 4,
+            "unit": "px",
+            "default": 56,
+            "info": "Logos always scale to fit — nothing is cropped."
+        },
+        {
+            "type": "checkbox",
+            "id": "show_card_background",
+            "label": "Show card background",
+            "default": false,
+            "info": "Off by default — logos display on their own with no white box."
+        },
+        {
+            "type": "checkbox",
+            "id": "show_brand_name",
+            "label": "Show brand name below logo",
+            "default": false,
+            "info": "Turn off when your logo image already includes the brand name."
+        },
+        {
+            "type": "header",
+            "content": "t:g.section.button.header"
+        },
+        {
+            "type": "text",
+            "id": "section_button_label",
+            "label": "t:g.section.button.label",
+            "default": "View all brands"
+        },
+        {
+            "type": "url",
+            "id": "section_button_url",
+            "label": "t:g.section.button.link",
+            "info": "Defaults to the Shop by Brands page if left blank."
+        }
+    ],
+    "blocks": [
+        {
+            "type": "brand",
+            "name": "Brand",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Brand logo",
+                    "info": "Upload a horizontal logo (wordmark). The full logo will always be shown — nothing is cropped. Recommended: 400 x 120 px PNG with transparent background."
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Brand name",
+                    "info": "Used for accessibility and as fallback text if no image is uploaded."
+                },
+                {
+                    "type": "url",
+                    "id": "link",
+                    "label": "Brand link",
+                    "info": "Link to a brand collection or vendor page."
+                },
+                {
+                    "type": "collection",
+                    "id": "collection",
+                    "label": "Or pick a collection",
+                    "info": "Used for the link and image when those fields are left blank."
+                },
+                {
+                    "type": "checkbox",
+                    "id": "open_new_tab",
+                    "label": "Open link in new tab",
+                    "default": false
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Shop by brands",
+            "settings": {
+                "layout": "scroll",
+                "section_layout": "full",
+                "show_brand_name": false,
+                "show_card_background": false,
+                "logo_height": 56
+            },
+            "blocks": [
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Pioneer"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Kenwood"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "JBL"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Rockford Fosgate"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Alpine"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Sony"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Clarion"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Hertz"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Stedi"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Projecta"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "CTEK"
+                    }
+                },
+                {
+                    "type": "brand",
+                    "settings": {
+                        "title": "Uniden"
+                    }
+                }
+            ]
+        }
+    ],
+    "disabled_on": {
+        "templates": ["password"],
+        "groups": ["header", "custom.overlay"]
+    }
+}
+{% endschema %}

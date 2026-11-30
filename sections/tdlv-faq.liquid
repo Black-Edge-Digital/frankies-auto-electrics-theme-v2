@@ -1,0 +1,107 @@
+{%- comment -%}
+  Product FAQ section. Source order: product.metafields.tvrc.faq (json list of question and answer),
+  then product.metafields.custom.faq_schema (json FAQPage object). FAQPage JSON LD is always output
+  when there is at least one valid item. The visible list is hidden when the description already
+  shows every question and the description_shown setting is on. Nothing renders when empty.
+{%- endcomment -%}
+{% liquid
+  assign NS = 'faq'
+  assign cn = '#' | append: NS
+
+  assign faqs = nil
+  assign fae_mode = ''
+  assign fae_tv = product.metafields.tvrc.faq.value
+  if fae_tv and fae_tv.size > 0
+    assign faqs = fae_tv
+    assign fae_mode = 'tvrc'
+  else
+    assign fae_cs = product.metafields.custom.faq_schema.value
+    if fae_cs and fae_cs.mainEntity and fae_cs.mainEntity.size > 0
+      assign faqs = fae_cs.mainEntity
+      assign fae_mode = 'schema'
+    endif
+  endif
+
+  assign valid_count = 0
+  assign found_count = 0
+  if faqs
+    for item in faqs
+      if fae_mode == 'tvrc'
+        assign q = item.question | default: '' | strip
+        assign a = item.answer | default: '' | strip
+      else
+        assign q = item.name | default: '' | strip
+        assign a = item.acceptedAnswer.text | default: '' | strip
+      endif
+      if q != blank and a != blank
+        assign valid_count = valid_count | plus: 1
+        assign q_escaped = q | escape
+        if product.description contains q or product.description contains q_escaped
+          assign found_count = found_count | plus: 1
+        endif
+      endif
+    endfor
+  endif
+
+  assign show_visible = false
+  if valid_count > 0
+    assign show_visible = true
+    if section.settings.description_shown and found_count == valid_count
+      assign show_visible = false
+    endif
+  endif
+%}
+
+{%- if valid_count > 0 -%}
+  {%- render 'fae-product-faq-schema', faqs: faqs, mode: fae_mode -%}
+{%- endif -%}
+
+{% if show_visible %}
+  {% render 'load-css', file: NS %}
+  {%- capture Content -%}
+  <div class="#faq">
+    {% for item in faqs %}
+      {% liquid
+        if fae_mode == 'tvrc'
+          assign q = item.question | default: '' | strip
+          assign a = item.answer | default: '' | strip
+        else
+          assign q = item.name | default: '' | strip
+          assign a = item.acceptedAnswer.text | default: '' | strip
+        endif
+      %}
+      {% if q != blank and a != blank %}
+        <details class="#faq-item">
+          <summary class="#faq-item-header">
+            <h5 class="#faq-item-heading">{{ q }}</h5>
+            <div class="#faq-item-indicator">{% render 'icon', name: 'angle-down' %}</div>
+          </summary>
+          <div class="#faq-item-body"><div class="#rte-block">{{ a | newline_to_br }}</div></div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {%- endcapture -%}
+
+  {% render 'section-body',
+    content: Content,
+    spaced: true,
+    container: true,
+    heading: section.settings.heading,
+    subheading: section.settings.subheading,
+    content_width: section.settings.content_width
+  %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product FAQs (JSON)",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "FAQ" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "range", "id": "content_width", "label": "Desktop content width", "min": 50, "max": 100, "step": 5, "default": 80, "unit": "%" },
+    { "type": "checkbox", "id": "description_shown", "label": "Hide the list when the description already shows every question", "info": "The FAQ schema is still output.", "default": true }
+  ],
+  "presets": [{ "name": "Product FAQs (JSON)", "category": "Text" }]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{% render 'load-css', file: 'landing' %}
+{%- liquid
+  assign s = section.settings
+  assign overlay = s.overlay | divided_by: 100.0
+  assign desktop_class = 'landing-media__img'
+  if s.mobile_image != blank
+    assign desktop_class = 'landing-media__img landing-media__img--desktop'
+  endif
+-%}
+<div
+  class="landing landing--dark landing-media"
+  style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --min-h: {{ s.min_height }}px; --overlay: {{ overlay }}; --logo-w: {{ s.logo_width }}px;"
+>
+  {%- if s.image != blank or s.mobile_image != blank -%}
+    <div class="landing-media__bg">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: class: desktop_class, loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.mobile_image != blank -%}
+        {{ s.mobile_image | image_url: width: 1100 | image_tag: class: 'landing-media__img landing-media__img--mobile', loading: 'eager', widths: '550, 750, 1100', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="landing-media__overlay"></div>
+
+  <div class="landing__wrap">
+    <div class="landing-media__grid{% if s.product_image != blank %} landing-media__grid--split{% endif %}">
+      <div class="landing-media__copy">
+        {%- if s.logo != blank -%}
+          {{ s.logo | image_url: width: 800 | image_tag: class: 'landing-media__logo', loading: 'eager' }}
+        {%- endif -%}
+        {%- if s.eyebrow != blank -%}<p class="landing-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h1 class="landing-media__title">{{ s.heading | newline_to_br }}</h1>{%- endif -%}
+        {%- if s.text != blank -%}<div class="landing-media__text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.primary_label != blank or s.secondary_label != blank -%}
+          <div class="landing-actions">
+            {%- render 'landing-button', label: s.primary_label, url: s.primary_link, style: 'accent', arrow: true -%}
+            {%- render 'landing-button', label: s.secondary_label, url: s.secondary_link, style: 'ghost' -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if s.product_image != blank -%}
+        <div class="landing-media__aside">
+          {{ s.product_image | image_url: width: 1200 | image_tag: class: 'landing-media__product', loading: 'eager', widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 40vw, 80vw' }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: hero",
+  "tag": "section",
+  "class": "landing-section",
+  "settings": [
+    {"type":"header","content":"Images"},
+    {"type":"image_picker","id":"image","label":"Background image","info":"2400 x 1100px recommended"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile background image","info":"Optional"},
+    {"type":"image_picker","id":"product_image","label":"Product image","info":"Optional transparent PNG shown on the right"},
+    {"type":"range","id":"overlay","label":"Overlay darkness","min":0,"max":90,"step":5,"unit":"%","default":80},
+    {"type":"header","content":"Logo"},
+    {"type":"image_picker","id":"logo","label":"Brand logo"},
+    {"type":"range","id":"logo_width","label":"Logo width","min":80,"max":400,"step":10,"unit":"px","default":240},
+    {"type":"header","content":"Content"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Brand tagline"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"Main headline goes here"},
+    {"type":"richtext","id":"text","label":"Text","default":"<p>Short supporting sentence about the brand.</p>"},
+    {"type":"text","id":"primary_label","label":"Primary button label","default":"Shop now"},
+    {"type":"url","id":"primary_link","label":"Primary button link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button label"},
+    {"type":"url","id":"secondary_link","label":"Secondary button link"},
+    {"type":"header","content":"Section"},
+    {"type":"range","id":"min_height","label":"Minimum height","min":360,"max":800,"step":20,"unit":"px","default":600},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "presets": [{"name":"Landing: hero"}]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+{% comment %}
+  Props:
+    rating: {Number} 0 to 5
+{% endcomment %}
+{%- assign rating = rating | plus: 0 | at_most: 5 -%}
+{%- if rating > 0 -%}
+  <span class="landing-stars" style="--rating: {{ rating }};" role="img" aria-label="Rated {{ rating }} out of 5"></span>
+{%- endif -%}

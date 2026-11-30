@@ -1,0 +1,45 @@
+{% liquid
+  assign alphabet = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z'
+  assign characters = alphabet | split: ','
+%}
+
+<div class="brand section-{{ section.id }}-padding">
+  <div class="#container">
+    {% for char in characters %}
+      <h3 class="pd-heading pd-heading--3 brand__char" id="brand-{{ char | downcase }}">
+        {{ char }}
+      </h3>
+
+      {% liquid
+        assign has_item = false
+        assign brands = page.metafields.custom.brand.value
+
+        for item in page.metafields.custom.brand.value
+          assign first_char = item.title | slice: 0 | downcase
+          assign char = char | downcase
+
+          if first_char == char and item.title != blank
+            assign has_item = true
+          endif
+        endfor
+      %}
+
+      {% if has_item == true %}
+        <div class="brand__list">
+          {% paginate page.metafields.custom.brand.value by 300 %}
+            {% if brands %}
+              {% for item in page.metafields.custom.brand.value %}
+                {% assign first_char = item.title | slice: 0 | downcase %}
+                {% assign char = char | downcase %}
+
+                {% if first_char == char and item.title != blank %}
+                  <a href="{{ item.url }}">{{ item.title }}</a>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endpaginate %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

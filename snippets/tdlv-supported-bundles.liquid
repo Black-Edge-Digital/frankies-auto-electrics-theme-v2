@@ -1,0 +1,178 @@
+{% liquid
+  assign NS = 'tdlv-product-bundle'
+  assign cn = '#' | append: NS
+  assign subtotal = current_variant.price
+  assign sb_products_count = 0
+  assign product_form_id = 'supported-bundle-product-to-card-form-' | append: product.id
+ 
+  assign is_variant_available = current_variant.available
+  if is_variant_available
+      if current_variant.inventory_management != nil and current_variant.inventory_policy != 'continue'
+          assign cart_product_count = cart | item_count_for_variant: current_variant.id
+          if current_variant.inventory_quantity == cart_product_count
+              assign is_variant_available = false
+          endif
+      endif
+  endif
+%}
+
+{%- if product.metafields.woo.stock_status == "instock" %}
+{%- if product.metafields.tdlv.supported_bundles != blank -%}
+  {%- assign complementary_products = product.metafields.tdlv.supported_bundles.value -%}
+  {% assign available_complementary = complementary_products | where: "available", true %}
+
+  {% if available_complementary.size > 0 %}
+    {% render 'load-css', file: NS %}
+    {% render 'load-css', file: 'product-card-min' %}
+    {% render 'load-css', file: 'variant-selector-modal' %}
+
+    <product-form section-id="{{ section.id }}">
+      {%- form 'product', product, id: product_form_id, autocomplete: 'off', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+
+
+        <{{ NS }}
+          class="{{ cn }}" 
+          section-id="{{ section.id }}"
+          {% if is_variant_available == false %}hidden{% endif %}
+          subtotal="{{ subtotal }}"
+          selected-count="{{ sb_products_count }}"
+        >
+          <div class="tdlv-class" style="display:none;">
+            <h4>Debug: Complementary Products</h4>
+            {% if complementary_products %}
+              <ul>
+                {% for c_product in complementary_products %}
+                  <li>
+                    {{ c_product.title }} — Available: {{ c_product.available }}
+                    {% if c_product.first_available_variant %}
+                      | First variant: {{ c_product.first_available_variant.title }} — Price: {{ c_product.first_available_variant.price | money }}
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>No complementary products found.</p>
+            {% endif %}
+          </div>
+          
+          <!-- Hidden inputs for main product (standard form fields) -->
+          <input type="hidden" name="id" data-price-value="{{ current_variant.price }}" id="main-product" value="{{ current_variant.id }}" form="{{ product_form_id }}">
+          <input type="hidden" name="quantity" value="1" data-bundle-main-qty form="{{ product_form_id }}">
+          <div class="{{ cn }}-header">
+            <h3 class="swiper-heading">Pairs Perfectly with</h3>
+          </div>
+
+          <div class="{{ cn }}-grid">
+            {%- for c_product in complementary_products -%}
+              {%- if c_product.available -%}
+                {%- assign c_product_variant = c_product.first_available_variant -%}
+                {%- assign input_base_id = "complementary-product-" | append: c_product.id -%}
+                {%- assign subtotal = subtotal | plus: c_product_variant.price %}
+                {%- assign sb_products_count = sb_products_count | plus: 1 %}
+
+                {%- if c_product.has_only_default_variant -%}
+                  {% capture BundleOption %}
+                    <div class="{{ cn }}-item-check">
+                      <input
+                        type="radio"
+                        id="{{ input_base_id }}"
+                        name="buy_with_{{ NS }}"
+                        value="{{ c_product_variant.id }}"
+                        data-price-value="{{ c_product_variant.price }}"
+                        class="hidden"
+                        data-item-radio
+                        form="{{ product_form_id }}"
+                      >
+                      <label class="{{ cn }}-item-check-label" for="{{ input_base_id }}"></label>
+                    </div>
+                  {% endcapture %}
+
+                  <div class="{{ cn }}-item" data-element="product-bundle-item" data-product-id="{{ c_product.id }}">
+                    {% render 'product-card-min',
+                      product: c_product,
+                      variant: c_product_variant,
+                      before: BundleOption
+                    %}
+                  </div>
+                {%- else -%}
+                  {%- for v in c_product.variants -%}
+                    {%- if v.available -%}
+                      {%- assign input_id = input_base_id | append: '-' | append: v.id -%}
+                      {% capture BundleOption %}
+                        <div class="{{ cn }}-item-check">
+                          <input
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="buy_with_{{ NS }}"
+                            value="{{ v.id }}"
+                            data-price-value="{{ v.price }}"
+                            class="hidden"
+                            data-item-radio
+                            form="{{ product_form_id }}"
+                          >
+                          <label class="{{ cn }}-item-check-label" for="{{ input_id }}"></label>
+                        </div>
+                      {% endcapture %}
+
+                      {% capture Variant_selector_trigger %}
+                        <span class="{{ cn }}-variant-title">{{ v.title }}</span>
+                      {% endcapture %}
+
+                      <div class="{{ cn }}-item" data-element="product-bundle-item" data-product-id="{{ c_product.id }}" data-variant-id="{{ v.id }}">
+                        {% render 'product-card-min',
+                          product: c_product,
+                          variant: v,
+                          before: BundleOption,
+                          variant_title: Variant_selector_trigger
+                        %}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="{{ cn }}-footer" data-element="footer">
+            <div class="{{ cn }}-qty" data-bundle-qty>
+              <button type="button" class="{{ cn }}-qty-btn" data-bundle-qty-dec>-</button>
+              <input type="number" min="1" value="1" class="{{ cn }}-qty-input" data-bundle-qty-input>
+              <button type="button" class="{{ cn }}-qty-btn" data-bundle-qty-inc>+</button>
+            </div>
+            <h5 class="{{ cn }}-total">
+              <span class="#subheading">{{ 'products.total_price' | t }}</span>
+              <span data-element="subtotal">{{ current_variant.price | money }}</span>
+            </h5>
+            {% capture Button_text %}
+                {% assign items_count = c_products_count | plus: 1 %}
+                {{ 'products.add_count_items_to_cart_html' | t: amount: items_count }} 
+            {% endcapture %}
+            <div class="{{ cn }}-button">
+              {% capture Add_to_cart %}
+                {% render 'button',
+                  text: Button_text
+                  no_arrow: true,
+                  loading: true,
+                  element: 'to-cart-button',
+                  block: true
+                %}
+              {% endcapture %}
+              {%- render 'product-to-cart', 
+                trigger: Add_to_cart,
+                variant: current_variant,
+                form_child: true
+              -%}
+            </div>
+          </div>
+        </{{ NS }}>
+      {%- endform -%}
+    </product-form>
+
+    <script type="module" src="{{ 'product-form.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'variant-selector-modal.js' | asset_url }}"></script>
+    <script type="module" src="{{ NS | append: '.js' | asset_url }}"></script>
+
+  {% endif %}
+
+{%- endif -%}
+{%- endif -%}

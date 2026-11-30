@@ -1,0 +1,378 @@
+{% comment %}
+    Props:
+        product: Product
+        current_variant: Variant
+        variant_selector: boolean
+{% endcomment %}
+
+{% liquid
+    assign NS = 'product-bundle'
+    assign cn = '#' | append: NS
+
+    # ── Mother's Day promo toggle ──────────────────────────────
+    # Flip to `true` in early May to re-activate the Mother's Day banner
+    # and pink/rose freebie theme. Leave `false` outside of the promo.
+    assign mothers_day_active = false
+   
+    assign complementary_products = product.metafields.shopify--discovery--product_recommendation.complementary_products.value
+    assign subtotal = current_variant.price
+    assign c_products_count = 0
+    assign product_form_id = 'complementary-product-bundle-to-card-form'
+
+    assign is_variant_available = current_variant.available
+    if is_variant_available
+        if current_variant.inventory_management != nil and current_variant.inventory_policy != 'continue'
+            assign cart_product_count = cart | item_count_for_variant: current_variant.id
+            if current_variant.inventory_quantity == cart_product_count
+                assign is_variant_available = false
+            endif
+        endif
+    endif
+   
+    # Price / title / lock maps live in snippets/product-bundle-price-maps.liquid
+    # Tracks whether any complementary item resolves to a $0 price (a freebie).
+    # Drives the celebratory bundle design via [data-freebie="true"] on the wrapper.
+    assign has_free_item = false
+
+    assign main_vendor_normalized = product.vendor | downcase | strip | replace: '_', '' | replace: '-', '' | replace: ' ', ''
+    assign main_stock_raw = product.metafields.woo.stock_status.value | default: product.metafields.woo.stock_status
+    assign main_stock_normalized = main_stock_raw | downcase | strip | replace: '_', '' | replace: '-', '' | replace: ' ', ''
+%}
+
+{%- comment -%} Shared scope so map assigns are available below. Do not switch to render. {%- endcomment -%}
+{% comment %}
+  Product Bundle Price Maps
+  -------------------------
+  Edit THIS file when adding/changing complementary promo pricing.
+  Included by snippets/product-bundle.liquid (shared scope via {% include %}).
+
+  ID mappings format: "main_product_id:complementary_product_id"
+  Keep custom_price_values, custom_title_values, and disabled_indices aligned by index.
+  Prices are in cents (100 = $1.00, 0 = free display price).
+
+  Priority when resolving a complementary item:
+    1. ID pair (custom_price_mappings)
+    2. Tag (tag_price_mappings)
+    3. Vendor + stock status (vendor_stock_mappings)
+{% endcomment %}
+
+{% liquid
+  # Legacy complementary-only ID list (unused by current match loop; kept for reference).
+  assign custom_price_product_ids = "7866486980701,7836652830813,7835436482653,7866545635421,8011961827421" | split: ","
+
+  # ── ID pair mappings ─────────────────────────────────────────
+  # Format: "main_product_id:complementary_product_id"
+  assign custom_price_mappings = "7911586070621:7866486980701,7911569326173:7866486980701,7911549141085:7866486980701,7916435046493:7836652830813,7916448284765:7836652830813,7835843002461:7835436482653,7895416799325:7866545635421,7836573597789:8011961827421,7866509328477:7866486980701,7866509361245:7866486980701,8011907727453:7866486980701,7833836879965:7833836879965,7872577536093:8022584164445,7835113193565:7866505232477,7833751060573:7866505232477,7835113029725:7866505232477" | split: ","
+  assign custom_price_values = "100,100,100,100,100,0,0,0,0,0,0,0,0,0,0,0" | split: ","
+  assign custom_title_values = "Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Comes with Free Camera!,Comes with Free Hard wire Kit!,Comes with Free Reverse Camera!,Includes FREE Aerpro BSX208 Install Kit!,Includes FREE Aerpro BSX208 Install Kit!,Includes FREE Aerpro BSX208 Install Kit!,Buy 1 Get 1 FREE!,Comes with Free Reverse Camera and Microphone!,Free Stinger STK8 wiring kit!,Free Stinger STK8 wiring kit!,Free Stinger STK8 wiring kit!" | split: ","
+  assign disabled_indices = "6,7,8,9,10,12,13,14,15" | split: ","
+
+  # ── Tag-based mappings (bulk freebies) ───────────────────────
+  # Format: "main_product_tag:complementary_product_id"
+  assign tag_price_mappings = "headunitonly:7833836945501" | split: ","
+  assign tag_price_values = "0" | split: ","
+  assign tag_title_values = "Score a FREE Mount!" | split: ","
+  assign tag_disabled_indices = "0" | split: ","
+
+  # ── Vendor + stock_status mappings (AND logic) ───────────────
+  # Format: "vendor:stock_status:complementary_product_id"
+  # Vendor/stock normalized: lowercased, stripped of '_', '-', ' '.
+  assign vendor_stock_mappings = "supercharge:clickcollect:7833836945501" | split: ","
+  assign vendor_stock_price_values = "0" | split: ","
+  assign vendor_stock_title_values = "Score a FREE Mount!" | split: ","
+  assign vendor_stock_disabled_indices = "0" | split: ","
+%}
+
+
+{% capture Complementaries %}
+    {% for c_product in complementary_products %}
+        {% if c_product.available %}
+            {% assign c_product_id_string = c_product.id | append: "" %}
+            {% assign c_product_variant = c_product.first_available_variant %}    
+
+            {% assign main_product_id_string = product.id | append: "" %}
+            {% assign search_key = main_product_id_string | append: ":" | append: c_product_id_string %}
+          
+            {% assign index = -1 %}
+            {% comment %} {% for id in custom_price_product_ids %} {% endcomment %}
+            {% comment %} {% if id == c_product_id_string %} {% endcomment %}
+            {% for mapping in custom_price_mappings %}
+                {% if mapping == search_key %}
+                    {% assign index = forloop.index0 %}
+                {% endif %}
+            {% endfor %}
+
+            {% assign tag_index = -1 %}
+            {% if index == -1 %}
+                {% for tag_mapping in tag_price_mappings %}
+                    {% assign tag_mapping_parts = tag_mapping | split: ":" %}
+                    {% assign mapping_tag = tag_mapping_parts[0] %}
+                    {% assign mapping_c_id = tag_mapping_parts[1] %}
+                    {% if mapping_c_id == c_product_id_string and product.tags contains mapping_tag %}
+                        {% assign tag_index = forloop.index0 %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+            {% assign vs_index = -1 %}
+            {% if index == -1 and tag_index == -1 %}
+                {% for vs_mapping in vendor_stock_mappings %}
+                    {% assign vs_parts = vs_mapping | split: ":" %}
+                    {% assign vs_vendor = vs_parts[0] | downcase | strip | replace: '_', '' | replace: '-', '' | replace: ' ', '' %}
+                    {% assign vs_stock = vs_parts[1] | downcase | strip | replace: '_', '' | replace: '-', '' | replace: ' ', '' %}
+                    {% assign vs_c_id = vs_parts[2] %}
+                    {% if vs_c_id == c_product_id_string and vs_vendor == main_vendor_normalized and vs_stock == main_stock_normalized %}
+                        {% assign vs_index = forloop.index0 %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+            <div class="rdc-index" style="display: none">{{ index }}</div>
+            <div class="rdc-tag-index" style="display: none">{{ tag_index }}</div>
+            <div class="rdc-vs-index" style="display: none">{{ vs_index }}</div>
+            <div class="rdc-debug" style="display: none"
+                data-c-product-id="{{ c_product_id_string }}"
+                data-main-vendor-raw="{{ product.vendor }}"
+                data-main-vendor-normalized="{{ main_vendor_normalized }}"
+                data-main-stock-raw="{{ main_stock_raw }}"
+                data-main-stock-mf-direct="{{ product.metafields.woo.stock_status }}"
+                data-main-stock-mf-value="{{ product.metafields.woo.stock_status.value }}"
+                data-main-stock-normalized="{{ main_stock_normalized }}"
+                data-vs-mappings="{{ vendor_stock_mappings | join: '|' }}"
+                data-vs-index="{{ vs_index }}"
+            ></div>
+            {% if index != -1 or tag_index != -1 or vs_index != -1 %}
+              {% assign has_custom_price = true %}
+              {% assign has_custom_title = true %}
+            {% else %}
+              {% assign has_custom_price = false %}
+              {% assign has_custom_title = false %}
+            {% endif %}
+
+            {% if index != -1 and custom_price_values[index] != blank %}
+              {% assign custom_price = custom_price_values[index] %}
+            {% elsif tag_index != -1 and tag_price_values[tag_index] != blank %}
+              {% assign custom_price = tag_price_values[tag_index] %}
+            {% elsif vs_index != -1 and vendor_stock_price_values[vs_index] != blank %}
+              {% assign custom_price = vendor_stock_price_values[vs_index] %}
+            {% else %}
+              {% assign custom_price = c_product_variant.price %}
+            {% endif %}
+
+            {% if index != -1 and custom_title_values[index] != blank %}
+              {% assign custom_title = custom_title_values[index] %}
+            {% elsif tag_index != -1 and tag_title_values[tag_index] != blank %}
+              {% assign custom_title = tag_title_values[tag_index] %}
+            {% elsif vs_index != -1 and vendor_stock_title_values[vs_index] != blank %}
+              {% assign custom_title = vendor_stock_title_values[vs_index] %}
+            {% else %}
+              {% assign custom_title = c_product_variant.price %}
+            {% endif %}
+            
+            {% assign input_id = "coplementary-product-" | append: c_product.id %}
+            {% assign subtotal = subtotal | plus: custom_price %}
+            {% assign c_products_count = c_products_count | plus: 1 %}
+
+            {% assign custom_price_int = custom_price | plus: 0 %}
+            {% assign is_item_freebie = false %}
+            {% if has_custom_price and custom_price_int == 0 %}
+                {% assign is_item_freebie = true %}
+                {% assign has_free_item = true %}
+            {% endif %}
+          
+            {% capture Checkbox %}
+                <div class="cl-tdlv" style="display: none">{{ custom_price }}</div>
+                <div class="{{ cn }}-item-check">
+                    <input
+                        data-item-checkbox
+                        data-cl-id="{{ c_product.id }}"
+                        value="{{ c_product_variant.id }}"
+                        type="checkbox"
+                        id="{{ input_id }}"
+                        data-price-value="{{ custom_price }}"
+                        hidden
+                        name="buy_with_{{ c_product.id }}"
+                        form="{{ product_form_id }}"
+                        {% comment %} {% if c_product.id == 7927418683485 or c_product.id == 7835436482653 or c_product.id == 8011961827421 %}
+                           disabled
+                        {% endif %} {% endcomment %}
+
+                        {% assign index_string = index | append: "" %}
+                        {% assign tag_index_string = tag_index | append: "" %}
+                        {% assign vs_index_string = vs_index | append: "" %}
+                        {% if index != -1 and disabled_indices contains index_string %}
+                            disabled
+                            data-auto-select
+                        {% elsif tag_index != -1 and tag_disabled_indices contains tag_index_string %}
+                            disabled
+                            data-auto-select
+                        {% elsif vs_index != -1 and vendor_stock_disabled_indices contains vs_index_string %}
+                            disabled
+                            data-auto-select
+                        {% endif %}
+                    >
+
+                    <label class="{{ cn }}-item-check-label" for="{{ input_id }}">
+                        {% render 'icon', name: 'check' %} 
+                    </label>
+                </div>
+            {% endcapture %}
+            
+            <div class="{{ cn }}-item" data-element="product-bundle-item" data-product-id="{{ c_product.id }}" {% if is_item_freebie %}data-is-freebie="true"{% endif %}>
+                {% assign Variant_selector_trigger = blank %}
+                {% if variant_selector and c_product.has_only_default_variant == false %}
+                    {% assign using_variant_selector = true %}
+                    {% assign variants_modal_id = 'bundle-product-variants' | append: c_product.id %}
+                    
+                    {% capture Variant_selector_trigger %}
+                        <modal-open class="{{ cn }}-variant-title" data-modal-ref="{{ input_id }}" target="{{ variants_modal_id }}" section-id="{{ section.id }}">{{ c_product_variant.title }}</modal-open>
+                    {% endcapture %}
+
+                    {% assign remote_url = c_product.url | append: '?section_id=r_variant-selector-modal' %}
+                    {%- render 'modal',
+                        remote_url: remote_url,
+                        remote_target: '#productVariantSelector',
+                        id: variants_modal_id,
+                        animation: 'zoom',
+                        show_close: false
+                    -%}
+                {% endif %}
+
+                {% if has_custom_price %}
+                    {% render 'product-card-min',
+                        product: c_product,
+                        variant: c_product_variant,
+                        before: Checkbox,
+                        variant_title: Variant_selector_trigger,
+                        custom_price: custom_price
+                    %}
+                {% else %}
+                    {% render 'product-card-min',
+                        product: c_product,
+                        variant: c_product_variant,
+                        before: Checkbox,
+                        variant_title: Variant_selector_trigger
+                    %}
+                {% endif %}
+
+                <input
+                    type="hidden"
+                    name="id[]"
+                    value="{{ c_product_variant.id }}"
+                    form="{{ product_form_id }}"
+                >
+                <input
+                    type="hidden"
+                    class="complementary-product-quantity"
+                    name="quantity[]"
+                    value="1"
+                    form="{{ product_form_id }}"
+                >
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endcapture %}
+
+{% if c_products_count > 0 %}
+    {% render 'load-css', file: NS %}
+    {% render 'load-css', file: 'product-card-min' %}
+    {% if using_variant_selector %}
+        {% render 'load-css', file: 'variant-selector-modal' %}
+    {% endif %}
+    <product-form section-id="{{ section.id }}" multiple-products>
+        {%- form 'product', product, id: product_form_id, autocomplete: 'off', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <{{ NS }} 
+                class="{{ cn }}" 
+                {% if is_variant_available == false %}hidden{% endif %} 
+                section-id="{{ section.id }}" 
+                subtotal="{{ subtotal }}" 
+                selected-count="{{ c_products_count }}"
+                data-main-product-id="{{ product.id }}"
+                {% if has_free_item and mothers_day_active %}data-freebie="true"{% endif %}
+            >
+                {% if has_free_item and mothers_day_active %}
+                    <div class="{{ cn }}-gift-banner" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path>
+                        </svg>
+                        <span>Mother's Day Special</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path>
+                        </svg>
+                    </div>
+                {% endif %}
+                {% if heading != blank %}
+                    <div class="{{ cn }}-header">
+                        {% if has_custom_title %}
+                          <h3 class="#heading" style="--heading-scale: 0.8;">{{ custom_title }}</h3>
+                        {% else %}
+                            <h3 class="#heading" style="--heading-scale: 0.8;">{{ product.metafields.custom.complementary_title | default: "Complete the Look" }}</h3>
+                        {% endif %}
+                    </div>   
+                    <div class="{{ cn }}-grid">
+                        <input type="hidden" name="id[]" value="{{ current_variant.id }}" form="{{ product_form_id }}">
+                        <input type="hidden" name="quantity[]" value="1" form="{{ product_form_id }}" class="main-product-quantity">
+                        <product-variant-listener 
+                            data-element="main-product" 
+                            section-id="{{ section.id }}" 
+                            class="{{ cn }}-item @main" 
+                            id="productBundleMain-{{ section.id }}"
+                            style="display: none;">
+                            <div
+                                hidden
+                                data-element="main-product-meta"
+                                data-price-value="{{ current_variant.price }}"
+                                data-available="{% if is_variant_available %}1{% endif %}"
+                            ></div>
+                            {% render 'product-card-min',
+                                product: product,
+                                variant: current_variant,
+                                link: false
+                            %}
+                        </product-variant-listener>
+                        {{ Complementaries }}
+                    </div>
+                    <div class="{{ cn }}-footer" data-element="footer">
+                        <h5 class="{{ cn }}-total">
+                            <span class="#subheading">{{ 'products.total_price' | t }}</span>
+                            <span data-element="subtotal">{{ subtotal | money }}</span>
+                        </h5>
+                        {% capture Button_text %}
+                            {% assign items_count = c_products_count | plus: 1 %}
+                            {{ 'products.add_count_items_to_cart_html' | t: amount: items_count }} 
+                        {% endcapture %}
+                        <div class="{{ cn }}-button">
+                          {%- render 'product-bundle-qty-selector', 
+                                product_form_id: product_form_id,
+                                type: block.settings.input_type,
+                                variant: current_variant,
+                                class: 'bundle-quantity'
+                            -%}
+                            {% capture Add_to_cart %}
+                                {% render 'button',
+                                    text: Button_text
+                                    no_arrow: true,
+                                    loading: true,
+                                    element: 'to-cart-button',
+                                    block: true
+                                %}
+                            {% endcapture %}
+                            {%- render 'product-to-cart', 
+                                trigger: Add_to_cart,
+                                variant: current_variant,
+                                form_child: true
+                            -%}
+                        </div>
+                    </div>
+                {% endif %}
+            </{{ NS }}>
+        {%- endform -%}
+    </product-form>   
+{% endif %}
+
+
+<script type="module" src="{{ 'product-form.js' | asset_url }}"></script>
+<script type="module" src="{{ 'variant-selector-modal.js' | asset_url }}"></script>
+<script type="module" src="{{ NS | append: '.js' | asset_url }}"></script>

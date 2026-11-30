@@ -1,0 +1,309 @@
+{% render 'load-css', file: 'campaign-sale' %}
+{%- liquid
+  assign s = section.settings
+  assign trust_blocks = section.blocks | where: 'type', 'trust'
+  assign path_blocks = section.blocks | where: 'type', 'path'
+  assign deal_blocks = section.blocks | where: 'type', 'deal'
+  assign promo_blocks = section.blocks | where: 'type', 'promo'
+  assign category_blocks = section.blocks | where: 'type', 'category'
+  assign brand_blocks = section.blocks | where: 'type', 'brand'
+  assign price_blocks = section.blocks | where: 'type', 'price'
+-%}
+
+<div
+  class="campaign-sale"
+  style="--hero-height: {{ s.hero_height }}px; --hero-mobile-height: {{ s.hero_mobile_height }}px; --hero-overlay: {{ s.hero_overlay | divided_by: 100.0 }}; --trust-cols: {{ trust_blocks.size | at_least: 1 }}; --deal-cols: {{ s.deal_columns }};"
+>
+  <section class="campaign-sale__hero">
+    {%- if s.hero_image != blank -%}
+      <div class="campaign-sale__hero-media campaign-sale__hero-media--desktop">
+        {{ s.hero_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: s.heading }}
+      </div>
+    {%- endif -%}
+    {%- if s.hero_mobile_image != blank -%}
+      <div class="campaign-sale__hero-media campaign-sale__hero-media--mobile">
+        {{ s.hero_mobile_image | image_url: width: 1100 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '550, 750, 1100', sizes: '100vw', alt: s.heading }}
+      </div>
+    {%- endif -%}
+    <div class="campaign-sale__hero-overlay"></div>
+    <div class="campaign-sale__hero-copy">
+      {%- if s.eyebrow != blank -%}<p class="campaign-sale__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1 class="campaign-sale__title">{{ s.heading | newline_to_br }}</h1>{%- endif -%}
+      {%- if s.subheading != blank -%}<div class="campaign-sale__subtitle">{{ s.subheading }}</div>{%- endif -%}
+      {%- if s.hero_button_label != blank -%}
+        <a class="campaign-sale__btn campaign-sale__btn--light" href="{{ s.hero_button_link | default: '#campaign-deals' }}">{{ s.hero_button_label }}</a>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- if trust_blocks.size > 0 -%}
+    <div class="campaign-sale__trust">
+      <div class="campaign-sale__wrap campaign-sale__trust-grid">
+        {%- for block in trust_blocks -%}
+          <div class="campaign-sale__trust-item" {{ block.shopify_attributes }}>
+            <span class="campaign-sale__trust-icon">{% render 'landing-icon', name: block.settings.icon, image: block.settings.icon_image %}</span>
+            <span>{{ block.settings.text }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if path_blocks.size > 0 -%}
+    <section class="campaign-sale__section campaign-sale__section--navy">
+      <div class="campaign-sale__wrap">
+        <h2 class="campaign-sale__heading">{{ s.path_heading }} <em>{{ s.path_heading_accent }}</em></h2>
+        {%- if s.path_text != blank -%}<div class="campaign-sale__intro">{{ s.path_text }}</div>{%- endif -%}
+        <div class="campaign-sale__paths">
+          {%- for block in path_blocks -%}
+            <a class="campaign-sale__path" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', alt: block.settings.title }}
+              {%- endif -%}
+              <div class="campaign-sale__path-copy">
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+                <span class="campaign-sale__btn">{{ block.settings.button_label }}</span>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if deal_blocks.size > 0 -%}
+    <section class="campaign-sale__section" id="campaign-deals">
+      <div class="campaign-sale__wrap">
+        <h2 class="campaign-sale__heading">{{ s.deals_heading }} <em>{{ s.deals_heading_accent }}</em></h2>
+        {%- if s.deals_text != blank -%}<div class="campaign-sale__intro">{{ s.deals_text }}</div>{%- endif -%}
+        <div class="campaign-sale__deals">
+          {%- for block in deal_blocks -%}
+            {%- assign featured_product = block.settings.product -%}
+            <article class="campaign-sale__deal" {{ block.shopify_attributes }}>
+              {%- if block.settings.badge != blank -%}<span class="campaign-sale__badge">{{ block.settings.badge }}</span>{%- endif -%}
+              <a class="campaign-sale__deal-media" href="{{ featured_product.url | default: block.settings.link }}">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '250, 400, 550, 700', sizes: '(min-width: 990px) 20vw, 50vw', alt: block.settings.title }}
+                {%- elsif featured_product.featured_image != blank -%}
+                  {{ featured_product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '250, 400, 550, 700', sizes: '(min-width: 990px) 20vw, 50vw', alt: featured_product.title }}
+                {%- endif -%}
+              </a>
+              <a class="campaign-sale__deal-title" href="{{ featured_product.url | default: block.settings.link }}">
+                {{ block.settings.title | default: featured_product.title }}
+              </a>
+              <div class="campaign-sale__deal-prices">
+                {%- if featured_product != blank -%}
+                  {{ featured_product.price | money }}
+                  {%- if featured_product.compare_at_price > featured_product.price -%}<s>{{ featured_product.compare_at_price | money }}</s>{%- endif -%}
+                {%- else -%}
+                  {{ block.settings.price }}
+                  {%- if block.settings.compare_price != blank -%}<s>{{ block.settings.compare_price }}</s>{%- endif -%}
+                {%- endif -%}
+              </div>
+              <a class="campaign-sale__btn" href="{{ featured_product.url | default: block.settings.link }}">{{ block.settings.button_label }}</a>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if promo_blocks.size > 0 -%}
+          <div class="campaign-sale__promo">
+            {%- for block in promo_blocks -%}
+              <a class="campaign-sale__promo-card" href="{{ block.settings.link | default: '#' }}" {% if block.settings.image != blank %}style="background-image: linear-gradient(rgba(0,20,45,.65),rgba(0,20,45,.85)), url('{{ block.settings.image | image_url: width: 1400 }}'); background-size: cover; background-position: center;"{% endif %} {{ block.shopify_attributes }}>
+                <h3>{{ block.settings.heading }}</h3>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if category_blocks.size > 0 or brand_blocks.size > 0 or price_blocks.size > 0 -%}
+    <section class="campaign-sale__section">
+      <div class="campaign-sale__wrap">
+        {%- if category_blocks.size > 0 -%}
+          <h2 class="campaign-sale__heading">{{ s.category_heading }} <em>{{ s.category_heading_accent }}</em></h2>
+          <div class="campaign-sale__categories">
+            {%- for block in category_blocks -%}
+              <a class="campaign-sale__category" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+                <div class="campaign-sale__category-media">
+                  {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '150, 250, 400', sizes: '13vw', alt: block.settings.title }}{%- endif -%}
+                </div>
+                {{ block.settings.title }}
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if brand_blocks.size > 0 -%}
+          <h2 class="campaign-sale__heading" style="margin-top: 42px;">{{ s.brand_heading }} <em>{{ s.brand_heading_accent }}</em></h2>
+          <div class="campaign-sale__brands">
+            {%- for block in brand_blocks -%}
+              <a class="campaign-sale__brand" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.logo != blank -%}
+                  {{ block.settings.logo | image_url: width: 300 | image_tag: loading: 'lazy', widths: '120, 200, 300', sizes: '13vw', alt: block.settings.name }}
+                {%- else -%}
+                  {{ block.settings.name }}
+                {%- endif -%}
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if price_blocks.size > 0 -%}
+          <h2 class="campaign-sale__heading" style="margin-top: 42px;">{{ s.price_heading }} <em>{{ s.price_heading_accent }}</em></h2>
+          <div class="campaign-sale__prices">
+            {%- for block in price_blocks -%}
+              <a class="campaign-sale__price" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if s.show_newsletter -%}
+    <section class="campaign-sale__newsletter">
+      <div class="campaign-sale__wrap campaign-sale__newsletter-inner">
+        <div>
+          <h2>{{ s.newsletter_heading }}</h2>
+          <p>{{ s.newsletter_text }}</p>
+        </div>
+        {%- form 'customer', class: 'campaign-sale__newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="campaign-sale__form">
+            <label class="visually-hidden" for="CampaignEmail-{{ section.id }}">Email address</label>
+            <input id="CampaignEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="{{ s.newsletter_placeholder }}" autocomplete="email" required>
+            <button class="campaign-sale__btn" type="submit">{{ s.newsletter_button }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}<p class="campaign-sale__message">{{ s.newsletter_success }}</p>{%- endif -%}
+          {%- if form.errors -%}<div class="campaign-sale__message">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {%- endform -%}
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Campaign sale page",
+  "tag": "section",
+  "class": "campaign-sale-section",
+  "max_blocks": 50,
+  "settings": [
+    {"type":"header","content":"Hero"},
+    {"type":"image_picker","id":"hero_image","label":"Desktop hero image"},
+    {"type":"image_picker","id":"hero_mobile_image","label":"Mobile hero image"},
+    {"type":"range","id":"hero_overlay","label":"Image overlay","min":0,"max":90,"step":5,"unit":"%","default":35},
+    {"type":"range","id":"hero_height","label":"Desktop hero height","min":360,"max":900,"step":20,"unit":"px","default":600},
+    {"type":"range","id":"hero_mobile_height","label":"Mobile hero height","min":360,"max":800,"step":20,"unit":"px","default":560},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Frankie's Auto Electrics"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"Massive Sale"},
+    {"type":"richtext","id":"subheading","label":"Subheading","default":"<p>Big savings on the gear you want, while stocks last.</p>"},
+    {"type":"text","id":"hero_button_label","label":"Button label","default":"Shop deals"},
+    {"type":"url","id":"hero_button_link","label":"Button link"},
+    {"type":"header","content":"Shopping paths"},
+    {"type":"text","id":"path_heading","label":"Heading","default":"Find your"},
+    {"type":"text","id":"path_heading_accent","label":"Accent text","default":"perfect gear"},
+    {"type":"richtext","id":"path_text","label":"Intro","default":"<p>Choose how you shop and get straight to the right products.</p>"},
+    {"type":"header","content":"Deals"},
+    {"type":"text","id":"deals_heading","label":"Heading","default":"Hot"},
+    {"type":"text","id":"deals_heading_accent","label":"Accent text","default":"deals"},
+    {"type":"richtext","id":"deals_text","label":"Intro","default":"<p>Our biggest savings for a limited time, while stock lasts.</p>"},
+    {"type":"range","id":"deal_columns","label":"Deal columns on desktop","min":3,"max":6,"step":1,"default":5},
+    {"type":"header","content":"Browse sections"},
+    {"type":"text","id":"category_heading","label":"Category heading","default":"Shop by"},
+    {"type":"text","id":"category_heading_accent","label":"Category accent","default":"category"},
+    {"type":"text","id":"brand_heading","label":"Brand heading","default":"Top brands"},
+    {"type":"text","id":"brand_heading_accent","label":"Brand accent","default":"on sale"},
+    {"type":"text","id":"price_heading","label":"Price heading","default":"Deal by"},
+    {"type":"text","id":"price_heading_accent","label":"Price accent","default":"price"},
+    {"type":"header","content":"Newsletter"},
+    {"type":"checkbox","id":"show_newsletter","label":"Show newsletter","default":true},
+    {"type":"text","id":"newsletter_heading","label":"Heading","default":"Get campaign updates"},
+    {"type":"text","id":"newsletter_text","label":"Text","default":"Be first to hear about new deals, hot offers and stock updates."},
+    {"type":"text","id":"newsletter_placeholder","label":"Email placeholder","default":"Enter your email address..."},
+    {"type":"text","id":"newsletter_button","label":"Button label","default":"Subscribe"},
+    {"type":"text","id":"newsletter_success","label":"Success message","default":"Thanks for subscribing!"}
+  ],
+  "blocks": [
+    {
+      "type":"trust","name":"Trust point","limit":4,
+      "settings":[
+        {"type":"select","id":"icon","label":"Icon","default":"award","options":[{"value":"award","label":"Award"},{"value":"truck","label":"Delivery"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"shield-check","label":"Genuine products"},{"value":"clock","label":"Fast service"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon"},
+        {"type":"text","id":"text","label":"Text","default":"Trusted automotive experts"}
+      ]
+    },
+    {
+      "type":"path","name":"Shopping path","limit":4,
+      "settings":[
+        {"type":"image_picker","id":"image","label":"Image"},
+        {"type":"text","id":"title","label":"Title","default":"Upgrade my setup"},
+        {"type":"textarea","id":"text","label":"Text","default":"Find the right gear for your vehicle."},
+        {"type":"text","id":"button_label","label":"Button label","default":"Shop now"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    },
+    {
+      "type":"deal","name":"Deal product","limit":12,
+      "settings":[
+        {"type":"product","id":"product","label":"Product"},
+        {"type":"image_picker","id":"image","label":"Override image"},
+        {"type":"text","id":"title","label":"Override title"},
+        {"type":"text","id":"price","label":"Manual price","info":"Used when no product is selected"},
+        {"type":"text","id":"compare_price","label":"Manual compare price"},
+        {"type":"text","id":"badge","label":"Badge","default":"Save now"},
+        {"type":"text","id":"button_label","label":"Button label","default":"View deal"},
+        {"type":"url","id":"link","label":"Manual link","info":"Used when no product is selected"}
+      ]
+    },
+    {
+      "type":"promo","name":"Promotion banner","limit":2,
+      "settings":[
+        {"type":"image_picker","id":"image","label":"Background image"},
+        {"type":"inline_richtext","id":"heading","label":"Heading","default":"Bundle & <strong>save</strong>"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    },
+    {
+      "type":"category","name":"Category","limit":12,
+      "settings":[
+        {"type":"image_picker","id":"image","label":"Image"},
+        {"type":"text","id":"title","label":"Title","default":"Category"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    },
+    {
+      "type":"brand","name":"Brand","limit":12,
+      "settings":[
+        {"type":"image_picker","id":"logo","label":"Logo"},
+        {"type":"text","id":"name","label":"Brand name","default":"Brand"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    },
+    {
+      "type":"price","name":"Price range","limit":8,
+      "settings":[
+        {"type":"text","id":"label","label":"Label","default":"Under $100"},
+        {"type":"url","id":"link","label":"Link"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name":"Campaign sale page",
+      "blocks":[
+        {"type":"trust"},{"type":"trust"},{"type":"trust"},{"type":"trust"},
+        {"type":"path"},{"type":"path"},{"type":"path"},{"type":"path"},
+        {"type":"deal"},{"type":"deal"},{"type":"deal"},{"type":"deal"},{"type":"deal"},
+        {"type":"promo"},{"type":"promo"},
+        {"type":"category"},{"type":"category"},{"type":"category"},{"type":"category"},{"type":"category"},{"type":"category"},{"type":"category"},{"type":"category"},
+        {"type":"brand"},{"type":"brand"},{"type":"brand"},{"type":"brand"},{"type":"brand"},{"type":"brand"},{"type":"brand"},{"type":"brand"},
+        {"type":"price"},{"type":"price"},{"type":"price"},{"type":"price"},{"type":"price"},{"type":"price"}
+      ]
+    }
+  ]
+}
+{% endschema %}

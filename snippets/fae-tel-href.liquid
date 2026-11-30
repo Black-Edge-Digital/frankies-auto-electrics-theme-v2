@@ -1,0 +1,9 @@
+{%- comment -%}Turns a display phone such as (02) 4257-2636 into +61242572636 for tel: links. Display text is unchanged.{%- endcomment -%}
+{%- liquid
+  assign d = phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '.'
+  assign first = d | slice: 0
+  if first == '0'
+    assign d = d | slice: 1, 20 | prepend: '+61'
+  endif
+  echo d
+-%}

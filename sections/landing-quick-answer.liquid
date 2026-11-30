@@ -1,0 +1,39 @@
+{% render 'load-css', file: 'landing' %}
+{% render 'load-css', file: 'landing-extras' %}
+{%- assign s = section.settings -%}
+<div class="landing landing--{{ s.color_scheme }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="landing__wrap">
+    <div class="landing-answer">
+      {%- if s.icon != 'none' -%}
+        <span class="landing-answer__icon" aria-hidden="true">
+          {%- if s.icon == 'question' -%}?{%- else -%}{%- render 'landing-icon', name: s.icon -%}{%- endif -%}
+        </span>
+      {%- endif -%}
+      <div class="landing-answer__body">
+        {%- if s.eyebrow != blank -%}<p class="landing-eyebrow landing-answer__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="landing-answer__title">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="landing-answer__text">{{ s.text }}</div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: quick answer",
+  "tag": "section",
+  "class": "landing-section",
+  "settings": [
+    {"type":"paragraph","content":"A short, direct answer to the main question this page covers. Helps shoppers and search engines understand the page at a glance."},
+    {"type":"select","id":"icon","label":"Icon","options":[{"value":"none","label":"None"},{"value":"question","label":"Question mark"},{"value":"check","label":"Check"},{"value":"bolt","label":"Bolt"},{"value":"star","label":"Star"},{"value":"award","label":"Award"},{"value":"alert","label":"Alert"},{"value":"headset","label":"Support"}],"default":"question"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Quick answer"},
+    {"type":"text","id":"heading","label":"Question","default":"What is this page about?"},
+    {"type":"richtext","id":"text","label":"Answer","default":"<p>Answer the question in one or two sentences. Link key terms to the matching collections.</p>"},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"soft"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":16},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":16}
+  ],
+  "presets": [{"name":"Landing: quick answer"}]
+}
+{% endschema %}

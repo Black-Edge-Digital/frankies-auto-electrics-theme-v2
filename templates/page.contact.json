@@ -1,0 +1,195 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "s_page-header",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "250px",
+        "mobile_image_size": "250px",
+        "bg_image_overlay": 30,
+        "text_position": "inside",
+        "custom_text": ""
+      }
+    },
+    "main": {
+      "type": "s_page",
+      "settings": {
+        "content_width": 80,
+        "font_scale": 100
+      }
+    },
+    "d_custom_html_A8QEpW": {
+      "type": "d_custom-html",
+      "settings": {
+        "heading": "Albion Park Rail is open 7 days. South Nowra is open Monday to Saturday.",
+        "subheading": "Get In Touch",
+        "section_layout": "default",
+        "html": "<div class=\"coax--forms--container\" data-key=\"GrAL_pA\"></div>",
+        "font_scale": 100,
+        "text_align": "center",
+        "section_button_label": "",
+        "section_button_url": ""
+      }
+    },
+    "95e70b35-5499-4923-bc8f-0d25402732ca": {
+      "type": "d_contact-form",
+      "blocks": {
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-text-1": {
+          "type": "text",
+          "settings": {
+            "width": "4",
+            "label": "First Name",
+            "placeholder": "",
+            "is_required": true
+          }
+        },
+        "text_7PUE3p": {
+          "type": "text",
+          "settings": {
+            "width": "4",
+            "label": "Last Name",
+            "placeholder": "",
+            "is_required": true
+          }
+        },
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-email-1": {
+          "type": "email",
+          "settings": {
+            "width": "4",
+            "label": "Email",
+            "placeholder": "",
+            "is_required": true
+          }
+        },
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-textarea-1": {
+          "type": "textarea",
+          "settings": {
+            "width": "12",
+            "label": "Comment or Message",
+            "placeholder": "",
+            "rows": 3,
+            "is_required": true
+          }
+        }
+      },
+      "block_order": [
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-text-1",
+        "text_7PUE3p",
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-email-1",
+        "template--15251332431906__95e70b35-5499-4923-bc8f-0d25402732ca-textarea-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "We are at your disposal 7 days a week!",
+        "subheading": "Get In Touch",
+        "content_width": 80,
+        "image_width": 50,
+        "image_position": "left"
+      }
+    },
+    "d_icon_features_xVnQfg": {
+      "type": "d_icon-features",
+      "blocks": {
+        "feature_gmR9KA": {
+          "type": "feature",
+          "settings": {
+            "icon": "mood-smile",
+            "crop_image": true,
+            "heading": "We would love to hear from you",
+            "text": "Your email address will not be published.",
+            "link": ""
+          }
+        },
+        "feature_NbGAjq": {
+          "type": "feature",
+          "settings": {
+            "icon": "phone",
+            "crop_image": true,
+            "heading": "Phone Number",
+            "text": "<a href=\"tel:+61242572636\">(02) 4257 2636</a>, <a href=\"tel:+61244235254\">(02) 4423 5254</a>",
+            "link": ""
+          }
+        },
+        "feature_bAD6B3": {
+          "type": "feature",
+          "settings": {
+            "icon": "mail",
+            "crop_image": true,
+            "heading": "Email Us",
+            "text": "sales@frankiesautoelectrics.com.au",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_gmR9KA",
+        "feature_NbGAjq",
+        "feature_bAD6B3"
+      ],
+      "settings": {
+        "color_scheme": "main",
+        "section_text_align": "left",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none",
+        "enable_round_media": false,
+        "media_size": 30,
+        "heading_scale": 55
+      }
+    },
+    "d_map_QNmqR9": {
+      "type": "d_map",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Albion Park Rail",
+        "address_text": "<p><strong>(02) 4257 2636</strong></p><p>Monday to Friday: 8am to 5pm</p><p>Saturday: 8am to 4pm</p><p>Sunday: 9am to 4pm</p>",
+        "show_directions": true,
+        "map_address": "69 Princes Highway, Albion Park Rail NSW Australia 2527",
+        "google_api_key": "AIzaSyAX6NlI5O1-U0Ngtf_CevZbYslwO8KGnr0",
+        "image_size": "450px",
+        "mobile_image_size": "450px",
+        "enable_interactions": false,
+        "zoom_level": 12,
+        "map_style": "default",
+        "map_marker_color": "#ff0000",
+        "image": "shopify://shop_images/Deal.webp"
+      }
+    },
+    "d_map_UyqHPD": {
+      "type": "d_map",
+      "settings": {
+        "color_scheme": "",
+        "heading": "South Nowra",
+        "address_text": "<p><strong>(02) 4423 5254</strong></p><p>Monday to Friday: 8am to 5pm</p><p>Saturday: 8am to 4pm</p><p>Sunday: closed</p>",
+        "show_directions": true,
+        "map_address": "4/142 Princes Highway, South Nowra NSW Australia 2541",
+        "google_api_key": "AIzaSyAX6NlI5O1-U0Ngtf_CevZbYslwO8KGnr0",
+        "image_size": "450px",
+        "mobile_image_size": "100vh",
+        "enable_interactions": false,
+        "zoom_level": 12,
+        "map_style": "default",
+        "map_marker_color": "#ff0000",
+        "image": "shopify://shop_images/In-Car_Entertainment.webp"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "main",
+    "d_custom_html_A8QEpW",
+    "95e70b35-5499-4923-bc8f-0d25402732ca",
+    "d_icon_features_xVnQfg",
+    "d_map_QNmqR9",
+    "d_map_UyqHPD"
+  ]
+}

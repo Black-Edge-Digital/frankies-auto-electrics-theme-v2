@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "fae-uniden-landing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,466 @@
+{%- liquid
+  assign level = level | default: 1
+
+  # link to the others navigation to bypass maximum of 3 of levels in Shopify navigation #
+  assign menu_item_handle = blank
+  assign heading = menu.title
+  if menu.links == blank and menu.title contains '[NAV]'
+    assign menu_item_handle = menu.title | remove: '[NAV]'
+    assign heading = menu.title | remove: '[NAV]'
+    if menu.title contains '[HANDLE--'
+      assign menu_item_handle = menu_item_handle | remove: '[HANDLE--' | split: ']' | first
+    else
+      assign menu_item_handle = menu_item_handle | remove: '[ICON--' | split: ']' | last | handle
+    endif
+
+    assign menu = linklists[menu_item_handle]
+  endif
+-%}
+
+{%- if menu.links != blank -%}
+  <ul here level="{{ level }}">
+    {%- assign has_browsing_history_menu = false -%}
+    {% if level == 2 %}
+      <li class="pd-nav-overlay"></li>
+    {% endif %}
+    {% unless level == 1 %}
+      {%- liquid
+        assign fae_heading_url = nav_url
+        if nav_url == '#'
+          assign fae_heading_key = heading | split: ']' | last | strip | handle
+          case fae_heading_key
+            when 'special-deals'
+              assign fae_heading_url = '/collections/package-deals'
+            when 'categories'
+              assign fae_heading_url = routes.collections_url
+            when 'installations'
+              assign fae_heading_url = '/pages/book-installation'
+            when 'blogs'
+              assign fae_heading_url = '/blogs/car-care'
+          endcase
+        endif
+      -%}
+      <li level="{{ level }}" class="pd-nav-heading">
+        <a
+          class="hide-tablet-and-down"
+          {% if fae_heading_url != blank %}
+            href="{{ fae_heading_url }}"
+          {% endif %}
+        >
+          {{- heading | split: ']' | last -}}
+        </a>
+        <button level="{{ level }}" mobile-nav-button-back aria-label="Back to previous level" class="pd-button-back">
+          {%- render 'icon.svg', type: 'nav-arrow' -%}
+          <a class="hide-desktop-and-up">{{ heading | split: ']' | last }}</a>
+        </button>
+        <button toggle-mobile-nav-button aria-label="Close nav button" class="pd-button-close">
+          {% render 'icon.svg', type: 'close' %}
+        </button>
+      </li>
+    {% endunless %}
+
+    {% if level == 1 %}
+      {%- for child in menu.links -%}
+        {%- if child.title contains '[INTERNAL-NAV]' -%}
+          {%- liquid
+            assign interal_menu = blank
+            assign menu_item_handle = blank
+            assign menu_item_handle = child.title | remove: '[INTERNAL-NAV]'
+            if child.title contains '[HANDLE--'
+              assign menu_item_handle = menu_item_handle | remove: '[HANDLE--' | split: ']' | first
+            else
+              assign menu_item_handle = menu_item_handle | remove: '[ICON--' | split: ']' | last | handle
+            endif
+
+            assign interal_menu = linklists[menu_item_handle]
+          -%}
+
+          {%- for grand_child in interal_menu.links -%}
+            {%- liquid
+              assign item = grand_child
+              assign li_class_name = 'menu-item'
+
+              if item.title contains 'HIDDEN'
+                assign li_class_name = li_class_name | append: ' menu-item--visibility-hidden'
+              endif
+            -%}
+
+            <li
+              level="{{ level }}"
+              class="{{ li_class_name }}"
+              size-f="{{ child.links.size }}"
+              {% if child.links == blank %}
+                data-no-children
+              {% endif %}
+            >
+              <a
+                {% if item.url != blank and item.url != '#' %}
+                  href="{{ item.url }}"
+                {% endif %}
+                class="description"
+              >
+                {%- liquid
+                  assign icon = blank
+                  if item.title contains 'ICON'
+                    assign icon = item.title | remove: '[ICON--' | split: ']' | first | downcase
+                  endif
+
+                  assign title = item.title | split: '[' | last | split: ']' | last
+                -%}
+
+                <span class="text-with-icon">
+                  {% render 'pd-header-nav--badges', nav_title: title %}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {% liquid
+            assign item = child
+            assign li_class_name = 'menu-item'
+            assign item_title_handle = item.title | split: '[' | last | split: ']' | last | strip | handle
+            if item.title contains 'HIDDEN'
+              assign li_class_name = li_class_name | append: ' menu-item--visibility-hidden'
+            endif
+            if item.title contains '[ICON]'
+              assign li_class_name = li_class_name | append: ' menu-item--icon'
+            endif
+            if item.title contains '[DESKTOP]'
+              assign li_class_name = li_class_name | append: ' hide-desktop-and-down'
+            endif
+            if forloop.index == 1 and level == 1
+              assign li_class_name = li_class_name | append: ' active'
+            endif
+          %}
+
+          {% if level == 1 and item_title_handle == 'browsing-history' %}
+            {%- assign has_browsing_history_menu = true -%}
+            <li
+              level="{{ level }}"
+              class="{{ li_class_name }} menu-item--browsing-history"
+              size="{{ child.links.size }}"
+              data-index="{{ forloop.index }}"
+            >
+              <span class="link-tag description">
+                <span class="text-with-icon">
+                  {{- item.title | split: '[' | last | split: ']' | last -}}
+                </span>
+                {%- render 'icon.svg', type: 'nav-arrow' -%}
+              </span>
+              <ul level="2" class="pd-browsing-history-dropdown">
+                <li class="pd-nav-overlay"></li>
+                <li level="2" class="pd-nav-heading">
+                  <button type="button" class="hide-tablet-and-down">
+                    {{- item.title | split: '[' | last | split: ']' | last -}}
+                  </button>
+                  <button level="2" mobile-nav-button-back aria-label="Back to previous level" class="pd-button-back">
+                    {%- render 'icon.svg', type: 'nav-arrow' -%}
+                    <a class="hide-desktop-and-up">
+                      {{ item.title | split: '[' | last | split: ']' | last }}
+                    </a>
+                  </button>
+                  <button toggle-mobile-nav-button aria-label="Close nav button" class="pd-button-close">
+                    {% render 'icon.svg', type: 'close' %}
+                  </button>
+                </li>
+                <div class="pd-browsing-history-panel" style="overflow-y: auto;">
+                  {% render 'main-nav-browsing-history' %}
+                </div>
+              </ul>
+            </li>
+            {% continue %}
+          {% endif %}
+
+          {% if item.title contains '[BROWSING-HISTORY]' %}
+            {%- assign has_browsing_history_menu = true -%}
+            <li
+              level="{{ level }}"
+              class="{{ li_class_name }} menu-item--browsing-history"
+              data-index="{{ forloop.index }}"
+              data-no-children
+            >
+              {% render 'main-nav-browsing-history' %}
+            </li>
+            {% continue %}
+          {% endif %}
+
+          <li
+            level="{{ level }}"
+            class="{{ li_class_name }}"
+            size="{{ child.links.size }}"
+            data-index="{{ forloop.index }}"
+            {% if child.links == blank %}
+              data-no-children
+            {% endif %}
+          >
+            {% liquid
+              assign html_tag = 'span'
+              if item.url != blank and item.url != '#'
+                assign html_tag = 'a'
+              endif
+            %}
+            <{{ html_tag }}
+              {% if child.links == blank %}
+                no-children="{{ child.links.size }}"
+                {% if item.url != blank and item.url != '#' %}
+                  href="{{ item.url }}"
+                {% endif %}
+              {% endif %}
+              class="link-tag description"
+            >
+              {%- liquid
+                assign icon = blank
+                if item.title contains 'ICON'
+                  assign icon = item.title | remove: '[ICON--' | split: ']' | first | downcase
+                  assign icon_handle = item.title | split: ']' | first | remove: '['
+                  assign icon_blocks = section.blocks | where: 'type', 'icon-menu-navigation'
+                endif
+
+                assign title = item.title | split: '[' | last | split: ']' | last
+                if item.title contains '[HIDDEN]'
+                  assign title = item.title
+                endif
+
+                assign links = item.links
+                if links == blank and item.title contains '[NAV]'
+                  assign title_handle = item.title | remove: '[NAV]'
+                  if item.title contains '[HANDLE--'
+                    assign title_handle = title_handle | remove: '[HANDLE--' | split: ']' | first
+                    assign title = item.title | remove: '[NAV]' | remove: '[HANDLE--' | split: ']' | last
+                  else
+                    assign title_handle = title_handle | remove: '[ICON--' | split: ']' | last | handle
+                  endif
+                  assign links = linklists[title_handle].links
+                endif
+              -%}
+
+              <span class="text-with-icon">
+                {%- if icon != blank -%}
+                  {% for icon_block in icon_blocks %}
+                    {% if icon_block.settings.icon_handle == icon_handle %}
+                      {% render 'pd-image', image: icon_block.settings.icon, width: 14, height: 14 %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                {{- title -}}
+                {% render 'pd-header-nav--badges', nav_title: title %}
+              </span>
+
+              {%- if links != blank -%}
+                {%- if item.title contains '[ALPHABET]' -%}
+                  {%- render 'icon.svg', type: 'plus' -%}
+                  {%- render 'icon.svg', type: 'minus' -%}
+                {%- else -%}
+                  {%- render 'icon.svg', type: 'nav-arrow' -%}
+                {%- endif -%}
+              {%- endif -%}
+            </{{ html_tag }}>
+
+            {%- assign _level = level | plus: 1 -%}
+            {%- render 'pd-header-nav', level: _level, menu: item, nav_url: item.url -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {% if has_browsing_history_menu == false %}
+        {%- assign browsing_history_blocks = section.blocks | where: 'type', 'browsing_history' -%}
+        {%- for block in browsing_history_blocks -%}
+          {%- assign block_index = menu.links.size | plus: forloop.index -%}
+          <li
+            level="{{ level }}"
+            class="menu-item menu-item--browsing-history"
+            size="1"
+            data-index="{{ block_index }}"
+          >
+            <span class="link-tag description">
+              <span class="text-with-icon">
+                {{- block.settings.title | default: 'Browsing History' -}}
+              </span>
+              {%- render 'icon.svg', type: 'nav-arrow' -%}
+            </span>
+            <ul level="2" class="pd-browsing-history-dropdown">
+              <li class="pd-nav-overlay"></li>
+              <li level="2" class="pd-nav-heading">
+                <button type="button" class="hide-tablet-and-down">{{- block.settings.title | default: 'Browsing History' -}}</button>
+                <button level="2" mobile-nav-button-back aria-label="Back to previous level" class="pd-button-back">
+                  {%- render 'icon.svg', type: 'nav-arrow' -%}
+                  <a class="hide-desktop-and-up">{{ block.settings.title | default: 'Browsing History' }}</a>
+                </button>
+                <button toggle-mobile-nav-button aria-label="Close nav button" class="pd-button-close">
+                  {% render 'icon.svg', type: 'close' %}
+                </button>
+              </li>
+              <div class="pd-browsing-history-panel" style="overflow-y: auto;">
+                {% render 'main-nav-browsing-history' %}
+              </div>
+            </ul>
+          </li>
+        {%- endfor -%}
+      {% endif %}
+    {%- else -%}
+      <div class="" style="overflow-y: auto; background-color: {% if level == 2 %}#ffffff{% else %}#f7f7f7{% endif %}">
+        {%- for child in menu.links -%}
+          {%- if child.title contains '[INTERNAL-NAV]' -%}
+            {%- liquid
+              assign interal_menu = blank
+              assign menu_item_handle = blank
+              assign menu_item_handle = child.title | remove: '[INTERNAL-NAV]'
+              if child.title contains '[HANDLE--'
+                assign menu_item_handle = menu_item_handle | remove: '[HANDLE--' | split: ']' | first
+              else
+                assign menu_item_handle = menu_item_handle | remove: '[ICON--' | split: ']' | last | handle
+              endif
+
+              assign interal_menu = linklists[menu_item_handle]
+            -%}
+
+            {%- for grand_child in interal_menu.links -%}
+              {%- liquid
+                assign item = grand_child
+                assign li_class_name = 'menu-item'
+
+                if item.title contains 'HIDDEN'
+                  assign li_class_name = li_class_name | append: ' menu-item--visibility-hidden'
+                endif
+              -%}
+
+              <li
+                level="{{ level }}"
+                class="{{ li_class_name }}"
+                size-f="{{ child.links.size }}"
+                {% if child.links == blank %}
+                  data-no-children
+                {% endif %}
+              >
+                <a
+                  {% if item.url != blank and item.url != '#' %}
+                    href="{{ item.url }}"
+                  {% endif %}
+                  class="description"
+                >
+                  {%- liquid
+                    assign icon = blank
+                    if item.title contains 'ICON'
+                      assign icon = item.title | remove: '[ICON--' | split: ']' | first | downcase
+                    endif
+
+                    assign title = item.title | split: '[' | last | split: ']' | last
+                  -%}
+
+                  <span class="text-with-icon">
+                    {% render 'pd-header-nav--badges', nav_title: title %}
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {% liquid
+              assign item = child
+              assign li_class_name = 'menu-item'
+              if item.title contains 'HIDDEN'
+                assign li_class_name = li_class_name | append: ' menu-item--visibility-hidden'
+              endif
+              if item.title contains '[ICON]'
+                assign li_class_name = li_class_name | append: ' menu-item--icon'
+              endif
+              if item.title contains '[DESKTOP]'
+                assign li_class_name = li_class_name | append: ' hide-desktop-and-down'
+              endif
+              if forloop.index == 1 and level == 1
+                assign li_class_name = li_class_name | append: ' active'
+              endif
+            %}
+
+            {% if item.title contains '[BROWSING-HISTORY]' %}
+              <li
+                level="{{ level }}"
+                class="{{ li_class_name }} menu-item--browsing-history"
+                data-index="{{ forloop.index }}"
+                data-no-children
+              >
+                {% render 'main-nav-browsing-history' %}
+              </li>
+              {% continue %}
+            {% endif %}
+
+            <li
+              level="{{ level }}"
+              class="{{ li_class_name }}"
+              size="{{ child.links.size }}"
+              data-index="{{ forloop.index }}"
+              {% if child.links == blank %}
+                data-no-children
+              {% endif %}
+            >
+              {% liquid
+                assign html_tag = 'span'
+                if item.url != blank and item.url != '#'
+                  assign html_tag = 'a'
+                endif
+              %}
+              <{{ html_tag }}
+                {% if child.links == blank %}
+                  no-children="{{ child.links.size }}"
+                  {% if item.url != blank and item.url != '#' %}
+                    href="{{ item.url }}"
+                  {% endif %}
+                {% endif %}
+                class="link-tag description"
+              >
+                {%- liquid
+                  assign icon = blank
+                  if item.title contains 'ICON'
+                    assign icon = item.title | remove: '[ICON--' | split: ']' | first | downcase
+                    assign icon_handle = item.title | split: ']' | first | remove: '['
+                    assign icon_blocks = section.blocks | where: 'type', 'icon-menu-navigation'
+                  endif
+
+                  assign title = item.title | split: '[' | last | split: ']' | last
+                  if item.title contains '[HIDDEN]'
+                    assign title = item.title
+                  endif
+
+                  assign links = item.links
+                  if links == blank and item.title contains '[NAV]'
+                    assign title_handle = item.title | remove: '[NAV]'
+                    if item.title contains '[HANDLE--'
+                      assign title_handle = title_handle | remove: '[HANDLE--' | split: ']' | first
+                      assign title = item.title | remove: '[NAV]' | remove: '[HANDLE--' | split: ']' | last
+                    else
+                      assign title_handle = title_handle | remove: '[ICON--' | split: ']' | last | handle
+                    endif
+                    assign links = linklists[title_handle].links
+                  endif
+                -%}
+
+                <span class="text-with-icon">
+                  {%- if icon != blank -%}
+                    {% for icon_block in icon_blocks %}
+                      {% if icon_block.settings.icon_handle == icon_handle %}
+                        {% render 'pd-image', image: icon_block.settings.icon, width: 14, height: 14 %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                  {{- title -}}
+                  {% render 'pd-header-nav--badges', nav_title: title %}
+                </span>
+
+                {%- if links != blank -%}
+                  {%- if item.title contains '[ALPHABET]' -%}
+                    {%- render 'icon.svg', type: 'plus' -%}
+                    {%- render 'icon.svg', type: 'minus' -%}
+                  {%- else -%}
+                    {%- render 'icon.svg', type: 'nav-arrow' -%}
+                  {%- endif -%}
+                {%- endif -%}
+              </{{ html_tag }}>
+
+              {%- assign _level = level | plus: 1 -%}
+              {%- render 'pd-header-nav', level: _level, menu: item, nav_url: item.url -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {% endif %}
+  </ul>
+{%- endif -%}

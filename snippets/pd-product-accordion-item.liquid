@@ -1,0 +1,17 @@
+<div class="product-accordions__item active">
+  <div class="product-accordions__item-header">
+    <span class="label">{{ title }}</span>
+    <span class="svg-wrapper">
+      {%- render 'pd-icons', type: 'arrow' -%}
+    </span>
+  </div>
+  <div class="product-accordions__item-content" style="max-height: max-content;">
+    <div class="product-accordions__item-content__inner" >
+      {%- if check_desc -%}
+        {{ description }}
+      {%- else -%}
+        {{ description | metafield_tag }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>

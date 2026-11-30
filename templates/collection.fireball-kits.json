@@ -1,0 +1,264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1763675254e8b762ac": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "175676867521de4621": {
+      "type": "apps",
+      "blocks": {
+        "breadcrumbs_category_breadcrumbs_3kjg9b": {
+          "type": "shopify://apps/breadcrumbs/blocks/category-breadcrumbs/dba51573-4328-452d-90db-1ad2dc5be363",
+          "settings": {
+            "override_linktext_colour": false,
+            "linktext_colour": "#0000ee",
+            "separator_colour": "#555555",
+            "producttitle_colour": "#555555",
+            "title_decoration": "",
+            "title_transform": "",
+            "spacing_above": 0,
+            "spacing_below": 0,
+            "sep_plus_class": "breadcrumb__sep_plus5",
+            "separator_char_code": "rsaquo;",
+            "hide_old_breadcrumb": false,
+            "show_catroot": true,
+            "link_catroot": "/",
+            "text_catroot": "Home",
+            "show_tags": true,
+            "show_finalbread_as_textonly": false,
+            "insert_jsonld": true,
+            "insert_shortlinkfix": false,
+            "prod_multicat_sel": "first",
+            "link_catall": "/collections/all",
+            "text_catall": "All Products",
+            "show_product_title": true,
+            "truncate_limit": 0,
+            "prod_ignore_referrer": false,
+            "old_breadcrumb_class": "breadcrumb"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_category_breadcrumbs_3kjg9b"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "header": {
+      "type": "s_collection-header",
+      "settings": {
+        "color_scheme": "main",
+        "bg_image": "{{ collection.metafields.custom.banner.value }}",
+        "bg_image_mobile": "{{ collection.metafields.custom.banner_mobile.value }}",
+        "image_size": "250px",
+        "mobile_image_size": "250px",
+        "bg_image_overlay": 0,
+        "text_position": "inside",
+        "show_collection_description": true
+      }
+    },
+    "child_collections": {
+      "type": "d_child-collection-list",
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "slide_every": "row",
+        "slides_per_view": 5
+      }
+    },
+    "d_moving_text_AKwLFt": {
+      "type": "d_moving-text",
+      "blocks": {
+        "text_PQ7xRe": {
+          "type": "text",
+          "settings": {
+            "text": "Enjoy an automatic 20% OFF! Just add this item to your cart — the discount applies instantly at checkout.",
+            "icon": "none",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_PQ7xRe"
+      ],
+      "disabled": true,
+      "name": "Text marquee",
+      "settings": {
+        "color_scheme": "scheme-fe2cf136-9981-4f59-8659-b0f2130b108d",
+        "text_scale": 80,
+        "stop_on_hover": true,
+        "moving_direction": "normal",
+        "speed_mult": "2",
+        "pattern": "none",
+        "pattern_scale": 50,
+        "pattern_animation": "none"
+      }
+    },
+    "d_rich_text_EyLUjH": {
+      "type": "d_rich-text",
+      "blocks": {
+        "heading_y4r3fi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mix & Match for the Price of 1",
+            "heading_scale": 120
+          }
+        },
+        "text_9RqLmH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Add your first item to the cart, then add your second one too — both must be in your cart for the 2nd item to be FREE at checkout!<br/><br/></p>",
+            "enlarge_text": false
+          }
+        },
+        "buttons_qdaXte": {
+          "type": "buttons",
+          "settings": {
+            "info": "",
+            "f_button_label": "",
+            "f_button_link": "",
+            "f_button_tier": "primary",
+            "s_button_label": "",
+            "s_button_link": "",
+            "s_button_tier": "secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_y4r3fi",
+        "text_9RqLmH",
+        "buttons_qdaXte"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "color_scheme": "main",
+        "content_width": 100,
+        "text_align": "center",
+        "custom_class": "",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    },
+    "main": {
+      "type": "s_collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "settings": {
+            "hide_out_of_stock_filter": false,
+            "color_swatches": false,
+            "collapse_filters": false,
+            "show_view_all": true
+          }
+        }
+      },
+      "block_order": [
+        "filters"
+      ],
+      "settings": {
+        "cards_view": "grid",
+        "columns": 4,
+        "rows": 6,
+        "pagination_type": "default",
+        "show_sort_dropdown": true,
+        "show_active_filters": true,
+        "sidebar_as_drawer": false,
+        "sidebar_width": 20
+      }
+    },
+    "d_rich_text_Gw7AxQ": {
+      "type": "d_rich-text",
+      "blocks": {
+        "heading_UiT9cB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently Asked Questions - {{ collection.title }}",
+            "heading_scale": 100
+          }
+        },
+        "text_6B3RiE": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p>",
+            "enlarge_text": false
+          }
+        },
+        "buttons_PU7xLb": {
+          "type": "buttons",
+          "settings": {
+            "info": "",
+            "f_button_label": "",
+            "f_button_link": "",
+            "f_button_tier": "primary",
+            "s_button_label": "",
+            "s_button_link": "",
+            "s_button_tier": "secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UiT9cB",
+        "text_6B3RiE",
+        "buttons_PU7xLb"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "p {font-size: 0.9rem; font-weight: 400;}",
+        "h2 {font-size: 1rem;}",
+        "h2.\\#hero-heading {font-size: 1.5rem; text-align: center;}",
+        ".\\#hero-text h2 {margin-top: 20px;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "color_scheme": "main",
+        "content_width": 100,
+        "text_align": "left",
+        "custom_class": "",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    },
+    "d_featured_blog_GVkLR4": {
+      "type": "d_featured-blog",
+      "name": "Featured blog",
+      "settings": {
+        "heading": "<strong>Featured blog</strong>",
+        "subheading": "",
+        "blog": "car-care",
+        "show_date": true,
+        "show_author": false,
+        "tags_display": "first",
+        "image_size": "landscape",
+        "slide_every": "row",
+        "slides_per_view": 3,
+        "articles_limit": 4,
+        "section_button_label": ""
+      }
+    }
+  },
+  "order": [
+    "1763675254e8b762ac",
+    "175676867521de4621",
+    "header",
+    "child_collections",
+    "d_moving_text_AKwLFt",
+    "d_rich_text_EyLUjH",
+    "main",
+    "d_rich_text_Gw7AxQ",
+    "d_featured_blog_GVkLR4"
+  ]
+}

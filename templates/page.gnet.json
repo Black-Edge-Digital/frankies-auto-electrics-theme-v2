@@ -1,0 +1,897 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#ed1b2f",
+        "accent_text": "#ffffff",
+        "accent_link": "",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/hero_banner_gnet_page_1.png",
+        "mobile_image": "shopify://shop_images/hero_banner_gnet_page_mobile.png",
+        "overlay": 80,
+        "logo": "shopify://shop_images/gnet-logo_0e9fc2da-9e35-4053-a8bd-b6b0bc3a9a39.png",
+        "logo_width": 240,
+        "eyebrow": "Front and rear dash cams",
+        "heading": "GNET dash cams.\nSee what happened, even when you weren't there.",
+        "text": "<p>GNET front and rear dash cams in Full HD or QHD, from South Korean brand GNET SYSTEM. Buy online with Australia wide shipping, or have one fitted at our Albion Park Rail or South Nowra workshop.</p>",
+        "primary_label": "Shop GNET dash cams",
+        "primary_link": "shopify://collections/gnet",
+        "secondary_label": "Find your GNET",
+        "secondary_link": "shopify://collections/gnet",
+        "min_height": 600,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "South Korean brand"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "chip",
+            "text": "Sony STARVIS sensors"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "parking",
+            "text": "Parking mode when hardwired"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "smartphone",
+            "text": "GNET app with Wi-Fi dongle"
+          }
+        },
+        "trust_5": {
+          "type": "item",
+          "settings": {
+            "icon": "sun",
+            "text": "Workshop fitting at Albion Park Rail or South Nowra"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "trust_5"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 0,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "What is a GNET dash cam?",
+        "text": "<p>GNET is a South Korean dash cam brand. Its cameras record the road ahead and behind at the same time, in Full HD or QHD, on Sony STARVIS sensors. Frankies Auto Electrics and Car Audio sells the <a href=\"/products/gnet-g-onx-2ch-dash-cam-1080p-front-and-rear\">G-ONX</a>, <a href=\"/products/gnet-g-onw-2ch-dash-cam\">G-ONW</a>, <a href=\"/products/gnet-g-on2-pro-dashcam-gps-wifi\">G-ON2 Pro</a> and <a href=\"/products/gnet-g-onq-pro-2ch-qhd-dash-cam\">G-ONQ Pro</a>, ships Australia wide, and fits them at our Albion Park Rail and South Nowra workshops. See the full <a href=\"/collections/gnet\" title=\"GNET\">GNET range</a>.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "why": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "why_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/gnet_hero_banner_2.png",
+            "eyebrow": "",
+            "title": "Clear footage when it counts",
+            "text": "Full HD or QHD, front and rear, on Sony STARVIS sensors made for low light.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/gnet_hero_banner_3.png",
+            "eyebrow": "",
+            "title": "Keeps watch while you're parked",
+            "text": "Hardwire it and parking mode keeps recording in time lapse after you lock up.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/gnet_hero_banner_4.png",
+            "eyebrow": "",
+            "title": "Footage on your phone",
+            "text": "Add a GNET Wi-Fi dongle and the GNET app lets you watch, save and share clips.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/gnet_hero_banner_5.png",
+            "eyebrow": "",
+            "title": "Fitted by auto electricians",
+            "text": "Our Albion Park Rail and South Nowra workshops hide the cables and set up parking mode for you.",
+            "button_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "Why GNET?",
+        "heading": "What a GNET does for you",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "overlay",
+        "columns": "4",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 28
+      }
+    },
+    "needs": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "need_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Everyday protection",
+            "text": "Front and rear cover for daily driving.",
+            "button_label": "Shop 2 channel",
+            "link": ""
+          }
+        },
+        "need_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Better parking security",
+            "text": "Keep an eye on your vehicle after you've parked.",
+            "button_label": "Shop parking ready",
+            "link": ""
+          }
+        },
+        "need_3": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "QHD detail",
+            "text": "QHD 1440p on the G-ON2 Pro front camera and on both G-ONQ Pro cameras.",
+            "button_label": "Shop QHD",
+            "link": ""
+          }
+        },
+        "need_4": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Trucks",
+            "text": "Four Full HD cameras, front, rear, left and right, on the GNET D-FORCE S1.",
+            "button_label": "Shop truck dash cams",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "need_1",
+        "need_2",
+        "need_3",
+        "need_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "What's most important to you?",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "overlay",
+        "columns": "4",
+        "card_height": 260,
+        "color_scheme": "light",
+        "padding_top": 28,
+        "padding_bottom": 56
+      }
+    },
+    "products": {
+      "type": "landing-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "gnet-g-onq-pro-2ch-qhd-dash-cam",
+            "badge": "",
+            "subtitle": "QHD front and rear",
+            "rating": "",
+            "rating_count": "",
+            "best_for": "Sharp detail front and rear",
+            "feature_1_label": "Dual QHD",
+            "feature_1_icon": "none",
+            "feature_2_label": "2CH",
+            "feature_2_icon": "none",
+            "feature_3_label": "Wi-Fi ready",
+            "feature_3_icon": "wifi",
+            "feature_4_label": "HDR",
+            "feature_4_icon": "none"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "gnet-g-on2-pro-dashcam-gps-wifi",
+            "badge": "",
+            "subtitle": "QHD front, Full HD rear",
+            "rating": "",
+            "rating_count": "",
+            "best_for": "Extra detail up front",
+            "feature_1_label": "QHD front",
+            "feature_1_icon": "none",
+            "feature_2_label": "FHD rear",
+            "feature_2_icon": "none",
+            "feature_3_label": "Wi-Fi ready",
+            "feature_3_icon": "wifi",
+            "feature_4_label": "HDR",
+            "feature_4_icon": "none"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "gnet-g-onw-2ch-dash-cam",
+            "badge": "",
+            "subtitle": "Full HD with touch screen",
+            "rating": "",
+            "rating_count": "",
+            "best_for": "Setting up on the camera touch screen",
+            "feature_1_label": "FHD",
+            "feature_1_icon": "none",
+            "feature_2_label": "2CH",
+            "feature_2_icon": "none",
+            "feature_3_label": "Wi-Fi ready",
+            "feature_3_icon": "wifi",
+            "feature_4_label": "HDR",
+            "feature_4_icon": "none"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "gnet-g-onx-2ch-dash-cam-1080p-front-and-rear",
+            "badge": "Entry price",
+            "subtitle": "Full HD front and rear",
+            "rating": "",
+            "rating_count": "",
+            "best_for": "Everyday cover at the entry price",
+            "feature_1_label": "FHD",
+            "feature_1_icon": "none",
+            "feature_2_label": "2CH",
+            "feature_2_icon": "none",
+            "feature_3_label": "Wi-Fi ready",
+            "feature_3_icon": "wifi",
+            "feature_4_label": "STARVIS",
+            "feature_4_icon": "none"
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "product": "gnet-d-force-s1-4ch-dash-cam",
+            "badge": "Truck",
+            "subtitle": "4CH Full HD for trucks",
+            "rating": "",
+            "rating_count": "",
+            "best_for": "Covering a truck on all four sides",
+            "feature_1_label": "4CH",
+            "feature_1_icon": "none",
+            "feature_2_label": "FHD",
+            "feature_2_icon": "none",
+            "feature_3_label": "IR lenses",
+            "feature_3_icon": "none",
+            "feature_4_label": "12V or 24V",
+            "feature_4_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Choose your GNET dash cam",
+        "heading_align": "split",
+        "link_label": "See every GNET product",
+        "link_url": "shopify://collections/gnet",
+        "note": "",
+        "layout": "grid",
+        "columns": "5",
+        "compact": false,
+        "collection": "",
+        "limit": 8,
+        "show_rating": false,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Suits:",
+        "color_scheme": "soft",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "problem": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "car",
+            "title": "An incident on the road",
+            "text": "Have footage available when accounts of an incident differ."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "parking",
+            "title": "Someone hits your parked car",
+            "text": "Compatible parking recording can capture events while you're away."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Something unexpected happens",
+            "text": "Keep important footage instead of relying on memory alone."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/gnet_hero_banner_6.png",
+        "mobile_image": "shopify://shop_images/gnet_hero_banner_6_mobile.png",
+        "overlay": 90,
+        "content_position": "left",
+        "logo_width": 220,
+        "eyebrow": "Why you need it",
+        "heading": "You don't buy a dash cam for the drive that goes right.",
+        "heading_size": "large",
+        "text": "<p>When something happens on the road, your memory isn't evidence. Clear footage can help you understand and document what actually happened.</p>",
+        "primary_label": "Explore GNET cameras",
+        "primary_link": "shopify://collections/gnet",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 480,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "footage": {
+      "type": "landing-footage-tabs",
+      "blocks": {
+        "tab_day": {
+          "type": "tab",
+          "settings": {
+            "label": "Day",
+            "gif": "shopify://shop_images/day_1.gif",
+            "video_url": "",
+            "caption": "Sample footage, day"
+          }
+        },
+        "tab_night": {
+          "type": "tab",
+          "settings": {
+            "label": "Night",
+            "gif": "shopify://shop_images/night_1.gif",
+            "video_url": "",
+            "caption": "Sample footage, night"
+          }
+        },
+        "tab_parking": {
+          "type": "tab",
+          "settings": {
+            "label": "Parking",
+            "gif": "shopify://shop_images/03-gnet-g-onx-time-lapse-parking-mode_gif.webp",
+            "video_url": "",
+            "caption": "Sample footage, parked in time lapse"
+          }
+        },
+        "tab_front": {
+          "type": "tab",
+          "settings": {
+            "label": "Front and rear",
+            "gif": "shopify://shop_images/frontrear_1.gif",
+            "video_url": "",
+            "caption": "Sample footage, front and rear"
+          }
+        },
+        "tab_rear": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "label": "Rear",
+            "video_url": "",
+            "caption": "Sample footage, rear"
+          }
+        }
+      },
+      "block_order": [
+        "tab_day",
+        "tab_night",
+        "tab_parking",
+        "tab_front",
+        "tab_rear"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "See sample footage",
+        "heading_align": "split",
+        "note": "Sample dash cam footage",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "technology": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "tech_1": {
+          "type": "item",
+          "settings": {
+            "icon": "chip",
+            "title": "Sony STARVIS",
+            "text": "STARVIS on the G-ONX and G-ONW. STARVIS 2 on the G-ON2 Pro and G-ONQ Pro.",
+            "link": ""
+          }
+        },
+        "tech_2": {
+          "type": "item",
+          "settings": {
+            "icon": "sun",
+            "title": "HDR",
+            "text": "On the G-ONW, G-ON2 Pro and G-ONQ Pro. Helps with glare, tunnels and strong backlight.",
+            "link": ""
+          }
+        },
+        "tech_3": {
+          "type": "item",
+          "settings": {
+            "icon": "radar",
+            "title": "ADAS alerts",
+            "text": "Lane departure and front vehicle alerts on the G-ONX, G-ON2 Pro and G-ONQ Pro, once a GNET External GPS is connected and set up. Ask us if your box already has one.",
+            "link": ""
+          }
+        },
+        "tech_4": {
+          "type": "item",
+          "settings": {
+            "icon": "sd-card",
+            "title": "Large microSD support",
+            "text": "GNET lists cards up to 1TB for the G-ONX and G-ONQ Pro and up to 512GB for the G-ONW. Ask us which genuine GNET card suits your camera.",
+            "link": ""
+          }
+        },
+        "tech_5": {
+          "type": "item",
+          "settings": {
+            "icon": "smartphone",
+            "title": "GNET app",
+            "text": "With a GNET Wi-Fi dongle, watch live view, play clips, save them and change settings from your phone.",
+            "link": ""
+          }
+        },
+        "tech_6": {
+          "type": "item",
+          "settings": {
+            "icon": "parking",
+            "title": "Parking mode",
+            "text": "Hardwired to permanent power, it records in time lapse while you are away. Low Battery Protection helps look after your battery.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tech_1",
+        "tech_2",
+        "tech_3",
+        "tech_4",
+        "tech_5",
+        "tech_6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "GNET features explained",
+        "heading_align": "center",
+        "note": "",
+        "layout": "boxed",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "6",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "soft",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "compare": {
+      "type": "landing-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "disabled": true,
+          "settings": {
+            "feature": "Suits",
+            "col_1": "Everyday cover at the entry price",
+            "col_2": "Setting up on the camera touch screen",
+            "col_3": "Extra detail up front",
+            "col_4": "Sharp detail front and rear"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Channels",
+            "col_1": "2CH",
+            "col_2": "2CH",
+            "col_3": "2CH",
+            "col_4": "2CH"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Resolution",
+            "col_1": "Full HD front and rear, Sony STARVIS",
+            "col_2": "Full HD front and rear, Sony STARVIS, HDR",
+            "col_3": "QHD front, Full HD rear, Sony STARVIS 2, HDR",
+            "col_4": "QHD front and rear, Sony STARVIS 2, HDR"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Wi-Fi",
+            "col_1": "Yes, with GNET Wi-Fi dongle",
+            "col_2": "Yes, with GNET Wi-Fi dongle",
+            "col_3": "Yes, with GNET Wi-Fi dongle",
+            "col_4": "Yes, with GNET Wi-Fi dongle"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "feature": "Parking mode",
+            "col_1": "Time lapse, motion and impact. Needs hardwire",
+            "col_2": "Time lapse. Needs hardwire",
+            "col_3": "Time lapse, motion and impact. Needs hardwire",
+            "col_4": "Time lapse, motion and impact. Needs hardwire"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "feature": "GPS and ADAS",
+            "col_1": "ADAS with External GPS, sold separately",
+            "col_2": "External GPS adds location and speed",
+            "col_3": "ADAS with External GPS, box checked at the counter",
+            "col_4": "ADAS with External GPS, box checked at the counter"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "feature": "Storage",
+            "col_1": "microSD, card size confirmed when you buy",
+            "col_2": "microSD, card size confirmed when you buy",
+            "col_3": "microSD, card size confirmed when you buy",
+            "col_4": "microSD, card size confirmed when you buy"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "GNET G-ONX vs G-ONW vs G-ON2 Pro vs G-ONQ Pro",
+        "heading_align": "split",
+        "button_label": "Help me choose",
+        "button_link": "shopify://pages/contact",
+        "feature_label": "Feature",
+        "col_1_product": "",
+        "col_1_title": "GNET G-ONX",
+        "col_1_subtitle": "Everyday Full HD",
+        "col_2_product": "",
+        "col_2_title": "GNET G-ONW",
+        "col_2_subtitle": "Full HD with touch screen",
+        "col_3_product": "",
+        "col_3_title": "GNET G-ON2 Pro",
+        "col_3_subtitle": "QHD front, Full HD rear",
+        "col_4_product": "",
+        "col_4_title": "GNET G-ONQ Pro",
+        "col_4_subtitle": "QHD front and rear",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/gnet_hero_banner_7_3.png",
+        "mobile_image": "shopify://shop_images/gnet_hero_banner_7_3_mob.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "",
+        "heading": "Get your GNET fitted properly.",
+        "heading_size": "medium",
+        "text": "<p><strong>Hidden cables. Parking mode set up right.</strong></p><p>We run the cables out of sight, aim both cameras, hardwire for parking mode and set Low Battery Protection to help look after your battery. Book at Albion Park Rail or South Nowra.</p>",
+        "primary_label": "Book a GNET fit",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "shopify://pages/contact",
+        "min_height": 440,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "reason_1": {
+          "type": "item",
+          "settings": {
+            "icon": "car",
+            "title": "Auto electrical workshop",
+            "text": "",
+            "link": ""
+          }
+        },
+        "reason_2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia wide shipping",
+            "text": "",
+            "link": ""
+          }
+        },
+        "reason_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Genuine GNET products",
+            "text": "",
+            "link": ""
+          }
+        },
+        "reason_4": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Help before and after you buy",
+            "text": "",
+            "link": ""
+          }
+        },
+        "reason_5": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Hardwire fitting for parking mode",
+            "text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy your GNET from Frankies?",
+        "heading_align": "center",
+        "note": "",
+        "layout": "plain",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "5",
+        "icon_size": 36,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Which GNET dash cam should I buy?",
+            "answer": "<p>Start with how much detail you want. The <a href=\"/products/gnet-g-onx-2ch-dash-cam-1080p-front-and-rear\">G-ONX</a> is Full HD front and rear and is the entry model. The <a href=\"/products/gnet-g-onw-2ch-dash-cam\">G-ONW</a> is also Full HD, with a 1.9 inch touch screen on the camera. The <a href=\"/products/gnet-g-on2-pro-dashcam-gps-wifi\">G-ON2 Pro</a> moves the front camera up to QHD. The <a href=\"/products/gnet-g-onq-pro-2ch-qhd-dash-cam\">G-ONQ Pro</a> is QHD front and rear. For a truck, the <a href=\"/products/gnet-d-force-s1-4ch-dash-cam\">GNET D-FORCE S1</a> records four Full HD cameras, front, rear, left and right. Not sure? <a href=\"/pages/contact\">Ask us</a> and we will match one to your vehicle.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Are GNET dash cams 4K?",
+            "answer": "<p>No. The sharpest GNET cameras we sell record QHD 1440p. That is the G-ONQ Pro front and rear, and the G-ON2 Pro at the front. The G-ONX and G-ONW record Full HD 1080p.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do GNET dash cams have GPS and ADAS?",
+            "answer": "<p>GPS is not built in. It comes from the GNET External GPS module, an extra for the G-ONX and G-ONW, and listed in the GNET box for the G-ON2 Pro and G-ONQ Pro, so we check your box at the counter. Once it is connected and set up, the G-ONX, G-ON2 Pro and G-ONQ Pro can give ADAS alerts, and your footage shows location and speed. On the G-ONW the External GPS adds location and speed.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Does parking mode work when my car is switched off?",
+            "answer": "<p>Yes, if the camera is hardwired to permanent power with a <a href=\"/products/gnet-3m-hardwire-power-cable-dash-cam\">GNET hardwire cable</a>, or a <a href=\"/products/gnet-obd-ii-power-cable-dash-cam-parking-mode\">GNET OBD II cable</a> on compatible vehicles. A cigarette lighter cable only powers the camera while you drive. Once parked it drops to one frame a second, then steps up to 10 frames a second when it picks up movement or a bump, so it can keep watch for much longer.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a GNET dash cam drain my battery?",
+            "answer": "<p>It should not when it is set up right. Low Battery Protection switches the camera off when your battery drops to the voltage you choose, to help protect it. We set this for you when we fit the camera.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Which memory card should I use?",
+            "answer": "<p>A genuine GNET microSD card. GNET's manuals list 8GB to 1TB for the G-ONX and G-ONQ Pro and 32GB to 512GB for the G-ONW. The D-FORCE S1 comes with a card in the kit. For the G-ON2 Pro, ask us which size suits your camera.</p>"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I watch GNET footage on my phone?",
+            "answer": "<p>Yes. Plug a GNET Wi-Fi dongle into the camera, connect the GNET app, and you can watch live view, play back clips, save them and change settings. Pack contents can vary, so we will tell you if the dongle is in your box or needs adding.</p>"
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "question": "Can Frankies fit my GNET dash cam?",
+            "answer": "<p>Yes. We fit GNET dash cams at Albion Park Rail and South Nowra. We hide the cables, aim both cameras and hardwire for parking mode. You can fit one yourself with a cigarette lighter cable, but parking mode needs a hardwire. <a href=\"/pages/contact\" title=\"Contact\">Book a fit</a>, call Albion Park Rail on <a href=\"tel:+61242572636\">(02) 4257 2636</a> or South Nowra on <a href=\"tel:+61244235254\">(02) 4423 5254</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "GNET dash cam questions, answered",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": true,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "final": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/gnet_hero_banner_8.png",
+        "mobile_image": "shopify://shop_images/gnet_hero_banner_8_mobile.png",
+        "overlay": 80,
+        "content_position": "left",
+        "logo_width": 220,
+        "eyebrow": "",
+        "heading": "Protect the drive. Protect the car. Keep the footage.",
+        "heading_size": "medium",
+        "text": "<p>Pick your GNET, then have it shipped or book it in at Albion Park Rail or South Nowra.</p>",
+        "primary_label": "Shop all GNET",
+        "primary_link": "shopify://collections/gnet",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 360,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "why",
+    "needs",
+    "products",
+    "problem",
+    "footage",
+    "technology",
+    "compare",
+    "install",
+    "why_frankies",
+    "faq",
+    "final"
+  ]
+}

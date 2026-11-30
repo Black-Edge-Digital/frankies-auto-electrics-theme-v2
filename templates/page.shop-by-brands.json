@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand-filter-heading": {
+      "type": "brand-filter-heading",
+      "settings": {
+        "heading": "All brands",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "mb_padding_top": 24,
+        "mb_padding_bottom": 24
+      }
+    },
+    "brand_filter_W4Ma9b": {
+      "type": "brand-filter",
+      "settings": {
+        "title": "SHOP BY BRANDS"
+      }
+    },
+    "brand_by_alphabet": {
+      "type": "brand-by-alphabet",
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "brand-filter-heading",
+    "brand_filter_W4Ma9b",
+    "brand_by_alphabet"
+  ]
+}

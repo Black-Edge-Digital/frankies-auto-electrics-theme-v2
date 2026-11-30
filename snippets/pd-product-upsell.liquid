@@ -1,0 +1,46 @@
+{%- if product.metafields.custom.goes_well_with != blank -%}
+  {%- assign product_list = product.metafields.custom.goes_well_with.value -%}
+  {%- capture options -%}
+    {
+      "breakpoints": {
+        "0": {
+          "slidesPerView": 2.3,
+          "spaceBetween": 18
+        },
+        "750": {
+          "slidesPerView": 3,
+          "spaceBetween": 24
+        },
+        "990": {
+          "slidesPerView": 4,
+          "spaceBetween": 24
+        }
+      }
+    }
+  {%- endcapture -%}
+  <div class="product-goes-well-with" style="overflow: hidden;">
+    <swiper-carousel data-swiper-options="{{ options | escape }}">
+      <div class="swiper">
+        <div class="swiper-header">
+          <h3 class="swiper-heading">Pairs perfectly with</h3>
+          <div class="rdcc" style="display: none;">{{ product_id }}</div>
+          <div class="swiper-buttons-container">
+            <button class="swiper-button-custom swiper-button-prev" title="Swiper button prev">
+              {%- render 'pd-icons', type: 'arrow' -%}
+            </button>
+            <button class="swiper-button-custom swiper-button-next" title="Swiper button next">
+              {%- render 'pd-icons', type: 'arrow' -%}
+            </button>
+          </div>
+        </div>
+        <div class="swiper-wrapper">
+          {%- for product_item in product_list -%}
+            <div class="swiper-slide">
+              {%- render 'product-card', product: product_item -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </swiper-carousel>
+  </div>
+{%- endif -%}

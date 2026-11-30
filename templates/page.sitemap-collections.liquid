@@ -1,0 +1,233 @@
+{% comment %}
+Page template: page.sitemap-collections.liquid
+Lists all collections alphabetically with pagination and a quick filter.
+Assign this template to your "Sitemap" page in Admin.
+{% endcomment %}
+
+{% paginate collections by 1000 %}
+  <section class="sitemap">
+    <h1>Sitemap</h1>
+
+    <!-- Static helpful links (above collections) -->
+    <nav class="sitemap-quicklinks" aria-label="Helpful links">
+      <h2>Helpful links</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/faqs">FAQs</a></li>
+        <li><a href="/pages/about">About</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+        <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/pages/book-installation">Book Installation</a></li>
+        <li><a href="/pages/interlock-book-appointment">Interlock Book Appointment</a></li>
+        <li><a href="/pages/shipping-policy">Shipping Policy</a></li>
+        <li><a href="/pages/terms-and-conditions">Terms &amp; Conditions</a></li>
+        {% comment %} <li><a href="/pages/promotional-terms-conditions">Promotional Terms &amp; Conditions</a></li> {% endcomment %}
+      </ul>
+    </nav>
+
+    <br/><br/>
+    <h2>Collections</h2>
+    <!-- Search filter (searches current page immediately; loads other pages on demand) -->
+    <input type="search" id="sitemap-filter" placeholder="Filter collections…" aria-label="Filter collections" />
+
+    <!-- 4-column grid -->
+    <div id="sitemap-grid" class="sitemap-grid">
+      {%- for collection in collections -%}
+        <div class="sitemap-item" data-title="{{ collection.title | downcase }}">
+          <a href="{{ collection.url }}">
+            {%- if collection.image != blank -%}
+              <img
+                src="{{ collection.image | image_url: width: 400 }}"
+                alt="{{ collection.title | escape }}"
+                loading="lazy"
+                width="400"
+                height="400"
+              />
+            {%- endif -%}
+            <span>{{ collection.title }}</span>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Pagination controls (also used by JS to find the other page URLs) -->
+    <nav class="pagination" aria-label="Pagination">
+      {{ paginate | default_pagination }}
+    </nav>
+  </section>
+
+  <style>
+    .sitemap { max-width: 1600px; margin: 2rem auto; padding: 0 1rem; }
+    .sitemap h2 {
+      margin: 0 0 .75rem;
+      font-size: 1.125rem;       /* keep heading modest */
+      line-height: 1.2;
+    }
+    #sitemap-filter { width: 100%; padding: .75rem 1rem; margin: 1rem 0 2rem; border: 2px solid rgb(196,196,196); border-radius: 5px; }
+    #sitemap-filter:focus { border: none; }
+
+    /* Fixed 4-column grid */
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .sitemap-item {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: .5rem;
+      text-align: center;
+      transition: box-shadow .2s ease;
+    }
+    .sitemap-item:hover { box-shadow: 0 4px 8px rgba(0,0,0,.1); }
+
+    .sitemap-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: .25rem;
+      margin-bottom: .5rem;
+      display: block;
+    }
+    .sitemap-item span { display: block; font-weight: 400; text-align: left; }
+    .sitemap-item a { text-decoration: none; }
+    .pagination { text-align: right; }
+    .page.current { color: var(--swiper-theme-color); }
+
+    /* QUICK LINKS — robust reset & grid layout */
+    .sitemap nav.sitemap-quicklinks { margin: 60px 0 1.5rem; }
+    .sitemap nav.sitemap-quicklinks h2 {
+      margin: 0 0 .75rem;
+      font-size: 1.125rem;       /* keep heading modest */
+      line-height: 1.2;
+    }
+
+    /* increase selector specificity to beat theme defaults */
+    .sitemap nav.sitemap-quicklinks ul {
+      list-style: none;           /* kill bullets */
+      padding-left: 0;            /* remove left indent */
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns desktop */
+      gap: .5rem 1rem;
+    }
+    .sitemap nav.sitemap-quicklinks li { margin: 0; }
+
+    /* if your theme still forces bullets, uncomment the next line */
+    /* .sitemap nav.sitemap-quicklinks li::marker { content: none !important; } */
+
+    .sitemap nav.sitemap-quicklinks a {
+      text-decoration: none;      /* cleaner look */
+      border-bottom: 1px solid currentColor; /* subtle underline */
+      display: inline-block;
+      padding: .25rem 0;
+    }
+    .sitemap nav.sitemap-quicklinks a:hover { opacity: .8; }
+
+    /* Responsive: 2 cols on tablet, 1 on phones */
+    @media (max-width: 1024px){
+      .sitemap nav.sitemap-quicklinks ul { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px){
+      .sitemap nav.sitemap-quicklinks ul { grid-template-columns: 1fr; }
+    }
+
+  </style>
+
+  <script>
+  (function(){
+    var input = document.getElementById('sitemap-filter');
+    var grid  = document.getElementById('sitemap-grid');
+    if (!input || !grid) return;
+
+    // Build an index from the current page
+    var currentItems = Array.from(grid.querySelectorAll('.sitemap-item'));
+    var index = currentItems.map(function(el){
+      return {
+        title: (el.getAttribute('data-title') || el.textContent || '').toLowerCase().trim(),
+        html: el.outerHTML
+      };
+    });
+
+    // Get distinct page links from the pager (keeps preview params, ?page=, etc.)
+    var pager = document.querySelector('.pagination');
+    var pageUrls = [];
+    if (pager) {
+      pageUrls = Array.from(pager.querySelectorAll('a'))
+        .map(function(a){ return a.href; })
+        .filter(function(href, i, arr){ return href && arr.indexOf(href) === i; });
+    }
+
+    var loadedAll = false;
+    var loading = false;
+
+    function debounce(fn, ms){
+      var t; return function(){ clearTimeout(t); var args=arguments, self=this; t=setTimeout(function(){ fn.apply(self, args); }, ms); };
+    }
+
+    async function loadAllPagesOnce(){
+      if (loadedAll || loading || pageUrls.length === 0) return;
+      loading = true;
+      try {
+        var results = await Promise.allSettled(
+          pageUrls.map(function(u){
+            return fetch(u, { credentials: 'same-origin' });
+          })
+        );
+
+        for (var i=0; i<results.length; i++){
+          var r = results[i];
+          if (r.status !== 'fulfilled') continue;
+          var html = await r.value.text();
+          var doc  = new DOMParser().parseFromString(html, 'text/html');
+          var items = doc.querySelectorAll('#sitemap-grid .sitemap-item');
+          items.forEach(function(li){
+            index.push({
+              title: (li.getAttribute('data-title') || li.textContent || '').toLowerCase().trim(),
+              html: li.outerHTML
+            });
+          });
+        }
+        loadedAll = true;
+      } catch(e){
+        // silently fail: we’ll still filter current page
+        console.error('Sitemap fetch error:', e);
+      } finally {
+        loading = false;
+      }
+    }
+
+    // Load other pages as soon as the user shows intent to search
+    input.addEventListener('focus', loadAllPagesOnce, { once: true });
+
+    // Live filter (debounced)
+    input.addEventListener('input', debounce(function(e){
+      var q = (e.target.value || '').toLowerCase().trim();
+
+      // If there is a query, ensure we’re loading the rest in the background
+      if (q && !loadedAll && !loading) loadAllPagesOnce();
+
+      if (!q){
+        // Reset to original current page items (fastest)
+        grid.innerHTML = '';
+        currentItems.forEach(function(el){ grid.appendChild(el.cloneNode(true)); });
+        return;
+      }
+
+      // If fully loaded, filter the merged index; otherwise best-effort on current DOM
+      if (loadedAll) {
+        var html = index.filter(function(it){ return it.title.indexOf(q) > -1; })
+                        .map(function(it){ return it.html; })
+                        .join('');
+        grid.innerHTML = html || '<div><em>No matches</em></div>';
+      } else {
+        // interim: filter visible items until the rest finish loading
+        currentItems.forEach(function(el){
+          var t = (el.getAttribute('data-title') || el.textContent || '').toLowerCase();
+          el.style.display = t.indexOf(q) > -1 ? '' : 'none';
+        });
+      }
+    }, 120));
+  })();
+  </script>
+{% endpaginate %}

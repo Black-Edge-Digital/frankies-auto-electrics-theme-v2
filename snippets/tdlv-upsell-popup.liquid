@@ -1,0 +1,737 @@
+{%- if product.id == 7832962170973 -%}
+    {%- assign upsell_meta = product.metafields.tdlv.similar_products -%}
+  
+    <div id="oos-upsell-modal" class="oos-upsell-modal" hidden aria-hidden="true">
+      <div class="oos-upsell-backdrop"></div>
+      <div class="oos-upsell-dialog" role="dialog" aria-modal="true" aria-labelledby="oos-upsell-title">
+        <div class="oos-upsell-header">
+          <button class="oos-upsell-close" type="button" aria-label="Close">×</button>
+          <h3 id="oos-upsell-title">Suggested Alternative: Same Use, Better Price.</h3>
+          <p class="oos-subtitle">Don't miss out! Check out these amazing alternatives</p>
+        </div>
+        
+        <div class="oos-upsell-content">
+          {%- if upsell_meta.value and upsell_meta.value != blank -%}
+            <div class="oos-upsell-grid">
+              {%- for up in upsell_meta.value limit: 6 -%}
+                {%- if up and up != blank -%}
+                  {%- assign first_available = up.variants | where: 'available', true | first -%}
+                  
+                  <article class="oos-upsell-card">
+                    <div class="oos-card-badge">Alternative</div>
+                    <a href="{{ up.url }}" class="oos-upsell-image">
+                      <div class="oos-image-overlay"></div>
+                      {%- if up.featured_image -%}
+                        <img loading="lazy" src="{{ up.featured_image | image_url: width: 400 }}" alt="{{ up.title | escape }}">
+                      {%- else -%}
+                        <div class="oos-upsell-placeholder">
+                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21,15 16,10 5,21"/>
+                          </svg>
+                          <span>No image</span>
+                        </div>
+                      {%- endif -%}
+                    </a>
+                    <div class="oos-upsell-body">
+                      <a class="oos-upsell-title" href="{{ up.url }}">{{ up.title }}</a>
+                      <div class="oos-upsell-price">
+                        {%- if first_available -%}
+                          {%- if first_available.compare_at_price > first_available.price -%}
+                            <span class="oos-price-compare">{{ first_available.compare_at_price | money }}</span>
+                            <div class="oos-savings-badge">
+                              Save {{ first_available.compare_at_price | minus: first_available.price | money }}
+                            </div>
+                          {%- endif -%}
+                          <span class="oos-price-current">{{ first_available.price | money }}</span>
+                        {%- else -%}
+                          <span class="oos-price-current">{{ up.price | money }}</span>
+                        {%- endif -%}
+                      </div>
+                      {%- if first_available -%}
+                        <button class="oos-upsell-add" type="button" data-variant-id="{{ first_available.id }}" data-product-title="{{ up.title | escape }}">
+                          <span class="btn-text">Add to cart</span>
+                          <span class="btn-icon">→</span>
+                        </button>
+                      {%- else -%}
+                        <button class="oos-upsell-add oos-out-of-stock" type="button" disabled>
+                          <span class="btn-text">Out of stock</span>
+                          <span class="btn-icon">×</span>
+                        </button>
+                      {%- endif -%}
+                    </div>
+                    <div class="oos-card-shine"></div>
+                  </article>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <div class="oos-upsell-no-products">
+              <div class="oos-empty-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </div>
+              <p>No alternative products available at this time.</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  
+    <style>
+      .oos-upsell-modal[hidden] { display: none !important; }
+      
+      /* Animated backdrop with gradient */
+      .oos-upsell-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        background: radial-gradient(ellipse at center, rgba(102, 126, 234, 0.15) 0%, rgba(0, 0, 0, 0.8) 100%) !important;
+        z-index: 99999 !important;
+        backdrop-filter: blur(8px) !important;
+        animation: backdropFadeIn 0.4s ease-out !important;
+      }
+      
+      @keyframes backdropFadeIn {
+        from { opacity: 0; backdrop-filter: blur(0px); }
+        to { opacity: 1; backdrop-filter: blur(8px); }
+      }
+      
+      /* Main modal with bounce animation */
+      .oos-upsell-dialog {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        background: #fff !important;
+        max-width: 500px !important;
+        width: calc(100% - 2rem) !important;
+        max-height: 70vh !important;
+        border-radius: 1rem !important;
+        box-shadow: 
+          0 20px 40px rgba(0, 0, 0, 0.15),
+          0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+        z-index: 100000 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        animation: modalSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+      }
+      
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -70%) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+      
+      /* Gradient header with pattern */
+      .oos-upsell-header {
+        position: relative !important;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
+        color: white !important;
+        padding: 1rem 1.5rem 0.75rem !important;
+        text-align: center !important;
+        overflow: hidden !important;
+      }
+      
+      /* Enhanced close button */
+      .oos-upsell-close {
+        position: absolute !important;
+        top: 0.75rem !important;
+        right: 0.75rem !important;
+        font-size: 1.25rem !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        color: white !important;
+        border: 0 !important;
+        cursor: pointer !important;
+        padding: 0.5rem !important;
+        border-radius: 50% !important;
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        backdrop-filter: blur(10px) !important;
+        z-index: 10 !important;
+      }
+      
+      .oos-upsell-close:hover {
+        background: rgba(255, 255, 255, 0.25) !important;
+        transform: rotate(90deg) scale(1.1) !important;
+      }
+      
+      /* Title styling */
+      #oos-upsell-title {
+        position: relative !important;
+        margin: 0.25rem 0 0.25rem 0 !important;
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3) !important;
+        letter-spacing: -0.02em !important;
+        line-height: 1.2 !important;
+        z-index: 2 !important;
+      }
+      
+      .oos-subtitle {
+        position: relative !important;
+        margin: 0 !important;
+        font-size: 0.85rem !important;
+        opacity: 0.9 !important;
+        font-weight: 400 !important;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.2) !important;
+        z-index: 2 !important;
+      }
+      
+      /* Compact content area */
+      .oos-upsell-content {
+        flex: 1 !important;
+        overflow: visible !important;
+        padding: 0.75rem 1rem 1rem !important;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%) !important;
+      }
+      
+      .oos-upsell-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+      }
+      
+      /* Enhanced product cards */
+      .oos-upsell-card {
+        padding: 2px 12px;
+        position: relative !important;
+        border: 0 !important;
+        border-radius: 0.75rem !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: row !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        background: #fff !important;
+        box-shadow: 
+          0 4px 20px rgba(0, 0, 0, 0.08),
+          0 0 0 1px rgba(0, 0, 0, 0.04) !important;
+        transform-style: preserve-3d !important;
+        align-items: center !important;
+        gap: 1rem !important;
+      }
+      
+      .oos-upsell-card:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 
+          0 8px 25px rgba(0, 0, 0, 0.15),
+          0 0 0 1px rgba(102, 126, 234, 0.2) !important;
+      }
+      
+      /* Floating badge */
+      .oos-card-badge {
+        position: absolute !important;
+        top: 0.5rem !important;
+        left: 0.5rem !important;
+        background: linear-gradient(45deg, #ff6b6b, #feca57) !important;
+        color: white !important;
+        padding: 0.25rem 0.5rem !important;
+        border-radius: 1rem !important;
+        font-size: 0.65rem !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        z-index: 2 !important;
+        box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4) !important;
+        animation: badgeFloat 3s ease-in-out infinite !important;
+      }
+      
+      @keyframes badgeFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      
+      /* Shimmer effect */
+      .oos-card-shine {
+        position: absolute !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        ) !important;
+        transition: left 0.6s !important;
+        pointer-events: none !important;
+      }
+      
+      .oos-upsell-card:hover .oos-card-shine {
+        left: 100% !important;
+      }
+      
+      /* Image with overlay */
+      .oos-upsell-image {
+        position: relative !important;
+        display: block !important;
+        width: 120px !important;
+        height: 120px !important;
+        flex-shrink: 0 !important;
+        overflow: hidden !important;
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        border-radius: 0.5rem !important;
+        border: none !important;
+        outline: none !important;
+      }
+      
+      .oos-image-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: linear-gradient(135deg, transparent 0%, rgba(102, 126, 234, 0.1) 100%) !important;
+        opacity: 0 !important;
+        transition: opacity 0.3s ease !important;
+        z-index: 1 !important;
+      }
+      
+      .oos-upsell-card:hover .oos-image-overlay {
+        opacity: 1 !important;
+      }
+      
+      .oos-upsell-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center !important;
+        display: block !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border: none !important;
+        outline: none !important;
+      }
+      
+      .oos-upsell-image:hover img {
+        transform: scale(1.1) rotate(1deg) !important;
+      }
+      
+      .oos-upsell-placeholder {
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #6c757d !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+        gap: 0.5rem !important;
+      }
+      
+      .oos-upsell-placeholder svg {
+        opacity: 0.7 !important;
+      }
+      
+      /* Enhanced product info */
+      .oos-upsell-body {
+        padding: 1rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+        flex-grow: 1 !important;
+        background: #fff !important;
+        justify-content: space-between !important;
+      }
+      
+      .oos-upsell-title {
+        font-weight: 700 !important;
+        font-size: 0.9rem !important;
+        display: block !important;
+        color: #2c3e50 !important;
+        text-decoration: none !important;
+        line-height: 1.3 !important;
+        transition: all 0.3s ease !important;
+        margin-bottom: 0.25rem !important;
+      }
+      
+      .oos-upsell-title:hover {
+        color: #667eea !important;
+        transform: translateX(4px) !important;
+      }
+      
+      /* Enhanced pricing */
+      .oos-upsell-price {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+        margin: 0.25rem 0 !important;
+      }
+      
+      .oos-price-compare {
+        text-decoration: line-through !important;
+        color: #999 !important;
+        font-size: 0.95em !important;
+        order: 1 !important;
+      }
+      
+      .oos-price-current {
+        font-weight: 800 !important;
+        font-size: 1.1rem !important;
+        color: #2c3e50 !important;
+        order: 2 !important;
+      }
+      
+      .oos-savings-badge {
+        background: linear-gradient(45deg, #ff6b6b, #feca57) !important;
+        color: white !important;
+        padding: 0.25rem 0.75rem !important;
+        border-radius: 1rem !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        order: 3 !important;
+        align-self: flex-start !important;
+        box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3) !important;
+      }
+      
+      /* Super enhanced buttons */
+      .oos-upsell-add {
+        position: relative !important;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: #fff !important;
+        border: 0 !important;
+        padding: 0.5rem 1rem !important;
+        border-radius: 0.5rem !important;
+        cursor: pointer !important;
+        font-weight: 700 !important;
+        font-size: 0.8rem !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        margin-top: auto !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.25rem !important;
+        width: 100% !important;
+      }
+      
+      .oos-upsell-add::before {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent) !important;
+        transition: left 0.6s !important;
+      }
+      
+      .oos-upsell-add:hover::before {
+        left: 100% !important;
+      }
+      
+      .oos-upsell-add:hover:not(:disabled) {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5) !important;
+      }
+      
+      .oos-upsell-add .btn-icon {
+        transition: transform 0.3s ease !important;
+        font-size: 1.2rem !important;
+      }
+      
+      .oos-upsell-add:hover .btn-icon {
+        transform: translateX(4px) !important;
+      }
+      
+      .oos-upsell-add.oos-out-of-stock {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d) !important;
+        cursor: not-allowed !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      
+      .oos-upsell-add:disabled {
+        background: linear-gradient(135deg, #dee2e6, #adb5bd) !important;
+        color: #6c757d !important;
+        cursor: not-allowed !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      
+      /* Enhanced empty state */
+      .oos-upsell-no-products {
+        text-align: center !important;
+        color: #6c757d !important;
+        padding: 4rem 2rem !important;
+        background: rgba(255, 255, 255, 0.8) !important;
+        border-radius: 1rem !important;
+        margin: 2rem auto !important;
+        max-width: 500px !important;
+        backdrop-filter: blur(10px) !important;
+      }
+      
+      .oos-empty-icon {
+        margin-bottom: 1.5rem !important;
+        opacity: 0.7 !important;
+      }
+      
+      .oos-empty-icon svg {
+        animation: emptyIconFloat 3s ease-in-out infinite !important;
+      }
+      
+      @keyframes emptyIconFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .oos-upsell-dialog {
+          width: calc(100% - 1rem) !important;
+          max-height: 85vh !important;
+        }
+        
+        .oos-upsell-header {
+          padding: 1rem 1.5rem !important;
+        }
+        
+        #oos-upsell-title {
+          font-size: 1.25rem !important;
+        }
+        
+        .oos-upsell-content {
+          padding: 0.75rem 1rem 1rem !important;
+        }
+        
+        .oos-upsell-grid {
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+          gap: 0.75rem !important;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .oos-upsell-header {
+          padding: 0.75rem 1rem !important;
+        }
+        
+        #oos-upsell-title {
+          font-size: 1.1rem !important;
+        }
+        
+        .oos-upsell-content {
+          padding: 0.5rem 0.75rem 0.75rem !important;
+        }
+        
+        .oos-upsell-grid {
+          grid-template-columns: 1fr !important;
+          gap: 0.75rem !important;
+        }
+      }
+    </style>
+  
+    <script>
+    (function() {
+      const modal = document.getElementById('oos-upsell-modal');
+      if (!modal) return;
+  
+      let isModalOpen = false;
+  
+      const openModal = () => {
+        if (isModalOpen) return;
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        isModalOpen = true;
+        
+        setTimeout(() => {
+          const closeBtn = modal.querySelector('.oos-upsell-close');
+          if (closeBtn) closeBtn.focus();
+        }, 100);
+      };
+  
+      const closeModal = () => {
+        if (!isModalOpen) return;
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        isModalOpen = false;
+      };
+  
+      modal.querySelector('.oos-upsell-backdrop')?.addEventListener('click', closeModal);
+      modal.querySelector('.oos-upsell-close')?.addEventListener('click', closeModal);
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isModalOpen) {
+          closeModal();
+        }
+      });
+  
+      async function addVariantToCart(variantId, qty = 1) {
+        try {
+          const response = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              id: parseInt(variantId),
+              quantity: parseInt(qty)
+            })
+          });
+  
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Failed to add to cart');
+          }
+  
+          const result = await response.json();
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: result }));
+          window.dispatchEvent(new CustomEvent('cart:updated', { detail: result }));
+          return result;
+        } catch (error) {
+          console.error('Add to cart error:', error);
+          throw error;
+        }
+      }
+  
+      modal.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.oos-upsell-add');
+        if (!btn || btn.disabled) return;
+        
+        e.preventDefault();
+        
+        const variantId = btn.dataset.variantId;
+        const productTitle = btn.dataset.productTitle || 'Product';
+        
+        if (!variantId) {
+          console.error('No variant ID found');
+          return;
+        }
+  
+        btn.disabled = true;
+        const originalText = btn.textContent;
+        btn.textContent = 'Adding...';
+  
+        try {
+          await addVariantToCart(variantId, 1);
+          btn.textContent = 'Added ✓';
+          btn.style.background = '#28a745';
+          
+          setTimeout(() => {
+            closeModal();
+          }, 1500);
+          
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+          btn.style.background = '#dc3545';
+          
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+          }, 2000);
+        }
+      });
+  
+      function isCurrentVariantOOS() {
+        const selectors = [
+          'form[action="/cart/add"] [name="id"]',
+          'form[action*="/cart/add"] [name="id"]',
+          '.product-form [name="id"]',
+          '[data-product-form] [name="id"]'
+        ];
+        
+        let select = null;
+        for (const selector of selectors) {
+          select = document.querySelector(selector);
+          if (select) break;
+        }
+        
+        if (!select) {
+          console.warn('Variant selector not found');
+          return false;
+        }
+  
+        if (select.tagName === 'SELECT') {
+          const selectedOption = select.options[select.selectedIndex];
+          return selectedOption ? selectedOption.disabled : false;
+        } else if (select.tagName === 'INPUT') {
+          const checkedRadio = document.querySelector('input[name="id"]:checked');
+          if (checkedRadio) {
+            return checkedRadio.disabled || checkedRadio.dataset.available === 'false';
+          }
+          return select.disabled || select.dataset.available === 'false';
+        }
+        
+        return false;
+      }
+  
+      function bindVariantWatcher() {
+        const selectors = [
+          'form[action="/cart/add"] [name="id"]',
+          'form[action*="/cart/add"] [name="id"]',
+          '.product-form [name="id"]',
+          '[data-product-form] [name="id"]'
+        ];
+        
+        let select = null;
+        for (const selector of selectors) {
+          select = document.querySelector(selector);
+          if (select) break;
+        }
+        
+        if (!select) {
+          const productAvailable = {{ product.available | json }};
+          if (!productAvailable) {
+            setTimeout(() => {
+              openModal();
+            }, 2000);
+          }
+          return;
+        }
+  
+        const checkAndToggleModal = () => {
+          if (isCurrentVariantOOS()) {
+            setTimeout(() => {
+              openModal();
+            }, 2000);
+          } else {
+            closeModal();
+          }
+        };
+  
+        if (select.tagName === 'SELECT') {
+          select.addEventListener('change', checkAndToggleModal);
+        } else {
+          const variantInputs = document.querySelectorAll('input[name="id"]');
+          variantInputs.forEach(input => {
+            input.addEventListener('change', checkAndToggleModal);
+          });
+        }
+        
+        document.addEventListener('variant:change', checkAndToggleModal);
+        checkAndToggleModal();
+      }
+  
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindVariantWatcher);
+      } else {
+        bindVariantWatcher();
+      }
+  
+      setTimeout(bindVariantWatcher, 1000);
+    })();
+    </script>
+  {%- endif -%}

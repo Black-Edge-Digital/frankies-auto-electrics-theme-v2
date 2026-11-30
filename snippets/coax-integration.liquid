@@ -1,0 +1,29 @@
+{%- comment -%}FAE speed: Coax widget now loads on the first scroll, tap or key press, or 10 seconds after the page loads. Original tag: {{ '<script async src="https://cdn.coaxspaces.com/au/pulse.min.js" data-key="YyOJJng" data-identifier="69873b"></script>' | escape }}{%- endcomment -%}
+<script>
+  (function(){
+    var done=false,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];
+    function load(){
+      if(done)return;done=true;
+      ev.forEach(function(e){window.removeEventListener(e,load,{passive:true});});
+      var s=document.createElement('script');
+      s.async=true;s.src='https://cdn.coaxspaces.com/au/pulse.min.js';
+      s.setAttribute('data-key','YyOJJng');s.setAttribute('data-identifier','69873b');
+      document.body.appendChild(s);
+    }
+    ev.forEach(function(e){window.addEventListener(e,load,{passive:true,once:true});});
+    window.addEventListener('load',function(){setTimeout(load,10000);});
+  })();
+</script>
+<style>
+img#coax-widget-avatar {
+    height: 42px !important;
+    width: 42px !important;
+}
+/* FAE sticky bar: lift the chat bubble clear of the sticky Add to cart bar while the bar is showing */
+#coax-widget-bubble {
+    transition: bottom 0.3s ease;
+}
+body:has(sticky-add-to-cart.\!active) #coax-widget-bubble {
+    bottom: calc(var(--bottom-offset, 92px) + 16px) !important;
+}
+</style>

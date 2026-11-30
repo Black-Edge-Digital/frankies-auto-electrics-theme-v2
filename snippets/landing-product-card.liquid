@@ -1,0 +1,100 @@
+{% comment %}
+  Props:
+    block: {Block} product block
+    product: {Product} used when there is no block, e.g. collection products
+    show_rating: {Boolean}
+    atc_label: {String}
+    soldout_label: {String}
+    view_label: {String}
+    best_for_label: {String}
+{% endcomment %}
+{%- liquid
+  assign s = block.settings
+  assign p = product | default: s.product
+
+  assign rating = s.rating | plus: 0
+  assign rating_count = s.rating_count
+  if rating == 0 and p != blank
+    assign rating_value = p.metafields.reviews.rating.value
+    if rating_value != blank
+      assign rating = rating_value.rating | times: 5.0 | divided_by: rating_value.scale_max | round: 1
+    endif
+    assign rating_count = p.metafields.reviews.rating_count.value
+  endif
+-%}
+
+{%- capture features -%}
+  {%- for i in (1..4) -%}
+    {%- liquid
+      assign label_key = 'feature_' | append: i | append: '_label'
+      assign icon_key = 'feature_' | append: i | append: '_icon'
+      assign f_label = s[label_key]
+      assign f_icon = s[icon_key]
+    -%}
+    {%- if f_label != blank -%}
+      <li class="landing-feature{% if f_icon == blank or f_icon == 'none' %} landing-feature--text{% endif %}">
+        {%- render 'landing-icon', name: f_icon -%}
+        <span class="landing-feature__label">{{ f_label }}</span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if p != blank or request.design_mode -%}
+  <article class="landing-product" {{ block.shopify_attributes }}>
+    <a class="landing-product__media" href="{{ p.url | default: '#' }}" tabindex="-1" aria-hidden="true">
+      {%- if p.featured_image != blank -%}
+        {{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw', alt: '' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+      {%- if s.badge != blank -%}<span class="landing-product__badge">{{ s.badge }}</span>{%- endif -%}
+    </a>
+
+    <div class="landing-product__body">
+      <h3 class="landing-product__title">
+        <a href="{{ p.url | default: '#' }}">{{ p.title | default: 'Choose a product' }}</a>
+      </h3>
+      {%- if s.subtitle != blank -%}<p class="landing-product__subtitle">{{ s.subtitle }}</p>{%- endif -%}
+
+      {%- if features != blank -%}<ul class="landing-features">{{ features }}</ul>{%- endif -%}
+
+      {%- if show_rating and rating > 0 -%}
+        <div class="landing-product__rating">
+          {%- render 'landing-stars', rating: rating -%}
+          {%- if rating_count != blank -%}<span>({{ rating_count }})</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if p != blank -%}
+        <div class="landing-product__price">
+          {%- if p.price_varies -%}From {% endif -%}
+          {{- p.price_min | money -}}
+          {%- if p.compare_at_price_min > p.price_min -%}<s>{{ p.compare_at_price_min | money }}</s>{%- endif -%}
+        </div>
+
+        <div class="landing-product__buttons">
+          {%- assign variant = p.selected_or_first_available_variant -%}
+          {%- if p.tags contains 'hold-cart' -%}
+            <p class="fae-hold-cart">{%- assign fae_hold_vendor = p.vendor | downcase -%}{% if fae_hold_vendor == 'redarc' %}Call or visit us in store for our best price.{% if settings.phone_number != blank %} <a href="tel:{% render 'fae-tel-href', phone: settings.phone_number %}">{{ settings.phone_number }}</a>{% endif %}{% else %}Available soon. Call or visit us in store.{% endif %}</p>
+          {%- elsif variant.available -%}
+            {%- form 'product', p -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <button type="submit" name="add" class="landing-btn landing-btn--accent">{{ atc_label }}</button>
+            {%- endform -%}
+          {%- else -%}
+            <button type="button" class="landing-btn landing-btn--accent" disabled>{{ soldout_label }}</button>
+          {%- endif -%}
+          <a class="landing-btn landing-btn--outline" href="{{ p.url }}">{{ view_label }}</a>
+        </div>
+      {%- endif -%}
+
+      {%- if s.best_for != blank -%}
+        <p class="landing-product__best">
+          {%- if best_for_label != blank -%}<strong>{{ best_for_label }}</strong> {% endif -%}
+          {{- s.best_for -}}
+        </p>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}

@@ -1,0 +1,239 @@
+{%- liquid
+    assign columns = section.settings.columns
+    assign mobile_columns = section.settings.mobile_columns
+    assign overlay = section.settings.overlay
+    assign radius = section.settings.corner_radius
+    assign section_layout = section.settings.section_layout | default: 'default'
+    assign section_button_link = section.settings.section_button_url
+    if section_button_link == blank
+        assign section_button_link = routes.collections_url
+    endif
+-%}
+
+{% render 'load-css', file: 'shop-by-category' %}
+
+{%- capture Content -%}
+    <div
+        class="shop-by-category-grid"
+        style="--sbc-columns: {{ columns }}; --sbc-columns-mobile: {{ mobile_columns }};"
+    >
+        {%- for block in section.blocks -%}
+            {%- liquid
+                assign card_collection = block.settings.collection
+                assign card_image = block.settings.image
+                assign card_title = block.settings.custom_title
+
+                if card_image == blank and card_collection != blank
+                    assign card_image = card_collection.featured_image
+                    if card_image == blank
+                        assign card_image = card_collection.products.first.featured_image
+                    endif
+                endif
+
+                if card_title == blank and card_collection != blank
+                    assign card_title = card_collection.title
+                endif
+
+                if card_title == blank
+                    assign card_title = 'Collection'
+                endif
+
+                assign card_url = block.settings.link
+                if card_url == blank and card_collection != blank
+                    assign card_url = card_collection.url
+                endif
+                if card_url == blank
+                    assign card_url = '#'
+                endif
+            -%}
+
+            <a
+                href="{{ card_url }}"
+                class="sbc-card"
+                style="--sbc-radius: {{ radius }}px; --sbc-overlay: {{ overlay | times: 0.01 }};"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
+                {{ block.shopify_attributes }}
+            >
+                <div class="sbc-card__media">
+                    {%- if card_image != blank -%}
+                        {{
+                            card_image
+                            | image_url: width: 960
+                            | image_tag:
+                                class: 'sbc-card__image',
+                                loading: 'lazy',
+                                widths: '320, 480, 640, 800, 960',
+                                sizes: '(min-width: 750px) 20vw, 50vw',
+                                alt: card_title
+                        }}
+                    {%- else -%}
+                        <span class="sbc-card__placeholder" aria-hidden="true"></span>
+                    {%- endif -%}
+                </div>
+                <h3 class="sbc-card__title">{{ card_title | escape }}</h3>
+            </a>
+        {%- endfor -%}
+    </div>
+{%- endcapture -%}
+
+{% render 'section-body',
+    heading: section.settings.heading,
+    subheading: section.settings.subheading,
+    content: Content,
+    spaced: true,
+    container: section_layout,
+    color_scheme: section.settings.color_scheme,
+    button_label: section.settings.section_button_label,
+    button_link: section_button_link
+%}
+
+{% schema %}
+{
+    "name": "Shop by category",
+    "tag": "section",
+    "class": "shop-by-category-section",
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "t:g.common.label.heading",
+            "info": "t:g.info.heading_highlight",
+            "default": "Shop by Category"
+        },
+        {
+            "type": "text",
+            "id": "subheading",
+            "label": "Subheading",
+            "default": "We've personally tested and run each and every product in our catalogue."
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color Scheme",
+            "default": "scheme_1"
+        },
+        {
+            "type": "select",
+            "id": "section_layout",
+            "label": "Section width",
+            "options": [
+                { "value": "default", "label": "Container" },
+                { "value": "full", "label": "Full width" },
+                { "value": "narrow", "label": "Narrow" }
+            ],
+            "default": "default"
+        },
+        {
+            "type": "range",
+            "id": "columns",
+            "label": "Desktop columns",
+            "min": 3,
+            "max": 6,
+            "step": 1,
+            "default": 5
+        },
+        {
+            "type": "range",
+            "id": "mobile_columns",
+            "label": "Mobile columns",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "corner_radius",
+            "label": "Corner radius",
+            "min": 8,
+            "max": 32,
+            "step": 2,
+            "unit": "px",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "overlay",
+            "label": "Image overlay",
+            "min": 10,
+            "max": 70,
+            "step": 5,
+            "unit": "%",
+            "default": 40,
+            "info": "Darkens images so white titles stay readable"
+        },
+        {
+            "type": "header",
+            "content": "Section button"
+        },
+        {
+            "type": "text",
+            "id": "section_button_label",
+            "label": "Button label"
+        },
+        {
+            "type": "url",
+            "id": "section_button_url",
+            "label": "Button link"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "category",
+            "name": "Category",
+            "settings": [
+                {
+                    "type": "collection",
+                    "id": "collection",
+                    "label": "Collection"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Custom image",
+                    "info": "Recommended landscape photo. Overrides the collection image."
+                },
+                {
+                    "type": "text",
+                    "id": "custom_title",
+                    "label": "Custom title",
+                    "info": "Leave blank to use the collection title"
+                },
+                {
+                    "type": "url",
+                    "id": "link",
+                    "label": "Custom link",
+                    "info": "Leave blank to use the collection URL"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "open_new_tab",
+                    "label": "Open link in new tab",
+                    "default": false
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Shop by category",
+            "blocks": [
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" },
+                { "type": "category" }
+            ]
+        }
+    ],
+    "disabled_on": {
+        "templates": ["password"],
+        "groups": ["header", "custom.overlay"]
+    }
+}
+{% endschema %}

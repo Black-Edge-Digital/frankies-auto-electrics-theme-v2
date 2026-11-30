@@ -1,0 +1,29 @@
+{%- comment -%}
+  fae-page-faq-schema
+  Builds FAQPage JSON LD from the visible page body.
+  Each <h3> whose text ends in a question mark is a question.
+  The answer is the text after it, up to the next <h3> or <h2>.
+  Outputs nothing when no question is found.
+  Usage: {% render 'fae-page-faq-schema', content: page.content %}
+{%- endcomment -%}
+{%- if content contains '<h3>' -%}
+  {%- assign fae_parts = content | split: '<h3>' -%}
+  {%- assign fae_sep = '' -%}
+  {%- capture fae_items -%}
+    {%- for fae_part in fae_parts offset: 1 -%}
+      {%- assign fae_qa = fae_part | split: '</h3>' -%}
+      {%- assign fae_q = fae_qa.first | strip_html | strip -%}
+      {%- assign fae_q_last = fae_q | slice: -1 -%}
+      {%- if fae_q_last == '?' and fae_qa.size > 1 -%}
+        {%- assign fae_a = fae_qa[1] | split: '<h2>' | first | replace: '</p>', '</p> ' | replace: '</li>', '</li> ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '   ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | strip -%}
+        {%- if fae_a != blank -%}
+          {{- fae_sep -}}{"@type":"Question","name":{{ fae_q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ fae_a | json }}}}
+          {%- assign fae_sep = ',' -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if fae_items != blank -%}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ fae_items }}]}</script>
+  {%- endif -%}
+{%- endif -%}

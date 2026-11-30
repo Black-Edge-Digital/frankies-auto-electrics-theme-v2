@@ -1,0 +1,257 @@
+<div class="rdc-product-booking-form" data-booking-root>
+  <!-- Overlay -->
+  <div class="rdc-overlay" data-booking-overlay aria-hidden="true">
+    <div class="rdc-modal" role="dialog" aria-modal="true" aria-labelledby="rdc-booking-title">
+      <button type="button" class="rdc-close" data-booking-close aria-label="Close booking form">×</button>
+
+      <h1 id="rdc-booking-title" class="rdc-title">Book for Installation</h1>
+      <p class="rdc-subtitle">Complete the form to book.</p>
+
+      <form id="rdc-booking-form" novalidate>
+        <fieldset class="rdc-fieldset" aria-describedby="rdc-date-help">
+          <legend class="rdc-legend">Date</legend>
+          <div class="rdc-date-grid">
+            <div class="rdc-field">
+              <label class="rdc-label" for="rdc-mm">MM</label>
+              <input inputmode="numeric" maxlength="2" class="rdc-input" id="rdc-mm" name="mm" placeholder="MM" required>
+              <p class="rdc-error" data-error-for="rdc-mm"></p>
+            </div>
+            <div class="rdc-field">
+              <label class="rdc-label" for="rdc-dd">DD</label>
+              <input inputmode="numeric" maxlength="2" class="rdc-input" id="rdc-dd" name="dd" placeholder="DD" required>
+              <p class="rdc-error" data-error-for="rdc-dd"></p>
+            </div>
+            <div class="rdc-field rdc-year">
+              <label class="rdc-label" for="rdc-yyyy">YYYY</label>
+              <input inputmode="numeric" maxlength="4" class="rdc-input" id="rdc-yyyy" name="yyyy" placeholder="YYYY" required>
+              <p class="rdc-error" data-error-for="rdc-yyyy"></p>
+            </div>
+          </div>
+          {% comment %} <small id="rdc-date-help" class="rdc-help">Enter a valid future date.</small> {% endcomment %}
+        </fieldset>
+
+        <div class="rdc-field">
+          <label class="rdc-label" for="rdc-email">Email</label>
+          <input class="rdc-input" id="rdc-email" type="email" name="email" placeholder="Email" required>
+          <p class="rdc-error" data-error-for="rdc-email"></p>
+        </div>
+
+        <div class="rdc-field">
+          <label class="rdc-label" for="rdc-first-name">First name</label>
+          <input class="rdc-input" id="rdc-first-name" type="text" name="first_name" placeholder="First name" required>
+          <p class="rdc-error" data-error-for="rdc-first-name"></p>
+        </div>
+
+        <button class="rdc-btn-submit" type="submit">Book Now</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+.rdc-product-booking-form { --rdc-text:#111; --rdc-muted:#6b6b6b; --rdc-border:#d9d9d9; --rdc-black:#1f1f1f; --rdc-black-2:#141414; --rdc-error:#c62828; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+.rdc-product-booking-form .rdc-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; z-index:9999; }
+.rdc-product-booking-form .rdc-overlay[aria-hidden="false"]{ display:block; }
+.rdc-product-booking-form .rdc-modal{ position:relative; margin:6vh auto; max-width:720px; background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.2); padding:32px 28px 28px; }
+.rdc-product-booking-form .rdc-close{ position:absolute; top:10px; right:14px; width:40px; height:40px; border:0; background:transparent; font-size:28px; cursor:pointer; color:#777; }
+.rdc-product-booking-form .rdc-close:hover{ color:#333; }
+.rdc-product-booking-form .rdc-title{ margin:4px 0; font-size:24px; font-weight:700; color:var(--rdc-text); text-align:center; }
+.rdc-product-booking-form .rdc-subtitle{ margin:0 0 14px; text-align:center; color:var(--rdc-muted); font-size:20px; }
+.rdc-product-booking-form .rdc-fieldset{ border:0; margin:0 0 18px; padding:0; }
+.rdc-product-booking-form .rdc-legend{ font-size:18px; font-weight:600; margin:0 0 8px; }
+.rdc-product-booking-form .rdc-date-grid{ display:grid; gap:14px; grid-template-columns: 1fr 1fr 2fr; }
+.rdc-product-booking-form .rdc-field{ display:flex; flex-direction:column; }
+.rdc-product-booking-form .rdc-label{ position:absolute; left:-9999px; }
+.rdc-product-booking-form .rdc-input{ height:64px; font-size:22px; padding:0 18px; border:1px solid var(--rdc-border); border-radius:12px; }
+.rdc-product-booking-form .rdc-input:focus{ border-color:#bdbdbd; box-shadow:0 0 0 4px rgba(0,0,0,.04); outline:none; }
+.rdc-product-booking-form .rdc-help{ color:#8a8a8a; display:block; margin-top:8px; }
+.rdc-product-booking-form .rdc-input.is-invalid{ border-color:var(--rdc-error); }
+.rdc-product-booking-form .rdc-error{ min-height:18px; margin:6px 2px 0; font-size:13px; color:var(--rdc-error); }
+.rdc-product-booking-form .rdc-btn-submit{ margin-top:10px; width:100%; height:72px; border:0; border-radius:12px; background:var(--rdc-black); color:#fff; font-size:28px; font-weight:700; cursor:pointer; }
+.rdc-product-booking-form .rdc-btn-submit:hover{ background:var(--rdc-black-2); }
+
+/* Proportional date widths */
+.rdc-product-booking-form .rdc-date-grid{
+  display:grid;
+  grid-template-columns: 22% 22% 50%;
+  gap:14px;
+}
+
+/* Prevent overflow in each cell */
+.rdc-product-booking-form .rdc-input{
+  width:100%;
+  box-sizing:border-box; /* NEW: include padding/border in width */
+  height:64px;
+  font-size:22px;
+  padding:0 18px;
+  border:1px solid var(--rdc-border);
+  border-radius:12px;
+}
+
+.rdc-product-booking-form .rdc-modal{ max-width:520px; padding:28px 24px; }
+.rdc-product-booking-form .rdc-title{ font-size:32px; }
+.rdc-product-booking-form .rdc-input{ height:56px; font-size:20px; }
+.rdc-product-booking-form .rdc-btn-submit{ height:60px; font-size:24px; }
+
+
+/* (optional) stack on small screens so nothing squishes */
+@media (max-width: 520px){
+  .rdc-product-booking-form .rdc-date-grid{
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+(function(){
+  const root = document.querySelector('.rdc-product-booking-form');
+  if(!root) return;
+
+  const overlay = root.querySelector('[data-booking-overlay]');
+  const closeBtn = root.querySelector('[data-booking-close]');
+  const form = root.querySelector('#rdc-booking-form');
+
+  // Auto-open after 1s
+  window.addEventListener('load', () => setTimeout(() => {
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }, 1000));
+
+  function closeOverlay(){
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  closeBtn?.addEventListener('click', closeOverlay);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeOverlay(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.getAttribute('aria-hidden')==='false') closeOverlay(); });
+
+  const $ = sel => root.querySelector(sel);
+  const showError = (id,msg)=>{
+    const input=$('#'+id), err=root.querySelector('[data-error-for="'+id+'"]');
+    if(!input || !err) return;
+    if(msg){ input.classList.add('is-invalid'); err.textContent=msg; }
+    else { input.classList.remove('is-invalid'); err.textContent=''; }
+  };
+
+  // ✅ Correct email regex (no double backslashes)
+  function isValidEmail(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||'').trim());
+  }
+
+  function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+
+  function validateFields(){
+    let ok=true;
+    const mm=$('#rdc-mm').value.trim();
+    const dd=$('#rdc-dd').value.trim();
+    const yy=$('#rdc-yyyy').value.trim();
+    const email=$('#rdc-email').value.trim();
+    const first=$('#rdc-first-name').value.trim();
+
+    // Month
+    if(!/^\d{1,2}$/.test(mm) || +mm<1 || +mm>12){
+      console.debug('Validation: month failed', mm);
+      showError('rdc-mm','Enter month 1–12'); ok=false;
+    } else showError('rdc-mm','');
+
+    // Day
+    if(!/^\d{1,2}$/.test(dd) || +dd<1 || +dd>31){
+      console.debug('Validation: day failed', dd);
+      showError('rdc-dd','Enter day 1–31'); ok=false;
+    } else showError('rdc-dd','');
+
+    // Year (allow current year thru +3 just in case)
+    const nowYear=new Date().getFullYear();
+    if(!/^\d{4}$/.test(yy) || +yy<nowYear || +yy>nowYear+3){
+      console.debug('Validation: year failed', yy);
+      showError('rdc-yyyy',`Enter year ${nowYear}–${nowYear+3}`); ok=false;
+    } else showError('rdc-yyyy','');
+
+    // Full date validity + future/today check
+    if(/^\d{1,2}$/.test(mm) && /^\d{1,2}$/.test(dd) && /^\d{4}$/.test(yy)){
+      const m=clamp(+mm,1,12), d=+dd, y=+yy;
+      const dt=new Date(y, m-1, d);
+      const valid = dt.getFullYear()===y && (dt.getMonth()+1)===m && dt.getDate()===d;
+      if(!valid){
+        console.debug('Validation: invalid calendar date', {m,d,y,dt});
+        showError('rdc-dd','Invalid date'); ok=false;
+      } else {
+        const today=new Date(); today.setHours(0,0,0,0);
+        if(dt < today){
+          console.debug('Validation: date in the past', dt);
+          showError('rdc-yyyy','Date must be today or later'); ok=false;
+        } else {
+          // clear any date errors
+          showError('rdc-mm',''); showError('rdc-dd',''); showError('rdc-yyyy','');
+        }
+      }
+    }
+
+    // Email
+    if(!isValidEmail(email)){
+      console.debug('Validation: email failed', email);
+      showError('rdc-email','Enter a valid email'); ok=false;
+    } else showError('rdc-email','');
+
+    // First name
+    if(first.length < 1){
+      console.debug('Validation: first name empty');
+      showError('rdc-first-name','First name required'); ok=false;
+    } else showError('rdc-first-name','');
+
+    return ok;
+  }
+
+  form?.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validateFields()) return;
+
+    {% comment %} const bookingData={
+      mm:$('#rdc-mm').value.trim(),
+      dd:$('#rdc-dd').value.trim(),
+      yyyy:$('#rdc-yyyy').value.trim(),
+      email:$('#rdc-email').value.trim(),
+      firstName:$('#rdc-first-name').value.trim()
+    };
+    console.log('Booking form data (valid):', bookingData); {% endcomment %}
+
+    // cleaned values
+    const mm    = $('#rdc-mm').value.trim().padStart(2,'0');
+    const dd    = $('#rdc-dd').value.trim().padStart(2,'0');
+    const yyyy  = $('#rdc-yyyy').value.trim();
+    const email = $('#rdc-email').value.trim();
+    const first = $('#rdc-first-name').value.trim();
+
+    const formsRoot = document.querySelector('div[data-forms-id="forms-root-659612"]');
+    if (formsRoot) {
+      console.log(11);
+      const tmpShadowRoot = formsRoot.querySelector('#app-embed');
+      if (tmpShadowRoot) {
+        console.log(22);
+        tmpShadowRoot.querySelector('input[aria-labelledby="label-MM"]').value = mm;
+        tmpShadowRoot.querySelector('input[aria-labelledby="label-DD"]').value = dd;
+        tmpShadowRoot.querySelector('input[aria-labelledby="label-YYYY"]').value = yyyy;
+        tmpShadowRoot.querySelector('#email').value = email;
+        tmpShadowRoot.querySelector('#first_name').value = first;
+      }
+
+    }
+
+    // show a small inline success message (optional)
+    alert('Form is valid! See console for data.');
+    closeOverlay();
+  });
+
+  // Numeric-only + auto-advance UX
+  ['rdc-mm','rdc-dd','rdc-yyyy'].forEach((id, idx, all)=>{
+    const el = $('#'+id);
+    el.addEventListener('input', e=>{
+      e.target.value = e.target.value.replace(/[^\d]/g,'');
+      const maxLen = id==='rdc-yyyy' ? 4 : 2;
+      if(e.target.value.length >= maxLen && idx < all.length-1){
+        $('#'+all[idx+1]).focus();
+      }
+    });
+  });
+})();
+</script>

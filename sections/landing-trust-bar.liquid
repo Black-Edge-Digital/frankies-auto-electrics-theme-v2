@@ -1,0 +1,46 @@
+{% render 'load-css', file: 'landing' %}
+{%- assign s = section.settings -%}
+<div
+  class="landing landing--{{ s.color_scheme }}{% if s.accent_icons %} landing-trust--accent-icons{% endif %}{% if s.overlap > 0 %} landing-trust--overlap{% endif %}"
+  style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --overlap: {{ s.overlap }}px;"
+>
+  <div class="landing__wrap">
+    <ul class="landing-trust__list" style="--cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }};">
+      {%- for block in section.blocks -%}
+        <li class="landing-trust__item" {{ block.shopify_attributes }}>
+          {%- render 'landing-icon', name: block.settings.icon, image: block.settings.icon_image -%}
+          <span>{{ block.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: trust bar",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 6,
+  "settings": [
+    {"type":"checkbox","id":"accent_icons","label":"Use accent colour for icons","default":false},
+    {"type":"range","id":"overlap","label":"Overlap previous section","min":0,"max":160,"step":4,"unit":"px","default":0,"info":"Pulls the bar up over the hero with a transparent background. Add the same amount to the hero's bottom padding"},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"dark"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":20},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":20}
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        {"type":"select","id":"icon","label":"Icon","default":"check","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon image","info":"Replaces the icon above"},
+        {"type":"text","id":"text","label":"Text","default":"Trust point"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: trust bar","blocks":[{"type":"item"},{"type":"item"},{"type":"item"},{"type":"item"},{"type":"item"}]}]
+}
+{% endschema %}

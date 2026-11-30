@@ -1,0 +1,64 @@
+{%- liquid
+    assign brand_title = title
+    if brand_title == blank and collection != blank
+        assign brand_title = collection.title
+    endif
+
+    assign brand_link = link
+    if brand_link == blank and collection != blank
+        assign brand_link = collection.url
+    endif
+
+    assign brand_image = image
+    if brand_image == blank and collection != blank
+        assign brand_image = collection.featured_image
+    endif
+
+    assign logo_height = logo_height | default: 56
+    assign show_name = show_brand_name | default: false
+    assign brand_class = 'sbb-brand'
+    if show_card_background
+        assign brand_class = brand_class | append: ' sbb-brand--card'
+    endif
+-%}
+
+{%- if brand_link != blank -%}
+    <a
+        class="{{ brand_class }}"
+        href="{{ brand_link }}"
+        {% if open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+        aria-label="{{ brand_title | default: 'Brand' | escape }}"
+        style="--sbb-logo-height: {{ logo_height }}px;"
+    >
+{%- else -%}
+    <div class="{{ brand_class }}" style="--sbb-logo-height: {{ logo_height }}px;">
+{%- endif -%}
+
+    <div class="sbb-brand__logo">
+        {%- if brand_image != blank -%}
+            {{
+                brand_image
+                | image_url: width: 480
+                | image_tag:
+                    class: 'sbb-brand__image',
+                    widths: '160, 240, 320, 480',
+                    sizes: '(min-width: 992px) 200px, 140px',
+                    loading: 'lazy',
+                    alt: brand_title | default: brand_image.alt | escape
+            }}
+        {%- elsif brand_title != blank -%}
+            <span class="sbb-brand__fallback">{{ brand_title }}</span>
+        {%- else -%}
+            <span class="sbb-brand__fallback">Brand</span>
+        {%- endif -%}
+    </div>
+
+    {%- if show_name and brand_title != blank -%}
+        <span class="sbb-brand__name">{{ brand_title }}</span>
+    {%- endif -%}
+
+{%- if brand_link != blank -%}
+    </a>
+{%- else -%}
+    </div>
+{%- endif -%}

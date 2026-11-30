@@ -1,0 +1,17 @@
+{% comment %}
+  Props:
+    label: {String}
+    url: {String}
+    style: {String} 'accent' | 'ghost' | 'outline', default: 'accent'
+    size: {String} 'small'
+    arrow: {Boolean}
+{% endcomment %}
+{%- if label != blank -%}
+  <a
+    class="landing-btn landing-btn--{{ style | default: 'accent' }}{% if size == 'small' %} landing-btn--small{% endif %}"
+    href="{{ url | default: '#' }}"
+  >
+    {{- label -}}
+    {%- if arrow -%}<span aria-hidden="true">&rarr;</span>{%- endif -%}
+  </a>
+{%- endif -%}

@@ -1,0 +1,179 @@
+{% render 'load-css', file: 'landing' %}
+{% render 'load-css', file: 'landing-extras' %}
+{%- liquid
+  assign s = section.settings
+  assign overlay = s.overlay | divided_by: 100.0
+  assign desktop_class = 'landing-media__img'
+  if s.mobile_image != blank
+    assign desktop_class = 'landing-media__img landing-media__img--desktop'
+  endif
+  assign origin = false
+  if s.image_size == 'origin'
+    if s.image != blank or s.mobile_image != blank
+      assign origin = true
+    endif
+  endif
+  assign feature_count = 0
+  assign model_count = 0
+  for block in section.blocks
+    if block.type == 'feature'
+      assign feature_count = feature_count | plus: 1
+    else
+      assign model_count = model_count | plus: 1
+    endif
+  endfor
+-%}
+<div
+  class="landing landing--dark landing-media landing-media--{{ s.content_position }} landing-spotlight{% if origin %} landing-spotlight--origin{% endif %}"
+  style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --min-h: {{ s.min_height }}px; --overlay: {{ overlay }}; --logo-w: {{ s.logo_width }}px;"
+>
+  {%- if s.image != blank or s.mobile_image != blank -%}
+    <div class="landing-media__bg">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: class: desktop_class, loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.mobile_image != blank -%}
+        {{ s.mobile_image | image_url: width: 1100 | image_tag: class: 'landing-media__img landing-media__img--mobile', loading: 'lazy', widths: '550, 750, 1100', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if origin -%}
+        <div class="landing-media__overlay"></div>
+        {%- if s.primary_link != blank and s.primary_label == blank and s.secondary_label == blank -%}
+          <a class="landing-spotlight__link" href="{{ s.primary_link }}" aria-label="{{ s.heading | default: 'Learn more' | strip_html | escape }}"></a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- unless origin -%}
+    <div class="landing-media__overlay"></div>
+  {%- endunless -%}
+
+  <div class="landing__wrap">
+    {%- capture copy -%}
+        {%- if s.logo != blank -%}
+          {{ s.logo | image_url: width: 800 | image_tag: class: 'landing-media__logo', loading: 'lazy' }}
+        {%- endif -%}
+        {%- if s.eyebrow != blank -%}<p class="landing-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}
+          <h2 class="landing-media__title{% if s.heading_size == 'medium' %} landing-media__title--medium{% endif %}">
+            {{- s.heading | newline_to_br -}}
+          </h2>
+        {%- endif -%}
+        {%- if s.subheading != blank -%}<p class="landing-spotlight__sub">{{ s.subheading }}</p>{%- endif -%}
+        {%- if s.text != blank -%}<div class="landing-media__text">{{ s.text }}</div>{%- endif -%}
+
+        {%- if feature_count > 0 -%}
+          <ul class="landing-chips">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'feature' -%}
+                <li class="landing-chip" {{ block.shopify_attributes }}>
+                  {%- render 'landing-icon', name: block.settings.icon, image: block.settings.icon_image -%}
+                  <span>{{ block.settings.text }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if s.primary_label != blank or s.secondary_label != blank -%}
+          <div class="landing-actions">
+            {%- render 'landing-button', label: s.primary_label, url: s.primary_link, style: 'accent', arrow: true -%}
+            {%- render 'landing-button', label: s.secondary_label, url: s.secondary_link, style: 'ghost' -%}
+          </div>
+        {%- endif -%}
+    {%- endcapture -%}
+    {%- assign copy = copy | strip -%}
+    {%- if copy != blank -%}
+      <div class="landing-media__grid">
+        <div class="landing-media__copy">{{ copy }}</div>
+      </div>
+    {%- endif -%}
+
+    {%- if model_count > 0 -%}
+      <ul class="landing-models" style="--cols: {{ model_count | at_most: 4 }};">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'model' -%}
+            {%- liquid
+              assign b = block.settings
+              assign model_image = b.image | default: b.product.featured_image
+              assign model_link = b.link | default: b.product.url
+              assign model_title = b.title | default: b.product.title
+              assign tag = 'div'
+              if model_link != blank
+                assign tag = 'a'
+              endif
+            -%}
+            <li {{ block.shopify_attributes }}>
+              <{{ tag }} class="landing-model"{% if tag == 'a' %} href="{{ model_link }}"{% endif %}>
+                {%- if model_image != blank -%}
+                  {{ model_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+                {%- endif -%}
+                <span>
+                  {%- if b.label != blank -%}<span class="landing-model__label">{{ b.label }}</span>{%- endif -%}
+                  <span class="landing-model__title">{{ model_title }}</span>
+                </span>
+              </{{ tag }}>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: spotlight",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 10,
+  "settings": [
+    {"type":"header","content":"Images"},
+    {"type":"image_picker","id":"image","label":"Background image","info":"2400 x 1000px recommended"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile background image","info":"Optional"},
+    {"type":"range","id":"overlay","label":"Overlay darkness","min":0,"max":90,"step":5,"unit":"%","default":80},
+    {"type":"select","id":"content_position","label":"Text position","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}],"default":"right"},
+    {"type":"header","content":"Logo"},
+    {"type":"image_picker","id":"logo","label":"Brand logo"},
+    {"type":"range","id":"logo_width","label":"Logo width","min":80,"max":400,"step":10,"unit":"px","default":180},
+    {"type":"header","content":"Content"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"Spotlight heading"},
+    {"type":"select","id":"heading_size","label":"Heading size","options":[{"value":"large","label":"Large"},{"value":"medium","label":"Medium"}],"default":"medium"},
+    {"type":"text","id":"subheading","label":"Subheading"},
+    {"type":"richtext","id":"text","label":"Text","default":"<p>Supporting text for this spotlight.</p>"},
+    {"type":"text","id":"primary_label","label":"Primary button label","default":"Shop now"},
+    {"type":"url","id":"primary_link","label":"Primary button link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button label"},
+    {"type":"url","id":"secondary_link","label":"Secondary button link"},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"image_size","label":"Image size","options":[{"value":"min_height","label":"Fill minimum height"},{"value":"origin","label":"Original"}],"default":"min_height","info":"Original shows the full image at its own proportions, like the slideshow, with the text and models below it. The whole image links to the primary button link when no button labels are set."},
+    {"type":"range","id":"min_height","label":"Minimum height","min":240,"max":800,"step":20,"unit":"px","default":480,"info":"Used with 'Fill minimum height'"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":32}
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {"type":"select","id":"icon","label":"Icon","default":"check","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"icon_image","label":"Custom icon image","info":"Replaces the icon above"},
+        {"type":"text","id":"text","label":"Text","default":"Feature"}
+      ]
+    },
+    {
+      "type": "model",
+      "name": "Model",
+      "limit": 4,
+      "settings": [
+        {"type":"product","id":"product","label":"Product","info":"Supplies the image, title and link when those are left empty"},
+        {"type":"image_picker","id":"image","label":"Image","info":"Optional. Transparent PNG works best"},
+        {"type":"text","id":"label","label":"Label","default":"Everyday"},
+        {"type":"text","id":"title","label":"Title"},
+        {"type":"url","id":"link","label":"Link","info":"Optional. Defaults to the product page"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: spotlight","blocks":[{"type":"feature"},{"type":"feature"},{"type":"feature"},{"type":"model"},{"type":"model"},{"type":"model"},{"type":"model"}]}]
+}
+{% endschema %}

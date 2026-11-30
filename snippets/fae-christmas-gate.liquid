@@ -1,0 +1,11 @@
+{%- liquid
+  if request.design_mode
+    echo 'yes'
+  elsif starts_at != blank
+    assign start_seconds = starts_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if start_seconds > 0 and now_seconds >= start_seconds
+      echo 'yes'
+    endif
+  endif
+-%}

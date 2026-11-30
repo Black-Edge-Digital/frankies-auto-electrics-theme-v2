@@ -1,0 +1,149 @@
+{%- if product.description != blank -%}
+    {%- liquid
+        assign size_unit = section.settings.font_scale | times: 1.0
+        assign size_unit = size_unit | divided_by: 100 
+    -%}
+
+    {% if section.settings.show_specs %}
+        {% capture Specs %}
+            {% render 'product-specs', specs: section.settings.specs %}
+        {% endcapture %}
+    {% endif %}
+
+    {% capture Description %}
+        <div class="#rte" style="--font-size: {{ size_unit }}rem;">
+            {{ product.description | replace: ' src="https://www.youtube.com/embed/', ' data-fae-yt-src="https://www.youtube.com/embed/' | replace: ' src="https://www.youtube-nocookie.com/embed/', ' data-fae-yt-src="https://www.youtube-nocookie.com/embed/' }}
+        </div>
+    {% endcapture %}
+
+
+    {%- capture Content -%}
+        {% if Specs != blank %}
+            <div class="#grid @type:template" style="--template: 1fr 1fr; --template-mobile: none;">
+                {% if section.settings.specs_position == 'right' %}
+                    {{ Description }}
+                    {{ Specs }}
+                {% else %}
+                    {{ Specs }}
+                    {{ Description }}
+                {% endif %}
+            </div>
+        {% else %}
+            {{ Description }}
+        {% endif %}
+    {%- endcapture -%}
+
+    {% render 'section-body',
+        content: Content,
+        heading: section.settings.heading,
+        heading_tag: 'h2',
+        subheading: section.settings.subheading,
+        content_width: section.settings.content_width,
+        spaced: true,
+        container: true
+    %}
+    {%- comment -%}FAE speed: YouTube videos in descriptions load only when tapped (saves about 1.4 MB on load).{%- endcomment -%}
+    <style>
+      .fae-yt{position:relative;display:block;width:100%;max-width:560px;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+      .fae-yt::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(220,0,0,.9)}
+      .fae-yt::before{content:"";position:absolute;left:50%;top:50%;z-index:1;margin:-10px 0 0 -6px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+    </style>
+    <script>
+      (function(){
+        document.querySelectorAll('iframe[data-fae-yt-src]').forEach(function(f){
+          var src=f.getAttribute('data-fae-yt-src');
+          var id=(src.split('/embed/')[1]||'').split(/[?&#]/)[0];
+          var b=document.createElement('button');
+          b.type='button';b.className='fae-yt';
+          b.setAttribute('aria-label','Play video: '+(f.title||'product video'));
+          if(id){b.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';}
+          f.style.display='none';
+          f.parentNode.insertBefore(b,f);
+          b.addEventListener('click',function(){
+            f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+            f.src=src+(src.indexOf('?')>-1?'&':'?')+'autoplay=1';
+            f.style.display='';b.remove();
+          });
+        });
+      })();
+    </script>
+{%- endif -%}
+
+{% schema %}
+{
+    "name": "Product description",
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "t:g.common.label.heading",
+            "info": "t:g.info.heading_highlight",
+            "default": "Product information"
+        },
+        {
+            "type": "text",
+            "id": "subheading",
+            "label": "Subheading",
+            "info": "t:g.hero.subheading_position.info"
+        },
+        {
+            "type": "range",
+            "id": "content_width",
+            "label": "Desktop content width",
+            "min": 50,
+            "max": 100,
+            "step": 5,
+            "default": 80,
+            "unit": "%"
+        },
+        {
+            "type": "range",
+            "id": "font_scale",
+            "label": "Font scale",
+            "min": 100,
+            "step": 5,
+            "max": 150,
+            "unit": "%",
+            "default": 100
+        },
+        {
+            "type": "header",
+            "content": "Specifications"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_specs",
+            "label": "Show specifications"
+        },
+        {
+            "type": "richtext",
+            "id": "specs",
+            "label": "Specifications",
+            "default": "<p>Brand: {{ product.vendor }}<\/p><p>Title: {{ product.title }}<\/p>",
+            "info": "t:g.info.product.specs"
+        },
+        {
+            "type": "select",
+            "id": "specs_position",
+            "label": "Position",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Specifications first"
+                },
+                {
+                    "value": "right",
+                    "label": "Description first"
+                }
+            ],
+            "default": "left"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Product description"
+        }
+    ],
+    "templates": ["product"]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{% comment %}
+  Accepts:
+  - type: {String} name of icon
+  - class: {String} (optional)
+  - fill_color: {color_hex} (optional)
+
+  Usage:
+  {% render 'icons', type: 'arrow-right' %}
+{% endcomment %}
+
+{%- capture class_name -%}icon icon--{{ type }} {{ class }}{%- endcapture -%}
+
+{%- case type -%}
+  {%- when 'arrow' -%}
+    <svg class="{{ class_name }}" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5.5 3L10.5 8L5.5 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+{%- endcase -%}

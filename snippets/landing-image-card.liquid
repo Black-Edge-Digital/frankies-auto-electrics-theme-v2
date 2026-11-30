@@ -1,0 +1,45 @@
+{% comment %}
+  Props:
+    block: {Block} card block with image, eyebrow, title, text, button_label, link
+    sizes: {String} image sizes attribute
+    style: {String} 'overlay' | 'large' | 'tile', default: 'overlay'
+{% endcomment %}
+{%- liquid
+  assign s = block.settings
+  assign tag = 'div'
+  if s.link != blank
+    assign tag = 'a'
+  endif
+-%}
+{%- if style == 'tile' -%}
+  <{{ tag }} class="landing-tile"{% if tag == 'a' %} href="{{ s.link }}"{% endif %} {{ block.shopify_attributes }}>
+    <div class="landing-tile__media">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: sizes, alt: '' }}
+      {%- endif -%}
+    </div>
+    <div class="landing-tile__body">
+      {%- if s.title != blank -%}<h3 class="landing-tile__title">{{ s.title }}</h3>{%- endif -%}
+      {%- if s.text != blank -%}<p class="landing-tile__text">{{ s.text }}</p>{%- endif -%}
+      {%- if tag == 'a' -%}<span class="landing-tile__arrow" aria-hidden="true">&rarr;</span>{%- endif -%}
+    </div>
+  </{{ tag }}>
+{%- else -%}
+  <{{ tag }} class="landing-card"{% if tag == 'a' %} href="{{ s.link }}"{% endif %} {{ block.shopify_attributes }}>
+    {%- if s.image != blank -%}
+      <div class="landing-card__media">
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1400', sizes: sizes, alt: '' }}
+      </div>
+    {%- endif -%}
+    <div class="landing-card__body">
+      {%- if s.eyebrow != blank -%}<p class="landing-card__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.title != blank -%}<h3 class="landing-card__title">{{ s.title }}</h3>{%- endif -%}
+      {%- if s.text != blank -%}<p class="landing-card__text">{{ s.text }}</p>{%- endif -%}
+      {%- if s.button_label != blank -%}
+        <span class="landing-btn landing-btn--accent landing-btn--small landing-card__cta">
+          {{- s.button_label }} <span aria-hidden="true">&rarr;</span>
+        </span>
+      {%- endif -%}
+    </div>
+  </{{ tag }}>
+{%- endif -%}

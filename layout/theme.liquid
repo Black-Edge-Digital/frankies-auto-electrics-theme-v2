@@ -1,0 +1,275 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.defer = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-MJFWWTPF');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+    {%- endif -%}
+
+    {%- unless settings.type_heading_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {% comment %} {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%} {% endcomment %}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render '_meta-tags' %}
+    {{ 'fae-rrp-price.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    {% if request.page_type == 'captcha' %}
+      <style>
+        input.shopify-challenge__button {
+          padding: 0.5rem;
+          border: 1px solid var(--color-g-text);
+          border-radius: 3px;
+          margin-block: 0.5rem !important;
+          color: var(--color-g-text);
+          background: var(--color-g-fg);
+          -webkit-appearance: none;
+        }
+      </style>
+    {% endif %}
+
+    {% render '_css-vars' %}
+
+    {%- unless settings.type_body_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.type_heading_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_heading_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {% render '_js-vars' %}
+    {% if request.design_mode %}
+      <script src="{{ 'blaze.js' | asset_url }}"></script>
+      <script src="{{ 'plyr.js' | asset_url }}"></script>
+    {% else %}
+      <script src="{{ 'blaze.js' | asset_url }}" onload="onScriptLoad('blaze')" defer></script>
+      <script src="{{ 'plyr.js' | asset_url }}" onload="onScriptLoad('plyr')" defer></script>
+    {% endif %}
+
+    {{ 'core.css' | asset_url | stylesheet_tag }}
+    {{ 'app.css' | asset_url | stylesheet_tag }}
+
+    {% render 'font-face-css' %}
+    {% render 'coax-integration' %}
+    {%- comment -%}FAE tag cleanup 29 Oct 2026 (order t1257u): FullStory 8EN5B removed. Undo: restore the render tag for snippet integration-fullstory-vt on this line. The snippet file is kept.{%- endcomment -%}
+    <style>
+      ._inline_stahb_47 ._formContainer_stahb_30 { max-width: 600px!important; }
+    </style>
+
+    {% render 'bep-styles' %}
+
+{%- assign now = 'now' | date: '%s' -%}
+{%- assign end_date = '1764248399' -%} {% comment %} Nov 27 23:59:59 {% endcomment %}
+{% comment %} {%- assign end_date = '1731250799' -%} {% endcomment %}
+
+{%- if now < end_date -%}
+  {%- if request.page_type == 'page' and page and page.id == 114958106717 -%}
+    {%- if customer -%}
+      {%- if customer.tags contains 'FAEPlus' -%}
+      {%- else -%}
+      <script>
+          window.location.href = "/pages/faeplus-required";
+        </script>
+      {%- endif -%}
+    {%- else -%}
+      <script>
+        window.location.href = "/customer_authentication/login?return_to={{ request.path | url_encode }}";
+      </script>
+
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+
+    {%- comment -%}FAE speed stage 2: ahrefs was loaded twice (here and near the end of body). This copy is removed; the one near the end of body stays, so ahrefs data still flows.{%- endcomment -%}
+
+    {%- comment -%}FAE speed stage 2: the main product image sits about 80% of the way down the page HTML, so phones found it late. This preload tells phones about it straight away. Mobile only, default product template only, same sizes as the gallery (90vw).{%- endcomment -%}
+    {%- if template.name == 'product' and template.suffix == blank and product.media.first.media_type == 'image' -%}
+      {%- assign fae_lcp = product.media.first.preview_image -%}
+      <link rel="preload" as="image" fetchpriority="high" media="(max-width: 991px)" imagesizes="90vw" imagesrcset="{%- if fae_lcp.width >= 165 -%}{{ fae_lcp | img_url: '165x' }} 165w,{%- endif -%}{%- if fae_lcp.width >= 360 -%}{{ fae_lcp | img_url: '360x' }} 360w,{%- endif -%}{%- if fae_lcp.width >= 533 -%}{{ fae_lcp | img_url: '533x' }} 533w,{%- endif -%}{%- if fae_lcp.width >= 720 -%}{{ fae_lcp | img_url: '720x' }} 720w,{%- endif -%}{%- if fae_lcp.width >= 940 -%}{{ fae_lcp | img_url: '940x' }} 940w,{%- endif -%}{%- if fae_lcp.width >= 1066 -%}{{ fae_lcp | img_url: '1066x' }} 1066w,{%- endif -%}{%- if fae_lcp.width >= 1200 -%}{{ fae_lcp | img_url: '1200x' }} 1200w,{%- endif -%}{%- if fae_lcp.width >= 1400 -%}{{ fae_lcp | img_url: '1400x' }} 1400w,{%- endif -%}{%- if fae_lcp.width >= 1600 -%}{{ fae_lcp | img_url: '1600x' }} 1600w,{%- endif -%}{%- if fae_lcp.width >= 1800 -%}{{ fae_lcp | img_url: '1800x' }} 1800w,{%- endif -%}{%- if fae_lcp.width >= 2000 -%}{{ fae_lcp | img_url: '2000x' }} 2000w,{%- endif -%}{{ fae_lcp | img_url: 'master' }} {{ fae_lcp.width }}w">
+    {%- endif -%}
+
+    {% if template contains 'collection' %}
+      {% paginate collection.products by 24 %}
+        {% if current_page > paginate.pages and paginate.pages > 0 %}
+          <meta http-equiv="refresh" content="0; url={{ collection.url }}">
+          <link rel="canonical" href="{{ shop.url }}{{ collection.url }}" />
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  </head>
+
+  {% if settings.design_card_view == 'none' %}
+    {% if settings.design_hover_effect == 'lift' or settings.design_hover_effect == 'scale' %}
+      {% assign hover_target = '-target' %}
+    {% endif %}
+  {% endif %}
+  <body
+    class="
+      color-scheme-{{ settings.color_scheme.id }}
+      {% if request.design_mode %}is-editor{% endif %}
+      glob--border-radius-{{ settings.design_border_radius }}
+      glob--box-shadow-{{ settings.design_box_shadow }}
+      glob--hover-animation-{{ settings.design_hover_effect }}{{ hover_target }}
+      glob--layout-align-{% if settings.design_center_layout %}center{% else %}left{% endif %}
+      glob--card-view-{{ settings.design_card_view }}
+      {% if settings.button_wide %}
+        glob--button-wide
+      {% endif %}
+      glob--spacing-{{ settings.design_spacing }}
+      glob--button-underline-{{ settings.button_underline }}
+      {% if settings.design_bg_pattern_show %}
+        glob--bg-pattern
+      {% endif %}
+      {% if settings.button_pill %}
+        glob--button-pill
+      {% endif %}
+      {% if template == 'index' %}
+        rdc-home-page
+      {% endif %}
+      
+      {% if page.handle %}page-{{ page.handle }}{% endif %}
+      {% if collection.handle %}collection-{{ collection.handle }}{% endif %}
+    "
+  >
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MJFWWTPF"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    {%- if settings.header_lights_off -%}
+      <div class="lights-off"></div>
+    {%- endif -%}
+
+    {%- if request.design_mode -%}
+      {%- render 'editor-ux' -%}
+    {%- endif -%}
+
+    {% render 'new-icons-sprite' %}
+    <cart-provider
+      {% if request.page_type == 'cart' %}
+        cart-page
+      {% endif %}
+      section-id="cart-provider"
+    >
+      {% render 'load-css', file: 'spinner', lazy: true %}
+
+      {% sections 'overlay-group' %}
+      {% sections 'header-group' %}
+
+      <!--
+        <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+        {{ "accessibility.skip_to_text" | t }}
+        </a>
+      -->
+
+      <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+
+      <ul hidden>
+        <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+      </ul>
+
+      {% sections 'footer-group' %}
+
+      {% render 'toast-notification-popover' %}
+    </cart-provider>
+    <script type="module" src="{{ 'cart-provider.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'product-to-cart.js' | asset_url }}"></script>
+
+    {%- if settings.scroll_to_top_button -%}
+      {% render 'scroll-to-top-button' %}
+    {%- endif -%}
+    {%- if settings.disable_right_click -%}
+      <script defer>
+        document.addEventListener('contextmenu', (event) => event.preventDefault());
+      </script>
+    {%- endif -%}
+
+    <script type="module" src="{{ 'drop-down.js' | asset_url }}"></script>
+
+    <script defer>
+      if (window.innerWidth <= 992) {
+        window.addEventListener('DOMContentLoaded', (event) => {
+          function setMobileViewportHeight() {
+            document.querySelector(':root').style.setProperty('--mobile-viewport-height', window.innerHeight + 'px');
+          }
+          window.addEventListener('resize', setMobileViewportHeight);
+          setMobileViewportHeight();
+        });
+      }
+    </script>
+
+    {%- if request.design_mode -%}
+      {%- render 'editor-scripts' -%}
+    {%- endif -%}
+
+    {% render 'quick-view-styles-fix' %}
+
+    {% if settings.product_card_enable_express_button %}
+      <script type="module" src="{{ 'product-quick-view.js' | asset_url }}"></script>
+      <script type="module" src="{{ 'product-variant-listener.js' | asset_url }}"></script>
+      <script type="module" src="{{ 'product-variant-provider.js' | asset_url }}"></script>
+      <script type="module" src="{{ 'product-form.js' | asset_url }}"></script>
+      <script type="module" src="{{ 'slideshow-blaze.js' | asset_url }}"></script>
+    {% endif %}
+
+    <script type="module" src="{{ 'modal.js' | asset_url }}"></script>
+    {% render 'load-css', file: 'modal' %}
+    <!-- <script type="module" src="{{ 'wishlist-toggle.js' | asset_url }}"></script> -->
+    <!-- {% render 'load-css', file: 'wishlist-toggle' %} -->
+
+    <script defer>
+      window.addEventListener('load', () => {
+        const scrollbarWidth = window.innerWidth - document.body.offsetWidth;
+        document.documentElement.style.setProperty('--scrollbar-offset', `${scrollbarWidth}px`);
+      });
+    </script>
+    <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
+    <script>
+      var ahrefs_analytics_script = document.createElement('script');
+      ahrefs_analytics_script.async = true;
+      ahrefs_analytics_script.src = 'https://analytics.ahrefs.com/analytics.js';
+      ahrefs_analytics_script.setAttribute('data-key', '/YPMN51RxUDZCYIdTYk40Q');
+      document.getElementsByTagName('head')[0].appendChild(ahrefs_analytics_script);
+    </script>
+
+    {% render 'app-scripts' %}
+    {% render 'bep-scripts' %}
+    {%- comment -%}FAE speed stage 2: tdlv-effects only acts on /products/test-product-alpha (a test snow effect) but was output on every page. Render switched off; the snippet file is kept.{%- endcomment -%}
+    
+    {% render '404_tracker' %}
+  </body>
+</html>

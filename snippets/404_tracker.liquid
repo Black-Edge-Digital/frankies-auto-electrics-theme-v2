@@ -1,0 +1,95 @@
+
+{% if template.name == '404' %}
+<script>
+(function () {
+  try {
+    if (window.__fae404Sent) return;
+    window.__fae404Sent = true;
+
+    var WEBHOOK_URL = '';
+
+    var SENSITIVE_KEYS = /^(email|e[_-]?mail|token|otp|password|passwd|pass|customer|checkout|id[_-]?token|access[_-]?token|refresh[_-]?token|auth|authorization|session|api[_-]?key|apikey|secret|ssn|phone|card|cvv|cvc|user[_-]?id|customer[_-]?id|order[_-]?id)$/i;
+
+    function sanitizeUrl(href) {
+      try {
+        var u = new URL(href, window.location.origin);
+        var kept = [];
+        u.searchParams.forEach(function (value, key) {
+          if (!SENSITIVE_KEYS.test(key)) {
+            kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+          }
+        });
+        var q = kept.length ? '?' + kept.join('&') : '';
+        return {
+          page_location: u.origin + u.pathname + q,
+          page_path: u.pathname
+        };
+      } catch (e) {
+        return {
+          page_location: window.location.origin + window.location.pathname,
+          page_path: window.location.pathname
+        };
+      }
+    }
+
+    var urls = sanitizeUrl(window.location.href);
+    var payload = {
+      event: 'page_404',
+      page_location: urls.page_location,
+      page_path: urls.page_path,
+      page_referrer: document.referrer || '',
+      page_title: document.title || '',
+      language: (navigator.language || ''),
+      timezone_offset_minutes: (new Date()).getTimezoneOffset(),
+      ts: (new Date()).toISOString()
+    };
+
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_404',
+        page_location: payload.page_location,
+        page_path: payload.page_path,
+        page_referrer: payload.page_referrer,
+        page_title: payload.page_title,
+        language: payload.language,
+        timezone_offset_minutes: payload.timezone_offset_minutes,
+        ts: payload.ts
+      });
+    } catch (e) {}
+
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'page_404', {
+          page_location: payload.page_location,
+          page_path: payload.page_path,
+          page_referrer: payload.page_referrer,
+          page_title: payload.page_title,
+          language: payload.language,
+          timezone_offset_minutes: payload.timezone_offset_minutes,
+          ts: payload.ts
+        });
+      }
+    } catch (e) {}
+
+    if (WEBHOOK_URL && typeof WEBHOOK_URL === 'string' && WEBHOOK_URL.length > 0) {
+      try {
+        var body = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(WEBHOOK_URL, new Blob([body], { type: 'application/json' }));
+        } else if (typeof fetch === 'function') {
+          fetch(WEBHOOK_URL, {
+            method: 'POST',
+            body: body,
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            mode: 'no-cors',
+            credentials: 'omit'
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+})();
+</script>
+{% endif %}

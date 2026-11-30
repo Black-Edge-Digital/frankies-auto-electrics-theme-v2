@@ -1,0 +1,30 @@
+{% assign badges = shop.metaobjects.nav_badge.values %}
+
+{% for badge in badges %}
+  {% liquid
+    assign is_show = false
+    assign items_to_show = badge.shows_in_nav_items.value
+    for item in items_to_show
+      assign item_handleized = item | strip | handle
+      assign nav_title_handleized = nav_title | strip | handle
+      if item_handleized == nav_title_handleized
+        assign is_show = true
+      endif
+    endfor
+  %}
+
+  {% if is_show %}
+    {% if badge.show_sticker and badge.sticker != blank %}
+      <span class="pd-nav-badge --sticker">
+        <img src="{{ badge.sticker | img_url: '20x' }}" alt="{{ badge.title }}">
+      </span>
+    {% else %}
+      {% capture styles %}
+        background-color: {{ badge.background_colour }};
+        color: {{ badge.text_colour }};
+        font-size: {{ badge.font_size | default: 12 }}px;
+      {% endcapture %}
+      <span class="pd-nav-badge" style="{{ styles }}">{{ badge.title }}</span>
+    {% endif %}
+  {% endif %}
+{% endfor %}

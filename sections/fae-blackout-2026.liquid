@@ -1,0 +1,637 @@
+{%- liquid
+  assign event_end = section.settings.ends_at
+  assign show_event = true
+  if event_end != blank and request.design_mode == false
+    assign event_end_seconds = event_end | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if event_end_seconds > 0 and now_seconds >= event_end_seconds
+      assign show_event = false
+    endif
+  endif
+  assign selected_picks = section.settings.featured_picks
+  assign promo_rows = section.settings.verified_promo_prices | newline_to_br | split: '<br />'
+  assign supplier_keys = section.settings.supplier_stock_skus | upcase | split: ','
+  assign showcase_keys = section.settings.showcase_skus | upcase | split: ','
+  assign highlighted_keys = section.settings.highlight_price_skus | upcase | split: ','
+  assign photo_rules = section.settings.featured_photo_rules | newline_to_br | split: '<br />'
+  assign close_photo_keys = section.settings.close_photo_skus | upcase | split: ','
+  assign hero = section.settings.hero_product
+  assign hero_variant = hero.selected_or_first_available_variant
+  assign hero_image = section.settings.hero_image | default: hero.featured_image
+  if section.settings.hero_image == blank and hero.handle == 'gnet-g-onq-pro-2ch-qhd-dash-cam'
+    for photo in hero.images
+      assign photo_alt = photo.alt | downcase
+      if photo_alt contains 'side on' and photo_alt contains 'black background'
+        assign hero_image = photo
+        break
+      endif
+    endfor
+  endif
+  assign hero_sellable = false
+  if hero.available and hero_variant.available
+    if hero_variant.inventory_management and hero_variant.inventory_quantity > 0
+      assign hero_sellable = true
+    endif
+  endif
+-%}
+{%- if show_event -%}
+<section class="fbo fbo--cinema" aria-label="Featured Black Friday and Cyber Monday offers">
+  {%- if section.index0 == 0 -%}
+  <div class="fbo__hero">
+    {%- if section.settings.scene != blank -%}
+      {{ section.settings.scene | image_url: width: 1800 | image_tag: class: 'fbo__scene', widths: '520,780,1100,1440,1800', sizes: '100vw', alt: '', loading: 'eager' }}
+    {%- else -%}
+      <img class="fbo__scene" src="{{ 'bfcm-scene.webp' | asset_url }}" width="1140" height="332" alt="" loading="eager" decoding="async">
+    {%- endif -%}
+    <div class="fbo__horizon" aria-hidden="true"></div>
+    <div class="fbo__frame fbo__hero-inner">
+      <div class="fbo__intro">
+        <p class="fbo__eyebrow">{{ section.settings.kicker | escape }}</p>
+        <h2 id="fbo-title-{{ section.id }}" class="fbo__title">{{ section.settings.headline | escape }} <span>{{ section.settings.headline_accent | escape }}</span></h2>
+        <p class="fbo__lede">{{ section.settings.intro | escape }}</p>
+        {%- if selected_picks != blank -%}<a class="fbo__button" href="#fae-bfcm-offers">{{ section.settings.button_text | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+      </div>
+      {%- if hero_sellable and hero_image != blank -%}
+        <a class="fbo__feature" href="{{ hero.url }}?variant={{ hero_variant.id }}">
+          <div class="fbo__feature-media">
+            {%- if section.settings.hero_image == blank and hero.handle == 'gnet-g-onq-pro-2ch-qhd-dash-cam' -%}
+              <img class="fbo__camera" src="{{ 'bfcm-gonq-pro.webp' | asset_url }}" width="900" height="239" alt="" loading="eager" fetchpriority="high" decoding="async">
+              <img class="fbo__reflection" src="{{ 'bfcm-gonq-pro.webp' | asset_url }}" width="900" height="239" alt="" aria-hidden="true" loading="eager" decoding="async">
+            {%- else -%}
+              {{ hero_image | image_url: width: 1080 | image_tag: class: 'fbo__camera', widths: '360,540,720,900,1080', sizes: '(min-width: 920px) 43vw, 92vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+            {%- endif -%}
+          </div>
+          <div class="fbo__feature-copy">
+            <span>
+              {%- if hero.vendor == 'GNET' -%}<img class="fbo__gnet-logo" src="{{ 'logo-gnet.webp' | asset_url }}" alt="GNET" width="120" height="50" loading="eager" decoding="async">{%- endif -%}
+              <strong>{{ section.settings.hero_label | default: hero.title | escape }}</strong>
+              <span class="fbo__feature-detail">{{ section.settings.hero_detail | escape }}</span>
+            </span>
+            <span class="fbo__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- endif -%}
+  <div class="fbo__trust"><div class="fbo__frame fbo__trust-inner">
+    {%- for i in (1..4) -%}
+      {%- assign trust_title = 'trust_title_' | append: i -%}
+      {%- assign trust_text = 'trust_text_' | append: i -%}
+      {%- if section.settings[trust_title] != blank -%}
+        <div class="fbo__trust-item">
+          <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {%- case i -%}
+              {%- when 1 -%}<path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/>
+              {%- when 2 -%}<path d="m3 21 7-7m2-2 2-2m-8-3 12 12m-3-2 2-2m1-12-3 3 1 3 3 1 3-3a6 6 0 0 1-7 7l-7 7-3-3 7-7A6 6 0 0 1 18 3Z"/>
+              {%- when 3 -%}<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+              {%- when 4 -%}<path d="M4 13v-2a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-3M4 12h3v6H4zM17 12h3v6h-3z"/>
+            {%- endcase -%}
+          </svg>
+          <span><strong>{{ section.settings[trust_title] | escape }}</strong><span>{{ section.settings[trust_text] | escape }}</span></span>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div></div>
+  {%- if section.blocks.size > 0 -%}
+    <nav class="fbo__frame fbo__brands" aria-label="{{ section.settings.brands_title | escape }}">
+      <h2>{{ section.settings.brands_title | escape }}</h2>
+      <ul role="list">
+        {%- for block in section.blocks -%}
+          {%- assign brand = block.settings.collection -%}
+          {%- if brand != blank -%}
+            <li {{ block.shopify_attributes }}><a href="{{ brand.url }}">
+              {%- if block.settings.logo != blank -%}
+                {{ block.settings.logo | image_url: width: 216 | image_tag: widths: '104,156,216', sizes: '104px', alt: block.settings.label, loading: 'lazy' }}
+              {%- elsif block.settings.logo_asset != blank -%}
+                <img src="{{ block.settings.logo_asset | asset_url }}" alt="{{ block.settings.label | escape }}" width="104" height="29" loading="lazy" decoding="async">
+              {%- else -%}{{ block.settings.label | default: brand.title | escape }}{%- endif -%}
+            </a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+  {%- if selected_picks != blank -%}
+  <div id="fae-bfcm-offers" class="fbo__frame fbo__picks">
+    <div class="fbo__edithead">
+      <div><h2>{{ section.settings.deals_heading | escape }}</h2><p>{{ section.settings.deals_intro | escape }}</p></div>
+    </div>
+    {%- assign shown = 0 -%}
+    {%- capture deal_cards -%}
+      {%- for item in selected_picks limit: 4 -%}
+        {%- assign offer = item.selected_or_first_available_variant -%}
+        {%- liquid
+          assign key = offer.sku | strip | upcase
+          assign has_local_stock = false
+          assign has_supplier_stock = false
+          if offer.inventory_management and offer.inventory_quantity > 0
+            assign has_local_stock = true
+          endif
+          if supplier_keys contains key and offer.inventory_policy == 'continue'
+            assign has_supplier_stock = true
+          endif
+          assign display_card = false
+          if item.available and offer.available and offer.price > 0
+            if has_local_stock or has_supplier_stock
+              assign display_card = true
+            endif
+          endif
+          if showcase_keys contains key
+            assign display_card = true
+          endif
+          assign card_image = item.featured_image
+          for rule in photo_rules
+            assign fields = rule | strip | split: '|'
+            assign photo_key = fields[0] | strip | upcase
+            assign photo_filename = fields[1] | strip
+            if photo_key == key and photo_filename != blank
+              for candidate in item.images
+                if candidate.src contains photo_filename
+                  assign card_image = candidate
+                  break
+                endif
+              endfor
+              break
+            endif
+          endfor
+          assign sale_verified = false
+          assign verified_was = 0
+          if display_card and offer.available and key != blank
+            for row in promo_rows
+              assign cells = row | strip | split: '|'
+              assign promo_key = cells[0] | strip | upcase
+              assign approved_price = cells[1] | strip | plus: 0
+              assign historical_price = cells[2] | strip | plus: 0
+              if promo_key == key and approved_price == offer.price and approved_price > 0
+                assign sale_verified = true
+                if historical_price > offer.price and historical_price == offer.compare_at_price
+                  assign verified_was = historical_price
+                endif
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {%- if display_card and card_image != blank -%}
+          <li>
+            <a class="fbo__card" href="{{ item.url }}?variant={{ offer.id }}">
+              <div class="fbo__card-media{% if close_photo_keys contains key %} fbo__card-media--close{% endif %}" data-photo-sku="{{ key | escape }}">{{ card_image | image_url: width: 900 | image_tag: widths: '240,360,540,720,900', sizes: '(min-width: 920px) 23vw, 46vw', alt: '', loading: 'lazy' }}</div>
+              <div class="fbo__card-copy">
+                <span class="fbo__vendor">{{ item.vendor | escape }}</span>
+                <h3>{{ item.title | escape }}</h3>
+                <span class="fbo__price">
+                  {%- if sale_verified -%}
+                    <span class="fbo__price-pair">
+                      {%- if verified_was > 0 -%}<span class="fbo__was">Was <s>{{ verified_was | money }}</s></span>{%- endif -%}
+                      <span class="fbo__sale"><span class="fbo__price-label">Sale</span> {{ offer.price | money }}</span>
+                    </span>
+                  {%- elsif has_local_stock or has_supplier_stock -%}
+                    {%- if highlighted_keys contains key -%}<span class="fbo__price-pair"><span class="fbo__price-label">Current price</span><span class="fbo__sale">{{ offer.price | money }}</span></span>{%- else -%}<span>{{ offer.price | money }}</span>{%- endif -%}
+                  {%- else -%}
+                    <span class="fbo__price-label">Check availability</span>
+                  {%- endif -%}
+                  <span class="fbo__arrow" aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
+          </li>
+          {%- assign shown = shown | plus: 1 -%}
+          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}<ul class="fbo__grid" role="list">{{ deal_cards }}</ul>{%- endif -%}
+  </div>
+  {%- endif -%}
+  <div class="fbo__service"><div class="fbo__frame">
+    <p>{{ section.settings.support | escape }}</p>
+    {%- if section.settings.fitting_url != blank -%}<a href="{{ section.settings.fitting_url }}">{{ section.settings.fitting_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+  </div></div>
+</section>
+{%- endif -%}
+
+<style>
+.fbo{--ink:#080d13;--panel:#111b26;--line:#314457;--white:#f7fafc;--muted:#c9d6e3;--blue:#72ccff;color:var(--white);background:var(--ink);font-family:inherit}
+.fbo *{box-sizing:border-box}
+.fbo a{color:inherit;text-decoration:none}
+.fbo a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.fbo__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fbo__hero{position:relative;isolation:isolate;overflow:hidden;border-block-end:1px solid var(--line)}
+.fbo__hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#080d13 0%,rgba(8,13,19,.98) 29%,rgba(8,13,19,.74) 60%,rgba(8,13,19,.25) 100%),linear-gradient(0deg,#080d13 0%,transparent 75%);pointer-events:none}
+.fbo .fbo__scene{position:absolute;z-index:-2;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:right center}
+.fbo__hero-inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3.25rem,6vw,6rem)}
+.fbo .fbo__eyebrow{color:var(--blue);font-size:.82rem;font-weight:700;line-height:1.4;letter-spacing:.17em;text-transform:uppercase;margin:0 0 1.1rem}
+.fbo .fbo__title{font-family:inherit;font-size:clamp(2.55rem,5.2vw,5.1rem);font-weight:800;letter-spacing:-.055em;line-height:.98;color:var(--white);margin:0;text-wrap:balance}
+.fbo__title span{display:block;color:var(--blue)}
+.fbo .fbo__lede{font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.55;color:var(--muted);max-width:37ch;margin:1.35rem 0 1.55rem}
+.fbo .fbo__button{color:#071421;background:var(--blue);display:inline-flex;align-items:center;justify-content:space-between;gap:1.4rem;min-height:48px;padding:.8rem 1.1rem;font-weight:800;border-radius:3px;font-size:1rem}
+.fbo .fbo__button:hover{background:#b4e5ff}
+.fbo__feature{display:block;border:1px solid #4b637d;background:#101923;overflow:hidden;border-radius:5px}
+.fbo__feature-media{height:clamp(165px,21vw,295px);background:radial-gradient(ellipse at 60% 80%,#dce6ee 0%,#aebdcb 100%);overflow:hidden}
+.fbo .fbo__feature-media img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:scale(1.48)}
+.fbo__feature-copy,.fbo__price{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.fbo__feature-copy{padding:.9rem 1.15rem}
+.fbo__feature-copy strong{font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.2}
+.fbo__feature-detail{display:block;color:var(--muted);font-size:.9rem;margin-top:.22rem}
+.fbo__arrow{color:var(--blue);font-weight:800;font-size:1.1rem;flex:none}
+.fbo__picks{padding-block:2.25rem 2.35rem;scroll-margin-top:7rem}
+.fbo__edithead{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}
+.fbo .fbo__edithead h2,.fbo .fbo__brands h2{font-size:clamp(1.4rem,2.5vw,2.15rem);line-height:1.1;color:var(--white);font-weight:800;margin:0;letter-spacing:-.025em}
+.fbo .fbo__edithead p{color:var(--muted);margin:.4rem 0 0;font-size:.95rem;line-height:1.45}
+.fbo__edithead a,.fbo__service a{min-height:44px;display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--blue);text-underline-offset:.2em}
+.fbo__edithead a:hover,.fbo__service a:hover{text-decoration:underline}
+.fbo .fbo__grid,.fbo .fbo__brands ul{list-style:none;padding:0;margin:0}
+.fbo__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.fbo__card{height:100%;display:flex;flex-direction:column;border:1px solid var(--line);overflow:hidden;border-radius:5px;background:var(--panel)}
+.fbo__card:hover,.fbo__feature:hover{border-color:var(--blue)}
+.fbo__card-media{aspect-ratio:1.7;background:#f8f9fa;overflow:hidden}
+.fbo .fbo__card-media img{width:100%;height:100%;object-fit:contain;display:block}
+.fbo__card-copy{display:flex;flex-direction:column;flex:1;gap:.38rem;padding:.85rem .9rem}
+.fbo__vendor{font-size:.8rem;line-height:1.3;color:var(--blue);font-weight:700}
+.fbo .fbo__card h3{margin:0 0 .55rem;color:var(--white);font-size:clamp(.9rem,1.25vw,1.08rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.fbo__price{margin-top:auto;font-size:1.13rem;font-weight:800}
+.fbo__brands{padding-block:1.3rem 1.5rem;border-top:1px solid var(--line);display:flex;gap:.9rem 1.5rem;align-items:center}
+.fbo .fbo__brands h2{font-size:1rem;letter-spacing:0;flex:none}
+.fbo__brands ul{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));flex:1;gap:.45rem}
+.fbo__brands a{display:grid;place-items:center;min-height:44px;padding:.4rem .25rem;border-radius:3px}
+.fbo__brands a:hover{background:var(--panel)}
+.fbo .fbo__brands img{width:min(100%,104px);height:26px;object-fit:contain;display:block}
+.fbo__service{border-top:1px solid var(--line);background:#101923}
+.fbo__service .fbo__frame{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.4rem;padding-block:.55rem}
+.fbo .fbo__service p{color:var(--muted);margin:0;font-size:.94rem;line-height:1.45}
+@media(max-width:919px){
+.fbo__frame{width:calc(100% - 2rem)}
+.fbo__hero-inner{gap:1.4rem}
+.fbo__brands{display:block}
+.fbo__brands ul{margin-top:.65rem!important}
+.fbo .fbo__brands img{height:22px}
+}
+@media(max-width:699px){
+.fbo__hero::after{background:linear-gradient(90deg,#080d13 1%,rgba(8,13,19,.80) 65%,rgba(8,13,19,.53) 100%),linear-gradient(0deg,#080d13 22%,transparent 80%)}
+.fbo .fbo__scene{width:100%;height:64%;object-position:70% center}
+.fbo__hero-inner{grid-template-columns:minmax(0,1fr);padding-block:1.68rem 1.4rem}
+.fbo .fbo__eyebrow{margin-bottom:.7rem}
+.fbo .fbo__title{font-size:clamp(2.2rem,10vw,3.5rem)}
+.fbo .fbo__lede{margin:.75rem 0 .8rem}
+.fbo__feature-media{height:clamp(145px,37vw,220px)}
+.fbo__feature-copy{padding:.65rem .8rem}
+.fbo__feature-detail{font-size:.82rem}
+.fbo__picks{padding-block:1.4rem 1.75rem}
+.fbo__edithead{align-items:start;flex-wrap:wrap;gap:.3rem 1rem}
+.fbo__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.fbo__card-copy{padding:.65rem}
+.fbo__grid>li:last-child:nth-child(odd){grid-column:1/-1}
+.fbo__grid>li:last-child:nth-child(odd) .fbo__card{display:grid;grid-template-columns:38% 1fr;min-height:122px}
+.fbo__grid>li:last-child:nth-child(odd) .fbo__card-media{aspect-ratio:auto}
+.fbo__grid>li:last-child:nth-child(odd) .fbo__card-media img{max-height:144px}
+.fbo__brands ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fbo__service .fbo__frame{align-items:flex-start;flex-direction:column;gap:0;padding-top:.75rem}
+}
+
+/* Reference styling: one continuous blue-lit automotive stage. */
+.fbo--cinema{--ink:#030a12;--line:#243d56;--blue:#49cbff;background:#030a12}
+body:has(.fbo--cinema) [class~="#navigation-bar"]{--navigation-bar-bg-color:#061321!important;--navigation-bar-text-color:#eef8ff!important}
+.fbo--cinema .fbo__hero{border:0;isolation:isolate;background:radial-gradient(ellipse at 73% 78%,#064a7f 0,#062340 27%,#061323 51%,#030a12 78%)}
+.fbo--cinema .fbo__hero::after{background:linear-gradient(90deg,#030a12 0%,rgba(3,10,18,.94) 24%,rgba(3,10,18,.45) 49%,transparent 80%),linear-gradient(0deg,#030a12 0%,transparent 29%)}
+.fbo--cinema .fbo__scene{position:absolute;z-index:-2;top:0;right:0;bottom:auto;left:auto;width:min(67%,1140px);height:auto;object-fit:contain;object-position:top right;filter:saturate(1.12)}
+.fbo__horizon{position:absolute;z-index:-1;inset:auto 0 0;pointer-events:none;height:42%;background:linear-gradient(0deg,#030a12 3%,transparent 43%),radial-gradient(ellipse at 70% 46%,rgba(3,177,255,.49),transparent 55%)}
+.fbo__horizon::after{content:"";position:absolute;left:9%;right:0;top:48%;height:2px;background:linear-gradient(90deg,transparent,#178fc6 38%,#b8faff 69%,transparent 99%);box-shadow:0 0 14px #009fde,0 0 30px #1e84e7}
+.fbo--cinema .fbo__hero-inner{position:relative;display:block;min-height:clamp(365px,34vw,505px);padding-block:clamp(74px,7.2vw,106px) 90px}
+.fbo--cinema .fbo__intro{position:relative;z-index:3;width:57%;max-width:780px}
+.fbo--cinema .fbo__eyebrow{color:#f3f9ff;font-family:inherit;font-style:italic;font-weight:600;letter-spacing:.27em;font-size:clamp(10px,1.13vw,16px);margin:0 0 .77rem}
+.fbo--cinema .fbo__title{font-family:Arial,Helvetica,sans-serif;font-size:clamp(39px,5.95vw,96px);font-weight:900;font-style:italic;letter-spacing:-.055em;line-height:.96;white-space:nowrap;text-transform:uppercase;color:#fff;text-shadow:0 0 18px #c5e4ff5b}
+.fbo--cinema .fbo__title span{font-size:.82em;margin-top:.13em;color:#00b7ff;text-shadow:0 0 18px #168dfe79}
+.fbo--cinema .fbo__lede{color:#f4f9fe;font-size:clamp(11px,1.15vw,16px);font-weight:600;letter-spacing:.25em;line-height:1.4;text-transform:uppercase;font-style:italic;margin:1.3rem 0 1.65rem;max-width:none}
+.fbo--cinema .fbo__button{position:relative;isolation:isolate;border-radius:0;background:none;color:#fff;padding:.8rem clamp(1.15rem,2.8vw,2.45rem);margin-left:.28rem;font-style:italic;text-transform:uppercase;gap:1rem;letter-spacing:.065em}
+.fbo--cinema .fbo__button::before{content:"";position:absolute;z-index:-1;inset:0;transform:skewX(-14deg);border:1.5px solid #68dcff;border-radius:9px;background:linear-gradient(0deg,#073151,#07121e);box-shadow:0 0 8px #1bc5fa,0 0 21px #0089d6aa,inset 0 0 12px #0579c692}
+.fbo--cinema .fbo__button:hover::before{background:#0a4370}
+.fbo--cinema .fbo__feature{position:absolute;display:block;z-index:2;bottom:19%;right:0;width:56%;height:clamp(100px,12vw,186px);border:0;border-radius:0;background:none;overflow:visible;text-decoration:none}
+.fbo--cinema .fbo__feature-media{position:absolute;left:0;right:24%;bottom:0;height:auto;aspect-ratio:900/239;background:none;overflow:visible}
+.fbo--cinema .fbo__feature-media .fbo__camera,.fbo--cinema .fbo__feature-media .fbo__reflection{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;transform:none}
+.fbo--cinema .fbo__camera{position:relative;z-index:2;filter:drop-shadow(0 12px 13px #030a12)}
+.fbo--cinema .fbo__feature-media .fbo__reflection{position:absolute;z-index:1;top:97%;left:0;opacity:.29;transform:scaleY(-1);mask-image:linear-gradient(0deg,#000 0%,#0005 38%,transparent 77%);pointer-events:none}
+.fbo--cinema .fbo__feature-copy{position:absolute;display:block;right:0;width:23%;bottom:1rem;padding:0}
+.fbo--cinema .fbo__gnet-logo{display:block;width:min(100%,150px);height:auto;max-height:47px;object-fit:contain;object-position:left center;margin-bottom:.52rem}
+.fbo--cinema .fbo__feature-copy strong{display:block;font-size:clamp(16px,1.85vw,30px);line-height:1.1;color:#fff}
+.fbo--cinema .fbo__feature-detail{font-size:clamp(10px,1.03vw,15px);line-height:1.3;color:#e4f2fd;margin-top:.25rem}
+.fbo--cinema .fbo__feature-copy .fbo__arrow{display:none}
+.fbo--cinema .fbo__feature:focus-visible{outline-offset:8px}
+.fbo--cinema .fbo__feature:hover .fbo__feature-copy strong{text-decoration:underline;text-underline-offset:4px}
+.fbo__trust{position:relative;background:linear-gradient(90deg,#030a12,#06162a 63%,#020a11);border-block:1px solid #1f3549}
+.fbo__trust-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1rem 0}
+.fbo__trust-item{display:flex;align-items:center;justify-content:center;gap:.65rem;min-width:0;padding:.1rem .65rem;color:#f5faff}
+.fbo__trust-item+.fbo__trust-item{border-left:1px solid #315671}
+.fbo__trust-item svg{flex:none}
+.fbo__trust-item strong{display:block;font-size:.8rem;line-height:1.18;letter-spacing:.02em;text-transform:uppercase}
+.fbo__trust-item span span{display:block;color:#d5e4f2;font-size:.75rem;line-height:1.3;margin-top:.16rem}
+.fbo--cinema .fbo__brands{position:relative;isolation:isolate;display:block;padding-block:1.15rem 1.25rem;border:0}
+.fbo--cinema .fbo__brands::before{content:"";position:absolute;z-index:-1;inset:1px -2% 0;border-top:1px solid #38c5ff;border-bottom:1px solid #218fc5;border-radius:50%;box-shadow:0 -4px 12px -7px #15c6ff,0 5px 12px -7px #139eff;pointer-events:none}
+.fbo--cinema .fbo__brands h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fbo--cinema .fbo__brands ul{margin-top:0!important}
+.fbo--cinema .fbo__brands li+li{border-left:1px solid #22384e}
+.fbo--cinema .fbo__brands img{width:min(100%,120px);height:27px}
+.fbo--cinema .fbo__picks{border-top:1px solid #20384e}
+@media(max-width:999px) and (min-width:700px){
+.fbo--cinema .fbo__hero-inner{min-height:400px}
+.fbo--cinema .fbo__feature{width:57%}
+.fbo--cinema .fbo__feature-copy{bottom:2px}
+.fbo--cinema .fbo__trust-item{justify-content:flex-start}
+}
+@media(max-width:699px){
+.fbo--cinema .fbo__hero{background:radial-gradient(ellipse at 75% 75%,#074372,#041126 60%,#030a12)}
+.fbo--cinema .fbo__hero::after{background:linear-gradient(90deg,#030a12 0%,rgba(3,10,18,.75) 42%,rgba(3,10,18,.14) 100%),linear-gradient(0deg,#030a12,transparent 26%)}
+.fbo--cinema .fbo__scene{width:120%;max-width:none;left:auto;right:-29%;top:0;opacity:.78}
+.fbo--cinema .fbo__hero-inner{min-height:0;padding-block:1.65rem 1.15rem}
+.fbo--cinema .fbo__intro{width:100%;max-width:none}
+.fbo--cinema .fbo__eyebrow{font-size:clamp(9px,2.5vw,13px);letter-spacing:.19em;margin-bottom:.65rem}
+.fbo--cinema .fbo__title{font-size:clamp(31px,9.25vw,58px)}
+.fbo--cinema .fbo__title span{font-size:.8em}
+.fbo--cinema .fbo__lede{margin:.85rem 0 .95rem;font-size:.75rem;letter-spacing:.14em}
+.fbo--cinema .fbo__button{min-height:44px;padding:.7rem 1rem;font-size:.88rem}
+.fbo--cinema .fbo__feature{position:relative;bottom:auto;right:auto;width:100%;height:auto;margin-top:1.6rem;display:flex;align-items:end;gap:.65rem}
+.fbo--cinema .fbo__feature-media{position:relative;left:auto;right:auto;bottom:auto;width:62%;flex:none}
+.fbo--cinema .fbo__feature-copy{position:relative;bottom:auto;right:auto;width:auto;flex:1;min-width:0;padding-bottom:.13rem}
+.fbo--cinema .fbo__gnet-logo{width:77px;max-height:25px;margin-bottom:.25rem}
+.fbo--cinema .fbo__feature-copy strong{font-size:clamp(14px,4.1vw,21px)}
+.fbo--cinema .fbo__feature-detail{font-size:.7rem;line-height:1.2}
+.fbo__horizon{height:28%}
+.fbo__horizon::after{top:76%}
+.fbo__trust-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 0;padding:.7rem 0}
+.fbo__trust-item{justify-content:flex-start;padding:.05rem .4rem;gap:.4rem}
+.fbo__trust-item:nth-child(odd){border-left:0}
+.fbo__trust-item svg{width:21px;height:21px}
+.fbo__trust-item strong{font-size:.65rem}
+.fbo__trust-item span span{font-size:.63rem}
+.fbo--cinema .fbo__brands{padding-block:.7rem}
+.fbo--cinema .fbo__brands li+li{border-left:0}
+.fbo--cinema .fbo__brands img{height:23px}
+}
+
+
+body:has(.fbo--cinema) [class~="#navigation-bar"] .pd-header__nav.desktop-nav{background:#061321}
+body:has(.fbo--cinema) [class~="#navigation-bar"] .pd-header__nav.desktop-nav .page-width > ul > li > .link-tag,
+body:has(.fbo--cinema) [class~="#navigation-bar"] .pd-header__nav.desktop-nav .page-width > ul > li > a{color:#eef8ff}
+body:has(.fbo--cinema) [class~="#navigation-bar"] .pd-header__nav.desktop-nav .page-width > ul > li > .link-tag:hover,
+body:has(.fbo--cinema) [class~="#navigation-bar"] .pd-header__nav.desktop-nav .page-width > ul > li > a:hover{color:#68dcff}
+body:has(.fbo--cinema) #coax-widget-bubble #widget-popup{display:none!important}
+body:has(.fbo--cinema) #coax-widget-bubble{right:1rem!important;bottom:1rem!important}
+body:has(.fbo--cinema) [class~="#scroll-to-top-button-button"]{left:1rem!important;right:auto!important;transform:none!important}
+.fbo--cinema .fbo__brands::before{inset:1px -2% 0;border-radius:49% 52% 48% 52% / 22% 29% 35% 21%;border-top-color:#36bcf2;border-bottom-color:#155977}
+@media(max-width:699px){
+ .fbo--cinema .fbo__brands::before{inset:0 -3% 0;border-radius:45% 45% 45% 45% / 5% 5% 7% 7%;border-top-color:#2693c0;border-bottom-color:#153f56}
+}
+
+
+body:has(.fbo--cinema) #coax-widget-bubble #widget-icon{min-width:44px!important;width:44px!important;padding:0!important;justify-content:center!important}
+body:has(.fbo--cinema) #coax-widget-bubble #widget-icon > span{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+body:has(.fbo--cinema) [class~="#scroll-to-top-button-button"]{left:6px!important;width:38px!important;height:38px!important}
+@media(min-width:700px){.fbo--cinema .fbo__feature-copy{bottom:2.85rem}}
+
+.fbo__price-pair{display:flex;flex-wrap:wrap;align-items:baseline;gap:.28rem .55rem}
+.fbo__was{color:#c6d4e4;font-size:.78rem;font-weight:600}
+.fbo__sale{color:#ff767d;font-weight:800}
+.fbo__price-label{font-size:.76rem;font-weight:700}
+.fbo__fulfil{font-size:.77rem;color:#c6d4e4;line-height:1.3}
+.fbo--cinema .fbo__card-media{background:#f7f8fa}
+.fbo--cinema .fbo__card-media--close img{transform:scale(1.22);transform-origin:50% 50%}
+@media(max-width:699px){.fbo--cinema .fbo__card-media--close img{transform:scale(1.17)}}
+.fbo--cinema .fbo__card-media[data-photo-sku="GONQPRO64GB"] img{transform:scale(1.39)}
+@media(max-width:699px){.fbo--cinema .fbo__card-media[data-photo-sku="GONQPRO64GB"] img{transform:scale(1.33)}}
+</style>
+
+{% schema %}
+{
+  "name": "Frankie’s Blackout",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Event label",
+      "default": "The Frankie’s Performance Event"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Black Friday"
+    },
+    {
+      "type": "text",
+      "id": "headline_accent",
+      "label": "Accent line",
+      "default": "& Cyber Monday"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Event description",
+      "default": "Built for the road ahead"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Main button",
+      "default": "Shop the event"
+    },
+    {
+      "type": "product_list",
+      "id": "featured_picks",
+      "label": "Featured deal products",
+      "limit": 4,
+      "info": "Select verified products. Stock, supplier stock approvals and verified promo prices control what appears."
+    },
+    {
+      "type": "image_picker",
+      "id": "scene",
+      "label": "Background image"
+    },
+    {
+      "type": "product",
+      "id": "hero_product",
+      "label": "Hero product"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Official hero photo override"
+    },
+    {
+      "type": "text",
+      "id": "hero_label",
+      "label": "Hero product name",
+      "default": "GNET G-ONQ Pro"
+    },
+    {
+      "type": "text",
+      "id": "hero_detail",
+      "label": "Hero product detail",
+      "default": "QHD front and rear • Sony STARVIS 2"
+    },
+    {
+      "type": "text",
+      "id": "deals_heading",
+      "label": "Deals heading",
+      "default": "Featured Blackout offers"
+    },
+    {
+      "type": "textarea",
+      "id": "deals_intro",
+      "label": "Deals caption",
+      "default": "Charging, UHF and 4WD essentials."
+    },
+    {
+      "type": "text",
+      "id": "brands_title",
+      "label": "Brand links heading",
+      "default": "Shop by brand"
+    },
+    {
+      "type": "textarea",
+      "id": "support",
+      "label": "Workshop information",
+      "default": "Need help choosing? Our workshops are in Albion Park Rail and South Nowra, NSW."
+    },
+    {
+      "type": "url",
+      "id": "fitting_url",
+      "label": "Workshop link"
+    },
+    {
+      "type": "text",
+      "id": "fitting_label",
+      "label": "Workshop link label",
+      "default": "Explore dash cam fitting"
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide campaign after (ISO 8601)",
+      "info": "Leave blank to manage manually. Example: 2026-12-01T00:00:00+11:00."
+    },
+    {
+      "type": "text",
+      "id": "trust_title_1",
+      "label": "Trust title 1",
+      "default": "Genuine products"
+    },
+    {
+      "type": "text",
+      "id": "trust_text_1",
+      "label": "Trust detail 1",
+      "default": "Shop trusted brands"
+    },
+    {
+      "type": "text",
+      "id": "trust_title_2",
+      "label": "Trust title 2",
+      "default": "Expert installation"
+    },
+    {
+      "type": "text",
+      "id": "trust_text_2",
+      "label": "Trust detail 2",
+      "default": "Two NSW workshops"
+    },
+    {
+      "type": "text",
+      "id": "trust_title_3",
+      "label": "Trust title 3",
+      "default": "Australia wide delivery"
+    },
+    {
+      "type": "text",
+      "id": "trust_text_3",
+      "label": "Trust detail 3",
+      "default": "See delivery options"
+    },
+    {
+      "type": "text",
+      "id": "trust_title_4",
+      "label": "Trust title 4",
+      "default": "Real support"
+    },
+    {
+      "type": "text",
+      "id": "trust_text_4",
+      "label": "Trust detail 4",
+      "default": "Talk to our local team"
+    },
+    {
+      "type": "textarea",
+      "id": "verified_promo_prices",
+      "label": "Verified sale and previous prices",
+      "info": "One SKU|sale cents|previous cents per line. Leave previous cents blank unless the store’s actual prior price is evidenced. Both values must match Shopify to display a comparison."
+    },
+    {
+      "type": "text",
+      "id": "supplier_stock_skus",
+      "label": "Approved supplier stock SKUs",
+      "info": "Comma separated with no spaces. Use only with verified current supplier availability and Shopify Continue selling enabled."
+    },
+    {
+      "type": "text",
+      "id": "showcase_skus",
+      "label": "Display-only availability SKUs",
+      "info": "Comma separated with no spaces. Allows cards without a stock promise."
+    },
+    {
+      "type": "textarea",
+      "id": "featured_photo_rules",
+      "label": "Featured gallery photo overrides",
+      "info": "One SKU|gallery filename per line. Uses an image from that exact product in Shopify."
+    },
+    {
+      "type": "text",
+      "id": "highlight_price_skus",
+      "label": "Highlight current price SKUs",
+      "info": "Comma separated with no spaces. Uses a red current price without claiming a markdown."
+    },
+    {
+      "type": "text",
+      "id": "close_photo_skus",
+      "label": "Closer photo framing SKUs",
+      "info": "Comma separated with no spaces. Closer crop using the same original product gallery file."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo override"
+        },
+        {
+          "type": "text",
+          "id": "logo_asset",
+          "label": "Existing theme logo filename"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [
+    {
+      "name": "Frankie’s Blackout"
+    }
+  ]
+}
+{% endschema %}

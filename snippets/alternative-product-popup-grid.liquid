@@ -1,0 +1,637 @@
+{%- liquid
+  assign alternative_products = product.metafields.tdlv.alternative_products.value
+  assign products_count = alternative_products.size
+  
+  # Check if current product is out of stock
+  assign product_status = product.metafields.woo.stock_status | downcase | replace: '_', '' | replace: '-', '' | replace: ' ', ''
+  assign is_oos = false
+  if product_status == 'outofstock'
+    assign is_oos = true
+  endif
+-%}
+
+{% if alternative_products and products_count > 0 and is_oos %}
+  <div id="alt-product-popup-grid"
+       class="alt-grid-popup"
+       data-product-id="{{ product.id }}"
+       style="display:none;">
+    
+    <div class="alt-grid-popup__card {% if products_count == 1 %}alt-grid-popup__card--single{% elsif products_count == 2 %}alt-grid-popup__card--double{% endif %}" role="dialog" aria-modal="true">
+      <button type="button" class="alt-grid-popup__close" aria-label="Close">
+        {% render 'icon', name: 'x' %}
+      </button>
+
+      <!-- Header -->
+      <div class="alt-grid-popup__header">
+        <div class="alt-grid-popup__oos-notice">
+          <span class="alt-grid-popup__oos-badge">Out of Stock</span>
+          <p class="alt-grid-popup__oos-message">
+            Sorry, <strong>{{ product.title }}</strong> is currently unavailable.
+          </p>
+        </div>
+        <span class="alt-grid-popup__badge">
+          {% render 'icon', name: 'star', load: true %}
+          <span>{% if products_count > 1 %}Check Out These Alternatives{% else %}Check Out This Alternative{% endif %}</span>
+        </span>
+        {% if products_count > 1 %}
+          <p class="alt-grid-popup__subtitle">{{ products_count }} similar products available</p>
+        {% endif %}
+      </div>
+
+      <!-- Products Grid -->
+      <div class="alt-grid-popup__grid {% if products_count == 1 %}alt-grid-popup__grid--single{% elsif products_count == 2 %}alt-grid-popup__grid--double{% endif %}">
+        {% for alt_product in alternative_products limit: 6 %}
+          <div class="alt-grid-popup__item">
+            <a href="{{ alt_product.url }}" class="alt-grid-popup__item-link">
+              {% if alt_product.featured_image %}
+                <div class="alt-grid-popup__image-wrapper">
+                  <img
+                    class="alt-grid-popup__image"
+                    src="{{ alt_product.featured_image | image_url: width: 400 }}"
+                    alt="{{ alt_product.title | escape }}"
+                    width="400"
+                    height="400"
+                    loading="lazy"
+                  >
+                </div>
+              {% endif %}
+
+              <div class="alt-grid-popup__item-content">
+                <h3 class="alt-grid-popup__item-title">
+                  {{ alt_product.title }}
+                </h3>
+
+                <div class="alt-grid-popup__price-wrapper">
+                  {% render 'price',
+                    product: alt_product,
+                    variant: alt_product.selected_or_first_available_variant,
+                    show_save_price: true,
+                    show_titles: true
+                  %}
+                </div>
+
+                {% unless alt_product.available %}
+                  <span class="alt-grid-popup__stock alt-grid-popup__stock--out">Out of stock</span>
+                {% else %}
+                  <span class="alt-grid-popup__stock alt-grid-popup__stock--in">In stock</span>
+                {% endunless %}
+              </div>
+            </a>
+            
+            <!-- Add to Cart Button -->
+            <div class="alt-grid-popup__item-actions">
+              {% if alt_product.available %}
+                <button type="button" 
+                        class="alt-grid-popup__add-to-cart"
+                        data-variant-id="{{ alt_product.selected_or_first_available_variant.id }}"
+                        data-product-title="{{ alt_product.title | escape }}">
+                  Add to Cart
+                </button>
+              {% else %}
+                <span class="alt-grid-popup__sold-out">Sold Out</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Footer with dismiss button -->
+      <div class="alt-grid-popup__footer">
+        {% render 'button',
+          tag: 'button',
+          text: "No Thanks, I'll Wait for Restock",
+          tier: 'secondary',
+          block: true,
+          atts: 'data-alt-close type="button"'
+        %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var popup = document.getElementById('alt-product-popup-grid');
+      if (!popup) return;
+
+      function openPopup() {
+        popup.style.display = 'flex';
+        requestAnimationFrame(function() {
+          popup.classList.add('alt-grid-popup--visible');
+        });
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePopup() {
+        popup.classList.remove('alt-grid-popup--visible');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          popup.style.display = 'none';
+        }, 300);
+      }
+
+      // Close handlers
+      popup.querySelector('.alt-grid-popup__close').addEventListener('click', closePopup);
+      popup.querySelector('[data-alt-close]').addEventListener('click', closePopup);
+      popup.addEventListener('click', function(e) {
+        if (e.target === popup) closePopup();
+      });
+
+      // Keyboard
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && popup.classList.contains('alt-grid-popup--visible')) {
+          closePopup();
+        }
+      });
+
+      // Add to Cart functionality
+      popup.querySelectorAll('.alt-grid-popup__add-to-cart').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          var variantId = this.dataset.variantId;
+          var productTitle = this.dataset.productTitle;
+          var button = this;
+          var originalText = button.innerHTML;
+          
+          button.disabled = true;
+          button.innerHTML = 'Adding...';
+          
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              items: [{
+                id: parseInt(variantId),
+                quantity: 1
+              }]
+            })
+          })
+          .then(function(response) {
+            return response.json();
+          })
+          .then(function(data) {
+            button.innerHTML = '✓ Added!';
+            button.classList.add('alt-grid-popup__add-to-cart--success');
+            
+            // Update cart count if there's a cart counter on the page
+            if (window.theme && window.theme.cart) {
+              window.theme.cart.update();
+            }
+            
+            // Dispatch event for other scripts to listen to
+            document.dispatchEvent(new CustomEvent('cart:item-added', { 
+              detail: { variantId: variantId, title: productTitle }
+            }));
+            
+            setTimeout(function() {
+              button.innerHTML = originalText;
+              button.classList.remove('alt-grid-popup__add-to-cart--success');
+              button.disabled = false;
+            }, 2000);
+          })
+          .catch(function(error) {
+            console.error('Error adding to cart:', error);
+            button.innerHTML = 'Error';
+            setTimeout(function() {
+              button.innerHTML = originalText;
+              button.disabled = false;
+            }, 2000);
+          });
+        });
+      });
+
+      setTimeout(openPopup, 5000);
+    });
+  </script>
+
+  <style>
+    .alt-grid-popup {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--glob-gutter, 20px);
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .alt-grid-popup--visible {
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .alt-grid-popup__card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--color-g-bg, #fff);
+      color: var(--color-g-text, #333);
+      border-radius: var(--glob-border-radius-base, 8px);
+      box-shadow: var(--color-scheme-box-shadow, 0 10px 40px rgba(0,0,0,0.2));
+      position: relative;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .alt-grid-popup--visible .alt-grid-popup__card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .alt-grid-popup__card--single {
+      max-width: 360px;
+    }
+
+    .alt-grid-popup__card--double {
+      max-width: 580px;
+    }
+
+    .alt-grid-popup__close {
+      position: absolute;
+      top: var(--glob-size-4, 16px);
+      right: var(--glob-size-4, 16px);
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-g-fg, #f5f5f5);
+      border: 1px solid var(--color-g-border, #e5e5e5);
+      border-radius: var(--glob-border-radius-base, 8px);
+      cursor: pointer;
+      color: var(--color-g-text, #333);
+      transition: background 0.2s ease, color 0.2s ease;
+      z-index: 10;
+    }
+
+    .alt-grid-popup__close:hover {
+      background: var(--color-g-bg-d5, #eee);
+      color: var(--color-g-text, #000);
+    }
+
+    .alt-grid-popup__close .\#icon {
+      --size: 1.25rem;
+    }
+
+    .alt-grid-popup__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--color-g-border, #e5e5e5);
+    }
+
+    .alt-grid-popup__oos-notice {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .alt-grid-popup__oos-badge {
+      display: inline-block;
+      background: var(--color-g-danger, #dc3545);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--glob-border-radius-pill, 50px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .alt-grid-popup__oos-message {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--color-g-text, #333);
+      line-height: 1.4;
+    }
+
+    .alt-grid-popup__oos-message strong {
+      color: var(--color-g-text, #000);
+    }
+
+    .alt-grid-popup__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      background: var(--color-g-accent, #007bff);
+      color: var(--color-g-accent-front, #fff);
+      padding: 0.5em 1em;
+      border-radius: var(--glob-border-radius-pill, 50px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .alt-grid-popup__badge .\#icon {
+      --size: 0.9em;
+    }
+
+    .alt-grid-popup__subtitle {
+      font-size: 0.85rem;
+      color: var(--color-g-text-alpha-60, #666);
+      margin: 0;
+    }
+
+    /* Products Grid */
+    .alt-grid-popup__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .alt-grid-popup__grid--single {
+      grid-template-columns: 1fr;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .alt-grid-popup__grid--double {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alt-grid-popup__item {
+      background: var(--color-g-fg, #f8f8f8);
+      border-radius: var(--glob-border-radius-base, 8px);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .alt-grid-popup__item:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .alt-grid-popup__item-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .alt-grid-popup__image-wrapper {
+      background: var(--color-g-bg, #fff);
+      padding: 12px;
+    }
+
+    .alt-grid-popup__image {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .alt-grid-popup__item-content {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .alt-grid-popup__item-title {
+      margin: 0 0 8px;
+      font-family: var(--glob-heading-family, inherit);
+      font-size: 0.85rem;
+      font-weight: var(--glob-heading-weight, 600);
+      color: var(--color-g-text, #333);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.2em;
+    }
+
+    .alt-grid-popup__price-wrapper {
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price {
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 6px;
+      margin: 0 auto;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-inner {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      width: 100%;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item-heading {
+      display: none;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@regular {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@on-sale {
+      color: var(--color-g-sale, #dc3545);
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@compare {
+      font-size: 0.85rem;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@compare .\#price-value {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@save {
+      font-size: 0.7rem;
+      order: -1;
+      color: var(--color-g-sale, #dc3545);
+      width: 100%;
+      flex-basis: 100%;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@save .\#price-item-heading {
+      display: inline;
+      margin-right: 3px;
+    }
+
+    .alt-grid-popup__price-wrapper .\#price-item.\@save .\#price-item-value {
+      display: inline;
+    }
+
+    .alt-grid-popup__price-wrapper dl,
+    .alt-grid-popup__price-wrapper dd,
+    .alt-grid-popup__price-wrapper dt {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .alt-grid-popup__stock {
+      display: inline-block;
+      padding: 0.25em 0.6em;
+      border-radius: var(--glob-border-radius-base, 6px);
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    .alt-grid-popup__stock--in {
+      background: var(--color-g-success, #198754);
+      color: #fff;
+    }
+
+    .alt-grid-popup__stock--out {
+      background: var(--color-g-danger, #dc3545);
+      color: #fff;
+    }
+
+    .alt-grid-popup__item-actions {
+      padding: 0 12px 12px;
+    }
+
+    .alt-grid-popup__add-to-cart {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--color-g-accent, #007bff);
+      color: var(--color-g-accent-front, #fff);
+      border: none;
+      border-radius: var(--glob-border-radius-base, 6px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .alt-grid-popup__add-to-cart:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .alt-grid-popup__add-to-cart:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alt-grid-popup__add-to-cart--success {
+      background: var(--color-g-success, #198754) !important;
+    }
+
+    .alt-grid-popup__sold-out {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--color-g-text-alpha-10, #eee);
+      color: var(--color-g-text-alpha-60, #666);
+      border-radius: var(--glob-border-radius-base, 6px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alt-grid-popup__footer {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--color-g-border, #e5e5e5);
+    }
+
+    /* Tablet - 2 columns */
+    @media (max-width: 768px) {
+      .alt-grid-popup__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile - single column */
+    @media (max-width: 520px) {
+      .alt-grid-popup {
+        padding: var(--glob-size-3, 12px);
+      }
+
+      .alt-grid-popup__card {
+        max-height: 85vh;
+      }
+
+      .alt-grid-popup__grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .alt-grid-popup__item {
+        display: grid;
+        grid-template-columns: 100px 1fr auto;
+        align-items: center;
+      }
+
+      .alt-grid-popup__item-link {
+        display: contents;
+      }
+
+      .alt-grid-popup__image-wrapper {
+        flex-shrink: 0;
+        width: 100px;
+        padding: 8px;
+      }
+
+      .alt-grid-popup__image {
+        height: 80px;
+      }
+
+      .alt-grid-popup__item-content {
+        flex: 1;
+        text-align: left;
+        padding: 10px;
+      }
+
+      .alt-grid-popup__item-actions {
+        padding: 8px 12px 8px 0;
+      }
+
+      .alt-grid-popup__add-to-cart {
+        white-space: nowrap;
+        padding: 8px 14px;
+      }
+
+      .alt-grid-popup__item-title {
+        font-size: 0.8rem;
+        min-height: auto;
+        -webkit-line-clamp: 2;
+      }
+
+      .alt-grid-popup__price-wrapper .\#price,
+      .alt-grid-popup__price-wrapper .\#price-inner {
+        justify-content: flex-start;
+      }
+
+      .alt-grid-popup__price-wrapper .\#price-item.\@save {
+        text-align: left;
+      }
+
+      .alt-grid-popup__price-wrapper dl,
+      .alt-grid-popup__price-wrapper dd,
+      .alt-grid-popup__price-wrapper dt {
+        text-align: left;
+        margin: 0;
+      }
+
+      .alt-grid-popup__header {
+        padding: 16px 16px 12px;
+      }
+
+      .alt-grid-popup__footer {
+        padding: 12px 16px 16px;
+      }
+    }
+  </style>
+{% endif %}
+

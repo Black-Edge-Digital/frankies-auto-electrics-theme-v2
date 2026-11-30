@@ -1,0 +1,21 @@
+{% style %}
+  @font-face {
+    font-family: 'Goldman Sans';
+    src: url('{{ 'GoldmanSans_Rg.woff2' | asset_url }}') format('woff2'),
+        url('{{ 'GoldmanSans_Rg.woff' | asset_url }}') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @font-face {
+    font-family: 'Goldman Sans';
+    src: url('{{ 'GoldmanSans_Md.woff2' | asset_url }}') format('woff2'),
+        url('{{ 'GoldmanSans_Md.woff' | asset_url }}') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    -webkit-font-smoothing: antialiased;
+  }
+{% endstyle %}

@@ -1,0 +1,1509 @@
+{% comment %}
+  Brand/Category Spotlight
+  - Fully block-based: compose any combination of banners, product grids,
+    headings, text, buttons, spacers and dividers in any order.
+  - Original layout (banner + collection grid + view more button) is preserved
+    via the default preset below.
+{% endcomment %}
+
+{% capture content_capture %}
+  <section class="brand-category-spotlight">
+    {% for block in section.blocks %}
+      {%- liquid
+        assign mt = block.settings.margin_top | default: 0
+        assign mb = block.settings.margin_bottom | default: 0
+        capture spacing_style
+          echo 'margin-top:'
+          echo mt
+          echo 'px;margin-bottom:'
+          echo mb
+          echo 'px;'
+        endcapture
+      -%}
+
+      {% case block.type %}
+        {%- when 'banner' -%}
+          {%- liquid
+            assign banner_radius = block.settings.corner_radius | default: 8
+            assign banner_width = block.settings.width | default: 'full'
+          -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign banner_tag = 'div' -%}
+            {%- if block.settings.link != blank -%}
+              {%- assign banner_tag = 'a' -%}
+            {%- endif -%}
+            <{{ banner_tag }}
+              {% if banner_tag == 'a' %}href="{{ block.settings.link }}"{% endif %}
+              class="bcs-banner bcs-banner--width-{{ banner_width }}"
+              style="{{ spacing_style }} --bcs-banner-radius: {{ banner_radius }}px;"
+              {{ block.shopify_attributes }}
+            >
+              <picture>
+                {%- if block.settings.image_mobile != blank -%}
+                  <source
+                    srcset="{{ block.settings.image_mobile | image_url: width: 768 }}"
+                    media="(max-width: 767px)"
+                    width="{{ block.settings.image_mobile.width }}"
+                    height="{{ block.settings.image_mobile.height }}"
+                  >
+                {%- endif -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1200 }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  alt="{{ block.settings.alt_text | default: block.settings.image.alt | escape }}"
+                  loading="lazy"
+                >
+              </picture>
+            </{{ banner_tag }}>
+          {%- endif -%}
+
+        {%- when 'heading' -%}
+          {%- if block.settings.text != blank -%}
+            {%- assign h_tag = block.settings.heading_tag | default: 'h2' -%}
+            <{{ h_tag }}
+              class="bcs-heading bcs-heading--{{ block.settings.size | default: 'medium' }} bcs-heading--align-{{ block.settings.text_align | default: 'center' }}"
+              style="{{ spacing_style }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </{{ h_tag }}>
+          {%- endif -%}
+
+        {%- when 'text' -%}
+          {%- if block.settings.text != blank -%}
+            <div
+              class="bcs-text bcs-text--align-{{ block.settings.text_align | default: 'center' }}"
+              style="{{ spacing_style }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </div>
+          {%- endif -%}
+
+        {%- when 'product_grid' -%}
+          {%- liquid
+            assign cols_desktop = block.settings.products_per_row_desktop | default: 5
+            assign cols_mobile = block.settings.products_per_row_mobile | default: 2
+            assign rows_desktop = block.settings.number_of_rows | default: 1
+            assign rows_mobile = block.settings.number_of_rows_mobile | default: 2
+            assign pg_width = block.settings.width | default: 'full'
+            assign desktop_count = cols_desktop | times: rows_desktop
+            assign mobile_visible = cols_mobile | times: rows_mobile
+            assign total_products = desktop_count
+            if mobile_visible > total_products
+              assign total_products = mobile_visible
+            endif
+          -%}
+          {%- capture image_srcsize_desktop -%}(min(100vw, 1200px) - min(3rem, 5vw))/{{ cols_desktop }}{%- endcapture -%}
+          {%- capture image_srcsize_mobile -%}90vw/{{ cols_mobile | plus: 0.5 }}{%- endcapture -%}
+
+          {%- if block.settings.collection != blank -%}
+            <div
+              class="bcs-product-grid bcs-product-grid--width-{{ pg_width }}"
+              style="{{ spacing_style }} --bcs-cols-desktop: {{ cols_desktop }}; --bcs-cols-mobile: {{ cols_mobile }};"
+              {{ block.shopify_attributes }}
+            >
+              {%- for product in block.settings.collection.products limit: total_products -%}
+                {%- assign hide_class = '' -%}
+                {%- if forloop.index > desktop_count -%}
+                  {%- assign hide_class = ' bcs-product-grid__item--hide-desktop' -%}
+                {%- elsif forloop.index > mobile_visible -%}
+                  {%- assign hide_class = ' bcs-product-grid__item--hide-mobile' -%}
+                {%- endif -%}
+                <div class="bcs-product-grid__item{{ hide_class }}">
+                  {% render 'product-card',
+                    product: product,
+                    image_srcsize_desktop: image_srcsize_desktop,
+                    image_srcsize_mobile: image_srcsize_mobile
+                  %}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'manual_products' -%}
+          {%- liquid
+            assign cols_desktop = block.settings.products_per_row_desktop | default: 5
+            assign cols_mobile = block.settings.products_per_row_mobile | default: 2
+            assign rows_mobile = block.settings.number_of_rows_mobile | default: 2
+            assign mp_width = block.settings.width | default: 'full'
+            assign mobile_visible = cols_mobile | times: rows_mobile
+          -%}
+          {%- capture image_srcsize_desktop -%}(min(100vw, 1200px) - min(3rem, 5vw))/{{ cols_desktop }}{%- endcapture -%}
+          {%- capture image_srcsize_mobile -%}90vw/{{ cols_mobile | plus: 0.5 }}{%- endcapture -%}
+          {%- capture manual_handles -%}
+            {{ block.settings.product_1 }},{{ block.settings.product_2 }},{{ block.settings.product_3 }},{{ block.settings.product_4 }},{{ block.settings.product_5 }},{{ block.settings.product_6 }}
+          {%- endcapture -%}
+          {%- assign manual_handles = manual_handles | split: ',' -%}
+
+          <div
+            class="bcs-product-grid bcs-product-grid--width-{{ mp_width }}"
+            style="{{ spacing_style }} --bcs-cols-desktop: {{ cols_desktop }}; --bcs-cols-mobile: {{ cols_mobile }};"
+            {{ block.shopify_attributes }}
+          >
+            {%- assign visible_index = 0 -%}
+            {%- for product_handle in manual_handles -%}
+              {%- assign trimmed_handle = product_handle | strip -%}
+              {%- if trimmed_handle != blank -%}
+                {%- assign product = all_products[trimmed_handle] -%}
+                {%- if product != blank -%}
+                  {%- assign visible_index = visible_index | plus: 1 -%}
+                  <div class="bcs-product-grid__item{% if visible_index > mobile_visible %} bcs-product-grid__item--hide-mobile{% endif %}">
+                    {% render 'product-card',
+                      product: product,
+                      image_srcsize_desktop: image_srcsize_desktop,
+                      image_srcsize_mobile: image_srcsize_mobile
+                    %}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+        {%- when 'button' -%}
+          {%- if block.settings.link != blank -%}
+            {%- liquid
+              assign btn_label_desktop = block.settings.text | default: 'View more'
+              assign btn_label_mobile = block.settings.text_mobile | strip
+              assign btn_style = block.settings.style | default: 'primary'
+              assign btn_size = block.settings.size | default: 'medium'
+              assign btn_align = block.settings.alignment | default: 'center'
+            -%}
+            <div
+              class="bcs-button-wrap bcs-button-wrap--align-{{ btn_align }}"
+              style="{{ spacing_style }}"
+              {{ block.shopify_attributes }}
+            >
+              <a
+                href="{{ block.settings.link }}"
+                class="bcs-button bcs-button--{{ btn_style }} bcs-button--{{ btn_size }}{% if btn_label_mobile != blank %} bcs-button--has-mobile-label{% endif %}{% if block.settings.full_width_mobile %} bcs-button--full-mobile{% endif %}"
+              >
+                <span class="bcs-button__label bcs-button__label--desktop">{{ btn_label_desktop }}</span>
+                {%- if btn_label_mobile != blank -%}
+                  <span class="bcs-button__label bcs-button__label--mobile">{{ btn_label_mobile }}</span>
+                {%- endif -%}
+                {%- if block.settings.show_arrow -%}
+                  <span class="bcs-button__arrow" aria-hidden="true">→</span>
+                {%- endif -%}
+              </a>
+            </div>
+          {%- endif -%}
+
+        {%- when 'spacer' -%}
+          <div
+            class="bcs-spacer"
+            style="--bcs-spacer-desktop: {{ block.settings.height_desktop | default: 24 }}px; --bcs-spacer-mobile: {{ block.settings.height_mobile | default: 16 }}px;"
+            {{ block.shopify_attributes }}
+          ></div>
+
+        {%- when 'divider' -%}
+          {%- liquid
+            assign divider_color = block.settings.custom_color
+            if divider_color == blank
+              assign divider_color = 'currentColor'
+            endif
+          -%}
+          <div
+            class="bcs-divider bcs-divider--width-{{ block.settings.width | default: 'full' }}"
+            style="{{ spacing_style }} --bcs-divider-color: {{ divider_color }}; --bcs-divider-thickness: {{ block.settings.thickness | default: 1 }}px; --bcs-divider-style: {{ block.settings.line_style | default: 'solid' }};"
+            {{ block.shopify_attributes }}
+            role="separator"
+          ></div>
+
+        {%- when 'banner_grid' -%}
+          {%- liquid
+            assign bg_cols_desktop = block.settings.columns_desktop | default: 3
+            assign bg_cols_mobile = block.settings.columns_mobile | default: 2
+            assign bg_gap = block.settings.gap | default: 12
+            assign bg_radius = block.settings.corner_radius | default: 8
+          -%}
+          <div
+            class="bcs-banner-grid"
+            style="{{ spacing_style }} --bcs-bg-cols-desktop: {{ bg_cols_desktop }}; --bcs-bg-cols-mobile: {{ bg_cols_mobile }}; --bcs-bg-gap: {{ bg_gap }}px; --bcs-bg-radius: {{ bg_radius }}px;"
+            {{ block.shopify_attributes }}
+          >
+            {%- for i in (1..6) -%}
+              {%- assign image_key = 'image_' | append: i -%}
+              {%- assign link_key = 'link_' | append: i -%}
+              {%- assign alt_key = 'alt_' | append: i -%}
+              {%- assign tile_image = block.settings[image_key] -%}
+              {%- assign tile_link = block.settings[link_key] -%}
+              {%- assign tile_alt = block.settings[alt_key] -%}
+              {%- if tile_image != blank -%}
+                {%- assign tile_tag = 'div' -%}
+                {%- if tile_link != blank -%}
+                  {%- assign tile_tag = 'a' -%}
+                {%- endif -%}
+                <{{ tile_tag }}
+                  class="bcs-banner-grid__tile"
+                  {% if tile_tag == 'a' %}href="{{ tile_link }}"{% endif %}
+                >
+                  <img
+                    src="{{ tile_image | image_url: width: 600 }}"
+                    width="{{ tile_image.width }}"
+                    height="{{ tile_image.height }}"
+                    alt="{{ tile_alt | default: tile_image.alt | escape }}"
+                    loading="lazy"
+                  >
+                </{{ tile_tag }}>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+        {%- when 'split_layout' -%}
+          {%- liquid
+            assign sl_position = block.settings.banner_position | default: 'left'
+            assign sl_banner_width = block.settings.banner_width | default: 40
+            assign sl_mobile = block.settings.mobile_layout | default: 'stack'
+            assign sl_radius = block.settings.banner_corner_radius | default: 8
+            assign sl_cols_desktop = block.settings.products_per_row_desktop | default: 2
+            assign sl_cols_mobile = block.settings.products_per_row_mobile | default: 2
+            assign sl_rows = block.settings.number_of_rows | default: 2
+            assign sl_total = sl_cols_desktop | times: sl_rows
+          -%}
+          {%- capture sl_product_srcsize_desktop -%}(min(100vw, 1200px) - min(3rem, 5vw)) * {{ 100 | minus: sl_banner_width | divided_by: 100.0 }} / {{ sl_cols_desktop }}{%- endcapture -%}
+          {%- capture sl_product_srcsize_mobile -%}90vw/{{ sl_cols_mobile | plus: 0.5 }}{%- endcapture -%}
+          <div
+            class="bcs-split bcs-split--banner-{{ sl_position }} bcs-split--mobile-{{ sl_mobile }}"
+            style="{{ spacing_style }} --bcs-split-banner-width: {{ sl_banner_width }}%;"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.banner_image != blank -%}
+              {%- assign sl_banner_tag = 'div' -%}
+              {%- if block.settings.banner_link != blank -%}
+                {%- assign sl_banner_tag = 'a' -%}
+              {%- endif -%}
+              <{{ sl_banner_tag }}
+                {% if sl_banner_tag == 'a' %}href="{{ block.settings.banner_link }}"{% endif %}
+                class="bcs-split__banner bcs-banner"
+                style="--bcs-banner-radius: {{ sl_radius }}px;"
+              >
+                <picture>
+                  {%- if block.settings.banner_image_mobile != blank -%}
+                    <source
+                      srcset="{{ block.settings.banner_image_mobile | image_url: width: 768 }}"
+                      media="(max-width: 767px)"
+                      width="{{ block.settings.banner_image_mobile.width }}"
+                      height="{{ block.settings.banner_image_mobile.height }}"
+                    >
+                  {%- endif -%}
+                  <img
+                    src="{{ block.settings.banner_image | image_url: width: 800 }}"
+                    width="{{ block.settings.banner_image.width }}"
+                    height="{{ block.settings.banner_image.height }}"
+                    alt="{{ block.settings.banner_alt | default: block.settings.banner_image.alt | escape }}"
+                    loading="lazy"
+                  >
+                </picture>
+              </{{ sl_banner_tag }}>
+            {%- endif -%}
+
+            {%- if block.settings.collection != blank -%}
+              <div
+                class="bcs-split__products"
+                style="--bcs-cols-desktop: {{ sl_cols_desktop }}; --bcs-cols-mobile: {{ sl_cols_mobile }};"
+              >
+                <div class="bcs-product-grid bcs-product-grid--split">
+                  {%- for product in block.settings.collection.products limit: sl_total -%}
+                    <div class="bcs-product-grid__item">
+                      {% render 'product-card',
+                        product: product,
+                        image_srcsize_desktop: sl_product_srcsize_desktop,
+                        image_srcsize_mobile: sl_product_srcsize_mobile
+                      %}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </section>
+{% endcapture %}
+
+{% render 'section-body',
+    content: content_capture,
+    container: section.settings.section_layout,
+    color_scheme: section.settings.color_scheme,
+    paint: 'none'
+%}
+
+{% schema %}
+{
+  "name": "Brand/Category Spotlight",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "label": "t:g.section.layout.label",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "full"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner image (desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Banner image (mobile, optional)"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text",
+          "info": "Falls back to the image's own alt text."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "info": "Multiple narrow banners placed next to each other will auto-tile into a row.",
+          "options": [
+            { "value": "full", "label": "Full width" },
+            { "value": "3-4", "label": "3 / 4" },
+            { "value": "half", "label": "Half" },
+            { "value": "third", "label": "One third" },
+            { "value": "quarter", "label": "One quarter" }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "range",
+          "id": "corner_radius",
+          "label": "Corner radius",
+          "min": 0,
+          "max": 32,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 32
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Heading text",
+          "default": "Featured products"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading level (SEO)",
+          "options": [
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Visual size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add a short description.</p>"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "product_grid",
+      "name": "Product Grid (Collection)",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose collection"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "info": "Set to less than full so it can sit beside a narrow banner. Use lower 'Products per row' when narrow.",
+          "options": [
+            { "value": "full", "label": "Full width" },
+            { "value": "3-4", "label": "3 / 4" },
+            { "value": "half", "label": "Half" },
+            { "value": "third", "label": "One third" },
+            { "value": "quarter", "label": "One quarter" }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_desktop",
+          "label": "Products per row (desktop)",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_mobile",
+          "label": "Products per row (mobile)",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "number_of_rows",
+          "label": "Number of rows (desktop)",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "number_of_rows_mobile",
+          "label": "Number of rows (mobile)",
+          "info": "Mobile shows (rows × columns) products. Extra products are hidden on screens ≤ 1024px.",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "manual_products",
+      "name": "Product Grid (Manual)",
+      "settings": [
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "product", "id": "product_4", "label": "Product 4" },
+        { "type": "product", "id": "product_5", "label": "Product 5" },
+        { "type": "product", "id": "product_6", "label": "Product 6" },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "info": "Set to less than full so it can sit beside a narrow banner. Use lower 'Products per row' when narrow.",
+          "options": [
+            { "value": "full", "label": "Full width" },
+            { "value": "3-4", "label": "3 / 4" },
+            { "value": "half", "label": "Half" },
+            { "value": "third", "label": "One third" },
+            { "value": "quarter", "label": "One quarter" }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_desktop",
+          "label": "Products per row (desktop)",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_mobile",
+          "label": "Products per row (mobile)",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "number_of_rows_mobile",
+          "label": "Number of rows (mobile)",
+          "info": "Mobile shows (rows × columns) products. Extra products are hidden on screens ≤ 1024px.",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Button text",
+          "default": "View more"
+        },
+        {
+          "type": "text",
+          "id": "text_mobile",
+          "label": "Mobile button text (optional)",
+          "info": "Shown on mobile only. Use a shorter label to avoid a tall, wrapped button."
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "primary", "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "outline", "label": "Outline" }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_arrow",
+          "label": "Show arrow (→)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width_mobile",
+          "label": "Full width on mobile",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        {
+          "type": "range",
+          "id": "height_desktop",
+          "label": "Height (desktop)",
+          "min": 0,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "height_mobile",
+          "label": "Height (mobile)",
+          "min": 0,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Divider",
+      "settings": [
+        {
+          "type": "select",
+          "id": "line_style",
+          "label": "Line style",
+          "options": [
+            { "value": "solid", "label": "Solid" },
+            { "value": "dashed", "label": "Dashed" },
+            { "value": "dotted", "label": "Dotted" }
+          ],
+          "default": "solid"
+        },
+        {
+          "type": "range",
+          "id": "thickness",
+          "label": "Thickness",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "color",
+          "id": "custom_color",
+          "label": "Color",
+          "info": "Leave blank to use the current text color."
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "options": [
+            { "value": "full", "label": "Full width" },
+            { "value": "narrow", "label": "Narrow (60%)" }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "banner_grid",
+      "name": "Banner Grid",
+      "settings": [
+        {
+          "type": "range",
+          "id": "columns_desktop",
+          "label": "Columns (desktop)",
+          "min": 2,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "columns_mobile",
+          "label": "Columns (mobile)",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap between tiles",
+          "min": 0,
+          "max": 32,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "corner_radius",
+          "label": "Corner radius",
+          "min": 0,
+          "max": 32,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        },
+        { "type": "header", "content": "Tile 1" },
+        { "type": "image_picker", "id": "image_1", "label": "Image" },
+        { "type": "url", "id": "link_1", "label": "Link" },
+        { "type": "text", "id": "alt_1", "label": "Alt text" },
+        { "type": "header", "content": "Tile 2" },
+        { "type": "image_picker", "id": "image_2", "label": "Image" },
+        { "type": "url", "id": "link_2", "label": "Link" },
+        { "type": "text", "id": "alt_2", "label": "Alt text" },
+        { "type": "header", "content": "Tile 3" },
+        { "type": "image_picker", "id": "image_3", "label": "Image" },
+        { "type": "url", "id": "link_3", "label": "Link" },
+        { "type": "text", "id": "alt_3", "label": "Alt text" },
+        { "type": "header", "content": "Tile 4" },
+        { "type": "image_picker", "id": "image_4", "label": "Image" },
+        { "type": "url", "id": "link_4", "label": "Link" },
+        { "type": "text", "id": "alt_4", "label": "Alt text" },
+        { "type": "header", "content": "Tile 5" },
+        { "type": "image_picker", "id": "image_5", "label": "Image" },
+        { "type": "url", "id": "link_5", "label": "Link" },
+        { "type": "text", "id": "alt_5", "label": "Alt text" },
+        { "type": "header", "content": "Tile 6" },
+        { "type": "image_picker", "id": "image_6", "label": "Image" },
+        { "type": "url", "id": "link_6", "label": "Link" },
+        { "type": "text", "id": "alt_6", "label": "Alt text" },
+        { "type": "header", "content": "Spacing" },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "split_layout",
+      "name": "Banner + Products (Split)",
+      "settings": [
+        {
+          "type": "select",
+          "id": "banner_position",
+          "label": "Banner position",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "banner_width",
+          "label": "Banner width",
+          "min": 25,
+          "max": 60,
+          "step": 5,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "select",
+          "id": "mobile_layout",
+          "label": "Mobile layout",
+          "options": [
+            { "value": "stack", "label": "Stack (banner then products)" },
+            { "value": "stack_reverse", "label": "Stack (products then banner)" },
+            { "value": "hide_banner", "label": "Hide banner on mobile" }
+          ],
+          "default": "stack"
+        },
+        { "type": "header", "content": "Banner" },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Banner image (desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image_mobile",
+          "label": "Banner image (mobile, optional)"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Banner link"
+        },
+        {
+          "type": "text",
+          "id": "banner_alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "range",
+          "id": "banner_corner_radius",
+          "label": "Banner corner radius",
+          "min": 0,
+          "max": 32,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        },
+        { "type": "header", "content": "Products" },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose collection"
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_desktop",
+          "label": "Products per row (desktop)",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "products_per_row_mobile",
+          "label": "Products per row (mobile)",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "number_of_rows",
+          "label": "Number of rows",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        { "type": "header", "content": "Spacing" },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Top margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Bottom margin",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 32
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand/Category Spotlight",
+      "category": "Promotion",
+      "blocks": [
+        { "type": "banner" },
+        { "type": "product_grid" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+/* ===== Brand/Category Spotlight Section ===== */
+.brand-category-spotlight {
+  padding: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  align-items: flex-start;
+}
+
+.brand-category-spotlight > * {
+  flex: 0 1 100%;
+  min-width: 0;
+}
+
+/* ----- Banner block ----- */
+.bcs-banner {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--bcs-banner-radius, 8px);
+  text-decoration: none;
+}
+
+.bcs-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+a.bcs-banner:hover img {
+  transform: scale(1.02);
+}
+
+/* Width modifiers (narrow blocks auto-tile side-by-side) */
+.bcs-banner.bcs-banner--width-full,
+.bcs-product-grid.bcs-product-grid--width-full { flex-basis: 100%; }
+
+.bcs-banner.bcs-banner--width-3-4,
+.bcs-product-grid.bcs-product-grid--width-3-4 { flex-basis: calc(75% - 0.25rem); }
+
+.bcs-banner.bcs-banner--width-half,
+.bcs-product-grid.bcs-product-grid--width-half { flex-basis: calc(50% - 0.5rem); }
+
+.bcs-banner.bcs-banner--width-third,
+.bcs-product-grid.bcs-product-grid--width-third { flex-basis: calc(33.333% - 0.667rem); }
+
+.bcs-banner.bcs-banner--width-quarter,
+.bcs-product-grid.bcs-product-grid--width-quarter { flex-basis: calc(25% - 0.75rem); }
+
+/* ----- Banner Grid block ----- */
+.bcs-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bcs-bg-cols-desktop, 3), 1fr);
+  gap: var(--bcs-bg-gap, 12px);
+}
+
+.bcs-banner-grid__tile {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--bcs-bg-radius, 8px);
+  text-decoration: none;
+  line-height: 0;
+}
+
+.bcs-banner-grid__tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+a.bcs-banner-grid__tile:hover img {
+  transform: scale(1.04);
+}
+
+/* ----- Split Layout block ----- */
+.bcs-split {
+  display: grid;
+  grid-template-columns: var(--bcs-split-banner-width, 40%) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.bcs-split--banner-right {
+  grid-template-columns: 1fr var(--bcs-split-banner-width, 40%);
+}
+
+.bcs-split--banner-right .bcs-split__banner {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.bcs-split--banner-right .bcs-split__products {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.bcs-split__banner {
+  align-self: stretch;
+}
+
+.bcs-split__banner picture,
+.bcs-split__banner img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.bcs-split__products .bcs-product-grid {
+  grid-template-columns: repeat(var(--bcs-cols-desktop, 2), 1fr);
+}
+
+/* ----- Heading block ----- */
+.bcs-heading {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.bcs-heading--small { font-size: clamp(1.1rem, 2vw, 1.25rem); }
+.bcs-heading--medium { font-size: clamp(1.4rem, 3vw, 2rem); }
+.bcs-heading--large { font-size: clamp(1.8rem, 4vw, 2.75rem); }
+
+.bcs-heading--align-left { text-align: left; }
+.bcs-heading--align-center { text-align: center; }
+.bcs-heading--align-right { text-align: right; }
+
+/* ----- Text block ----- */
+.bcs-text { line-height: 1.5; }
+.bcs-text--align-left { text-align: left; }
+.bcs-text--align-center { text-align: center; }
+.bcs-text--align-right { text-align: right; }
+.bcs-text p { margin: 0 0 0.5em; }
+.bcs-text p:last-child { margin-bottom: 0; }
+
+/* ----- Product grid (collection + manual) ----- */
+.bcs-product-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bcs-cols-desktop, 5), 1fr);
+  gap: 1rem;
+  justify-content: center;
+  text-align: center;
+}
+
+.bcs-product-grid__item {
+  min-width: 0;
+}
+
+/* ----- Button block ----- */
+.bcs-button-wrap {
+  display: flex;
+  width: 100%;
+}
+
+.bcs-button-wrap--align-left { justify-content: flex-start; }
+.bcs-button-wrap--align-center { justify-content: center; }
+.bcs-button-wrap--align-right { justify-content: flex-end; }
+
+.bcs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--glob-button-family);
+  font-weight: var(--glob-button-weight);
+  text-transform: var(--glob-button-transform);
+  letter-spacing: var(--glob-button-letter-spacing, 0.5px);
+  text-decoration: none;
+  border-radius: var(--glob-border-radius-pill);
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  border: min(0.15em, 2px) solid transparent;
+}
+
+.bcs-button--small { padding: 8px 18px; font-size: 12px; }
+.bcs-button--medium { padding: 12px 28px; font-size: var(--glob-button-size); }
+.bcs-button--large { padding: 14px 34px; font-size: calc(var(--glob-button-size) * 1.1); }
+
+.bcs-button--primary {
+  color: var(--color-scheme-primary-button-text);
+  background: var(--color-scheme-primary-button-bg);
+  border-color: var(--color-scheme-primary-button-border);
+}
+
+.bcs-button--primary:hover {
+  background: var(--color-scheme-primary-button-bg-hover);
+  color: var(--color-scheme-primary-button-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-scheme-primary-button-bg) 35%, transparent);
+}
+
+.bcs-button--secondary {
+  color: var(--color-scheme-secondary-button-text, var(--color-scheme-text));
+  background: var(--color-scheme-secondary-button-bg, transparent);
+  border-color: var(--color-scheme-secondary-button-border, currentColor);
+}
+
+.bcs-button--secondary:hover {
+  background: var(--color-scheme-secondary-button-bg-hover, var(--color-scheme-text));
+  color: var(--color-scheme-secondary-button-text-hover, var(--color-scheme-bg));
+  transform: translateY(-2px);
+}
+
+.bcs-button--outline {
+  color: var(--color-scheme-text);
+  background: transparent;
+  border-color: currentColor;
+}
+
+.bcs-button--outline:hover {
+  background: var(--color-scheme-text);
+  color: var(--color-scheme-bg);
+  transform: translateY(-2px);
+}
+
+.bcs-button__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.bcs-button:hover .bcs-button__arrow {
+  transform: translateX(4px);
+}
+
+.bcs-button__label--mobile { display: none; }
+
+/* ----- Spacer block ----- */
+.bcs-spacer {
+  height: var(--bcs-spacer-desktop, 24px);
+}
+
+/* ----- Divider block ----- */
+.bcs-divider {
+  width: 100%;
+  border-top: var(--bcs-divider-thickness, 1px) var(--bcs-divider-style, solid) var(--bcs-divider-color, currentColor);
+  opacity: 0.4;
+}
+
+.bcs-divider--width-narrow {
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ----- Product card overrides (legacy hooks preserved) ----- */
+.\#product-card-custom-badges {
+  position: absolute;
+  z-index: 10;
+  top: 40px;
+  left: 12px;
+}
+
+.\#product-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4em;
+  max-height: 2.8em;
+  min-height: 34px;
+}
+
+@media screen and (min-width: 768px) {
+  .\#product-card-media { min-height: 220px; }
+}
+
+@media screen and (min-width: 1025px) {
+  .bcs-product-grid__item--hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ===== Responsive Styles ===== */
+@media screen and (max-width: 1024px) {
+  .bcs-product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bcs-product-grid__item--hide-mobile {
+    display: none !important;
+  }
+
+  .\#product-card-media { min-height: unset; }
+}
+
+@media screen and (max-width: 768px) {
+  .bcs-product-grid {
+    grid-template-columns: repeat(var(--bcs-cols-mobile, 2), 1fr);
+    gap: 0.75rem;
+  }
+
+  .bcs-spacer {
+    height: var(--bcs-spacer-mobile, 16px);
+  }
+
+  .bcs-button--medium { padding: 10px 22px; font-size: 12px; border-radius: 20px; }
+  .bcs-button--large { padding: 12px 26px; font-size: 13px; border-radius: 22px; }
+  .bcs-button--small { padding: 8px 16px; font-size: 11px; }
+
+  .bcs-button--has-mobile-label .bcs-button__label--desktop { display: none; }
+  .bcs-button--has-mobile-label .bcs-button__label--mobile { display: inline; }
+
+  .bcs-button--full-mobile {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* Narrow banners/grids collapse on tablets/phones */
+  .bcs-banner.bcs-banner--width-3-4,
+  .bcs-banner.bcs-banner--width-third,
+  .bcs-banner.bcs-banner--width-quarter,
+  .bcs-product-grid.bcs-product-grid--width-3-4,
+  .bcs-product-grid.bcs-product-grid--width-half,
+  .bcs-product-grid.bcs-product-grid--width-third,
+  .bcs-product-grid.bcs-product-grid--width-quarter {
+    flex-basis: 100%;
+  }
+
+  /* Banner Grid uses its mobile column count */
+  .bcs-banner-grid {
+    grid-template-columns: repeat(var(--bcs-bg-cols-mobile, 2), 1fr);
+  }
+
+  /* Split Layout stacks on mobile */
+  .bcs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .bcs-split--banner-right .bcs-split__banner,
+  .bcs-split--banner-right .bcs-split__products {
+    grid-column: 1;
+  }
+
+  .bcs-split--mobile-stack_reverse .bcs-split__banner { order: 2; }
+  .bcs-split--mobile-stack_reverse .bcs-split__products { order: 1; }
+  .bcs-split--mobile-hide_banner .bcs-split__banner { display: none; }
+
+  .bcs-split__products .bcs-product-grid {
+    grid-template-columns: repeat(var(--bcs-cols-mobile, 2), 1fr);
+  }
+
+  .bcs-split__banner picture,
+  .bcs-split__banner img {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+@media screen and (max-width: 481px) {
+  /* Narrow banners go full-width on small phones for legibility */
+  .bcs-banner.bcs-banner--width-half,
+  .bcs-banner.bcs-banner--width-3-4 {
+    flex-basis: 100%;
+  }
+}
+
+@media screen and (max-width: 481px) {
+  .\#product-card.instock { max-width: 150px; }
+  .bcs-product-grid__item { margin: 0 auto; }
+  .\#product-card-media-rating { top: 64px; }
+
+  .\#product-card-custom-badges {
+    top: 10px;
+    left: 73px;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .\#product-card.instock { max-width: 150px; }
+  .bcs-product-grid__item { margin: 0 auto; }
+}
+
+@media screen and (max-width: 320px) {
+  .\#product-card.instock { max-width: 150px; }
+  .bcs-product-grid__item { margin: 0 auto; }
+  .\#product-card-media-rating { top: 60px; }
+  .\#product-card-custom-badges { top: 8px; }
+  .\#product-card-custom-badges span { font-size: 10px; }
+}
+</style>

@@ -1,0 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "s_article",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_scale": 100,
+            "show_author": false,
+            "show_date": true,
+            "show_share": true,
+            "show_border": false,
+            "show_tags": true
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {
+            "font_scale": 100
+          }
+        },
+        "comments": {
+          "type": "comments",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "content",
+        "comments"
+      ],
+      "custom_css": [
+        "p,li {font-family: sans-serif; font-size: 1.1rem; font-weight: 300;}",
+        "p > strong {font-weight: 600;}",
+        "p a,li a {color: blue;}"
+      ],
+      "settings": {
+        "content_width": 60,
+        "image_full_width": true,
+        "image_size": "250px",
+        "mobile_image_size": "450px"
+      }
+    },
+    "faq_schema": {
+      "type": "d_custom-liquid",
+      "settings": {
+        "heading": "",
+        "section_layout": "default",
+        "liquid_content": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"url\":\"https://frankiesautoelectrics.com.au/blogs/car-care/alcohol-interlock-nsw-steps-and-fees\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much is the interlock licence fee in NSW?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The NSW Government administration fee for issuing an interlock licence is $205 (read 1 November 2026). It is charged when the licence is issued and is on top of your provider's costs.\"}},{\"@type\":\"Question\",\"name\":\"How long do I need to participate in the program for?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"At least 12 months. The NSW Government says the length of the minimum disqualification and interlock period depends on the offence type, and longer periods apply for more serious offences.\"}},{\"@type\":\"Question\",\"name\":\"How can I get my full licence back?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Transport for NSW tells you when your interlock period is complete. You then visit a Service NSW centre to get a licence without the interlock condition.\"}},{\"@type\":\"Question\",\"name\":\"Am I eligible for a discount?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"If you hold a full rate Pensioner Concession Card, a Low Income Health Care Card with LI printed on it, or a DVA Gold Card endorsed TPI, EDA or war widow or widower, Smart Start's 35% concession discount applies to installation only, and it doesn't come off our labour. The $205 fee may also be waived for eligible concession card holders.\"}}]}</script>",
+        "font_scale": 100,
+        "text_align": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq_schema"
+  ]
+}

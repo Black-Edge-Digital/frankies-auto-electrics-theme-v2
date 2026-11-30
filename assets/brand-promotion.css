@@ -1,0 +1,168 @@
+
+
+.\#brand-promotion {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: var(--color-scheme-box-shadow);
+}
+.\#brand-promotion-body {
+  justify-content: space-between;
+}
+.\#brand-promotion-info {
+  display: flex;
+  align-items: center;
+  gap: var(--glob-size-5);
+}
+.\#brand-promotion-info-image {
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 7rem;
+}
+.\#brand-promotion-info-image .\#media-image {
+  width: auto;
+}
+.\#brand-promotion-info-desc .\#star-rating {
+  --rating-size: 0.95rem;
+  margin-bottom: var(--glob-size-2);
+}
+.\#brand-promotion-info-desc-title {
+  font-size: 1rem;
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.\#brand-promotion-info-desc-price .\#price {
+  margin-top: var(--glob-size-2);
+  display: flex;
+  gap: var(--glob-size-2);
+  font-size: 1.15rem;
+}
+.\#brand-promotion-info-desc-price .\#price-item.\@regular {
+  font-weight: var(--font-body-weight-bold);
+}
+.\#brand-promotion-info-desc-price .\#price-item.\@on-sale {
+  color: var(--color-g-sale);
+}
+.\#brand-promotion-countdown-heading {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-bottom: var(--glob-size-2);
+}
+.\#brand-promotion-button {
+  position: relative;
+  z-index: 23;
+}
+@media (min-width: 992px) {
+  .\#brand-promotion-body {
+    display: flex;
+    align-items: center;
+    gap: min(2.25vw, 2.25rem);
+  }
+  .\#brand-promotion-block:first-child, .\#brand-promotion-block:last-child {
+    width: 30%;
+    flex-shrink: 0;
+  }
+  .\#brand-promotion-block:last-child {
+    display: flex;
+    text-align: right;
+    justify-content: end;
+  }
+  .\#brand-promotion-block:last-child .\#brand-promotion-info {
+    flex-direction: row-reverse;
+  }
+  .\#brand-promotion-block:last-child .\#brand-promotion-info-desc .\#star-rating {
+    justify-content: end;
+  }
+  .\#brand-promotion-block:last-child .\#brand-promotion-info-desc .\#price {
+    justify-content: end;
+  }
+  .\#brand-promotion-block:last-child .\#brand-promotion-countdown .\#countdown-timer-items {
+    justify-content: end;
+  }
+  .\#brand-promotion-block:not(:last-child):not(:first-child) {
+    width: fit-content;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .\#brand-promotion-block:not(:last-child):not(:first-child) .\#brand-promotion-countdown .\#countdown-timer-items {
+    justify-content: center;
+  }
+  .\#brand-promotion-info-image.\@with-margin {
+    margin-block: var(--glob-size-4);
+    height: 5.5rem;
+  }
+}
+@media (max-width: 991px) {
+  .\#brand-promotion-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--glob-size-4);
+    padding-block: var(--glob-size-4);
+  }
+  .\#brand-promotion-block {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+  .\#brand-promotion-info {
+    flex-basis: 100%;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    text-align: start;
+  }
+  .\#brand-promotion-info-image {
+    border-radius: var(--glob-border-radius-base);
+  }
+}
+.\#brand-promotion .\#hero {
+  --hero-gap: var(--glob-size-1);
+}
+.\#brand-promotion .\#countdown-timer {
+  --countdown-timer-titles-size: 0.6rem;
+}
+
+.brand-promotion-container {
+  position: relative;
+}
+
+/* Countdown Timer */
+.tdlv-countdown {
+  z-index: 2;
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  background: #e53935c4;
+  padding: 10px 30px;
+  border-left: 10px solid #e53935;
+  border-radius: 4px 0px 0px 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.tdlv-countdown .\#countdown-timer .\#countdown-timer-items { color: #FFF; padding-bottom: 8px }
+
+@media (max-width: 768px) { 
+  .tdlv-countdown {
+    z-index: 2;
+    position: absolute;
+    background: #e53935c4;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    border-left: 10px solid #e53935;
+    border-right: 10px solid #e53935;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .tdlv-countdown .\#countdown-timer .\#countdown-timer-items { 
+    color: #FFF; 
+    padding-bottom: 2px;
+  }
+  .tdlv-countdown .\#countdown-timer .\#countdown-timer-item-time { 
+    font-size: 1.75em;
+  }
+}

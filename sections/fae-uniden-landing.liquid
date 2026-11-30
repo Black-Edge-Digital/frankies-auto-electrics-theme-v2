@@ -1,0 +1,479 @@
+{%- comment -%}
+  Uniden landing page. Built 25 Nov 2026 from the Uniden mockup.
+  Prices, links and images are read live from the Uniden products by handle.
+  The sale band and sale prices show only while a pack has a compare at price above its price.
+{%- endcomment -%}
+{%- liquid
+  assign p_ult = all_products['uniden-xtrak80proultimate']
+  assign p_4x4 = all_products['uniden-xtrak80pro4x4']
+  assign p_x80at = all_products['uniden-x80-compact-uhf-radio-at380-antenna-pack']
+  assign p_x50kit = all_products['uniden-xtrak-50-pro-uhf-handheld-accx50-car-kit-bundle']
+  assign p_x80pro = all_products['uniden-xtrak80pro']
+  assign p_xt80 = all_products['uniden-xtrak80']
+  assign p_off = all_products['uniden-xtrak80offroadpack']
+  assign p_x85 = all_products['uniden-x85-din-mount-12-24v-uhf-cb-radio']
+  assign p_x70 = all_products['uniden-x70']
+  assign p_x80 = all_products['uniden-x80-compact-5-watt-uhf-cb-mobile-radio-with-dual-speakers-and-7-colour-lcd-display']
+  assign p_uh45 = all_products['uniden-uh45-max-ultra-compact-uhf-radio-with-kid-zone-plus-and-usb-c-charging']
+  assign p_uh610 = all_products['uniden-uh610-max-1-watt-uhf-adventure-radio-with-voice-scramble-and-usb-c-charging']
+  assign p_uh615 = all_products['uniden-uh615-2-max-1-5-watt-uhf-adventure-radio-twin-pack-with-voice-scramble-and-usb-c-charging']
+  assign p_uh620 = all_products['uniden-uh620-2-max-2-watt-uhf-adventure-radio-twin-pack-with-voice-scramble-and-usb-c-charging']
+  assign p_uh755 = all_products['uniden-uh755']
+  assign p_x50 = all_products['uniden-xtrak-50-pro']
+  assign p_accx50 = all_products['uniden-accx50']
+  assign p_at380 = all_products['uniden-at380']
+  assign p_atx970t = all_products['uniden-atx970twin']
+
+  assign on_sale = false
+  if p_ult.compare_at_price > p_ult.price or p_4x4.compare_at_price > p_4x4.price or p_x80at.compare_at_price > p_x80at.price or p_x50kit.compare_at_price > p_x50kit.price
+    assign on_sale = true
+  endif
+  assign min_incar = p_x80.price | at_most: p_x70.price | at_most: p_x85.price | at_most: p_xt80.price | at_most: p_x80pro.price
+  assign min_hand = p_uh45.price | at_most: p_uh610.price | at_most: p_uh615.price | at_most: p_uh620.price | at_most: p_uh755.price | at_most: p_x50.price
+  assign shop_url = '/collections/uniden'
+  assign book_url = '/pages/book-installation'
+-%}
+<style>
+  .ful{--ink:#0B0E12;--ink2:#151A21;--red:#E1262D;--gold:#F5C451;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);color:#1a1a1a;max-width:1240px;margin:0 auto;padding:24px 16px 56px;font-size:16px;line-height:1.55}
+  .ful *{box-sizing:border-box}
+  .ful a{color:inherit}
+  .ful h1,.ful h2,.ful h3{margin:0;line-height:1.15;text-transform:none;letter-spacing:0}
+  .ful-hero{background:var(--ink);border-radius:20px;overflow:hidden;color:#fff}
+  .ful-bar{background:var(--red);color:#fff;padding:10px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-weight:600;font-size:14px}
+  .ful-bar a{color:#fff;text-decoration:underline}
+  .ful-hero__in{display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding:44px 36px 36px}
+  .ful-hero__copy{flex:1 1 340px;min-width:0}
+  .ful-eyebrow{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ful-hero h1{color:#fff;font-size:44px;font-weight:700;margin-top:14px}
+  .ful-hero__lead{color:var(--muted);font-size:18px;margin-top:18px;max-width:540px}
+  .ful-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .ful-btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;color:#fff!important;border:1px solid rgba(255,255,255,.45);background:transparent}
+  .ful-btn--red{background:var(--red);border-color:var(--red)}
+  .ful-hero__call{color:var(--muted);font-size:14px;margin-top:18px}
+  .ful-hero__call a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+  .ful-hero__media{flex:1 1 300px;min-width:0;max-width:460px}
+  .ful-hero__img{background:#fff;border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+  .ful-hero__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .ful-hero__cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;font-size:15px}
+  .ful-hero__cap a{text-decoration:none}
+  .ful-trust{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--ink2)}
+  .ful-trust div{flex:1 1 200px;padding:18px 24px;border-right:1px solid var(--line)}
+  .ful-trust b{display:block;color:#fff;font-size:15px}
+  .ful-trust span{color:var(--muted);font-size:13px}
+  .ful-toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  .ful-toc a{padding:8px 14px;border:1px solid #d9d9d9;border-radius:999px;text-decoration:none;font-size:14px}
+  .ful-sec{margin-top:48px;scroll-margin-top:120px}
+  .ful-sec>h2{font-size:28px;font-weight:700;margin-bottom:18px}
+  .ful-deal{background:linear-gradient(120deg,#0B0E12 0%,#2A0B0D 100%);border:1px solid var(--red);border-radius:20px;padding:30px;color:#fff;margin-bottom:18px}
+  .ful-deal__tag{display:inline-block;background:var(--gold);color:#0B0E12;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .ful-deal h3{color:#fff;font-size:32px;font-weight:700;margin-top:14px}
+  .ful-deal p{color:var(--muted);font-size:17px;margin:10px 0 0;max-width:640px}
+  .ful-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .ful-tile{display:block;text-decoration:none;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden;background:#fff}
+  .ful-tile__img{background:#f4f4f5;aspect-ratio:4/3}
+  .ful-tile__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .ful-tile__b{padding:12px 14px}
+  .ful-tile__t{font-weight:700}
+  .ful-tile__p{color:var(--red);font-weight:700;margin-top:2px}
+  .ful-tile__n{color:#666;font-size:14px}
+  .ful-also{margin-top:14px;color:#555;font-size:15px}
+  .ful-range{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .ful-card{scroll-snap-align:start;border:1px solid #e5e5e5;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .ful-card__img{position:relative;background:#f4f4f5;height:240px}
+  .ful-card__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .ful-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .ful-card__b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ful-card__t{font-weight:700;font-size:18px;text-decoration:none}
+  .ful-card__p{font-weight:700;font-size:20px}
+  .ful-card__n{color:#555;font-size:14px}
+  .ful-card dl{margin:6px 0 0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+  .ful-card dt{color:#777}
+  .ful-card dd{margin:0}
+  .ful-card .ful-btn{margin-top:auto;align-self:flex-start;color:#fff!important;padding:10px 18px;font-size:15px}
+  .ful-rows{display:grid;grid-template-columns:1fr;gap:12px}
+  .ful-row{display:flex;gap:14px;align-items:center;border:1px solid #e5e5e5;border-radius:14px;padding:10px;text-decoration:none;background:#fff}
+  .ful-row__img{flex:0 0 76px;height:76px;background:#f4f4f5;border-radius:10px;overflow:hidden}
+  .ful-row__img img{width:100%;height:100%;object-fit:contain;display:block}
+  .ful-row__t{font-weight:700}
+  .ful-row__n{color:#666;font-size:14px}
+  .ful-row__p{margin-left:auto;font-weight:700;white-space:nowrap;padding-left:8px}
+  .ful-tablewrap{overflow-x:auto;border:1px solid #e5e5e5;border-radius:14px}
+  .ful-table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+  .ful-table--sm{min-width:520px}
+  .ful-table th,.ful-table td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+  .ful-table thead th{background:var(--ink);color:#fff}
+  .ful-table thead th a{color:#fff}
+  .ful-table tbody th{background:#fafafa;font-weight:600;white-space:nowrap}
+  .ful-table tbody th a{text-decoration:none}
+  .ful-note{color:#555;font-size:14px;margin-top:10px}
+  .ful-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .ful-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ful-box{border:1px solid #e5e5e5;border-radius:14px;padding:20px;background:#fff}
+  .ful-box h3{font-size:19px;margin-bottom:8px}
+  .ful-box p{margin:0}
+  .ful-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+  .ful-steps li{counter-increment:s;display:flex;gap:14px;border:1px solid #e5e5e5;border-radius:14px;padding:16px}
+  .ful-steps li:before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ful-steps b{display:block}
+  .ful-quote{margin:0;border-left:4px solid var(--red);background:#fafafa;border-radius:0 14px 14px 0;padding:18px 20px}
+  .ful-quote p{margin:0;font-size:17px}
+  .ful-quote cite{display:block;margin-top:10px;color:#666;font-style:normal;font-size:14px}
+  .ful-faq details{border:1px solid #e5e5e5;border-radius:12px;margin-bottom:10px;background:#fff}
+  .ful-faq summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none}
+  .ful-faq summary::-webkit-details-marker{display:none}
+  .ful-faq summary:after{content:"+";float:right;color:var(--red);font-size:20px;line-height:1}
+  .ful-faq details[open] summary:after{transform:rotate(45deg)}
+  .ful-faq details p{margin:0;padding:0 18px 16px}
+  .ful-final{background:var(--ink);color:#fff;border-radius:20px;padding:40px 32px}
+  .ful-final h2{color:#fff;font-size:34px;font-weight:700}
+  .ful-final__lead{color:var(--muted);font-size:17px;margin-top:12px;max-width:620px}
+  .ful-stores{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+  .ful-store{flex:1 1 260px;min-width:0;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .ful-store b{display:block;font-size:18px}
+  .ful-store address{font-style:normal;color:var(--muted);font-size:15px;margin-top:8px}
+  .ful-store a{display:inline-block;color:#fff;font-size:20px;font-weight:700;margin-top:12px;text-decoration:none}
+  .ful-store div{color:var(--muted);font-size:14px;margin-top:6px}
+  @media (max-width:989px){.ful-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ful-three{grid-template-columns:1fr}}
+  @media (max-width:749px){
+    .ful{padding:16px 12px 40px}
+    .ful-hero__in{padding:28px 20px 24px;gap:22px}
+    .ful-hero h1{font-size:32px}
+    .ful-hero__lead{font-size:16px}
+    .ful-sec>h2{font-size:24px}
+    .ful-deal{padding:22px 18px}
+    .ful-deal h3{font-size:26px}
+    .ful-two{grid-template-columns:1fr}
+    .ful-tiles{gap:10px}
+    .ful-final{padding:28px 20px}
+    .ful-final h2{font-size:27px}
+    .ful-trust div{padding:14px 18px}
+  }
+</style>
+
+<div class="ful" id="ful-top">
+  <section class="ful-hero" aria-label="Uniden UHF radios at Frankies">
+    {%- if on_sale -%}
+    <div class="ful-bar"><span>Black Friday and Cyber Monday. Four Uniden packs at sale prices.</span><a href="#ful-deals">See the packs</a></div>
+    {%- endif -%}
+    <div class="ful-hero__in">
+      <div class="ful-hero__copy">
+        <div class="ful-eyebrow">Uniden UHF at Frankies</div>
+        <h1>Stay in touch out there. Fitted properly by local auto electricians.</h1>
+        <p class="ful-hero__lead">In car and handheld UHF radios on the Australian 80 channel band, with the antennas and mics to match. Fitted at Albion Park Rail and South Nowra, or order online.</p>
+        <div class="ful-btns">
+          <a class="ful-btn ful-btn--red" href="{{ shop_url }}">Shop Uniden</a>
+          <a class="ful-btn" href="{{ book_url }}">Book fitting</a>
+        </div>
+        <p class="ful-hero__call">Talk to us first. Albion Park Rail <a href="tel:0242572636">(02) 4257 2636</a>. South Nowra <a href="tel:0244235254">(02) 4423 5254</a>.</p>
+      </div>
+      {%- if p_x80pro.id -%}
+      {%- assign c_alt = 'Uniden XTRAK80 PRO in car UHF radio' -%}
+      <div class="ful-hero__media">
+        <a class="ful-hero__img" href="{{ p_x80pro.url }}" style="display:block">
+          {{ p_x80pro.featured_image | image_url: width: 900 | image_tag: alt: c_alt, loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 460px, 100vw' }}
+        </a>
+        <div class="ful-hero__cap"><a href="{{ p_x80pro.url }}">XTRAK80 PRO. Smart UHF with location sharing.</a><b>{{ p_x80pro.price | money_without_trailing_zeros }}</b></div>
+      </div>
+      {%- endif -%}
+    </div>
+    <div class="ful-trust">
+      <div><b>Local auto electricians</b><span>Illawarra workshops</span></div>
+      <div><b>Two stores</b><span>Albion Park Rail and South Nowra</span></div>
+      <div><b>Fitted in our workshops</b><span>Radio, antenna and mic set up</span></div>
+      <div><b>Afterpay, Zip or PayPal</b><span>At checkout</span></div>
+    </div>
+  </section>
+
+  <nav class="ful-toc" aria-label="On this page">
+    {%- if on_sale -%}<a href="#ful-deals">Black Friday and Cyber Monday</a>{%- endif -%}
+    <a href="#ful-cats">Shop by type</a>
+    <a href="#ful-incar">In car UHF radios</a>
+    <a href="#ful-compare">Compare in car radios</a>
+    <a href="#ful-handheld">Handheld UHF</a>
+    <a href="#ful-guide">Choosing a UHF radio</a>
+    <a href="#ful-fit">Fitting at our two stores</a>
+    <a href="#ful-why">Why buy from Frankies</a>
+    <a href="#ful-reviews">Customer reviews</a>
+    <a href="#ful-faq">Questions</a>
+    <a href="#ful-visit">Visit or call</a>
+  </nav>
+
+  {%- if on_sale -%}
+  <section class="ful-sec" id="ful-deals">
+    <h2>Black Friday and Cyber Monday</h2>
+    <div class="ful-deal">
+      <span class="ful-deal__tag">Black Friday deal</span>
+      <h3>Four packs. One weekend. Fitted if you want it.</h3>
+      <p>Our Black Friday and Cyber Monday Uniden packs, built for the car, the 4WD and the walk away from it.</p>
+    </div>
+    <div class="ful-range">
+      {%- for i in (1..4) -%}
+        {%- case i -%}
+          {%- when 1 -%}{%- assign c = p_ult -%}{%- assign c_t = 'XTRAK80 PRO Ultimate Pack' -%}{%- assign c_n = 'XTRAK80 PRO 4x4 Pack plus an XTRAK50 PRO handheld' -%}{%- assign c_l1 = 'In the pack' -%}{%- assign c_v1 = 'XTRAK80 PRO, ATX970S antenna, XTRAK50 PRO' -%}{%- assign c_l2 = 'Suits' -%}{%- assign c_v2 = 'The car and the walk away from it' -%}
+          {%- when 2 -%}{%- assign c = p_4x4 -%}{%- assign c_t = 'XTRAK80 PRO 4x4 Pack' -%}{%- assign c_n = 'Smart UHF radio with a heavy duty 3 dBi antenna' -%}{%- assign c_l1 = 'In the pack' -%}{%- assign c_v1 = 'XTRAK80 PRO, ATX970S 3 dBi antenna' -%}{%- assign c_l2 = 'Suits' -%}{%- assign c_v2 = '4WD builds, 12V and 24V' -%}
+          {%- when 3 -%}{%- assign c = p_x80at -%}{%- assign c_t = 'X80 and AT380 Pack' -%}{%- assign c_n = 'Compact 5 W in car radio with a flexible 3 dBi whip' -%}{%- assign c_l1 = 'In the pack' -%}{%- assign c_v1 = 'X80 radio, AT380 antenna with 4.5 m coax' -%}{%- assign c_l2 = 'Suits' -%}{%- assign c_v2 = '12V and 24V vehicles' -%}
+          {%- when 4 -%}{%- assign c = p_x50kit -%}{%- assign c_t = 'XTRAK50 PRO and ACCX50 Car Kit' -%}{%- assign c_n = '5 W smart handheld plus the car kit to charge and mount it' -%}{%- assign c_l1 = 'In the pack' -%}{%- assign c_v1 = 'XTRAK50 PRO, car charger, magnetic antenna and bracket' -%}{%- assign c_l2 = 'Suits' -%}{%- assign c_v2 = 'In the car and on foot' -%}
+        {%- endcase -%}
+        {%- if c.id -%}
+        {%- assign c_alt = 'Uniden ' | append: c_t -%}
+        <article class="ful-card">
+          <a class="ful-card__img" href="{{ c.url }}" style="display:block">
+            {%- if c.compare_at_price > c.price -%}<span class="ful-badge">Black Friday deal</span>{%- endif -%}
+            {{ c.featured_image | image_url: width: 600 | image_tag: alt: c_alt, loading: 'lazy' }}
+          </a>
+          <div class="ful-card__b">
+            <a class="ful-card__t" href="{{ c.url }}">{{ c_t }}</a>
+            <div class="ful-card__p">{{ c.price | money_without_trailing_zeros }}</div>
+            <div class="ful-card__n">{{ c_n }}</div>
+            <dl><dt>{{ c_l1 }}</dt><dd>{{ c_v1 }}</dd><dt>{{ c_l2 }}</dt><dd>{{ c_v2 }}</dd></dl>
+            <a class="ful-btn ful-btn--red" href="{{ c.url }}">View the pack</a>
+          </div>
+        </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endif -%}
+
+  <section class="ful-sec" id="ful-cats">
+    <h2>Shop by type</h2>
+    <div class="ful-tiles">
+      <a class="ful-tile" href="#ful-incar">
+        {%- assign c_alt = 'Uniden XTRAK80 in car UHF radio' -%}
+        <div class="ful-tile__img">{{ p_xt80.featured_image | image_url: width: 500 | image_tag: alt: c_alt, loading: 'lazy' }}</div>
+        <div class="ful-tile__b"><div class="ful-tile__t">In car UHF</div><div class="ful-tile__p">From {{ min_incar | money_without_trailing_zeros }}</div><div class="ful-tile__n">XTRAK80, X85, X70 and X80</div></div>
+      </a>
+      <a class="ful-tile" href="#ful-handheld">
+        {%- assign c_alt = 'Uniden UH620-2 Max twin pack' -%}
+        <div class="ful-tile__img">{{ p_uh620.featured_image | image_url: width: 500 | image_tag: alt: c_alt, loading: 'lazy' }}</div>
+        <div class="ful-tile__b"><div class="ful-tile__t">Handheld UHF</div><div class="ful-tile__p">From {{ min_hand | money_without_trailing_zeros }}</div><div class="ful-tile__n">500mW to 5 W, singles and twin packs</div></div>
+      </a>
+      <a class="ful-tile" href="{{ p_at380.url }}">
+        {%- assign c_alt = 'Uniden AT380 3 dBi UHF antenna' -%}
+        <div class="ful-tile__img">{{ p_at380.featured_image | image_url: width: 500 | image_tag: alt: c_alt, loading: 'lazy' }}</div>
+        <div class="ful-tile__b"><div class="ful-tile__t">Antennas</div><div class="ful-tile__p">{{ p_at380.price | money_without_trailing_zeros }}</div><div class="ful-tile__n">AT380 3 dBi flexible whip</div></div>
+      </a>
+      <a class="ful-tile" href="{{ p_accx50.url }}">
+        {%- assign c_alt = 'Uniden ACCX50 car kit for the XTRAK50' -%}
+        <div class="ful-tile__img">{{ p_accx50.featured_image | image_url: width: 500 | image_tag: alt: c_alt, loading: 'lazy' }}</div>
+        <div class="ful-tile__b"><div class="ful-tile__t">Handheld car kit</div><div class="ful-tile__p">{{ p_accx50.price | money_without_trailing_zeros }}</div><div class="ful-tile__n">Charge and mount an XTRAK50 in the car</div></div>
+      </a>
+    </div>
+    <p class="ful-also">Looking for a Uniden dash cam, home phone, home security camera, baby monitor or marine radio? They are all in the <a href="{{ shop_url }}">full Uniden range</a>.</p>
+  </section>
+
+  <section class="ful-sec" id="ful-incar">
+    <h2>In car UHF radios</h2>
+    <div class="ful-range">
+      {%- for i in (1..6) -%}
+        {%- case i -%}
+          {%- when 1 -%}{%- assign c = p_x80pro -%}{%- assign c_t = 'Uniden XTRAK80 PRO' -%}{%- assign c_b = 'Our pick' -%}{%- assign c_n = 'Smart UHF with Instant Replay and XTRAK Pro location sharing' -%}{%- assign c_l1 = 'Power' -%}{%- assign c_v1 = '5 W max, 12/24V' -%}{%- assign c_l2 = 'Display' -%}{%- assign c_v2 = 'Anti glare OLED with dimmer' -%}
+          {%- when 2 -%}{%- assign c = p_xt80 -%}{%- assign c_t = 'Uniden XTRAK80' -%}{%- assign c_b = '' -%}{%- assign c_n = 'Big OLED display and up to 6 minutes of Instant Replay' -%}{%- assign c_l1 = 'Power' -%}{%- assign c_v1 = '5 W max, 12/24V' -%}{%- assign c_l2 = 'Mic' -%}{%- assign c_v2 = '2 W remote speaker mic, magnetic mount' -%}
+          {%- when 3 -%}{%- assign c = p_off -%}{%- assign c_t = 'Uniden XTRAK80 Offroad Pack' -%}{%- assign c_b = '' -%}{%- assign c_n = 'XTRAK80 with an ATX970S heavy duty antenna' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Radio and antenna in one go' -%}{%- assign c_l2 = 'Antenna' -%}{%- assign c_v2 = '3.0 dBi, ground independent' -%}
+          {%- when 4 -%}{%- assign c = p_x85 -%}{%- assign c_t = 'Uniden X85' -%}{%- assign c_b = '' -%}{%- assign c_n = 'DIN mount UHF with Instant Replay and a large LCD' -%}{%- assign c_l1 = 'Suits' -%}{%- assign c_v1 = 'Trucks and commercial dashes' -%}{%- assign c_l2 = 'Supply' -%}{%- assign c_v2 = '12/24V' -%}
+          {%- when 5 -%}{%- assign c = p_x70 -%}{%- assign c_t = 'Uniden X70' -%}{%- assign c_b = '' -%}{%- assign c_n = 'Compact 80 channel trade build with dual speakers' -%}{%- assign c_l1 = 'Display' -%}{%- assign c_v1 = '7 colour flip LCD' -%}{%- assign c_l2 = 'Power' -%}{%- assign c_v2 = '5 W' -%}
+          {%- when 6 -%}{%- assign c = p_x80 -%}{%- assign c_t = 'Uniden X80' -%}{%- assign c_b = '' -%}{%- assign c_n = 'Compact 5 W radio with dual speakers, 12/24V' -%}{%- assign c_l1 = 'Size' -%}{%- assign c_v1 = '101 x 24 x 83 mm' -%}{%- assign c_l2 = 'Display' -%}{%- assign c_v2 = '7 colour flip LCD' -%}
+        {%- endcase -%}
+        {%- if c.id -%}
+        {%- assign c_alt = c_t -%}
+        <article class="ful-card">
+          <a class="ful-card__img" href="{{ c.url }}" style="display:block">
+            {%- if c_b != '' -%}<span class="ful-badge">{{ c_b }}</span>{%- endif -%}
+            {{ c.featured_image | image_url: width: 600 | image_tag: alt: c_alt, loading: 'lazy' }}
+          </a>
+          <div class="ful-card__b">
+            <a class="ful-card__t" href="{{ c.url }}">{{ c_t }}</a>
+            <div class="ful-card__p">{{ c.price | money_without_trailing_zeros }}</div>
+            <div class="ful-card__n">{{ c_n }}</div>
+            <dl><dt>{{ c_l1 }}</dt><dd>{{ c_v1 }}</dd><dt>{{ c_l2 }}</dt><dd>{{ c_v2 }}</dd></dl>
+            <a class="ful-btn ful-btn--red" href="{{ c.url }}">View {{ c_t | remove: 'Uniden ' }}</a>
+          </div>
+        </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="ful-sec" id="ful-compare">
+    <h2>Compare in car radios</h2>
+    <div class="ful-tablewrap">
+      <table class="ful-table">
+        <thead><tr><th scope="col"></th>
+          <th scope="col"><a href="{{ p_x80pro.url }}">XTRAK80 PRO</a></th>
+          <th scope="col"><a href="{{ p_xt80.url }}">XTRAK80</a></th>
+          <th scope="col"><a href="{{ p_x85.url }}">X85</a></th>
+          <th scope="col"><a href="{{ p_x70.url }}">X70</a></th>
+          <th scope="col"><a href="{{ p_x80.url }}">X80</a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>{{ p_x80pro.price | money_without_trailing_zeros }}</td><td>{{ p_xt80.price | money_without_trailing_zeros }}</td><td>{{ p_x85.price | money_without_trailing_zeros }}</td><td>{{ p_x70.price | money_without_trailing_zeros }}</td><td>{{ p_x80.price | money_without_trailing_zeros }}</td></tr>
+          <tr><th scope="row">Channels</th><td>80 UHF</td><td>80 UHF</td><td>Ask us</td><td>80 narrowband</td><td>80 narrowband</td></tr>
+          <tr><th scope="row">Power out</th><td>5 W max</td><td>5 W max</td><td>Ask us</td><td>5 W</td><td>5 W</td></tr>
+          <tr><th scope="row">Supply</th><td>12/24V</td><td>12/24V</td><td>12/24V</td><td>Ask us</td><td>12/24V</td></tr>
+          <tr><th scope="row">Display</th><td>Anti glare OLED</td><td>Anti glare OLED</td><td>Large LCD</td><td>7 colour flip LCD</td><td>7 colour flip LCD</td></tr>
+          <tr><th scope="row">Speaker</th><td>2 W remote speaker mic</td><td>2 W remote speaker mic</td><td>Remote speaker mic</td><td>Dual, base and mic</td><td>Dual, base and mic</td></tr>
+          <tr><th scope="row">Instant Replay</th><td>Up to 6 minutes</td><td>Up to 6 minutes</td><td>Yes</td><td>Ask us</td><td>Ask us</td></tr>
+          <tr><th scope="row">Location sharing</th><td>XTRAK Pro app</td><td>Ask us</td><td>Ask us</td><td>Ask us</td><td>Ask us</td></tr>
+          <tr><th scope="row">Voice scramble</th><td>Yes</td><td>Yes</td><td>Ask us</td><td>Ask us</td><td>Ask us</td></tr>
+          <tr><th scope="row">Mounting</th><td>Gimbal and quick release</td><td>Gimbal and quick release</td><td>DIN slot</td><td>Quick release, reverse mount</td><td>Quick release, reverse mount</td></tr>
+          <tr><th scope="row">Best for</th><td>Groups on the move</td><td>Big clear display</td><td>Truck dashes</td><td>Compact trade build</td><td>Compact 12V or 24V installs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ful-note">Specs from our own product pages. Ask us about anything else and we will match a radio to your vehicle.</p>
+  </section>
+
+  <section class="ful-sec" id="ful-handheld">
+    <h2>Handheld UHF</h2>
+    <div class="ful-two">
+      <div>
+        <div class="ful-tablewrap">
+          <table class="ful-table ful-table--sm">
+            <thead><tr><th scope="col">Radio</th><th scope="col">Power</th><th scope="col">Range</th><th scope="col">Pack</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              {%- for i in (1..6) -%}
+                {%- case i -%}
+                  {%- when 1 -%}{%- assign c = p_uh45 -%}{%- assign c_t = 'UH45 MAX' -%}{%- assign c_w = '500mW' -%}{%- assign c_r = '3 km plus' -%}{%- assign c_k = 'Single' -%}
+                  {%- when 2 -%}{%- assign c = p_uh610 -%}{%- assign c_t = 'UH610 MAX' -%}{%- assign c_w = '1 W' -%}{%- assign c_r = '7 km plus' -%}{%- assign c_k = 'Single' -%}
+                  {%- when 3 -%}{%- assign c = p_uh615 -%}{%- assign c_t = 'UH615-2 Max' -%}{%- assign c_w = '1.5 W' -%}{%- assign c_r = '10 km plus' -%}{%- assign c_k = 'Twin pack' -%}
+                  {%- when 4 -%}{%- assign c = p_uh620 -%}{%- assign c_t = 'UH620-2 Max' -%}{%- assign c_w = '2 W' -%}{%- assign c_r = '13 km plus' -%}{%- assign c_k = 'Twin pack' -%}
+                  {%- when 5 -%}{%- assign c = p_uh755 -%}{%- assign c_t = 'UH755' -%}{%- assign c_w = '5 W' -%}{%- assign c_r = 'Up to 17 km' -%}{%- assign c_k = 'Single' -%}
+                  {%- when 6 -%}{%- assign c = p_x50 -%}{%- assign c_t = 'XTRAK50 PRO' -%}{%- assign c_w = '5 W' -%}{%- assign c_r = 'Up to 17 km' -%}{%- assign c_k = 'Single' -%}
+                {%- endcase -%}
+                {%- if c.id -%}
+                <tr><th scope="row"><a href="{{ c.url }}">{{ c_t }}</a></th><td>{{ c_w }}</td><td>{{ c_r }}</td><td>{{ c_k }}</td><td>{{ c.price | money_without_trailing_zeros }}</td></tr>
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        <p class="ful-note">Range is line of sight, as listed on each product page. Tell us where you go and we will match the power to the country.</p>
+      </div>
+      <div class="ful-rows">
+        {%- for i in (1..5) -%}
+          {%- case i -%}
+            {%- when 1 -%}{%- assign c = p_x50 -%}{%- assign c_t = 'Uniden XTRAK50 PRO' -%}{%- assign c_n = '5 W, IP67, OLED, location sharing' -%}
+            {%- when 2 -%}{%- assign c = p_uh755 -%}{%- assign c_t = 'Uniden UH755' -%}{%- assign c_n = '5 W, splashproof, metal alloy chassis' -%}
+            {%- when 3 -%}{%- assign c = p_uh620 -%}{%- assign c_t = 'Uniden UH620-2 Max' -%}{%- assign c_n = '2 W twin pack with voice scramble' -%}
+            {%- when 4 -%}{%- assign c = p_uh45 -%}{%- assign c_t = 'Uniden UH45 MAX' -%}{%- assign c_n = 'Ultra compact, Kid Zone Plus' -%}
+            {%- when 5 -%}{%- assign c = p_accx50 -%}{%- assign c_t = 'Uniden ACCX50 car kit' -%}{%- assign c_n = 'Charge and mount an XTRAK50 in the car' -%}
+          {%- endcase -%}
+          {%- if c.id -%}
+          {%- assign c_alt = c_t -%}
+          <a class="ful-row" href="{{ c.url }}">
+            <div class="ful-row__img">{{ c.featured_image | image_url: width: 200 | image_tag: alt: c_alt, loading: 'lazy' }}</div>
+            <div><div class="ful-row__t">{{ c_t }}</div><div class="ful-row__n">{{ c_n }}</div></div>
+            <div class="ful-row__p">{{ c.price | money_without_trailing_zeros }}</div>
+          </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="ful-sec" id="ful-guide">
+    <h2>Choosing a UHF radio</h2>
+    <ol class="ful-steps">
+      <li><div><b>Handheld, in car, or both</b>A handheld goes where you go. An in car radio runs on vehicle power with an external antenna. The XTRAK Pro radios share location with each other through the app.</div></li>
+      <li><div><b>Watts</b>Our handhelds run from 500mW up to 5 W. Our in car radios put out up to 5 W. More power suits longer distances and rougher country.</div></li>
+      <li><div><b>Antenna</b>In the car, the antenna matters as much as the radio. A 3 dBi whip such as the <a href="{{ p_at380.url }}">AT380</a> is made for hilly country and town. The <a href="{{ p_atx970t.url }}">ATX970 Twin</a> comes with 6.6 and 3.0 dBi whips for all round use.</div></li>
+      <li><div><b>Channels in Australia</b>UHF CB uses the Australian 80 channel band. Voice is blocked on channels 22 and 23, which are kept for telemetry and telecommand.</div></li>
+      <li><div><b>12V or 24V</b>Running a truck? The XTRAK80, XTRAK80 PRO, X80 and X85 are listed for 12/24V.</div></li>
+      <li><div><b>Fit it or book it in</b>A handheld only needs a charge and a channel. An in car radio needs power, a mount and an antenna run, and that is the work we do at Albion Park Rail and South Nowra.</div></li>
+    </ol>
+  </section>
+
+  <section class="ful-sec" id="ful-fit">
+    <h2>Fitting at our two stores</h2>
+    <div class="ful-three">
+      <div class="ful-box"><h3>The radio</h3><p>Mounted under the dash, in a console, on a bracket or in a DIN slot, and wired to vehicle power with the fused lead.</p></div>
+      <div class="ful-box"><h3>The antenna</h3><p>On a bracket, bull bar or guard mount to suit your vehicle, with the coax run out of sight.</p></div>
+      <div class="ful-box"><h3>The mic</h3><p>Placed where you can reach it, with the magnetic mount on XTRAK radios set up for you.</p></div>
+    </div>
+    <p class="ful-note">Book at Albion Park Rail or South Nowra, or call either store and we will talk you through it.</p>
+  </section>
+
+  <section class="ful-sec" id="ful-why">
+    <h2>Why buy from Frankies</h2>
+    <div class="ful-two">
+      <div class="ful-box"><h3>Fitted by auto electricians</h3><p>We fit radios, antennas and mounts in our own workshops at Albion Park Rail and South Nowra.</p></div>
+      <div class="ful-box"><h3>Advice before you buy</h3><p>Tell us the vehicle and where you drive. We match the radio, antenna and accessories so it all works together.</p></div>
+      <div class="ful-box"><h3>Support close to home</h3><p>This product has a manufacturer warranty, handled by Frankies. Your rights under the Australian Consumer Law apply. Keep your receipt and come to us with any question.</p></div>
+      <div class="ful-box"><h3>Easy to pay</h3><p>Pay with Afterpay, Zip or PayPal at checkout.</p></div>
+    </div>
+  </section>
+
+  <section class="ful-sec" id="ful-reviews">
+    <h2>Customer reviews</h2>
+    <div class="ful-two">
+      <blockquote class="ful-quote"><p>I had a fantastic experience! The service was excellent &hellip; Plus, the prices are great!</p><cite>Ray Smith, review on our homepage</cite></blockquote>
+      <blockquote class="ful-quote"><p>Always happy and confident with my experience at Frankies Auto Electrics. &hellip; The customer service here is also quite great, making the whole process more simple and less of a hassle.</p><cite>Jai Pralica, review on our homepage</cite></blockquote>
+    </div>
+  </section>
+
+  {%- capture faq_q1 -%}Will it talk to my mate's older radio?{%- endcapture -%}
+  {%- capture faq_a1 -%}Yes, on the channels they share. Our radios use the Australian 80 channel band, and older 40 channel radios can reach only the channels in common.{%- endcapture -%}
+  {%- capture faq_q2 -%}What are channels 22 and 23 for?{%- endcapture -%}
+  {%- capture faq_a2 -%}They are kept for telemetry and telecommand, so voice transmission is blocked on both.{%- endcapture -%}
+  {%- capture faq_q3 -%}How far will a handheld reach?{%- endcapture -%}
+  {%- capture faq_a3 -%}It depends on power and the country you are in. Our pages list 3 km plus line of sight for the 500mW UH45 MAX and up to 17 km line of sight for 5 W radios such as the XTRAK50 PRO. Radios with duplex can work through a repeater for more reach.{%- endcapture -%}
+  {%- capture faq_q4 -%}What does XTRAK Pro location sharing do?{%- endcapture -%}
+  {%- capture faq_a4 -%}With the XTRAK Pro Bluetooth app, XTRAK Pro handhelds and in car radios can share where each one is. It needs a phone with Bluetooth 4.0 and GPS turned on.{%- endcapture -%}
+  {%- capture faq_q5 -%}Will an in car radio run in my truck?{%- endcapture -%}
+  {%- capture faq_a5 -%}The XTRAK80, XTRAK80 PRO, X80 and X85 are listed for 12/24V, so they suit 12V and 24V vehicles.{%- endcapture -%}
+  {%- capture faq_q6 -%}What antenna does an in car radio need?{%- endcapture -%}
+  {%- capture faq_a6 -%}An external UHF CB antenna. The packs on this page come with one, or pick one such as the AT380 and we will mount it to suit your vehicle.{%- endcapture -%}
+  {%- capture faq_q7 -%}Can you fit it for me?{%- endcapture -%}
+  {%- capture faq_a7 -%}Yes. We fit Uniden radios and antennas at Albion Park Rail and South Nowra. Book online or call either store.{%- endcapture -%}
+
+  <section class="ful-sec ful-faq" id="ful-faq">
+    <h2>Questions</h2>
+    <details><summary>{{ faq_q1 }}</summary><p>{{ faq_a1 }}</p></details>
+    <details><summary>{{ faq_q2 }}</summary><p>{{ faq_a2 }}</p></details>
+    <details><summary>{{ faq_q3 }}</summary><p>{{ faq_a3 }}</p></details>
+    <details><summary>{{ faq_q4 }}</summary><p>{{ faq_a4 }}</p></details>
+    <details><summary>{{ faq_q5 }}</summary><p>{{ faq_a5 }}</p></details>
+    <details><summary>{{ faq_q6 }}</summary><p>{{ faq_a6 }}</p></details>
+    <details><summary>{{ faq_q7 }}</summary><p>{{ faq_a7 }} <a href="{{ book_url }}">Book fitting</a>.</p></details>
+  </section>
+
+  <section class="ful-sec" id="ful-visit" aria-label="Visit or call">
+    <div class="ful-final">
+      <h2>Pick your radio. We will fit it right.</h2>
+      <p class="ful-final__lead">Order online, or book it in and drive away with the radio mounted, the antenna on and the cables tidy.</p>
+      <div class="ful-btns">
+        <a class="ful-btn ful-btn--red" href="{{ shop_url }}">Shop Uniden</a>
+        <a class="ful-btn" href="{{ book_url }}">Book fitting</a>
+        <a class="ful-btn" href="tel:0242572636">Call (02) 4257 2636</a>
+      </div>
+      <div class="ful-stores">
+        <div class="ful-store"><b>Albion Park Rail</b><address>69 Princes Highway, Albion Park Rail NSW 2527</address><a href="tel:0242572636">(02) 4257 2636</a><div>Monday to Friday 8am to 5pm</div><div>Saturday 8am to 4pm</div><div>Sunday 9am to 4pm</div></div>
+        <div class="ful-store"><b>South Nowra</b><address>4/142 Princes Highway, South Nowra NSW 2541</address><a href="tel:0244235254">(02) 4423 5254</a><div>Monday to Friday 8am to 5pm</div><div>Saturday 8am to 4pm</div><div>Sunday closed</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": {{ faq_q1 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a1 | json }}}},
+    {"@type": "Question", "name": {{ faq_q2 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a2 | json }}}},
+    {"@type": "Question", "name": {{ faq_q3 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a3 | json }}}},
+    {"@type": "Question", "name": {{ faq_q4 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a4 | json }}}},
+    {"@type": "Question", "name": {{ faq_q5 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a5 | json }}}},
+    {"@type": "Question", "name": {{ faq_q6 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a6 | json }}}},
+    {"@type": "Question", "name": {{ faq_q7 | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ faq_a7 | json }}}}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Uniden landing",
+  "tag": "section",
+  "class": "fae-uniden-landing",
+  "settings": []
+}
+{% endschema %}

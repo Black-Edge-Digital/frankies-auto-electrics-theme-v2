@@ -1,0 +1,140 @@
+{% capture options %}
+  {
+    "breakpoints": {
+      "0": {
+        "spaceBetween": 8,
+        "slidesPerView": "auto",
+        "slidesOffsetAfter": 24,
+        "slidesOffsetBefore": 24
+      }
+    }
+  }
+{% endcapture %}
+
+{% assign alphabet = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z' %}
+{% assign characters = alphabet | split: ',' %}
+
+{% liquid
+  paginate page.metafields.custom.brand.value by 300
+    assign total_brands = page.metafields.custom.brand.value.count
+  endpaginate
+%}
+
+<section class="brand-filter section-{{ section.id }}-padding">
+  <div class="brand-filter__heading__wrapper">
+    <h2 class="brand-filter__heading pd-heading #container pd-heading--2">
+      {{ section.settings.heading }}
+    </h2>
+  </div>
+
+  <div class="brand-filter__list__wrapper">
+    <div class="brand-filter__list #container #container--mb-disabled">
+      <h3 class="brand-filter__title pd-heading pd-heading--3">{{ section.settings.title }}:</h3>
+
+      <div class="brand-filter__chars hide-tablet-and-down">
+        {% for c in characters %}
+          <a href="#brand-{{ c | downcase }}" class="brand-filter__char">{{ c }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="brand-filter__chars hide-desktop-and-up">
+        <swiper-carousel data-swiper-options="{{ options | escape }}">
+          <div class="swiper">
+            <div class="swiper-wrapper">
+              {% for c in characters %}
+                <div class="swiper-slide">
+                  <a href="#brand-{{ c | downcase }}" class="brand-filter__char">{{ c }}</a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </swiper-carousel>
+      </div>
+
+      <p class="brand-filter__total">{{ total_brands }} brands</p>
+    </div>
+  </div>
+</section>
+
+{% paginate page.metafields.custom.brand.value by 300 %}
+  <script>
+    const brands = {{ page.metafields.custom.brand.value | json }}
+
+    function updateTotal(char = location.hash.charAt(location.hash.length - 1)) {
+      let count = brands.length;
+      const total = document.querySelector('.brand-filter__total');
+
+      if (char) {
+        count = brands.filter(i => i.title.toLowerCase().startsWith(char)).length;
+      } else count = brands.length;
+    
+      total.innerHTML = `${count} brands`
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      updateTotal();
+      
+      if (location.hash) {
+        setTimeout(() => {
+          document.querySelector(location.hash).scrollIntoView({
+            behavior: 'smooth'
+          })
+        }, 1000)
+      }
+    });
+
+    const chars = document.querySelectorAll('.brand-filter__char');
+
+    chars?.forEach(i => {
+      i.addEventListener('click', () => {
+        chars.forEach(i => i.classList.remove('active'));
+        i.classList.add('active');
+        updateTotal(i.href[i.href.length - 1])
+      })
+    })
+  </script>
+{% endpaginate %}
+
+<script>
+  const stickyElm = document.querySelector('.brand-filter-section-wrapper');
+
+  const observer = new IntersectionObserver(
+    ([e]) => {
+      console.log(e);
+      e.target.classList.toggle('isSticky', e.intersectionRatio < 1);
+    },
+    {
+      threshold: [1],
+    },
+  );
+
+  // const observer = new IntersectionObserver((...anything) => {
+  //   console.log(anything)
+
+  // }, {
+  //   root: document.querySelector('#scrollArea'),
+  //   rootMargin: '0px',
+  //   threshold: 1.0,
+  // });
+  observer.observe(stickyElm);
+</script>
+
+{% schema %}
+{
+  "name": "Brand filter",
+  "class": "brand-filter-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by brands"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand filter"
+    }
+  ]
+}
+{% endschema %}

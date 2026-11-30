@@ -1,0 +1,100 @@
+.shop-by-category-grid {
+  --sbc-gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(var(--sbc-columns-mobile, 2), minmax(0, 1fr));
+  gap: var(--sbc-gap);
+  width: 100%;
+}
+
+@media (min-width: 750px) {
+  .shop-by-category-grid {
+    --sbc-gap: 1.25rem;
+    grid-template-columns: repeat(var(--sbc-columns, 5), minmax(0, 1fr));
+  }
+}
+
+.sbc-card {
+  --sbc-radius: 1.25rem;
+  --sbc-overlay: 0.42;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--sbc-radius);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: #fff;
+  isolation: isolate;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sbc-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sbc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.sbc-card:hover .sbc-card__image {
+  transform: scale(1.04);
+}
+
+.sbc-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.sbc-card__image,
+.sbc-card__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.sbc-card__placeholder {
+  background: linear-gradient(135deg, #2a2a2a 0%, #444 100%);
+}
+
+.sbc-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, calc(var(--sbc-overlay) + 0.18)) 0%,
+    rgba(0, 0, 0, calc(var(--sbc-overlay) * 0.55)) 55%,
+    rgba(0, 0, 0, calc(var(--sbc-overlay) * 0.2)) 100%
+  );
+  pointer-events: none;
+}
+
+.sbc-card__title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 1rem;
+  max-width: 92%;
+  font-size: clamp(0.95rem, 1.1vw + 0.55rem, 1.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 750px) {
+  .sbc-card__title {
+    padding: 0 1.15rem;
+  }
+}

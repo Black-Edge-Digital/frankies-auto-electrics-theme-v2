@@ -1,0 +1,80 @@
+{%- liquid
+  assign starts_at = section.settings.starts_at
+  assign is_live = false
+  if request.design_mode
+    assign is_live = true
+  elsif starts_at != blank
+    assign start_seconds = starts_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if start_seconds > 0 and now_seconds >= start_seconds
+      assign is_live = true
+    endif
+  endif
+-%}
+{%- if is_live and section.settings.text != blank -%}
+<section class="fxm fxm--workshop">
+  <div class="fxm__service"><div class="fxm__frame">
+    <p>{{ section.settings.text | escape }}</p>
+    {%- if section.settings.link != blank -%}
+      <a href="{{ section.settings.link }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a>
+    {%- endif -%}
+  </div></div>
+</section>
+{%- endif -%}
+
+<style>
+.fxm{--blue:#2a9ad9;color:#16212d;font-family:inherit}
+.fxm *{box-sizing:border-box}
+.fxm a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fxm__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fxm__service{background:#15324f;color:#fff;border-top:1px solid #244a6b}
+.fxm__service .fxm__frame{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.4rem;padding-block:1.1rem}
+.fxm .fxm__service p{margin:0;color:#d6e4f0;font-size:.98rem;line-height:1.45}
+.fxm__service a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:800;color:#9fd8fb;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+@media(max-width:699px){
+.fxm__frame{width:calc(100% - 2rem)}
+.fxm__service .fxm__frame{flex-direction:column;align-items:flex-start;gap:.4rem;padding-block:.9rem}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas workshop strip",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Need help choosing? Our workshops are in Albion Park Rail and South Nowra, NSW."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Link label",
+      "default": "Talk to our team"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas workshop strip"
+    }
+  ]
+}
+{% endschema %}

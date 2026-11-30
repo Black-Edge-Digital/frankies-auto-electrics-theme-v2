@@ -1,0 +1,42 @@
+{% comment %}
+  Product Bundle Price Maps
+  -------------------------
+  Edit THIS file when adding/changing complementary promo pricing.
+  Included by snippets/product-bundle.liquid (shared scope via {% include %}).
+
+  ID mappings format: "main_product_id:complementary_product_id"
+  Keep custom_price_values, custom_title_values, and disabled_indices aligned by index.
+  Prices are in cents (100 = $1.00, 0 = free display price).
+
+  Priority when resolving a complementary item:
+    1. ID pair (custom_price_mappings)
+    2. Tag (tag_price_mappings)
+    3. Vendor + stock status (vendor_stock_mappings)
+{% endcomment %}
+
+{% liquid
+  # Legacy complementary-only ID list (unused by current match loop; kept for reference).
+  assign custom_price_product_ids = "7866486980701,7836652830813,7835436482653,7866545635421,8011961827421" | split: ","
+
+  # ── ID pair mappings ─────────────────────────────────────────
+  # Format: "main_product_id:complementary_product_id"
+  assign custom_price_mappings = "7911586070621:7866486980701,7911569326173:7866486980701,7911549141085:7866486980701,7916435046493:7836652830813,7916448284765:7836652830813,7835843002461:7835436482653,7895416799325:7866545635421,7836573597789:8011961827421,7866509328477:7866486980701,7866509361245:7866486980701,8011907727453:7866486980701,7833836879965:7833836879965,7872577536093:8022584164445,7835113193565:7866505232477,7833751060573:7866505232477,7835113029725:7866505232477" | split: ","
+  assign custom_price_values = "100,100,100,100,100,0,0,0,0,0,0,0,0,0,0,0" | split: ","
+  assign custom_title_values = "Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Special Offer: Add for $1,Comes with Free Camera!,Comes with Free Hard wire Kit!,Comes with Free Reverse Camera!,Includes FREE Aerpro BSX208 Install Kit!,Includes FREE Aerpro BSX208 Install Kit!,Includes FREE Aerpro BSX208 Install Kit!,Buy 1 Get 1 FREE!,Comes with Free Reverse Camera and Microphone!,Free Stinger STK8 wiring kit!,Free Stinger STK8 wiring kit!,Free Stinger STK8 wiring kit!" | split: ","
+  assign disabled_indices = "6,7,8,9,10,12,13,14,15" | split: ","
+
+  # ── Tag-based mappings (bulk freebies) ───────────────────────
+  # Format: "main_product_tag:complementary_product_id"
+  assign tag_price_mappings = "headunitonly:7833836945501" | split: ","
+  assign tag_price_values = "0" | split: ","
+  assign tag_title_values = "Score a FREE Mount!" | split: ","
+  assign tag_disabled_indices = "0" | split: ","
+
+  # ── Vendor + stock_status mappings (AND logic) ───────────────
+  # Format: "vendor:stock_status:complementary_product_id"
+  # Vendor/stock normalized: lowercased, stripped of '_', '-', ' '.
+  assign vendor_stock_mappings = "supercharge:clickcollect:7833836945501" | split: ","
+  assign vendor_stock_price_values = "0" | split: ","
+  assign vendor_stock_title_values = "Score a FREE Mount!" | split: ","
+  assign vendor_stock_disabled_indices = "0" | split: ","
+%}

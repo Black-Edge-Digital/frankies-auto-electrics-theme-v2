@@ -1,0 +1,67 @@
+<div class="pd-header__nav mobile-nav dst-inactive">
+  <div class="pd-nav-overlay"></div>
+
+  <div class="mobile-nav-inner">
+    <div class="pd-nav-heading">
+      <a>Menu</a>
+      <button toggle-mobile-nav-button aria-label="Close mobile nav" class="pd-button-close">
+        {% render 'icon.svg', type: 'close' %}
+      </button>
+    </div>
+    {%- render 'pd-header-nav', menu: section.settings.menu_mobile -%}
+    {%- render 'pd-header-subnav' -%}
+
+    <div class="pd-nav-footer" style="margin-top: auto;">
+      <div class="pd-nav-footer__inner">
+        {% liquid
+          assign footer_links = section.blocks | where: 'type', 'mb_footer_link'
+          assign footer_contacts = section.blocks | where: 'type', 'mb_footer_contact' | first
+          assign text_with_icon = section.blocks | where: 'type', 'mb_footer_icon_text'
+        %}
+
+        {% if footer_links.size > 0 %}
+          {% for item in footer_links %}
+            <div class="pd-nav-footer__item">
+              <a href="{{ item.settings.url }}" class="pd-nav-footer__link">
+                {{ item.settings.title }}
+              </a>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if text_with_icon.size > 0 %}
+          {% for item in text_with_icon %}
+            <div class="pd-nav-footer__item">
+              {% render 'icon', name: item.settings.icon, load: true %}
+
+              <p class="pd-nav-footer__link">
+                {{ item.settings.text }}
+              </p>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if footer_contacts %}
+          {% if footer_contacts.settings.email %}
+            <div class="pd-nav-footer__item">
+              {% render 'icon', name: 'mail', load: true %}
+
+              <a href="mailto:{{ footer_contacts.settings.email }}" class="pd-nav-footer__link">
+                {{ footer_contacts.settings.email }}
+              </a>
+            </div>
+          {% endif %}
+
+          {% if footer_contacts.settings.phone_number %}
+            <div class="pd-nav-footer__item">
+              {% render 'icon', name: 'phone', load: true %}
+              <a href="tel:{% render 'fae-tel-href', phone: footer_contacts.settings.phone_number %}" class="pd-nav-footer__link">
+                {{ footer_contacts.settings.phone_number }}
+              </a>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

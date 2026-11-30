@@ -1,0 +1,147 @@
+{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+  {%- capture cards -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'card' and block.settings.collection != blank -%}
+        {%- assign col = block.settings.collection -%}
+        {%- assign card_image = block.settings.image | default: col.featured_image -%}
+        {%- assign card_text = block.settings.text -%}
+        {%- if card_text == blank -%}
+          {%- case col.handle -%}
+            {%- when 'headunits' -%}{%- assign card_text = 'Stay connected and in control on the road.' -%}
+            {%- when 'car-subwoofers' -%}{%- assign card_text = 'Add the bass your music deserves.' -%}
+            {%- when 'car-speakers' -%}{%- assign card_text = 'Clearer, crisper sound for every drive.' -%}
+            {%- when 'batteries' -%}{%- assign card_text = 'Reliable power when you need it most.' -%}
+          {%- endcase -%}
+        {%- endif -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="fxm__gear-card" href="{{ col.url }}">
+            <span class="fxm__gear-media">
+              {%- if card_image != blank -%}
+                {{ card_image | image_url: width: 700 | image_tag: widths: '240,360,480,700', sizes: '(min-width: 920px) 23vw, 46vw', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+            </span>
+            <span class="fxm__gear-copy">
+              <strong>{{ block.settings.label | default: col.title | escape }}</strong>
+              {%- if card_text != blank -%}<span class="fxm__gear-text">{{ card_text | escape }}</span>{%- endif -%}
+              <span class="fxm__btn">{{ block.settings.button_label | default: section.settings.button_label | escape }}</span>
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cards contains '<li' -%}
+    <section class="fxm fxm--gear">
+      <div class="fxm__frame fxm__sec">
+        <div class="fxm__gear-head">
+          {%- if section.settings.kicker != blank -%}<p class="fxm__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+          <h2 class="fxm__h2">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.subheading != blank -%}<p class="fxm__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+        </div>
+        <ul class="fxm__gear-grid" role="list">{{ cards }}</ul>
+      </div>
+    </section>
+    {% render 'fae-christmas-base' %}
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+.fxm--gear{background:#f8f0e6}
+.fxm__gear-head{margin-bottom:1.4rem}
+.fxm .fxm__gear-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.fxm__gear-card{display:flex;flex-direction:column;height:100%;background:transparent}
+.fxm__gear-media{display:block;aspect-ratio:1.15/1;background:#e8e2d9;overflow:hidden}
+.fxm .fxm__gear-media img{width:100%;height:100%;object-fit:contain;display:block}
+.fxm__gear-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;flex:1;padding:1rem}
+.fxm__gear-copy strong{color:var(--navy);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.2}
+.fxm__gear-text{color:var(--muted);font-size:.82rem;line-height:1.35}
+.fxm__gear-copy .fxm__btn{margin-top:auto;min-height:38px;padding:.5rem .95rem;font-size:.85rem}
+@media(max-width:919px){.fxm .fxm__gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:699px){.fxm .fxm__gear-grid{gap:.65rem}.fxm__gear-copy{padding:.75rem}}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas gear cards",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Good gear for the long way home"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good gear for the long way home."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Popular upgrades and essentials for summer driving, road trips and beyond."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Default button label",
+      "default": "View deal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Title override",
+          "info": "Leave blank to use the collection title."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override",
+          "info": "Leave blank to use the collection image."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Short description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label override"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Christmas gear cards"
+    }
+  ]
+}
+{% endschema %}

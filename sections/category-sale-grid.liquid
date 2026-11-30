@@ -1,0 +1,213 @@
+{% capture Content %}
+  <section class="category-sale-grid">
+    <div class="category-grid-wrapper">
+      <div class="category-grid-scroll">
+        {% for block in section.blocks %}
+          {% assign col_span = block.settings.column_span | default: '1' %}
+          {% assign row_span = block.settings.row_span | default: '1' %}
+          <div class="category-tile" style="grid-column: span {{ col_span }}; grid-row: span {{ row_span }};">
+            {% assign desktop_image = block.settings.image_desktop %}
+            {% assign mobile_image = block.settings.image_mobile %}
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" target="_blank">
+                <picture>
+                  {% if mobile_image != blank %}
+                    <source srcset="{{ mobile_image | image_url: width: 600 }}" media="(max-width: 767px)">
+                  {% endif %}
+                  <img src="{{ desktop_image | image_url: width: 1200 }}" alt="Promo Image" loading="lazy">
+                </picture>
+              </a>
+            {% else %}
+              <picture>
+                {% if mobile_image != blank %}
+                  <source srcset="{{ mobile_image | image_url: width: 600 }}" media="(max-width: 767px)">
+                {% endif %}
+                <img src="{{ desktop_image | image_url: width: 1200 }}" alt="Promo Image" loading="lazy">
+              </picture>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endcapture %}
+
+
+{% render 'section-body',
+    content: Content,
+    container: section.settings.section_layout,
+    paint: 'none'
+%}
+
+{% schema %}
+{
+  "name": "Category Sale Grid",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+        "type": "select",
+        "id": "section_layout",
+        "label": "t:g.section.layout.label",
+        "options": [
+            {
+                "value": "container",
+                "label": "Container"
+            },
+            {
+                "value": "full",
+                "label": "Full width"
+            }
+        ],
+        "default": "full"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional Link"
+        },
+        {
+          "type": "select",
+          "id": "column_span",
+          "label": "Column Span",
+          "default": "1",
+          "options": [
+            { "value": "1", "label": "1 Column" },
+            { "value": "2", "label": "2 Columns" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "row_span",
+          "label": "Row Span",
+          "default": "1",
+          "options": [
+            { "value": "1", "label": "1 Row" },
+            { "value": "2", "label": "2 Rows" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Sale Grid",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+/* Desktop Wrapper */
+.category-grid-wrapper {
+  padding: 2rem 1rem;
+  margin: auto;
+  overflow: hidden;
+}
+
+/* Grid for desktop */
+.category-grid-scroll {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4-column base */
+  grid-auto-rows: auto;
+  gap: 20px;
+}
+
+/* Tile Styling */
+.category-tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.category-tile a:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Mobile Slider Mode --- */
+@media screen and (max-width: 767px) {
+  .category-grid-scroll {
+    display: flex !important;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .category-tile {
+    flex: 0 0 auto;
+    width: 75vw;
+    scroll-snap-align: start;
+  }
+
+  .category-grid-wrapper {
+    padding: 1rem 0;
+  }
+}
+  @media screen and (max-width: 767px) {
+  .category-grid-scroll {
+    display: flex !important;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+
+    animation: nudge-scroll 7.2s ease-in-out infinite;
+  }
+
+  .category-tile {
+    flex: 0 0 auto;
+    width: 75vw;
+    scroll-snap-align: start;
+  }
+
+  @keyframes nudge-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    5% {
+      transform: translateX(-8%);
+    }
+    10% {
+      transform: translateX(4%);
+    }
+    15% {
+      transform: translateX(-4%);
+    }
+    20% {
+      transform: translateX(2%);
+    }
+    25% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+</style>

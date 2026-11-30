@@ -1,0 +1,306 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "s_page-header",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "invert",
+        "bg_image": "shopify://shop_images/pexels-cottonbro-4646214.jpg",
+        "image_size": "250px",
+        "mobile_image_size": "250px",
+        "bg_image_overlay": 30,
+        "text_position": "inside",
+        "custom_text": ""
+      }
+    },
+    "main": {
+      "type": "s_page",
+      "disabled": true,
+      "settings": {
+        "content_width": 80,
+        "font_scale": 100
+      }
+    },
+    "d_hero_image_hqzVcG": {
+      "type": "d_hero-image",
+      "blocks": {
+        "heading_bpWbYq": {
+          "type": "heading",
+          "settings": {
+            "heading": "STAY ON THE ROAD LEGALLY AND SAFELY",
+            "heading_scale": 120
+          }
+        },
+        "text_6C68mh": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Frankies Auto Electrics and Car Audio is a Smart Start service centre at Albion Park Rail and South Nowra.<br/><br/></p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_bpWbYq",
+        "text_6C68mh"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "section_layout": "full",
+        "image": "shopify://shop_images/image_14.png",
+        "image_size": "origin",
+        "mobile_image_size": "350px",
+        "overlay": 35,
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_opacity": 65,
+        "pattern_animation": "none",
+        "use_box": false,
+        "text_position": "center-left",
+        "mobile_offset": false
+      }
+    },
+    "d_contact_form_tXnbBP": {
+      "type": "d_contact-form",
+      "blocks": {
+        "date_HNbDhn": {
+          "type": "date",
+          "settings": {
+            "width": "6",
+            "label": "Select Appointment Date",
+            "placeholder": "",
+            "is_required": false
+          }
+        },
+        "select_NjKGk6": {
+          "type": "select",
+          "settings": {
+            "width": "6",
+            "label": "Select Shop Location",
+            "options": "Frankies South Nowra, Frankies Albion Park"
+          }
+        }
+      },
+      "block_order": [
+        "date_HNbDhn",
+        "select_NjKGk6"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "content_width": 80,
+        "image_width": 50,
+        "image_position": "left"
+      }
+    },
+    "multicolumn_widget_EMKYPC": {
+      "type": "multicolumn-widget",
+      "blocks": {
+        "column_KMbMVj": {
+          "type": "column",
+          "settings": {
+            "title": "What is Smart Start Interlock?",
+            "description": "<p>A Smart Start Interlock is an electronic breath-testing device that links to the ignition system of a vehicle. <br/><br/>Before you can drive, the interlock requires the driver to complete a breath test on the interlock. If the device detects that you have alcohol in your body, the interlock will stop the vehicle starting. Random breath tests are also required to be passed during a journey. Additionally, there is a camera that takes a photo of the driver when a breath sample is provided. <br/><br/>Frankies Auto Electrics and Car Audio is a Smart Start service centre. Smart Start is one of five accredited interlock providers listed by NSW Government. Our workshops at Albion Park Rail and South Nowra are close to Shellharbour, Windang, Kiama, Jamberoo, Calderwood, Gerringong, Nowra, Berry and Jervis Bay. We fit the device and help you meet your obligations under the program run by Transport for NSW. <br/><br/>Under the NSW Alcohol Interlock Program, all drivers convicted of mid range, high range, repeat and other serious drink driving offences in NSW must have an interlock installed. In NSW, the administration fee for issuing an interlock licence is $205 (NSW Government, read 1 November 2026). It is on top of your provider's device costs, and it may be waived for eligible concession card holders or people approved for Severe Financial Hardship. Source: <a href=\"https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/demerits-penalties-and-offences/offences/alcohol-and-drug-offences/alcohol-interlock-program\">NSW Government Alcohol Interlock Program</a>. <br/><br/><br/><br/></p>"
+          }
+        },
+        "column_BjAXmU": {
+          "type": "column",
+          "settings": {
+            "title": "Why Choose Frankies Auto Electrics?",
+            "description": "<p>✅   Serving the Illawarra since 1993<br/></p><p>✅   Experienced installers<br/>✅   Two convenient locations<br/><em>Albion Park Rail and South Nowra<br/></em>✅   Quick installation process<br/>✅   Servicing Monday to Saturday<br/>✅   Listed Smart Start service centre<br/>✅   Fast and Friendly Service<br/>✅   Ongoing Support & Monthly Servicing <br/>✅   Flexible Appointment Times<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_KMbMVj",
+        "column_BjAXmU"
+      ],
+      "custom_css": [
+        "h3 {margin-top: 24px;}"
+      ],
+      "settings": {
+        "section_heading": ""
+      }
+    },
+    "d_rich_text_7LEhMQ": {
+      "type": "d_rich-text",
+      "blocks": {
+        "text_JGkiAU": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Stay On The Road With Confidence – Smart Start Interlocks Installed at Frankies Auto Electrics</strong><br/><br/>At <strong>Frankies Auto Electrics</strong>, we provide fast, affordable, and professional installation of Smart Start Interlocks—NSW’s leading alcohol interlock device. Whether you're entering the interlock program after a drink-driving offence or just need reliable service and support, we’re here to help you get back behind the wheel safely and legally.<br/><br/><strong>What is a Smart Start Interlock?</strong><br/><br/>The <strong>Smart Start Interlock device</strong> is a breath-testing unit connected to your vehicle’s ignition. It requires a clean breath sample before allowing your engine to start, helping you meet court and Transport for NSW interlock program requirements. With advanced features, real-time camera verification, and ease of use, it’s the most trusted solution for safe and compliant driving.<br/><br/><strong>Why Choose Frankies for Your Interlock Installation?</strong></p><ul><li>✅ <strong>Certified Installers in NSW<br/></strong>Our technicians are trained to install Smart Start Interlocks in line with Transport for NSW requirements.</li><li>✅ <strong>Same-Day or Next-Day Installation *</strong><em>Conditions apply</em><strong><br/></strong>Need to get back on the road quickly? We offer prompt, no-fuss installation appointments.</li><li>✅ <strong>Simple, Hassle-Free Setup<br/></strong>We guide you through the process—from installation to training on how to use the device.</li><li>✅ <strong>24/7 Support From Smart Start</strong><br/>You’re never alone. The Smart Start team is available anytime for help and advice.</li><li>✅ <strong>Easy Servicing<br/></strong>Monthly servicing is fast and efficient at our workshop, ensuring minimal disruption to your routine.<br/></li></ul><p><strong>Features of the Smart Start Interlock Device</strong></p><ul><li>🔒 <strong>High Accuracy Alcohol Detection</strong><br/>Industry-leading technology ensures reliable breath sample results every time.</li><li>📸 <strong>Camera for Identity Verification</strong><br/>The interlock camera takes a photo of the driver during each breath test.</li><li>📱 <strong>User-Friendly Interface</strong><br/>No confusing steps—just easy instructions, fast start-up, and intuitive operation.</li><li>🚗 <strong>Discreet Design</strong><br/>Compact and sleek, the device blends seamlessly into your car’s interior.</li><li>🔧 <strong>Remote Unlock Available</strong><br/>Missed a service? Ask us about remote unlocking options to avoid towing fees.</li></ul><p><strong><br/>Book Your Smart Start Interlock Installation Today</strong><br/><br/>We’re proud to support drivers across <strong>Albion Park, Wollongong</strong>, and the <strong>Illawarra region</strong> with expert interlock installation and servicing.<br/><br/>📞 <strong>Call us now</strong> or <strong>book online</strong> to schedule your installation.</p><p><br/>  📍 Visit us at <strong><br/>69 Princes Highway, Albion Park Rail NSW.<br/>Or <br/>4/142 Princes Highway, South Nowra NSW.</strong></p><p><strong><br/>Frankies Auto Electrics and Car Audio: serving the Illawarra since 1993.</strong></p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_JGkiAU"
+      ],
+      "custom_css": [
+        "* {color: #282828;}"
+      ],
+      "settings": {
+        "color_scheme": "main",
+        "content_width": 100,
+        "text_align": "left",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    },
+    "1744847655863ae633": {
+      "type": "apps",
+      "blocks": {
+        "forms_inline_i4AJH7": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "431117",
+            "text_color": "#202020",
+            "button_background_color": "#455c66",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_i4AJH7"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "d_hero_image_R9ejy4": {
+      "type": "d_hero-image",
+      "settings": {
+        "color_scheme": "",
+        "section_layout": "full",
+        "image": "shopify://shop_images/image_3.png",
+        "image_size": "origin",
+        "mobile_image_size": "origin",
+        "overlay": 25,
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_opacity": 65,
+        "pattern_animation": "none",
+        "use_box": false,
+        "text_position": "center-center",
+        "mobile_offset": false
+      }
+    },
+    "d_image_with_text_9kYKeG": {
+      "type": "d_image-with-text",
+      "blocks": {
+        "text_NMA4D8": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Frankies Auto Electrics and Car Audio is a Smart Start service centre with two stores in NSW: 69 Princes Highway, Albion Park Rail and 4/142 Princes Highway, South Nowra. <br/><br/></strong></p>",
+            "enlarge_text": true
+          }
+        }
+      },
+      "block_order": [
+        "text_NMA4D8"
+      ],
+      "custom_css": [
+        "* {color: #000; margin-top: 0px;}",
+        "img {width: 100px; margin: 15px auto;}",
+        "div {background: #fff;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "section_layout": "container",
+        "image": "shopify://shop_images/image_17.png",
+        "image_size": "100px",
+        "mobile_image_size": "origin",
+        "image_width": 30,
+        "image_position": "left",
+        "text_position": "center-center",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    },
+    "d_image_with_text_xWwdBq": {
+      "type": "d_image-with-text",
+      "blocks": {
+        "heading_Qwxi9b": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently Asked Questions",
+            "heading_scale": 100
+          }
+        },
+        "text_Y4E3Dw": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>I've got my paperwork from Transport for NSW, what's next?</strong><br/>Click book now and fill in the details on the next page. We'll have you back on the road in no time.<br/> <br/><strong>How often do I return? </strong><br/>Monthly and Bi-Monthly service options are available (conditions apply)<br/> <br/><strong>Can I book online?</strong><br/>Absolutely! Click the button below to get started! <br/> <br/><strong>Can you install in any vehicle?</strong><br/>We can install Smart Start interlocks into all vehicles, Including Trucks, Cars and even motorbikes. Click book now to get your installation underway. <br/> </p>",
+            "enlarge_text": false
+          }
+        },
+        "buttons_99wwze": {
+          "type": "buttons",
+          "settings": {
+            "info": "",
+            "f_button_label": "Book Now",
+            "f_button_link": "#shopify-block-AcDJnVjFWYWtYS3RLT__forms_inline_i4AJH7",
+            "f_button_tier": "secondary",
+            "s_button_label": "",
+            "s_button_link": "",
+            "s_button_tier": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Qwxi9b",
+        "text_Y4E3Dw",
+        "buttons_99wwze"
+      ],
+      "custom_css": [
+        "div {background: #fff;}",
+        "* {margin-bottom: 0px;}"
+      ],
+      "settings": {
+        "color_scheme": "main",
+        "section_layout": "container",
+        "image": "shopify://shop_images/image_12.png",
+        "image_size": "origin",
+        "mobile_image_size": "origin",
+        "image_width": 50,
+        "image_position": "right",
+        "text_position": "center-left",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "main",
+    "d_hero_image_hqzVcG",
+    "d_contact_form_tXnbBP",
+    "multicolumn_widget_EMKYPC",
+    "d_rich_text_7LEhMQ",
+    "1744847655863ae633",
+    "d_hero_image_R9ejy4",
+    "d_image_with_text_9kYKeG",
+    "d_image_with_text_xWwdBq"
+  ]
+}

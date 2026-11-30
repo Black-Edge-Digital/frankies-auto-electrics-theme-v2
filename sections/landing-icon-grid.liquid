@@ -1,0 +1,125 @@
+{% render 'load-css', file: 'landing' %}
+{%- assign s = section.settings -%}
+<div class="landing landing--{{ s.color_scheme }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="landing__wrap">
+    {%- render 'landing-heading',
+      eyebrow: s.eyebrow,
+      heading: s.heading,
+      align: s.heading_align,
+      note: s.note
+    -%}
+    {%- if s.layout == 'marquee' -%}
+      {%- liquid
+        assign repeats = 1
+        if section.blocks.size < 8
+          assign repeats = 2
+        endif
+      -%}
+      <div
+        class="landing-marquee{% if s.marquee_grayscale %} landing-marquee--grayscale{% endif %}"
+        style="--icon-size: {{ s.icon_size }}px; --duration: {{ s.marquee_duration }}s;"
+      >
+        <div class="landing-marquee__track">
+          {%- for group in (1..2) -%}
+            <ul class="landing-marquee__group"{% if group == 2 %} aria-hidden="true"{% endif %}>
+              {%- for pass in (1..repeats) -%}
+                {%- for block in section.blocks -%}
+                  {%- liquid
+                    assign b = block.settings
+                    assign tag = 'div'
+                    if b.link != blank
+                      assign tag = 'a'
+                    endif
+                  -%}
+                  <li class="landing-marquee__item"{% if group == 1 and pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                    <{{ tag }}
+                      class="landing-marquee__inner"
+                      {% if tag == 'a' %}href="{{ b.link }}"{% endif %}
+                      {% if group == 2 or pass == 2 %}tabindex="-1"{% endif %}
+                      {% if b.title != blank %}aria-label="{{ b.title | escape }}" title="{{ b.title | escape }}"{% endif %}
+                    >
+                      {%- if b.image != blank -%}
+                        {{ b.image | image_url: width: 400 | image_tag: class: 'landing-marquee__logo', loading: 'lazy', alt: b.title }}
+                      {%- else -%}
+                        <span class="landing-marquee__text">{{ b.title }}</span>
+                      {%- endif -%}
+                    </{{ tag }}>
+                  </li>
+                {%- endfor -%}
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+    <ul
+      class="landing-icons landing-icons--{{ s.layout }}{% if s.accent_icons %} landing-icons--accent{% endif %}"
+      style="--cols: {{ s.grid_columns }}; --icon-size: {{ s.icon_size }}px;"
+    >
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- liquid
+          assign tag = 'div'
+          if b.link != blank
+            assign tag = 'a'
+          endif
+          assign show_title = true
+          if s.layout == 'logos' and b.image != blank
+            assign show_title = false
+          endif
+        -%}
+        <li class="landing-iconitem" {{ block.shopify_attributes }}>
+          <{{ tag }} class="landing-iconitem__inner"{% if tag == 'a' %} href="{{ b.link }}"{% endif %}>
+            {%- if b.image != blank or b.icon != 'none' -%}
+              <div class="landing-iconitem__icon">{%- render 'landing-icon', name: b.icon, image: b.image -%}</div>
+            {%- endif -%}
+            {%- if b.title != blank -%}
+              <h3 class="landing-iconitem__title{% unless show_title %} landing-sr{% endunless %}">{{ b.title }}</h3>
+            {%- endif -%}
+            {%- if b.text != blank and s.layout != 'logos' -%}<p class="landing-iconitem__text">{{ b.text }}</p>{%- endif -%}
+          </{{ tag }}>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: icon grid",
+  "tag": "section",
+  "class": "landing-section",
+  "max_blocks": 12,
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow"},
+    {"type":"text","id":"heading","label":"Heading","default":"Features"},
+    {"type":"select","id":"heading_align","label":"Heading layout","options":[{"value":"center","label":"Centered"},{"value":"split","label":"Left, with note on the right"}],"default":"center"},
+    {"type":"text","id":"note","label":"Heading note","info":"Small text on the right in the left layout"},
+    {"type":"select","id":"layout","label":"Style","options":[{"value":"boxed","label":"Boxed tiles"},{"value":"plain","label":"Plain"},{"value":"inline","label":"Inline (icon beside text)"},{"value":"logos","label":"Logos only"},{"value":"marquee","label":"Logo slider (auto-scroll)"}],"default":"plain"},
+    {"type":"range","id":"marquee_duration","label":"Logo slider loop time","min":15,"max":90,"step":5,"unit":"s","default":40,"info":"Time for one full loop. Higher is slower"},
+    {"type":"checkbox","id":"marquee_grayscale","label":"Logo slider: grey logos until hover","default":true},
+    {"type":"select","id":"grid_columns","label":"Columns on desktop","options":[{"value":"2","label":"2"},{"value":"3","label":"3"},{"value":"4","label":"4"},{"value":"5","label":"5"},{"value":"6","label":"6"},{"value":"7","label":"7"},{"value":"8","label":"8"}],"default":"5"},
+    {"type":"range","id":"icon_size","label":"Icon size","min":20,"max":80,"step":4,"unit":"px","default":40},
+    {"type":"checkbox","id":"accent_icons","label":"Use accent colour for icons","default":false},
+    {"type":"header","content":"Section"},
+    {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"light"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {"type":"select","id":"icon","label":"Icon","default":"check","options":[{"value":"none","label":"None"},{"value":"check","label":"Check"},{"value":"shield-check","label":"Shield"},{"value":"camera","label":"Camera"},{"value":"video","label":"Video"},{"value":"eye","label":"Eye"},{"value":"parking","label":"Parking"},{"value":"car","label":"Car"},{"value":"truck","label":"Truck"},{"value":"smartphone","label":"Smartphone"},{"value":"wifi","label":"Wi-Fi"},{"value":"cloud","label":"Cloud"},{"value":"gps","label":"GPS"},{"value":"map-pin","label":"Map pin"},{"value":"radar","label":"Radar / ADAS"},{"value":"chip","label":"Chip / sensor"},{"value":"sd-card","label":"Storage / SD card"},{"value":"sun","label":"Sun / day"},{"value":"moon","label":"Moon / night"},{"value":"bolt","label":"Power"},{"value":"thermometer","label":"Temperature"},{"value":"alert","label":"Alert"},{"value":"lock","label":"Lock"},{"value":"clock","label":"Clock"},{"value":"star","label":"Star"},{"value":"award","label":"Award / genuine"},{"value":"wrench","label":"Installation"},{"value":"headset","label":"Support"},{"value":"users","label":"People"},{"value":"flag","label":"Flag / local"},{"value":"screen","label":"Head unit / screen"},{"value":"speaker","label":"Speaker"},{"value":"subwoofer","label":"Subwoofer"},{"value":"volume","label":"Volume / sound"},{"value":"music","label":"Music"},{"value":"sliders","label":"Amplifier / DSP"},{"value":"play","label":"Play"},{"value":"cable","label":"Wiring"}]},
+        {"type":"image_picker","id":"image","label":"Logo or custom icon","info":"Replaces the icon above, e.g. a technology logo"},
+        {"type":"text","id":"title","label":"Title","default":"Feature"},
+        {"type":"textarea","id":"text","label":"Text","default":"Short description of this feature."},
+        {"type":"url","id":"link","label":"Link","info":"Optional"}
+      ]
+    }
+  ],
+  "presets": [{"name":"Landing: icon grid","blocks":[{"type":"item"},{"type":"item"},{"type":"item"},{"type":"item"},{"type":"item"}]}]
+}
+{% endschema %}

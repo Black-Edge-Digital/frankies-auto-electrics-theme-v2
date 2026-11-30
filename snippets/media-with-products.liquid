@@ -1,0 +1,60 @@
+{%- liquid
+    comment
+        Props:
+            - media_width: number
+            - media: HTML
+            - text: HTML
+            - media_position: string: left | right
+    endcomment
+
+    assign NS = 'media-with-products'
+    assign cn = '#' | append: NS
+    
+    assign gt_media = media_width | default: 50 | append: '%'
+    assign gt_products = 'minmax(0, 1fr)'
+
+    if media_position == 'left'
+        assign grid_template = gt_media | append: ' ' | append: gt_products
+    else
+        assign grid_template = gt_products | append: ' ' | append: gt_media 
+    endif
+-%}
+
+{% render 'load-css', file: NS %}
+{% render 'load-css', file: 'product-card', lazy: true %}
+
+{%- capture Media -%}
+    <div class="{{ cn }}-media {% if media_position == 'right' %} mob-first-item {% endif %}">
+        {{ media }}
+    </div>
+{%- endcapture -%}
+
+{%- capture Products -%}
+    <div class="{{ cn }}-products">
+      <div class="#section-body-header"> 
+        <div class="#hero @align:center">   
+          <h2 class="#hero-heading" style="--heading-scale: 0.7; --animation-index: 0;">
+            <span class="#accent-text @style:gradient">{{ heading }}</span>
+          </h2>
+          <p class="#hero-subheading" style="--animation-index: 0;">{{ subheading }}</p>   
+        </div>
+      </div>
+      {% render 'slideshow-inline-blaze',
+          slides: slides,
+          slides_per_view: slides_per_view,
+          slide_by: slide_every
+      %}
+    </div>
+{%- endcapture -%}
+
+<div class="{{ cn }} {% if image_auto_size %}@image-auto-size{% endif %} {% if media_shadow %}@media-shadow{% endif %}">
+    <div class="#grid @type:template" style="--template: {{ grid_template }}; --template-mobile: none; --gap: 0; --gap-mobile: 0;">
+        {%- if media_position == 'left' -%}
+            {{ Media }}
+            {{ Products }}
+        {%- else -%}
+            {{ Products }}
+            {{ Media }}
+        {%- endif -%}
+    </div>
+</div>

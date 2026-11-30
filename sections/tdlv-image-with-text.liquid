@@ -1,0 +1,121 @@
+{% comment %}
+  sections/image-with-text.liquid
+  Image left, text right, centered. Image width/height customizable via number inputs.
+{% endcomment %}
+
+<section id="image-with-text-{{ section.id }}" class="image-with-text py-8">
+  <div class="image-with-text__wrapper">
+    <div
+      class="image-with-text__media"
+      style="
+        flex: 0 0 {{ section.settings.image_width }}px;
+        max-width: {{ section.settings.image_width }}px;
+      "
+    >
+      {% if section.settings.image %}
+        <img
+          src="{{ section.settings.image | img_url: 'master' }}"
+          alt="{{ section.settings.alt_text }}"
+          style="
+            width: 100%;
+            height: {{ section.settings.image_height }}px;
+            object-fit: contain;
+          "
+        />
+      {% endif %}
+    </div>
+    <div class="image-with-text__content">
+      {% if section.settings.heading != blank %}
+        <h2 class="image-with-text__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="image-with-text__text">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+.image-with-text__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.image-with-text__content {
+  max-width: 600px;
+}
+.image-with-text__heading {
+  margin-bottom: .5rem;
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+.image-with-text__text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+@media screen and (max-width: 640px) {
+  .image-with-text__wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  .image-with-text__content {
+    max-width: 100%;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "alt_text",
+      "label": "Image alt text",
+      "default": "Section image"
+    },
+    {
+      "type": "number",
+      "id": "image_width",
+      "label": "Image width (px)",
+      "default": 400
+    },
+    {
+      "type": "number",
+      "id": "image_height",
+      "label": "Image height (px)",
+      "default": 300
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Secure Your Car with CodeSafe at Frankies."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body text",
+      "default": "<p>Protect your vehicle with our top-of-the-line CodeSafe systems. Easy install, rugged design—perfect for cars, trucks, and heavy equipment.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

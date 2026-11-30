@@ -1,0 +1,1970 @@
+{%- liquid
+    assign position = section.settings.text_position | split: '-'
+    assign text_y = position[0]
+    assign text_x = position[1]
+    assign buttons_block = section.blocks | where: 'type', 'buttons' | first
+    assign f_button_link = buttons_block.settings.f_button_link
+    if buttons_block.settings.f_button_label == blank and buttons_block.settings.s_button_label == blank
+        assign stretched_link = true
+    endif
+    assign hide_mobile_buttons = buttons_block.settings.mobile_hidden
+    if section.settings.section_layout
+        assign section_spaced = true
+        assign section_curved = true
+    endif 
+
+    assign mobile_offset = section.settings.mobile_offset
+    if mobile_offset == true
+        assign align_mobile_center = true
+        assign mobile_overlay = 0
+    endif
+    assign use_box = section.settings.use_box
+
+    unless section.settings.image_size == 'origin'
+        assign image_height = section.settings.image_size
+    endunless
+    unless section.settings.mobile_image_size == 'origin'
+        assign mobile_image_height = section.settings.mobile_image_size
+    endunless
+
+    if mobile_offset == true
+        assign mobile_box = true
+    endif
+
+    assign image_loading = 'lazy'
+    if section.index0 == 0
+        assign image_loading = 'eager'
+    endif
+
+    assign enable_grid = section.settings.enable_grid
+    assign grid_columns = section.settings.grid_columns
+    assign grid_columns_mobile = section.settings.grid_columns_mobile
+    assign grid_gap = section.settings.grid_gap
+    assign grid_gap_mobile = section.settings.grid_gap_mobile
+    assign grid_row_height_mobile = section.settings.grid_row_height_mobile
+    assign grid_tiles = section.blocks | where: 'type', 'grid_tile'
+    assign mobile_grid_style = section.settings.mobile_grid_style
+-%}
+
+{% if section.settings.pattern != blank and section.settings.pattern != 'none' %}
+    {% capture Bg_pattern %}
+        {% render 'bg-pattern', 
+            pattern: section.settings.pattern, 
+            pattern_scale: section.settings.pattern_scale,
+            pattern_opacity: section.settings.pattern_opacity,
+            animation: section.settings.pattern_animation
+        %}
+    {% endcapture %}
+{% endif %}
+
+
+{%- capture Hero_text -%}
+    {% render 'hero', 
+        blocks: section.blocks,
+        align: text_x,
+        auto_colors: true,
+        box: use_box,
+        mobile_box: section.settings.mobile_offset,
+        hide_mobile_buttons: hide_mobile_buttons,
+        align_mobile_center: align_mobile_center
+    %}
+{%- endcapture -%}
+
+{% capture Caption %}
+    {% render 'floating-content',
+        content: Hero_text,
+        absolute: true,
+        x: text_x,
+        y: text_y,
+        mobile_offset: section.settings.mobile_offset,
+        container: true,
+        padded: true
+    %}
+    {%- if f_button_link != blank -%}
+        {%- if stretched_link -%}
+            <a class="stretched-link" href="{{ f_button_link }}" aria-label="{{ f_button_label }}"></a>
+        {%- elsif hide_mobile_buttons -%}
+            <a class="stretched-link desktop-hidden" href="{{ f_button_link }}" aria-label="{{ f_button_label }}"></a>
+        {%- endif -%}
+    {%- endif -%}
+{% endcapture %}
+
+
+{% capture Content %}
+    {% if section.settings.use_box %}
+        {% assign overlay = 0 %}
+    {% else %}
+        {% assign overlay = section.settings.overlay %}
+    {% endif %}
+
+    {% if enable_grid and grid_tiles.size > 0 %}
+        {%- comment -%} Multi-Column Grid Layout {%- endcomment -%}
+        <div class="tdlv-hero-grid" 
+            style="
+                --grid-columns: {{ grid_columns }};
+                --grid-columns-mobile: {{ grid_columns_mobile }};
+                --grid-gap: {{ grid_gap }}px;
+                --grid-row-height: {{ section.settings.grid_row_height }}px;
+                --grid-gap-mobile: {{ grid_gap_mobile }}px;
+                --grid-row-height-mobile: {{ grid_row_height_mobile }}px;
+            "
+            data-mobile-style="{{ mobile_grid_style }}"
+        >
+            {% for block in grid_tiles %}
+                {% assign col_span = block.settings.column_span | default: 1 %}
+                {% assign col_span_mobile = block.settings.column_span_mobile | default: 1 %}
+                {% assign tile_height_desktop = block.settings.tile_height_desktop | default: 0 %}
+                {% assign tile_height_mobile = block.settings.tile_height_mobile | default: 0 %}
+                {% assign tile_overlay = block.settings.tile_overlay | default: 0 %}
+                {% assign autofit_image = block.settings.autofit_image %}
+                {% assign use_autofit = autofit_image | default: section.settings.grid_autofit_all %}
+                
+                {% assign caption_outside = false %}
+                {% if block.settings.caption_position == 'outside-bottom' %}
+                    {% assign caption_outside = true %}
+                {% endif %}
+                
+                <div class="tdlv-grid-tile {% if use_autofit %}tdlv-grid-tile--autofit{% endif %} {% if caption_outside %}tdlv-grid-tile--caption-outside{% endif %} {% if tile_height_desktop > 0 %}has-custom-height{% endif %} {% if tile_height_mobile > 0 %}has-custom-height-mobile{% endif %}" 
+                    style="
+                        --col-span: {{ col_span }};
+                        --col-span-mobile: {{ col_span_mobile }};
+                        {% if tile_height_desktop > 0 %}--tile-height: {{ tile_height_desktop }}px;{% endif %}
+                        {% if tile_height_mobile > 0 %}--tile-height-mobile: {{ tile_height_mobile }}px;{% endif %}
+                        --tile-overlay: {{ tile_overlay | times: 0.01 }};
+                    "
+                    {{ block.shopify_attributes }}
+                >
+                    {% if block.settings.tile_link != blank %}
+                        <a href="{{ block.settings.tile_link }}" class="tdlv-grid-tile-link" {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}>
+                    {% endif %}
+                    
+                    <div class="tdlv-grid-tile-media">
+                        {% if block.settings.tile_image != blank %}
+                            {%- liquid
+                                assign tile_col_span = col_span | times: 1
+                                assign total_cols = grid_columns | times: 1
+                                assign desktop_vw = tile_col_span | times: 100 | divided_by: total_cols
+                                assign tablet_vw = desktop_vw | times: 1.5 | round
+                                if tablet_vw > 100
+                                    assign tablet_vw = 100
+                                endif
+                            -%}
+                            <picture>
+                                {% if block.settings.tile_image_mobile != blank %}
+                                    <source srcset="{{ block.settings.tile_image_mobile | image_url: width: 800 }}" media="(max-width: 767px)">
+                                {% endif %}
+                                <img 
+                                    src="{{ block.settings.tile_image | image_url: width: 1400 }}"
+                                    srcset="{{ block.settings.tile_image | image_url: width: 400 }} 400w,
+                                            {{ block.settings.tile_image | image_url: width: 800 }} 800w,
+                                            {{ block.settings.tile_image | image_url: width: 1200 }} 1200w,
+                                            {{ block.settings.tile_image | image_url: width: 1600 }} 1600w,
+                                            {{ block.settings.tile_image | image_url: width: 2000 }} 2000w"
+                                    sizes="(max-width: 767px) 100vw, (max-width: 1200px) {{ tablet_vw }}vw, {{ desktop_vw }}vw"
+                                    alt="{{ block.settings.tile_image.alt | default: block.settings.tile_title | escape }}"
+                                    width="{{ block.settings.tile_image.width }}"
+                                    height="{{ block.settings.tile_image.height }}"
+                                    loading="{{ image_loading }}"
+                                    class="tdlv-grid-tile-img"
+                                >
+                            </picture>
+                        {% else %}
+                            <div class="tdlv-grid-tile-placeholder">
+                                {{ 'image' | placeholder_svg_tag }}
+                            </div>
+                        {% endif %}
+                        
+                        {% if tile_overlay > 0 and caption_outside == false %}
+                            <div class="tdlv-grid-tile-overlay"></div>
+                        {% endif %}
+                    </div>
+                    
+                    {% if block.settings.tile_title != blank or block.settings.tile_subtitle != blank or block.settings.tile_button_label != blank %}
+                        <div class="tdlv-grid-tile-caption" data-position="{{ block.settings.caption_position }}">
+                            {% if block.settings.tile_subtitle != blank %}
+                                <span class="tdlv-grid-tile-subtitle">{{ block.settings.tile_subtitle }}</span>
+                            {% endif %}
+                            {% if block.settings.tile_title != blank %}
+                                <h3 class="tdlv-grid-tile-title">{{ block.settings.tile_title }}</h3>
+                            {% endif %}
+                            {% if block.settings.tile_button_label != blank %}
+                                <span class="tdlv-grid-tile-btn">{{ block.settings.tile_button_label }}</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    
+                    {% if block.settings.tile_link != blank %}
+                        </a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        {%- comment -%} Original Single Image Layout - Inline (No Media Snippet) {%- endcomment -%}
+        {%- liquid
+            assign hero_height = image_height | default: 'auto'
+            assign hero_height_mobile = mobile_image_height | default: 'auto'
+            assign is_auto_height = false
+            if hero_height == 'auto' or section.settings.image_size == 'origin'
+                assign is_auto_height = true
+            endif
+        -%}
+        <div class="tdlv-hero-single rel {% if is_auto_height %}tdlv-hero-single--auto{% endif %}" 
+            style="
+                --hero-height: {{ hero_height }};
+                --hero-height-mobile: {{ hero_height_mobile }};
+                --hero-overlay: {{ overlay | times: 0.01 | default: 0 }};
+                --hero-overlay-mobile: {{ mobile_overlay | times: 0.01 | default: 0 }};
+            "
+        >
+            <div class="tdlv-hero-single-media">
+                {% if section.settings.image != blank %}
+                    <picture>
+                        {% if section.settings.mobile_image != blank %}
+                            <source 
+                                srcset="{{ section.settings.mobile_image | image_url: width: 600 }} 600w,
+                                        {{ section.settings.mobile_image | image_url: width: 800 }} 800w,
+                                        {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w"
+                                sizes="100vw"
+                                media="(max-width: 767px)"
+                            >
+                        {% endif %}
+                        <img 
+                            src="{{ section.settings.image | image_url: width: 1800 }}"
+                            srcset="{{ section.settings.image | image_url: width: 800 }} 800w,
+                                    {{ section.settings.image | image_url: width: 1200 }} 1200w,
+                                    {{ section.settings.image | image_url: width: 1600 }} 1600w,
+                                    {{ section.settings.image | image_url: width: 2000 }} 2000w,
+                                    {{ section.settings.image | image_url: width: 2400 }} 2400w"
+                            sizes="100vw"
+                            alt="{{ section.settings.image.alt | escape }}"
+                            width="{{ section.settings.image.width }}"
+                            height="{{ section.settings.image.height }}"
+                            loading="{{ image_loading }}"
+                            class="tdlv-hero-single-img"
+                        >
+                    </picture>
+                {% else %}
+                    <div class="tdlv-hero-single-placeholder">
+                        {{ 'hero-apparel' | placeholder_svg_tag }}
+                    </div>
+                {% endif %}
+                
+                {% if overlay > 0 %}
+                    <div class="tdlv-hero-single-overlay"></div>
+                {% endif %}
+            </div>
+            {{ Bg_pattern }}
+            {{ Caption }}
+        </div>
+    {% endif %}
+{% endcapture %}
+
+{% render 'section-body',
+    content: Content,
+    container: section.settings.section_layout,
+    spaced: section_spaced,
+    curved: section_curved,
+    color_scheme: section.settings.color_scheme,
+    paint: 'none'
+%}
+
+{% comment %} Section Spacing {% endcomment %}
+<style>
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        margin-top: {{ section.settings.margin_top }}px;
+        margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+
+    @media screen and (max-width: 767px) {
+        #shopify-section-{{ section.id }} {
+            padding-top: {{ section.settings.padding_top_mobile }}px;
+            padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+            margin-top: {{ section.settings.margin_top_mobile }}px;
+            margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+        }
+    }
+</style>
+
+{% comment %} Grid Styles {% endcomment %}
+<style>
+/* ===== TDLV Hero Single Image (Inline) ===== */
+.tdlv-hero-single {
+    position: relative;
+    width: 100%;
+    height: var(--hero-height, 450px);
+    overflow: hidden;
+}
+
+.tdlv-hero-single-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.tdlv-hero-single-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Auto height mode - image dictates height */
+.tdlv-hero-single--auto {
+    height: auto;
+}
+
+.tdlv-hero-single--auto .tdlv-hero-single-media {
+    position: relative;
+}
+
+.tdlv-hero-single--auto .tdlv-hero-single-img {
+    height: auto;
+    object-fit: contain;
+}
+
+.tdlv-hero-single-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.tdlv-hero-single-placeholder svg {
+    width: 40%;
+    max-width: 300px;
+    opacity: 0.3;
+}
+
+.tdlv-hero-single-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--hero-overlay, 0));
+    pointer-events: none;
+}
+
+/* Mobile height for single image */
+@media screen and (max-width: 767px) {
+    .tdlv-hero-single:not(.tdlv-hero-single--auto) {
+        height: var(--hero-height-mobile, 350px);
+    }
+    
+    .tdlv-hero-single-overlay {
+        background: rgba(0, 0, 0, var(--hero-overlay-mobile, var(--hero-overlay, 0)));
+    }
+}
+
+/* ===== TDLV Hero Multi-Column Grid ===== */
+.tdlv-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns, 4), 1fr);
+    grid-auto-rows: auto;
+    grid-auto-flow: dense;
+    gap: var(--grid-gap, 16px);
+}
+
+/* Default tile min-height from section setting */
+.tdlv-grid-tile:not(.has-custom-height):not(.tdlv-grid-tile--caption-outside) {
+    min-height: var(--grid-row-height, 250px);
+}
+
+/* Individual Tile */
+.tdlv-grid-tile {
+    position: relative;
+    border-radius: var(--glob-border-radius-base, 12px);
+    overflow: hidden;
+    background: var(--color-bg-secondary, #1a1a1a);
+    grid-column: span var(--col-span, 1);
+}
+
+/* Custom tile height on desktop */
+.tdlv-grid-tile.has-custom-height:not(.tdlv-grid-tile--caption-outside) {
+    height: var(--tile-height);
+    min-height: unset;
+}
+
+/* Shine effect overlay */
+.tdlv-grid-tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 60%,
+        transparent 100%
+    );
+    z-index: 10;
+    pointer-events: none;
+    transition: none;
+}
+
+/* Desktop hover effects */
+@media (hover: hover) and (min-width: 768px) {
+    /* Shine sweep animation on hover */
+    .tdlv-grid-tile:hover::before {
+        animation: shineSwipe 0.8s ease-out forwards;
+    }
+    
+    /* Subtle brightness increase on image */
+    .tdlv-grid-tile:hover .tdlv-grid-tile-img {
+        filter: brightness(1.08) contrast(1.02);
+    }
+}
+
+@keyframes shineSwipe {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+
+/* Tile Link */
+.tdlv-grid-tile-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Tile Media Container */
+.tdlv-grid-tile-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.tdlv-grid-tile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: filter 0.4s ease;
+}
+
+/* Auto-fit mode - shows full image without cropping */
+/* Image width fills container, height adjusts to natural aspect ratio */
+.tdlv-grid-tile--autofit {
+    height: auto !important;
+    min-height: unset !important;
+}
+
+.tdlv-grid-tile--autofit .tdlv-grid-tile-media {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.tdlv-grid-tile--autofit .tdlv-grid-tile-img {
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    display: block;
+}
+
+/* Placeholder */
+.tdlv-grid-tile-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.tdlv-grid-tile-placeholder svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+}
+
+/* Overlay */
+.tdlv-grid-tile-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--tile-overlay, 0));
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.tdlv-grid-tile:hover .tdlv-grid-tile-overlay {
+    background: rgba(0, 0, 0, calc(var(--tile-overlay, 0) * 0.7));
+}
+
+/* Caption */
+.tdlv-grid-tile-caption {
+    position: absolute;
+    z-index: 2;
+    padding: clamp(12px, 3vw, 24px);
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 90%;
+}
+
+/* Caption Positions */
+.tdlv-grid-tile-caption[data-position="top-left"] {
+    top: 0;
+    left: 0;
+    align-items: flex-start;
+}
+
+.tdlv-grid-tile-caption[data-position="top-center"] {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+}
+
+.tdlv-grid-tile-caption[data-position="top-right"] {
+    top: 0;
+    right: 0;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.tdlv-grid-tile-caption[data-position="center-left"] {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    align-items: flex-start;
+}
+
+.tdlv-grid-tile-caption[data-position="center-center"] {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    text-align: center;
+}
+
+.tdlv-grid-tile-caption[data-position="center-right"] {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    align-items: flex-end;
+    text-align: right;
+}
+
+.tdlv-grid-tile-caption[data-position="bottom-left"] {
+    bottom: 0;
+    left: 0;
+    align-items: flex-start;
+}
+
+.tdlv-grid-tile-caption[data-position="bottom-center"] {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+}
+
+.tdlv-grid-tile-caption[data-position="bottom-right"] {
+    bottom: 0;
+    right: 0;
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* Caption Typography */
+.tdlv-grid-tile-subtitle {
+    font-size: clamp(10px, 1.5vw, 13px);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.tdlv-grid-tile-title {
+    font-size: clamp(16px, 2.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    font-family: var(--glob-heading-font, inherit);
+}
+
+.tdlv-grid-tile-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 18px;
+    font-size: clamp(11px, 1.2vw, 13px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+    .tdlv-grid-tile:hover .tdlv-grid-tile-btn {
+        background: rgba(255, 255, 255, 0.95);
+        color: #111;
+        border-color: transparent;
+    }
+}
+
+/* ===== Caption Outside (Below Image) ===== */
+.tdlv-grid-tile--caption-outside {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    min-height: unset !important;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-link {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-media {
+    position: relative;
+    width: 100%;
+    height: var(--tile-height, var(--grid-row-height, 250px));
+    flex-shrink: 0;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-caption {
+    position: relative;
+    padding: 16px 20px;
+    background: var(--color-bg, #fff);
+    color: var(--color-text, #1a1a1a);
+    text-shadow: none;
+    text-align: center;
+    align-items: center;
+    max-width: 100%;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-caption[data-position="outside-bottom"] {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-title {
+    color: var(--color-text, #1a1a1a);
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-subtitle {
+    color: var(--color-text-secondary, #666);
+    opacity: 1;
+}
+
+.tdlv-grid-tile--caption-outside .tdlv-grid-tile-btn {
+    background: var(--color-button, #1a1a1a);
+    color: var(--color-button-text, #fff);
+    border: none;
+    text-shadow: none;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+    .tdlv-grid-tile--caption-outside:hover .tdlv-grid-tile-btn {
+        background: var(--color-button-hover, #333);
+        color: var(--color-button-text, #fff);
+    }
+}
+
+/* ===== Tablet Responsive Styles ===== */
+@media screen and (max-width: 991px) and (min-width: 768px) {
+    .tdlv-hero-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 200px;
+    }
+    
+    /* Autofit tiles on tablet - preserve natural aspect ratio */
+    .tdlv-hero-grid .tdlv-grid-tile--autofit {
+        height: auto !important;
+        min-height: unset !important;
+    }
+    
+    /* Caption outside on tablet */
+    .tdlv-grid-tile--caption-outside .tdlv-grid-tile-media {
+        height: var(--tile-height, 200px);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    /* Apply mobile gap, padding, and columns */
+    .tdlv-hero-grid {
+        grid-template-columns: repeat(var(--grid-columns-mobile, 2), 1fr);
+        grid-auto-rows: auto;
+        gap: var(--grid-gap-mobile, 10px);
+        padding: var(--grid-gap-mobile, 10px);
+    }
+    
+    /* Apply mobile Tetris spans to ALL grid tiles on mobile */
+    .tdlv-hero-grid .tdlv-grid-tile {
+        grid-column: span var(--col-span-mobile, 1);
+    }
+    
+    /* Default min-height on mobile for tiles without custom height */
+    .tdlv-hero-grid .tdlv-grid-tile:not(.has-custom-height-mobile):not(.tdlv-grid-tile--autofit):not(.tdlv-grid-tile--caption-outside) {
+        min-height: var(--grid-row-height-mobile, 180px);
+    }
+    
+    /* Custom tile height on mobile */
+    .tdlv-hero-grid .tdlv-grid-tile.has-custom-height-mobile:not(.tdlv-grid-tile--autofit):not(.tdlv-grid-tile--caption-outside) {
+        height: var(--tile-height-mobile);
+        min-height: unset;
+    }
+    
+    /* Autofit tiles on mobile - preserve natural aspect ratio */
+    .tdlv-hero-grid .tdlv-grid-tile--autofit {
+        height: auto !important;
+        min-height: unset !important;
+    }
+    
+    /* Caption outside on mobile */
+    .tdlv-grid-tile--caption-outside .tdlv-grid-tile-media {
+        height: var(--tile-height-mobile, var(--grid-row-height-mobile, 180px));
+    }
+    
+    .tdlv-grid-tile--caption-outside .tdlv-grid-tile-caption {
+        padding: 12px 16px;
+    }
+    
+    /* Slider mode on mobile - override to flex */
+    .tdlv-hero-grid[data-mobile-style="slider"] {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: var(--grid-gap-mobile, 10px);
+        padding: var(--grid-gap-mobile, 10px) 16px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    
+    .tdlv-hero-grid[data-mobile-style="slider"]::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .tdlv-hero-grid[data-mobile-style="slider"] .tdlv-grid-tile:not(.tdlv-grid-tile--autofit):not(.tdlv-grid-tile--caption-outside) {
+        flex: 0 0 auto;
+        width: 78vw;
+        height: var(--grid-row-height-mobile, 180px);
+        scroll-snap-align: start;
+    }
+    
+    /* Caption outside in slider mode */
+    .tdlv-hero-grid[data-mobile-style="slider"] .tdlv-grid-tile--caption-outside {
+        flex: 0 0 auto;
+        width: 78vw;
+        height: auto;
+        scroll-snap-align: start;
+    }
+    
+    /* Autofit tiles in slider mode - natural width based on aspect ratio */
+    .tdlv-hero-grid[data-mobile-style="slider"] .tdlv-grid-tile--autofit {
+        flex: 0 0 auto;
+        width: 85vw;
+        height: auto !important;
+        scroll-snap-align: start;
+    }
+    
+    /* Featured first on mobile (first tile spans full width, rest use mobile spans) */
+    .tdlv-hero-grid[data-mobile-style="featured"] .tdlv-grid-tile:first-child {
+        grid-column: 1 / -1;
+        grid-row: span 2;
+    }
+    
+    /* Reduce caption sizing on mobile */
+    .tdlv-grid-tile-title {
+        font-size: clamp(14px, 4vw, 20px);
+    }
+    
+    .tdlv-grid-tile-subtitle {
+        font-size: 10px;
+    }
+    
+    .tdlv-grid-tile-btn {
+        padding: 6px 14px;
+        font-size: 10px;
+    }
+}
+
+/* ===== Animation Enhancement ===== */
+.tdlv-grid-tile {
+    animation: tileEntrance 0.5s ease backwards;
+}
+
+.tdlv-grid-tile:nth-child(1) { animation-delay: 0.05s; }
+.tdlv-grid-tile:nth-child(2) { animation-delay: 0.1s; }
+.tdlv-grid-tile:nth-child(3) { animation-delay: 0.15s; }
+.tdlv-grid-tile:nth-child(4) { animation-delay: 0.2s; }
+.tdlv-grid-tile:nth-child(5) { animation-delay: 0.25s; }
+.tdlv-grid-tile:nth-child(6) { animation-delay: 0.3s; }
+.tdlv-grid-tile:nth-child(7) { animation-delay: 0.35s; }
+.tdlv-grid-tile:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes tileEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero Multi-Column Image",
+  "tag": "section",
+  "settings": [
+    {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "invert",
+        "label": "Color Scheme"
+    },
+    {
+        "type": "select",
+        "id": "section_layout",
+        "label": "t:g.section.layout.label",
+        "options": [
+            {
+                "value": "container",
+                "label": "Container"
+            },
+            {
+                "value": "full",
+                "label": "Full width"
+            }
+        ],
+        "default": "full"
+    },
+    {
+        "type": "header",
+        "content": "Section Spacing"
+    },
+    {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Padding top"
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Padding bottom"
+    },
+    {
+        "type": "range",
+        "id": "margin_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Margin top"
+    },
+    {
+        "type": "range",
+        "id": "margin_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Margin bottom"
+    },
+    {
+        "type": "range",
+        "id": "padding_top_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Padding top (Mobile)"
+    },
+    {
+        "type": "range",
+        "id": "padding_bottom_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Padding bottom (Mobile)"
+    },
+    {
+        "type": "range",
+        "id": "margin_top_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Margin top (Mobile)"
+    },
+    {
+        "type": "range",
+        "id": "margin_bottom_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "default": 0,
+        "unit": "px",
+        "label": "Margin bottom (Mobile)"
+    },
+    {
+        "type": "header",
+        "content": "Multi-Column Grid"
+    },
+    {
+        "type": "checkbox",
+        "id": "enable_grid",
+        "label": "Enable multi-column grid layout",
+        "default": false,
+        "info": "When enabled, displays a Tetris-style grid of images using 'Grid Tile' blocks instead of the single hero image."
+    },
+    {
+        "type": "range",
+        "id": "grid_columns",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "label": "Grid columns (Desktop)"
+    },
+    {
+        "type": "range",
+        "id": "grid_gap",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "default": 16,
+        "unit": "px",
+        "label": "Gap between tiles"
+    },
+    {
+        "type": "range",
+        "id": "grid_row_height",
+        "min": 150,
+        "max": 400,
+        "step": 10,
+        "default": 250,
+        "unit": "px",
+        "label": "Row height (Desktop)"
+    },
+    {
+        "type": "select",
+        "id": "mobile_grid_style",
+        "label": "Mobile grid style",
+        "options": [
+            {
+                "value": "slider",
+                "label": "Horizontal slider"
+            },
+            {
+                "value": "grid",
+                "label": "Grid"
+            },
+            {
+                "value": "featured",
+                "label": "Featured first (large + small)"
+            }
+        ],
+        "default": "slider",
+        "info": "How the grid tiles display on mobile devices"
+    },
+    {
+        "type": "range",
+        "id": "grid_columns_mobile",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "default": 2,
+        "label": "Grid columns (Mobile)",
+        "info": "Number of columns on mobile. Works with 'Grid' and 'Featured first' styles."
+    },
+    {
+        "type": "range",
+        "id": "grid_gap_mobile",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "default": 10,
+        "unit": "px",
+        "label": "Gap between tiles (Mobile)"
+    },
+    {
+        "type": "range",
+        "id": "grid_row_height_mobile",
+        "min": 120,
+        "max": 350,
+        "step": 10,
+        "default": 180,
+        "unit": "px",
+        "label": "Row height (Mobile)",
+        "info": "Height of each tile row on mobile devices"
+    },
+    {
+        "type": "checkbox",
+        "id": "grid_autofit_all",
+        "label": "Preserve aspect ratio for all tiles (no cropping)",
+        "default": false,
+        "info": "Shows full images without cropping. Height adjusts to each image's natural aspect ratio. Best for banner images. Overrides row height settings."
+    },
+    {
+        "type": "header",
+        "content": "Single Image Mode"
+    },
+    {
+        "type": "paragraph",
+        "content": "These settings apply when 'Enable multi-column grid layout' is disabled."
+    },
+    {
+        "type": "image_picker",
+        "id": "image",
+        "label": "t:g.media.image",
+        "info": "t:g.media.resolution_recommendations.full_screen"
+    },
+    {
+        "type": "select",
+        "id": "image_size",
+        "label": "t:g.media.image_size.label",
+        "options": [
+            {
+                "value": "origin",
+                "label": "Original"
+            },
+            {
+                "value": "100vh",
+                "label": "Full height"
+            },
+          {
+                "value": "330px",
+                "label": "330px"
+            },
+            {
+                "value": "450px",
+                "label": "450px"
+            },
+            {
+                "value": "550px",
+                "label": "550px"
+            },
+            {
+                "value": "650px",
+                "label": "650px"
+            },
+            {
+                "value": "750px",
+                "label": "750px"
+            }
+        ],
+        "default": "origin"
+    },
+    {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "t:g.media.mobile_image",
+        "info": "t:g.media.resolution_recommendations.mobile"
+    },
+    {
+        "type": "select",
+        "id": "mobile_image_size",
+        "label": "t:g.media.image_size.mobile_label",
+        "options": [
+            {
+                "value": "origin",
+                "label": "Original"
+            },
+            {
+                "value": "100vh",
+                "label": "Full height"
+            },
+            {
+                "value": "350px",
+                "label": "350px"
+            },
+            {
+                "value": "450px",
+                "label": "450px"
+            },
+            {
+                "value": "550px",
+                "label": "550px"
+            },
+            {
+                "value": "650px",
+                "label": "650px"
+            }
+        ],
+        "default": "origin",
+        "info": "t:g.media.resolution_recommendations.mobile"
+    },
+    {
+        "type": "range",
+        "id": "overlay",
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "label": "t:g.media.overlay"
+    },
+    {
+        "type": "select",
+        "id": "pattern",
+        "options": [
+            {
+                "value": "none",
+                "label": "t:g.patterns.none"
+            },
+            {
+                "value": "pattern-bubbles_100",
+                "label": "t:g.patterns.bubbles"
+            },
+            {
+                "value": "pattern-endless-clouds_56",
+                "label": "t:g.patterns.endless_clouds"
+            },
+            {
+                "value": "pattern-hideout_40",
+                "label": "t:g.patterns.hideout"
+            },
+            {
+                "value": "pattern-diagonal-lines_6",
+                "label": "t:g.patterns.diagonal_lines"
+            },
+            {
+                "value": "pattern-polka-dots_20",
+                "label": "t:g.patterns.polka_dots"
+            },
+            {
+                "value": "pattern-graph-paper_100",
+                "label": "t:g.patterns.graph_paper"
+            },
+            {
+                "value": "pattern-leaf_80",
+                "label": "t:g.patterns.leaf"
+            },
+            {
+                "value": "pattern-topography_600",
+                "label": "t:g.patterns.topography"
+            },
+            {
+                "value": "pattern-jigsaw_192",
+                "label": "t:g.patterns.jigsaw"
+            },
+            {
+                "value": "pattern-tic-tac-toe_64",
+                "label": "t:g.patterns.tic_tac_toe"
+            },
+            {
+                "value": "pattern-bank-note_100",
+                "label": "t:g.patterns.bank_note"
+            },
+            {
+                "value": "pattern-formal-invitation_100",
+                "label": "t:g.patterns.formal_invitation"
+            },
+            {
+                "value": "pattern-wiggle_52",
+                "label": "t:g.patterns.wiggle"
+            },
+            {
+                "value": "pattern-charlie-brown_20",
+                "label": "t:g.patterns.charlie_brown"
+            }
+        ],
+        "label": "t:g.patterns.settings.label",
+        "default": "none",
+        "info": "t:g.patterns.settings.info"
+    },
+    {
+        "type": "range",
+        "id": "pattern_scale",
+        "min": 50,
+        "max": 200,
+        "step": 10,
+        "unit": "%",
+        "label": "t:g.patterns.settings.label_scale",
+        "default": 100
+    },
+    {
+        "type": "range",
+        "id": "pattern_opacity",
+        "min": 5,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Pattern opacity",
+        "default": 65
+    },
+    {
+        "type": "select",
+        "id": "pattern_animation",
+        "label": "t:g.patterns.settings.label_animation",
+        "options": [
+            {
+                "value": "none",
+                "label": "t:g.patterns.settings.animation_options.no_animation"
+            },
+            {
+                "value": "blink",
+                "label": "t:g.patterns.settings.animation_options.blink"
+            },
+            {
+                "value": "top",
+                "label": "t:g.patterns.settings.animation_options.top"
+            },
+            {
+                "value": "top-right",
+                "label": "t:g.patterns.settings.animation_options.top_right"
+            },
+            {
+                "value": "right",
+                "label": "t:g.patterns.settings.animation_options.right"
+            },
+            {
+                "value": "bottom-right",
+                "label": "t:g.patterns.settings.animation_options.bottom_right"
+            },
+            {
+                "value": "bottom",
+                "label": "t:g.patterns.settings.animation_options.bottom"
+            },
+            {
+                "value": "bottom-left",
+                "label": "t:g.patterns.settings.animation_options.bottom_left"
+            },
+            {
+                "value": "left",
+                "label": "t:g.patterns.settings.animation_options.left"
+            },
+            {
+                "value": "top-left",
+                "label": "t:g.patterns.settings.animation_options.top_left"
+            }
+        ],
+        "default": "none",
+        "info": "t:g.patterns.settings.animation_info"
+    },
+    {
+        "type": "header",
+        "content": "t:g.common.caption"
+    },
+    {
+        "type": "checkbox",
+        "id": "use_box",
+        "label": "t:g.hero.use_box",
+        "info": "t:g.hero.use_box_hero_info"
+    },
+    {
+        "type": "select",
+        "id": "text_position",
+        "label": "t:g.hero.caption.position.label",
+        "options": [
+          {
+            "value": "top-left",
+            "label": "t:g.hero.caption.position.options.x0y0"
+          },
+          {
+            "value": "top-center",
+            "label": "t:g.hero.caption.position.options.x0y1"
+          },
+          {
+            "value": "top-right",
+            "label": "t:g.hero.caption.position.options.x0y2"
+          },
+          {
+            "value": "center-left",
+            "label": "t:g.hero.caption.position.options.x1y0"
+          },
+          {
+            "value": "center-center",
+            "label": "t:g.hero.caption.position.options.x1y1"
+          },
+          {
+            "value": "center-right",
+            "label": "t:g.hero.caption.position.options.x1y2"
+          },
+          {
+            "value": "bottom-left",
+            "label": "t:g.hero.caption.position.options.x2y0"
+          },
+          {
+            "value": "bottom-center",
+            "label": "t:g.hero.caption.position.options.x2y1"
+          },
+          {
+            "value": "bottom-right",
+            "label": "t:g.hero.caption.position.options.x2y2"
+          }
+        ],
+        "default": "center-center"
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_offset",
+        "label": "Display text in the card below the image on mobile",
+        "default": false,
+        "info": "t:g.hero.use_box_hero_info"
+      }
+  ],
+  "blocks": [
+      {
+        "type": "grid_tile",
+        "name": "Grid Tile",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Tile Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "tile_image",
+                "label": "Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "tile_image_mobile",
+                "label": "Mobile Image (optional)"
+            },
+            {
+                "type": "header",
+                "content": "Desktop Grid Sizing (Tetris Layout)"
+            },
+            {
+                "type": "select",
+                "id": "column_span",
+                "label": "Column span (Desktop)",
+                "options": [
+                    { "value": "1", "label": "1 column" },
+                    { "value": "2", "label": "2 columns" },
+                    { "value": "3", "label": "3 columns" },
+                    { "value": "4", "label": "4 columns (full width)" }
+                ],
+                "default": "1",
+                "info": "How many columns this tile spans on desktop."
+            },
+            {
+                "type": "range",
+                "id": "tile_height_desktop",
+                "label": "Tile height (Desktop)",
+                "min": 0,
+                "max": 600,
+                "step": 10,
+                "default": 0,
+                "unit": "px",
+                "info": "Set to 0 to use default row height. Set a value to override the height for this tile."
+            },
+            {
+                "type": "header",
+                "content": "Mobile Grid Sizing (Tetris Layout)"
+            },
+            {
+                "type": "select",
+                "id": "column_span_mobile",
+                "label": "Column span (Mobile)",
+                "options": [
+                    { "value": "1", "label": "1 column" },
+                    { "value": "2", "label": "2 columns" },
+                    { "value": "3", "label": "3 columns" },
+                    { "value": "4", "label": "Full width" }
+                ],
+                "default": "1",
+                "info": "How many columns this tile spans on mobile."
+            },
+            {
+                "type": "range",
+                "id": "tile_height_mobile",
+                "label": "Tile height (Mobile)",
+                "min": 0,
+                "max": 500,
+                "step": 10,
+                "default": 0,
+                "unit": "px",
+                "info": "Set to 0 to use default row height. Set a value to override the height for this tile."
+            },
+            {
+                "type": "header",
+                "content": "Tile Caption"
+            },
+            {
+                "type": "text",
+                "id": "tile_title",
+                "label": "Title"
+            },
+            {
+                "type": "text",
+                "id": "tile_subtitle",
+                "label": "Subtitle"
+            },
+            {
+                "type": "text",
+                "id": "tile_button_label",
+                "label": "Button label"
+            },
+            {
+                "type": "select",
+                "id": "caption_position",
+                "label": "Caption position",
+                "options": [
+                    { "value": "top-left", "label": "Top Left" },
+                    { "value": "top-center", "label": "Top Center" },
+                    { "value": "top-right", "label": "Top Right" },
+                    { "value": "center-left", "label": "Center Left" },
+                    { "value": "center-center", "label": "Center" },
+                    { "value": "center-right", "label": "Center Right" },
+                    { "value": "bottom-left", "label": "Bottom Left" },
+                    { "value": "bottom-center", "label": "Bottom Center" },
+                    { "value": "bottom-right", "label": "Bottom Right" },
+                    { "value": "outside-bottom", "label": "Outside Bottom (Below Image)" }
+                ],
+                "default": "bottom-left"
+            },
+            {
+                "type": "header",
+                "content": "Link Settings"
+            },
+            {
+                "type": "url",
+                "id": "tile_link",
+                "label": "Link"
+            },
+            {
+                "type": "checkbox",
+                "id": "open_new_tab",
+                "label": "Open in new tab",
+                "default": false
+            },
+            {
+                "type": "header",
+                "content": "Appearance"
+            },
+            {
+                "type": "range",
+                "id": "tile_overlay",
+                "min": 0,
+                "max": 80,
+                "step": 5,
+                "default": 20,
+                "unit": "%",
+                "label": "Image overlay"
+            },
+            {
+                "type": "checkbox",
+                "id": "autofit_image",
+                "label": "Preserve aspect ratio (no cropping)",
+                "default": false,
+                "info": "Shows the full image without cropping. Height automatically adjusts to match the image's natural aspect ratio. Best for banner images."
+            }
+        ]
+      },
+      {
+        "type": "image",
+        "name": "t:g.hero.image.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "t:g.hero.image.label",
+                "info": "t:g.hero.image.info"
+            },
+            {
+                "type": "range",
+                "id": "image_width",
+                "label": "t:g.hero.image.width",
+                "min": 10,
+                "max": 100,
+                "step": 1,
+                "unit": "%",
+                "default": 60
+            }
+        ]
+      },
+      {
+            "type": "social_menu",
+            "name": "Social media icons",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "paragraph",
+                    "content": "t:settings_schema.social-media.info"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "social_new_tab",
+                    "label": "Open social media profiles in a new tab",
+                    "default": true
+                }
+            ]
+        },
+    {
+        "type": "icon",
+        "name": "t:g.hero.icon.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "select",
+                "id": "icon",
+                "label": "t:g.common.icon.label",
+                "options": [
+                    {
+                        "value": "bell",
+                        "label": "t:g.icons.bell"
+                    },
+                    {
+                        "value": "check",
+                        "label": "t:g.icons.check"
+                    },
+                    {
+                        "value": "clock",
+                        "label": "t:g.icons.clock"
+                    },
+                    {
+                        "value": "coins",
+                        "label": "t:g.icons.coins"
+                    },
+                    {
+                        "value": "credit-card",
+                        "label": "t:g.icons.credit_card"
+                    },
+                    {
+                        "value": "truck-delivery",
+                        "label": "t:g.icons.truck_delivery"
+                    },
+                    {
+                        "value": "discount",
+                        "label": "t:g.icons.discount"
+                    },
+                    {
+                        "value": "flag",
+                        "label": "t:g.icons.flag"
+                    },
+                    {
+                        "value": "mood-happy",
+                        "label": "t:g.icons.mood_happy"
+                    },
+                    {
+                        "value": "headphones",
+                        "label": "t:g.icons.headphones"
+                    },
+                    {
+                        "value": "heart",
+                        "label": "t:g.icons.heart"
+                    },
+                    {
+                        "value": "help",
+                        "label": "t:g.icons.help"
+                    },
+                    {
+                        "value": "info",
+                        "label": "t:g.icons.info"
+                    },
+                    {
+                        "value": "leaf",
+                        "label": "t:g.icons.leaf"
+                    },
+                    {
+                        "value": "lock",
+                        "label": "t:g.icons.lock"
+                    },
+                    {
+                        "value": "mail",
+                        "label": "t:g.icons.mail"
+                    },
+                    {
+                        "value": "map-marker",
+                        "label": "t:g.icons.map_marker"
+                    },
+                    {
+                        "value": "message",
+                        "label": "t:g.icons.message"
+                    },
+                    {
+                        "value": "pig-money",
+                        "label": "t:g.icons.pig_money"
+                    },
+                    {
+                        "value": "package",
+                        "label": "t:g.icons.package"
+                    },
+                    {
+                        "value": "phone",
+                        "label": "t:g.icons.phone"
+                    },
+                    {
+                        "value": "receipt",
+                        "label": "t:g.icons.receipt"
+                    },
+                    {
+                        "value": "recycle",
+                        "label": "t:g.icons.recycle"
+                    },
+                    {
+                        "value": "rocket",
+                        "label": "t:g.icons.rocket"
+                    },
+                    {
+                        "value": "shield-check",
+                        "label": "t:g.icons.shield_check"
+                    },
+                    {
+                        "value": "mood-smile",
+                        "label": "t:g.icons.mood_smile"
+                    },
+                    {
+                        "value": "star",
+                        "label": "t:g.icons.star"
+                    },
+                    {
+                        "value": "building-store",
+                        "label": "t:g.icons.building_store"
+                    },
+                    {
+                        "value": "tag",
+                        "label": "t:g.icons.tag"
+                    },
+                    {
+                        "value": "thumbs-up",
+                        "label": "t:g.icons.thumbs_up"
+                    },
+                    {
+                        "value": "users",
+                        "label": "t:g.icons.users"
+                    }
+                ],
+                "default": "star"
+            },
+            {
+                "type": "range",
+                "id": "icon_scale",
+                "label": "Icon scale",
+                "min": 100,
+                "max": 300,
+                "step": 10,
+                "default": 100,
+                "unit": "%"
+            }
+        ]
+    },
+    {
+        "type": "heading",
+        "name": "t:g.hero.heading.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "inline_richtext",
+                "id": "heading",
+                "label": "t:g.hero.heading.label",
+                "default": "Image banner",
+                "info": "t:g.info.heading_highlight"
+            },
+            {
+                "type": "range",
+                "id": "heading_scale",
+                "label": "Heading scale",
+                "min": 80,
+                "max": 250,
+                "default": 120,
+                "step": 5,
+                "unit": "%",
+                "info": "Based on 'Headings base font size' theme setting"
+            }
+        ]
+    },
+    {
+        "type": "subheading",
+        "name": "t:g.hero.subheading.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "text",
+                "id": "subheading",
+                "label": "t:g.hero.subheading.label",
+                "default": "Subheading"
+            }
+        ]
+    },
+    {
+        "type": "text",
+        "name": "t:g.hero.text.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "t:g.hero.text.label",
+                "default": "<p>Text</p>"
+            },
+            {
+                "type": "checkbox",
+                "id": "enlarge_text",
+                "label": "Enlarge text"
+            }
+        ]
+    },
+    {
+        "type": "timer",
+        "name": "Countdown",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "text",
+                "id": "date",
+                "label": "End date",
+                "info": "Format: mm-dd-yyyy",
+                "default": "04-03-2024"
+            },
+            {
+                "type": "checkbox",
+                "id": "hide_on_complete",
+                "label": "Hide timer on complete"
+            }
+        ]
+    },
+    {
+        "type": "buttons",
+        "name": "t:g.hero.buttons.name",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "paragraph",
+                "content": "t:g.hero.buttons.area_link_note"
+            },
+            {
+                "type": "checkbox",
+                "id": "mobile_hidden",
+                "label": "t:g.hero.buttons.mobile_hidden.label",
+                "info": "t:g.hero.buttons.mobile_hidden.info"
+            },
+            {
+                "type": "text",
+                "id": "info",
+                "label": "Buttons info block",
+                "info": "Will be hidden if buttons are not set"
+            },
+            {
+                "type": "header",
+                "content": "t:g.hero.buttons.first.header" 
+            },
+            {
+                "type": "text",
+                "id": "f_button_label",
+                "label": "t:g.hero.buttons.first.label"
+            },
+            {
+                "type": "url",
+                "id": "f_button_link",
+                "label": "t:g.hero.buttons.first.link"
+            },
+            {
+                "type": "select",
+                "id": "f_button_tier",
+                "label": "t:g.hero.buttons.second.style",
+                "options": [
+                    {
+                        "value": "primary",
+                        "label": "Primary"
+                    },
+                    {
+                        "value": "secondary",
+                        "label": "Secondary"
+                    },
+                    {
+                        "value": "link",
+                        "label": "Link"
+                    }
+                ],
+                "default": "primary",
+                "info": "t:g.info.button.style"
+            },
+            {
+                "type": "header",
+                "content": "t:g.hero.buttons.second.header" 
+            },
+            {
+                "type": "text",
+                "id": "s_button_label",
+                "label": "t:g.hero.buttons.second.label"
+            },
+            {
+                "type": "url",
+                "id": "s_button_link",
+                "label": "t:g.hero.buttons.second.link"
+            },
+            {
+                "type": "select",
+                "id": "s_button_tier",
+                "label": "t:g.hero.buttons.second.style",
+                "options": [
+                    {
+                        "value": "primary",
+                        "label": "Primary"
+                    },
+                    {
+                        "value": "secondary",
+                        "label": "Secondary"
+                    },
+                    {
+                        "value": "link",
+                        "label": "Link"
+                    }
+                ],
+                "default": "secondary",
+                "info": "t:g.info.button.style"
+            }
+        ]
+    },
+    {
+        "type": "product",
+        "name": "Product",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "product",
+                "id": "product",
+                "label": "Product"
+            },
+            {
+                "type": "checkbox",
+                "id": "show_add_to_cart",
+                "label": "Show add to cart button",
+                "default": false
+            }
+        ]
+    },
+    {
+        "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero image",
+      "blocks": [
+        {
+            "type": "subheading",
+            "settings": {
+                "subheading": "Subheading"
+            }
+        },
+        {
+            "type": "heading",
+            "settings": {
+                "heading": "Hero Image Heading"
+            }
+        },
+        {
+            "type": "text",
+            "settings": {
+                "text": "<p>Give customers details about the hero image or content on the template.</p>"
+            }
+        },
+        {
+            "type": "buttons",
+            "settings": {
+                "f_button_label": "Shop Now"
+            }
+        }
+      ]
+    },
+    {
+      "name": "Multi-Column Grid",
+      "settings": {
+        "enable_grid": true,
+        "grid_columns": 4,
+        "grid_gap": 16,
+        "grid_row_height": 250,
+        "mobile_grid_style": "featured"
+      },
+      "blocks": [
+        {
+            "type": "grid_tile",
+            "settings": {
+                "column_span": "2",
+                "tile_height_desktop": 500,
+                "tile_title": "Featured Category",
+                "tile_subtitle": "Shop Now",
+                "caption_position": "bottom-left",
+                "tile_overlay": 25
+            }
+        },
+        {
+            "type": "grid_tile",
+            "settings": {
+                "column_span": "1",
+                "tile_title": "Category 1",
+                "caption_position": "bottom-left",
+                "tile_overlay": 20
+            }
+        },
+        {
+            "type": "grid_tile",
+            "settings": {
+                "column_span": "1",
+                "tile_title": "Category 2",
+                "caption_position": "bottom-left",
+                "tile_overlay": 20
+            }
+        },
+        {
+            "type": "grid_tile",
+            "settings": {
+                "column_span": "1",
+                "tile_title": "Category 3",
+                "caption_position": "bottom-left",
+                "tile_overlay": 20
+            }
+        },
+        {
+            "type": "grid_tile",
+            "settings": {
+                "column_span": "1",
+                "tile_title": "Category 4",
+                "caption_position": "bottom-left",
+                "tile_overlay": 20
+            }
+        }
+      ]
+    }
+  ],
+    "disabled_on": {
+        "templates": ["password"],
+        "groups": ["header", "custom.overlay"]
+    }
+}
+{% endschema %}

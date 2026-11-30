@@ -1,0 +1,97 @@
+<div class="rdc-requires-vehicle" style="display: none;">
+  <h5 style="color: #000000; font-family: Goldman Sans, sans-serif; font-weight: 500;">This can't be purchased alone. Select options below to find your Kit.</h5>
+  <div class="car-details">
+    <div class="field">
+      <label for="car-make">Car Make</label>
+      <select id="car-make" name="properties[Car Make]" required>
+        <option value="" disabled selected>Select Make</option>
+        <option value="Ford">Ford</option>
+        <option value="Holden">Holden</option>
+        <option value="Hyundai">Hyundai</option>
+        <option value="Mazda">Mazda</option>
+        <option value="Mercedes">Mercedes</option>
+        <option value="Mitsubishi">Mitsubishi</option>
+        <option value="Peugeot">Peugeot</option>
+        <option value="Subaru">Subaru</option>
+        <option value="Suzuki">Suzuki</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Volkswagen">Volkswagen</option>
+      </select>
+    </div>
+  
+    <div class="field">
+      <label for="car-model">Car Model</label>
+      <select id="car-model" name="properties[Car Model]" disabled required>
+        <option value="" disabled selected>Select Model</option>
+        <option value="Ranger">RANGER</option>
+        <option value="Focus">FOCUS</option>
+        <option value="Everest">EVEREST</option>
+        <option value="Tucson">TUCSON</option>
+        <option value="Getz">GETZ</option>
+        <option value="Ix35">IX35</option>
+        <option value="Santa Fe">SANTA FE</option>
+        <option value="Accent">ACCENT</option>
+        <option value="Iload">ILOAD</option>
+        <option value="Imax">IMAX</option>
+        <option value="Cruze">CRUZE</option>
+        <option value="Colorado">COLORADO</option>
+        <option value="Mazda 2">MAZDA 2</option>
+        <option value="Mazda 3">MAZDA 3</option>
+        <option value="Wrx">WRX</option>
+        <option value="Forester">FORESTER</option>
+        <option value="Impreza">IMPREZA</option>
+        <option value="Xv">XV</option>
+        <option value="Swift">SWIFT</option>
+        <option value="Camry">CAMRY</option>
+        <option value="Yaris">YARIS</option>
+        <option value="Rav4">RAV4</option>
+        <option value="Landcruiser+70+Series">Land Cruiser 70 Series</option>
+        <option value="Landcruiser+100">Land Cruiser 100</option>
+        <option value="Landcruiser+200">Land Cruiser 200 Series</option>
+        <option value="Landcruiser+200+Series">Land Cruiser 200 Series</option>
+        <option value="Prado">PRADO</option>
+        <option value="Kluger">KLUGER</option>
+        <option value="Kluger+Grande">KLUGER Grande</option>
+        <option value="Hilux">HILUX</option>
+        <option value="A-Class">A-CLASS</option>
+        <option value="B-Class">B-CLASS</option>
+        <option value="Sprinter">SPRINTER</option>
+        <option value="Viano">VIANO</option>
+        <option value="Vito">VITO</option>
+        <option value="Crafter">CRAFTER</option>
+        <option value="Amarok">AMAROK</option>
+        <option value="Beetle">BEETLE</option>
+        <option value="Caddy">CADDY</option>
+        <option value="Lancer">LANCER</option>
+        <option value="Triton">TRITON</option>
+        <option value="Peugeot">PEUGEOT</option>
+        <option value="BT-50">BT-50</option>
+        <option value="Multivan">MULTIVAN</option>
+        <option value="Tiguan">TIGUAN</option>
+        <option value="Transporter">TRANSPORTER</option>
+        <option value="4007">4007</option>
+        <option value="Outlander">Outlander</option>
+        <option value="ASX">ASX</option>
+        <option value="Citroen">Citroen</option>
+      </select>
+    </div>
+  
+    <div class="field full-width">
+      <label for="car-year">Car Year</label>
+      <select id="car-year" name="properties[Car Year]" disabled required>
+        <option value="" disabled selected>Select Year</option>
+        {% for year in (2002..2021) %}
+          <option value="{{ year }}">{{ year }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div id="kit-link-wrapper" style="display: none; margin-top: 20px;">
+    <a id="kit-link" href="#" target="_blank" style="color: #0070f3; font-weight: bold; text-decoration: underline;">
+      View Available Kits for your car
+    </a>
+  </div>
+
+
+</div>
