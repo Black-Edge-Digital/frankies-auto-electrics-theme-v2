@@ -59,14 +59,18 @@
     assign today_label = current_day | prepend: '0' | slice: -2, 2
   -%}
   <section id="santas-drops" class="fxm fxm--drops">
-    <div class="fxm__frame fxm__sec">
-      <div class="fxm__drops-top{% if today_block == false %} fxm__drops-top--solo{% endif %}">
+    <div class="fxm__frame fxm__drops-head">
         <div class="fxm__drops-intro">
           {%- if section.settings.kicker != blank -%}<p class="fxm__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
           <h2 class="fxm__h2">{{ section.settings.heading | escape }}</h2>
           {%- if section.settings.subheading != blank -%}<p class="fxm__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
 
-          <div class="fxm__drops-foot">
+          {%- if section.settings.reminder_text != blank and section.settings.reminder_link != blank -%}
+            <a class="fxm__reminder" href="{{ section.settings.reminder_link | escape }}">{{ section.settings.reminder_text | escape }} <span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        </div>
+
+        <div class="fxm__drops-side">
           {%- if countdown_end > 0 -%}
             <div class="fxm__countdown" data-fxm-countdown data-end="{{ countdown_end }}">
               <span class="fxm__countdown-label">
@@ -82,18 +86,16 @@
                 <span class="fxm__cd" data-unit="m"><b>{{ cd_mins }}</b><small>m</small></span>
                 <span class="fxm__cd" data-unit="s"><b>{{ cd_secs }}</b><small>s</small></span>
               </div>
-              {%- if next_block != false and next_block.settings.hint != blank -%}
-                <p class="fxm__countdown-hint"><strong>{{ section.settings.hint_label | escape }}</strong> {{ next_block.settings.hint | escape }}</p>
-              {%- endif -%}
             </div>
           {%- endif -%}
-
-          {%- if section.settings.reminder_text != blank and section.settings.reminder_link != blank -%}
-            <a class="fxm__reminder" href="{{ section.settings.reminder_link | escape }}">{{ section.settings.reminder_text | escape }} <span aria-hidden="true">→</span></a>
-          {%- endif -%}
+          <div class="fxm__rail-nav">
+            <button class="fxm__rail-btn" type="button" data-fxm-rail-prev aria-label="Earlier days"><span aria-hidden="true">←</span></button>
+            <button class="fxm__rail-btn" type="button" data-fxm-rail-next aria-label="Later days"><span aria-hidden="true">→</span></button>
           </div>
         </div>
+    </div>
 
+    {%- capture today_card -%}
         {%- for drop in section.blocks -%}
           {%- if drop.settings.day == current_day -%}
             {%- liquid
@@ -170,15 +172,19 @@
             {%- break -%}
           {%- endif -%}
         {%- endfor -%}
-      </div>
+    {%- endcapture -%}
 
-      <ol class="fxm__days" role="list">
+    <ol class="fxm__rail" role="list" data-fxm-rail>
         {%- for i in (1..24) -%}
           {%- liquid
+            assign cell_block = false
+            assign cell_product = nil
             assign cell_url = ''
             assign cell_img = nil
+            assign cell_title = ''
             for block in section.blocks
               if block.settings.day == i
+                assign cell_block = block
                 assign cell_product = block.settings.product
                 if cell_product == blank and block.settings.collection != blank
                   assign cell_product = block.settings.collection.products.first
@@ -192,35 +198,59 @@
                 if cell_img == blank
                   assign cell_img = cell_product.featured_image
                 endif
+                assign cell_title = block.settings.title
+                if cell_title == blank
+                  assign cell_title = cell_product.title
+                endif
                 break
               endif
             endfor
             assign cell_label = i | prepend: '0' | slice: -2, 2
-            assign cell_class = 'fxm__day'
-            if i < current_day
-              assign cell_class = cell_class | append: ' is-past'
-            elsif i == current_day
-              assign cell_class = cell_class | append: ' is-today'
-            else
-              assign cell_class = cell_class | append: ' is-locked'
-            endif
           -%}
-          {%- capture cell_inner -%}
-            {%- if i < current_day and cell_img != blank -%}
-              {{ cell_img | image_url: width: 120 | image_tag: class: 'fxm__day-thumb', alt: '', loading: 'lazy' }}
-            {%- endif -%}
-            <span class="fxm__day-num">{{ cell_label }}</span>
-          {%- endcapture -%}
-          <li>
-            {%- if i <= current_day and cell_url != blank -%}
-              <a class="{{ cell_class }}" href="{{ cell_url }}">{{ cell_inner }}</a>
-            {%- else -%}
-              <span class="{{ cell_class }}">{{ cell_inner }}</span>
-            {%- endif -%}
-          </li>
+          {%- if i == current_day and today_block != false -%}
+            <li data-fxm-today>{{ today_card }}</li>
+          {%- elsif i <= current_day -%}
+            <li>
+              {%- if cell_url != blank -%}
+                <a class="fxm__card is-open" href="{{ cell_url }}"{% if cell_block %} {{ cell_block.shopify_attributes }}{% endif %}>
+              {%- else -%}
+                <div class="fxm__card is-open"{% if cell_block %} {{ cell_block.shopify_attributes }}{% endif %}>
+              {%- endif -%}
+                <span class="fxm__card-media">
+                  {%- if cell_img != blank -%}
+                    {{ cell_img | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 700px) 236px, 62vw', alt: '', loading: 'lazy' }}
+                  {%- endif -%}
+                </span>
+                <span class="fxm__card-body">
+                  <span class="fxm__card-date">{{ cell_label }} {{ section.settings.month_label | escape }}</span>
+                  {%- if cell_title != blank -%}<span class="fxm__card-title">{{ cell_title | escape }}</span>{%- endif -%}
+                  {%- if cell_product.price != blank -%}
+                    <span class="fxm__card-price">
+                      {{- cell_product.price | money -}}
+                      {%- if cell_product.compare_at_price > cell_product.price %} <s>{{ cell_product.compare_at_price | money }}</s>{%- endif -%}
+                    </span>
+                  {%- endif -%}
+                </span>
+              {%- if cell_url != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            </li>
+          {%- else -%}
+            <li>
+              <div class="fxm__card is-locked{% if i == next_day %} is-next{% endif %}"{% if cell_block %} {{ cell_block.shopify_attributes }}{% endif %}>
+                {%- if cell_img != blank -%}
+                  {{ cell_img | image_url: width: 60 | image_tag: class: 'fxm__card-blur', widths: '60', alt: '', loading: 'lazy' }}
+                {%- endif -%}
+                <span class="fxm__card-num">{{ cell_label }}<small>{{ section.settings.month_label | escape }}</small></span>
+                {%- if i == next_day -%}
+                  <p class="fxm__card-hint">
+                    <b>{{ section.settings.next_label | escape }}</b>
+                    {%- if cell_block.settings.hint != blank -%}{{ section.settings.hint_label | escape }} {{ cell_block.settings.hint | escape }}{%- endif -%}
+                  </p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endif -%}
         {%- endfor -%}
-      </ol>
-    </div>
+    </ol>
   </section>
   {% render 'fae-christmas-base' %}
   <script>
@@ -250,6 +280,31 @@
           tick();
           timer = setInterval(tick, 1000);
         });
+        document.querySelectorAll('[data-fxm-rail]:not([data-ready])').forEach(function (rail) {
+          rail.setAttribute('data-ready', '');
+          var root = rail.closest('.fxm--drops');
+          var prev = root.querySelector('[data-fxm-rail-prev]');
+          var next = root.querySelector('[data-fxm-rail-next]');
+          function goTo(li) {
+            if (li) rail.scrollLeft = li.offsetLeft - (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+          }
+          function update() {
+            if (!rail.isConnected) return;
+            if (prev) prev.disabled = rail.scrollLeft < 8;
+            if (next) next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+          }
+          function step(dir) {
+            var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            rail.scrollBy({ left: dir * rail.clientWidth * 0.7, behavior: calm ? 'auto' : 'smooth' });
+          }
+          if (prev) prev.addEventListener('click', function () { step(-1); });
+          if (next) next.addEventListener('click', function () { step(1); });
+          rail.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          rail.addEventListener('shopify:block:select', function (e) { goTo(e.target.closest('li')); });
+          goTo(rail.querySelector('[data-fxm-today]'));
+          update();
+        });
       }
       init();
       document.addEventListener('shopify:section:load', init);
@@ -258,28 +313,47 @@
 {%- endif -%}
 
 <style>
-.fxm--drops{background:var(--cream);color:var(--text);scroll-margin-top:5rem}
-.fxm.fxm--drops .fxm__kicker{color:var(--red)}
-.fxm.fxm--drops .fxm__h2{color:var(--navy);font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.05em;line-height:.92}
-.fxm.fxm--drops .fxm__sub{max-width:34ch;margin-top:.9rem;color:var(--muted)}
-.fxm__drops-top{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
-.fxm__drops-top--solo{grid-template-columns:minmax(0,1fr)}
-.fxm__drops-intro{display:flex;flex-direction:column;align-items:flex-start;padding-block:.4rem}
-.fxm__drops-foot{width:100%;margin-top:auto;padding-top:2rem}
-.fxm__countdown{width:100%;padding:1.4rem 1.6rem 1.5rem;background:var(--navy);color:#fff;border-radius:12px;border-top:3px solid var(--red);box-shadow:0 26px 40px -30px rgba(18,38,58,.7)}
-.fxm__countdown-label{display:block;color:#b9c9d8;font-size:.95rem;font-weight:600}
-.fxm__countdown-label strong{color:#fff;font-weight:800}
-.fxm__countdown-clock{display:flex;align-items:baseline;gap:.9rem;margin-top:.35rem}
-.fxm__cd{display:flex;align-items:baseline;gap:.12rem}
-.fxm__cd[hidden]{display:none}
-.fxm__cd b{color:#fff;font-size:clamp(2.4rem,4.2vw,3.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.fxm__cd small{color:#8fa5b8;font-size:1.1rem;font-weight:700}
-.fxm.fxm--drops .fxm__countdown-hint{max-width:42ch;margin:.9rem 0 0;color:#b9c9d8;font-size:.92rem;line-height:1.45}
-.fxm__countdown-hint strong{color:#fff}
-.fxm.fxm--drops .fxm__reminder{display:inline-block;margin-top:1rem;color:var(--navy);font-size:.92rem;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s ease}
+.fxm--drops{--gut:max(1.5rem,calc((100% - 1320px) / 2));padding-block:clamp(2rem,4vw,3.25rem) clamp(.25rem,1vw,.75rem);background:var(--cream);overflow:hidden;scroll-margin-top:5rem}
+.fxm__drops-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:end}
+.fxm.fxm--drops .fxm__h2{font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.05em;line-height:.92}
+.fxm.fxm--drops .fxm__sub{max-width:44ch;margin-top:.9rem}
+.fxm.fxm--drops .fxm__reminder{display:inline-block;margin-top:.8rem;color:var(--navy);font-size:.92rem;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s ease}
 .fxm.fxm--drops .fxm__reminder:hover{color:var(--red)}
-.fxm__today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;background:#fff;border-radius:12px;color:var(--text);box-shadow:0 30px 50px -36px rgba(18,38,58,.55)}
-.fxm__today-media{position:relative;min-height:clamp(240px,24vw,320px);background:#f3eee7;color:#c8beb0}
+.fxm__drops-side{display:flex;align-items:flex-end;gap:clamp(1.25rem,3vw,2.5rem)}
+.fxm__countdown-label{display:block;color:var(--muted);font-size:.9rem;font-weight:600}
+.fxm__countdown-label strong{color:var(--navy);font-weight:800}
+.fxm__countdown-clock{display:flex;align-items:baseline;gap:.7rem;margin-top:.2rem}
+.fxm__cd{display:flex;align-items:baseline;gap:.1rem}
+.fxm__cd[hidden]{display:none}
+.fxm__cd b{color:var(--navy);font-size:clamp(2rem,3.4vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fxm__cd small{color:var(--muted);font-size:1rem;font-weight:700}
+.fxm__rail-nav{display:flex;gap:.5rem}
+.fxm.fxm--drops .fxm__rail-btn{display:grid;place-items:center;width:46px;height:46px;padding:0;background:var(--navy);color:#fff;font:inherit;font-size:1.1rem;font-weight:800;border:0;border-radius:6px;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
+.fxm.fxm--drops .fxm__rail-btn:hover{background:var(--red)}
+.fxm.fxm--drops .fxm__rail-btn:disabled{opacity:.25;cursor:default;background:var(--navy)}
+.fxm.fxm--drops .fxm__rail{position:relative;display:flex;gap:1rem;list-style:none;margin:clamp(1.5rem,2.6vw,2.25rem) 0 0;padding:.5rem var(--gut) 2.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+.fxm__rail::-webkit-scrollbar{display:none}
+.fxm__rail>li{flex:0 0 auto;display:flex;scroll-snap-align:start}
+.fxm__card{position:relative;display:flex;flex-direction:column;width:clamp(190px,17vw,236px);overflow:hidden;border-radius:12px}
+.fxm.fxm--drops .fxm__card.is-open{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--text)}
+.fxm__card-media{position:relative;flex:1;min-height:150px;background:#f3eee7}
+.fxm.fxm--drops .fxm__card-media img{position:absolute;inset:0;width:100%;height:100%;padding:1.1rem;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s ease}
+.fxm.fxm--drops a.fxm__card.is-open:hover .fxm__card-media img{transform:scale(1.06)}
+.fxm__card-body{display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem 1.05rem}
+.fxm__card-date{color:var(--muted);font-size:.78rem;font-weight:700}
+.fxm__card-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--navy);font-size:.95rem;font-weight:700;line-height:1.25}
+.fxm__card-price{color:var(--navy);font-size:1.05rem;font-weight:800}
+.fxm__card-price s{margin-left:.3rem;color:var(--muted);font-size:.85rem;font-weight:600}
+.fxm__card.is-locked{justify-content:space-between;gap:1rem;padding:1.1rem 1.15rem;background:#efe6da}
+.fxm__card.is-next{width:clamp(230px,21vw,290px)}
+.fxm.fxm--drops .fxm__card-blur{position:absolute;inset:0;width:100%;height:100%;padding:34% 10% 12%;object-fit:contain;mix-blend-mode:multiply;filter:blur(14px) saturate(1.2);opacity:.9;transition:filter .4s ease}
+.fxm.fxm--drops .fxm__card.is-locked:hover .fxm__card-blur{filter:blur(9px) saturate(1.2)}
+.fxm__card-num{position:relative;color:var(--navy);font-size:clamp(3.2rem,5vw,4.4rem);font-weight:800;letter-spacing:-.06em;line-height:.85}
+.fxm__card-num small{margin-left:.35rem;color:var(--muted);font-size:.95rem;font-weight:700;letter-spacing:0}
+.fxm.fxm--drops .fxm__card-hint{position:relative;margin:0;padding:.75rem .85rem;background:rgba(255,255,255,.88);color:var(--text);font-size:.86rem;line-height:1.4;border-radius:8px}
+.fxm__card-hint b{display:block;margin-bottom:.15rem;color:var(--red);font-size:.78rem;font-weight:800}
+.fxm__today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);width:min(680px,calc(100vw - 3rem));min-height:clamp(330px,28vw,380px);overflow:hidden;background:#fff;border-radius:12px;color:var(--text);box-shadow:0 30px 44px -34px rgba(18,38,58,.6)}
+.fxm__today-media{position:relative;min-height:220px;background:#f3eee7;color:#c8beb0}
 .fxm.fxm--drops .fxm__today-media img,.fxm.fxm--drops .fxm__today-media svg{position:absolute;inset:0;width:100%;height:100%;padding:clamp(1.25rem,2.5vw,2.25rem);object-fit:contain}
 .fxm.fxm--drops .fxm__today-media img{mix-blend-mode:multiply}
 .fxm__today-tag{position:absolute;top:0;left:0;z-index:1;padding:.55rem .85rem;background:var(--red);color:#fff;font-size:.85rem;font-weight:800;line-height:1;border-radius:0 0 8px 0}
@@ -294,21 +368,13 @@
 .fxm__today-was{color:var(--muted);font-size:.92rem}
 .fxm__today-was b{color:var(--red);font-weight:800}
 .fxm.fxm--drops .fxm__today-copy .fxm__btn{min-height:48px;margin-top:.7rem;padding-inline:1.4rem}
-.fxm.fxm--drops .fxm__days{list-style:none;padding:0;margin:clamp(1.75rem,3vw,2.5rem) 0 0;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
-.fxm.fxm--drops .fxm__day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:52px;padding:.25rem;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);color:#8a8f96;font-size:.85rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:box-shadow .2s ease,background-color .2s ease}
-.fxm.fxm--drops a.fxm__day:not(.is-past):not(.is-today):hover{box-shadow:inset 0 0 0 1px var(--red)}
-.fxm.fxm--drops .fxm__day.is-past{background:#fff;box-shadow:none;color:var(--navy)}
-.fxm.fxm--drops a.fxm__day.is-past:hover{background:#f3eee7}
-.fxm.fxm--drops .fxm__day.is-today{background:var(--red);box-shadow:none;color:#fff}
-.fxm.fxm--drops a.fxm__day.is-today:hover{background:var(--red-hover)}
-.fxm.fxm--drops .fxm__day-thumb{display:block;width:auto;max-width:100%;height:26px;object-fit:contain}
-.fxm__day-thumb + .fxm__day-num{color:var(--muted);font-size:.66rem}
-@media(max-width:1099px){.fxm.fxm--drops .fxm__days{grid-template-columns:repeat(12,minmax(0,1fr))}}
-@media(max-width:919px){.fxm__drops-top{grid-template-columns:minmax(0,1fr)}.fxm__drops-foot{padding-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){.fxm.fxm--drops .fxm__card-blur,.fxm.fxm--drops .fxm__card-media img{transition:none}}
+@media(max-width:919px){.fxm__drops-head{grid-template-columns:minmax(0,1fr)}.fxm__drops-side{justify-content:space-between}}
 @media(max-width:699px){
-.fxm.fxm--drops .fxm__days{grid-template-columns:repeat(8,minmax(0,1fr))}
-.fxm__today{grid-template-columns:minmax(0,1fr)}
-.fxm__today-media{min-height:220px}
+.fxm--drops{--gut:1rem}
+.fxm__today{grid-template-columns:minmax(0,1fr);width:86vw}
+.fxm__card{width:62vw}
+.fxm__card.is-next{width:70vw}
 }
 </style>
 
