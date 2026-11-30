@@ -57,29 +57,16 @@
     assign cd_secs = remaining | modulo: 60 | prepend: '0' | slice: -2, 2
 
     assign today_label = current_day | prepend: '0' | slice: -2, 2
-    assign days_left = 24 | minus: current_day
-    assign progress_pct = current_day | times: 100.0 | divided_by: 24 | round: 2
   -%}
   <section id="santas-drops" class="fxm fxm--drops">
     <div class="fxm__frame fxm__sec">
-      <div class="fxm__drops-top">
+      <div class="fxm__drops-top{% if today_block == false %} fxm__drops-top--solo{% endif %}">
         <div class="fxm__drops-intro">
           {%- if section.settings.kicker != blank -%}<p class="fxm__kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
           <h2 class="fxm__h2">{{ section.settings.heading | escape }}</h2>
           {%- if section.settings.subheading != blank -%}<p class="fxm__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
 
-          {%- if current_day >= 1 and current_day <= 24 -%}
-            <div class="fxm__progress">
-              <div class="fxm__progress-head">
-                <span>{{ section.settings.day_label | escape }} <strong>{{ today_label }}</strong> of 24</span>
-                {%- if days_left > 0 -%}<span>{{ days_left }} to go</span>{%- endif -%}
-              </div>
-              <div class="fxm__progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="{{ current_day }}" aria-label="{{ section.settings.day_label | escape }} {{ current_day }} of 24">
-                <span style="width: {{ progress_pct }}%"></span>
-              </div>
-            </div>
-          {%- endif -%}
-
+          <div class="fxm__drops-foot">
           {%- if countdown_end > 0 -%}
             <div class="fxm__countdown" data-fxm-countdown data-end="{{ countdown_end }}">
               <span class="fxm__countdown-label">
@@ -90,10 +77,10 @@
                 {%- endif -%}
               </span>
               <div class="fxm__countdown-clock" role="timer" aria-live="off">
-                <span class="fxm__cd" data-unit="d"{% if cd_days == 0 %} hidden{% endif %}><b>{{ cd_days | prepend: '0' | slice: -2, 2 }}</b><small>days</small></span>
-                <span class="fxm__cd" data-unit="h"><b>{{ cd_hours }}</b><small>hrs</small></span>
-                <span class="fxm__cd" data-unit="m"><b>{{ cd_mins }}</b><small>min</small></span>
-                <span class="fxm__cd" data-unit="s"><b>{{ cd_secs }}</b><small>sec</small></span>
+                <span class="fxm__cd" data-unit="d"{% if cd_days == 0 %} hidden{% endif %}><b>{{ cd_days | prepend: '0' | slice: -2, 2 }}</b><small>d</small></span>
+                <span class="fxm__cd" data-unit="h"><b>{{ cd_hours }}</b><small>h</small></span>
+                <span class="fxm__cd" data-unit="m"><b>{{ cd_mins }}</b><small>m</small></span>
+                <span class="fxm__cd" data-unit="s"><b>{{ cd_secs }}</b><small>s</small></span>
               </div>
               {%- if next_block != false and next_block.settings.hint != blank -%}
                 <p class="fxm__countdown-hint"><strong>{{ section.settings.hint_label | escape }}</strong> {{ next_block.settings.hint | escape }}</p>
@@ -102,12 +89,9 @@
           {%- endif -%}
 
           {%- if section.settings.reminder_text != blank and section.settings.reminder_link != blank -%}
-            <a class="fxm__reminder" href="{{ section.settings.reminder_link | escape }}">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
-              {{ section.settings.reminder_text | escape }}
-              <span aria-hidden="true">→</span>
-            </a>
+            <a class="fxm__reminder" href="{{ section.settings.reminder_link | escape }}">{{ section.settings.reminder_text | escape }} <span aria-hidden="true">→</span></a>
           {%- endif -%}
+          </div>
         </div>
 
         {%- for drop in section.blocks -%}
@@ -144,6 +128,14 @@
               endif
             -%}
             <div class="fxm__today" {{ drop.shopify_attributes }}>
+              <div class="fxm__today-media{% if t_image == blank %} fxm__today-media--placeholder{% endif %}">
+                <span class="fxm__today-tag">{{ section.settings.day_label | escape }} {{ today_label }} <i>/ 24</i></span>
+                {%- if t_image != blank -%}
+                  {{ t_image | image_url: width: 800 | image_tag: widths: '320,480,640,800', sizes: '(min-width: 920px) 26vw, 90vw', alt: t_title, loading: 'lazy' }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
               <div class="fxm__today-copy">
                 <span class="fxm__today-label">{{ section.settings.featured_label | escape }}</span>
                 <strong class="fxm__today-title">{{ t_title | escape }}</strong>
@@ -156,13 +148,13 @@
                       assign t_save_pct = t_saving | times: 100.0 | divided_by: t_variant.compare_at_price | round
                     -%}
                     <div class="fxm__today-price">
-                      <span class="fxm__today-now is-sale">{{ t_variant.price | money }}</span>
-                      <s class="fxm__today-compare">{{ t_variant.compare_at_price | money }}</s>
+                      <span class="fxm__today-now">{{ t_variant.price | money }}</span>
                       {%- if t_save_pct > 0 -%}<span class="fxm__today-save">{{ section.settings.save_label | escape }} {{ t_save_pct }}%</span>{%- endif -%}
                     </div>
-                    {%- if section.settings.you_save_label != blank -%}
-                      <span class="fxm__today-saving">{{ section.settings.you_save_label | escape }} {{ t_saving | money }}</span>
-                    {%- endif -%}
+                    <span class="fxm__today-was">
+                      <s>{{ t_variant.compare_at_price | money }}</s>
+                      {%- if section.settings.you_save_label != blank %} <b>{{ section.settings.you_save_label | escape }} {{ t_saving | money }}</b>{%- endif -%}
+                    </span>
                   {%- else -%}
                     <div class="fxm__today-price">
                       <span class="fxm__today-now">
@@ -174,13 +166,6 @@
                 {%- endif -%}
                 {%- if t_url != blank -%}<a class="fxm__btn" href="{{ t_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
               </div>
-              {%- if t_image != blank -%}
-                <div class="fxm__today-media">{{ t_image | image_url: width: 600 | image_tag: widths: '240,360,480,600', sizes: '(min-width: 920px) 20vw, 40vw', alt: t_title, loading: 'lazy' }}</div>
-              {%- else -%}
-                <div class="fxm__today-media fxm__today-media--placeholder">
-                  {{ 'product-1' | placeholder_svg_tag }}
-                </div>
-              {%- endif -%}
             </div>
             {%- break -%}
           {%- endif -%}
@@ -273,54 +258,55 @@
 {%- endif -%}
 
 <style>
-.fxm--drops{background:var(--cream);scroll-margin-top:5rem}
-.fxm__drops-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center}
-.fxm__drops-intro{display:flex;flex-direction:column;align-items:flex-start}
-.fxm__progress{width:100%;max-width:440px;margin-top:1.5rem}
-.fxm__progress-head{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.45rem;color:var(--muted);font-size:.85rem;font-weight:700}
-.fxm__progress-head strong{color:var(--navy)}
-.fxm__progress-bar{height:3px;background:#e4d9ca;overflow:hidden}
-.fxm__progress-bar span{display:block;height:100%;background:var(--red)}
-.fxm__countdown{width:100%;max-width:440px;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
-.fxm__countdown-label{display:block;margin-bottom:.6rem;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.fxm__countdown-label strong{color:var(--navy)}
-.fxm__countdown-clock{display:flex;align-items:baseline;gap:1.25rem}
-.fxm__cd{display:flex;align-items:baseline;gap:.3rem}
+.fxm--drops{background:var(--navy);color:#fff;scroll-margin-top:5rem}
+.fxm.fxm--drops .fxm__kicker{color:#e3c9a4}
+.fxm.fxm--drops .fxm__h2{color:#fff;font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.05em;line-height:.92}
+.fxm.fxm--drops .fxm__sub{max-width:34ch;margin-top:.9rem;color:#b9c9d8}
+.fxm__drops-top{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
+.fxm__drops-top--solo{grid-template-columns:minmax(0,1fr)}
+.fxm__drops-intro{display:flex;flex-direction:column;align-items:flex-start;padding-block:.4rem}
+.fxm__drops-foot{width:100%;margin-top:auto;padding-top:2rem}
+.fxm__countdown-label{display:block;color:#b9c9d8;font-size:.95rem;font-weight:600}
+.fxm__countdown-label strong{color:#fff;font-weight:800}
+.fxm__countdown-clock{display:flex;align-items:baseline;gap:.9rem;margin-top:.35rem}
+.fxm__cd{display:flex;align-items:baseline;gap:.12rem}
 .fxm__cd[hidden]{display:none}
-.fxm__cd b{color:var(--navy);font-size:1.35rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.fxm__cd small{color:var(--muted);font-size:.68rem;font-weight:700;text-transform:uppercase}
-.fxm .fxm__countdown-hint{margin:.75rem 0 0;color:var(--muted);font-size:.88rem;line-height:1.45}
-.fxm__countdown-hint strong{color:var(--navy)}
-.fxm .fxm__reminder{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;color:var(--navy);font-size:.88rem;font-weight:700;border-bottom:1px solid transparent;transition:border-color .2s ease}
-.fxm .fxm__reminder:hover{border-color:currentColor}
-.fxm__reminder svg{width:18px;height:18px}
-.fxm__today{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,38%);gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:8px;padding:1.4rem 1.5rem}
-.fxm__today-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+.fxm__cd b{color:#fff;font-size:clamp(2.4rem,4.2vw,3.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fxm__cd small{color:#8fa5b8;font-size:1.1rem;font-weight:700}
+.fxm.fxm--drops .fxm__countdown-hint{max-width:42ch;margin:.9rem 0 0;color:#b9c9d8;font-size:.92rem;line-height:1.45}
+.fxm__countdown-hint strong{color:#fff}
+.fxm.fxm--drops .fxm__reminder{display:inline-block;margin-top:.9rem;color:#fff;font-size:.92rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.3em;transition:text-decoration-color .2s ease}
+.fxm.fxm--drops .fxm__reminder:hover{text-decoration-color:#fff}
+.fxm__today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;background:#fff;border-radius:12px;color:var(--text)}
+.fxm__today-media{position:relative;min-height:clamp(240px,24vw,320px);background:#f3eee7;color:#c8beb0}
+.fxm.fxm--drops .fxm__today-media img,.fxm.fxm--drops .fxm__today-media svg{position:absolute;inset:0;width:100%;height:100%;padding:clamp(1.25rem,2.5vw,2.25rem);object-fit:contain}
+.fxm.fxm--drops .fxm__today-media img{mix-blend-mode:multiply}
+.fxm__today-tag{position:absolute;top:0;left:0;z-index:1;padding:.55rem .85rem;background:var(--red);color:#fff;font-size:.85rem;font-weight:800;line-height:1;border-radius:0 0 8px 0}
+.fxm__today-tag i{font-style:normal;font-weight:600;opacity:.7}
+.fxm__today-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem;padding:clamp(1.25rem,2.4vw,2rem)}
 .fxm__today-label{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.fxm__today-title{color:var(--navy);font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.2}
+.fxm__today-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--navy);font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.25}
 .fxm__today-text{color:var(--muted);font-size:.95rem;line-height:1.45}
-.fxm__today-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .65rem;margin-top:.15rem}
-.fxm__today-now{color:var(--navy);font-size:1.2rem;font-weight:800;line-height:1.1}
-.fxm__today-now.is-sale{color:var(--navy);font-size:clamp(1.4rem,2.2vw,1.75rem);letter-spacing:-.02em}
-.fxm__today-compare{color:var(--muted);font-size:.95rem;font-weight:600}
-.fxm__today-save{align-self:center;padding:.18rem .42rem;background:#f1e4e6;color:var(--red);font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:3px}
-.fxm__today-saving{color:var(--muted);font-size:.85rem;font-weight:700}
-.fxm__today-copy .fxm__btn{margin-top:.5rem}
-.fxm .fxm__today-media img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain}
-.fxm__today-media--placeholder{color:#c8beb0}
-.fxm .fxm__today-media--placeholder svg{display:block;width:100%;height:140px}
-.fxm .fxm__days{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.5rem}
-.fxm .fxm__day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:48px;padding:.35rem;background:#fff;border:1px solid var(--line);border-radius:5px;color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums;transition:border-color .2s ease}
-.fxm a.fxm__day:hover{border-color:var(--red)}
-.fxm__day-num{font-size:.92rem;line-height:1}
-.fxm .fxm__day-thumb{display:block;width:auto;max-width:100%;height:24px;object-fit:contain}
-.fxm .fxm__day.is-past .fxm__day-thumb + .fxm__day-num{color:var(--muted);font-size:.72rem}
-.fxm .fxm__day.is-today{background:var(--red);border-color:var(--red);color:#fff}
-.fxm .fxm__day.is-locked{background:#f4eee5;color:#a99d8c}
-@media(max-width:919px){.fxm__drops-top{grid-template-columns:minmax(0,1fr)}.fxm__progress,.fxm__countdown{max-width:none}}
+.fxm__today-price{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:.35rem}
+.fxm__today-now{color:var(--navy);font-size:clamp(1.9rem,3vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+.fxm__today-save{padding:.3rem .5rem;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;line-height:1;text-transform:uppercase;border-radius:4px}
+.fxm__today-was{color:var(--muted);font-size:.92rem}
+.fxm__today-was b{color:var(--red);font-weight:800}
+.fxm.fxm--drops .fxm__today-copy .fxm__btn{min-height:48px;margin-top:.7rem;padding-inline:1.4rem}
+.fxm.fxm--drops .fxm__days{list-style:none;padding:0;margin:clamp(1.75rem,3vw,2.5rem) 0 0;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+.fxm.fxm--drops .fxm__day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:52px;padding:.25rem;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:rgba(255,255,255,.55);font-size:.85rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:background-color .2s ease}
+.fxm.fxm--drops .fxm__day.is-past{background:#fff;box-shadow:none;color:var(--navy)}
+.fxm.fxm--drops a.fxm__day.is-past:hover{background:#f3eee7}
+.fxm.fxm--drops .fxm__day.is-today{background:var(--red);box-shadow:none;color:#fff}
+.fxm.fxm--drops a.fxm__day.is-today:hover{background:var(--red-hover)}
+.fxm.fxm--drops .fxm__day-thumb{display:block;width:auto;max-width:100%;height:26px;object-fit:contain}
+.fxm__day-thumb + .fxm__day-num{color:var(--muted);font-size:.66rem}
+@media(max-width:1099px){.fxm.fxm--drops .fxm__days{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:919px){.fxm__drops-top{grid-template-columns:minmax(0,1fr)}.fxm__drops-foot{padding-top:1.5rem}}
 @media(max-width:699px){
-.fxm .fxm__days{grid-template-columns:repeat(6,minmax(0,1fr))}
-.fxm__today{grid-template-columns:minmax(0,1fr);padding:1.1rem}
+.fxm.fxm--drops .fxm__days{grid-template-columns:repeat(8,minmax(0,1fr))}
+.fxm__today{grid-template-columns:minmax(0,1fr)}
+.fxm__today-media{min-height:220px}
 }
 </style>
 
@@ -380,7 +366,7 @@
       "id": "day_label",
       "label": "Day text",
       "default": "Day",
-      "info": "Used in the progress bar and the ribbon on today's card."
+      "info": "Shown on the tag on today's card, for example Day 01 / 24."
     },
     {
       "type": "text",
