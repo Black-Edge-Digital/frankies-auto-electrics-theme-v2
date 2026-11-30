@@ -78,10 +78,23 @@
                 <strong>{{ t_title | escape }}</strong>
                 {%- if drop.settings.text != blank -%}<span class="fxm__today-text">{{ drop.settings.text | escape }}</span>{%- endif -%}
                 {%- if t_product != blank -%}
-                  <span class="fxm__today-price">
-                    {%- if t_product.price_varies -%}From&nbsp;{%- endif -%}
-                    {{ t_product.price_min | money }}
-                  </span>
+                  {%- assign t_variant = t_product.selected_or_first_available_variant -%}
+                  {%- if t_variant.compare_at_price > t_variant.price -%}
+                    {%- liquid
+                      assign t_saving = t_variant.compare_at_price | minus: t_variant.price
+                      assign t_save_pct = t_saving | times: 100.0 | divided_by: t_variant.compare_at_price | round
+                    -%}
+                    <span class="fxm__today-price">
+                      {{ t_variant.price | money }}
+                      <s class="fxm__today-compare">{{ t_variant.compare_at_price | money }}</s>
+                      {%- if t_save_pct > 0 -%}<span class="fxm__today-save">{{ section.settings.save_label | escape }} {{ t_save_pct }}%</span>{%- endif -%}
+                    </span>
+                  {%- else -%}
+                    <span class="fxm__today-price">
+                      {%- if t_product.price_varies -%}From&nbsp;{%- endif -%}
+                      {{ t_product.price_min | money }}
+                    </span>
+                  {%- endif -%}
                 {%- endif -%}
                 {%- if t_url != blank -%}<a class="fxm__btn" href="{{ t_url }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
               </div>
@@ -147,7 +160,9 @@
 .fxm__today-label{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .fxm__today-copy strong{color:var(--navy);font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.2}
 .fxm__today-text{color:var(--muted);font-size:.95rem;line-height:1.45}
-.fxm__today-price{color:var(--navy);font-size:1.05rem;font-weight:800;line-height:1.2}
+.fxm__today-price{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;color:var(--navy);font-size:1.05rem;font-weight:800;line-height:1.2}
+.fxm__today-compare{color:var(--muted);font-size:.9rem;font-weight:600}
+.fxm__today-save{padding:.2rem .5rem;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:4px}
 .fxm__today-copy .fxm__btn{margin-top:.4rem}
 .fxm .fxm__today-media img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain}
 .fxm__today-media--placeholder{color:#c8beb0}
@@ -228,6 +243,12 @@ a.fxm__day:hover{border-color:var(--red)}
       "id": "button_label",
       "label": "Today button",
       "default": "View deal"
+    },
+    {
+      "type": "text",
+      "id": "save_label",
+      "label": "Save badge text",
+      "default": "Save"
     },
     {
       "type": "text",
