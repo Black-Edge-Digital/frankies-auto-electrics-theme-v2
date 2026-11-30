@@ -258,14 +258,15 @@
 {%- endif -%}
 
 <style>
-.fxm--drops{background:var(--navy);color:#fff;scroll-margin-top:5rem}
-.fxm.fxm--drops .fxm__kicker{color:#e3c9a4}
-.fxm.fxm--drops .fxm__h2{color:#fff;font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.05em;line-height:.92}
-.fxm.fxm--drops .fxm__sub{max-width:34ch;margin-top:.9rem;color:#b9c9d8}
+.fxm--drops{background:var(--cream);color:var(--text);scroll-margin-top:5rem}
+.fxm.fxm--drops .fxm__kicker{color:var(--red)}
+.fxm.fxm--drops .fxm__h2{color:var(--navy);font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.05em;line-height:.92}
+.fxm.fxm--drops .fxm__sub{max-width:34ch;margin-top:.9rem;color:var(--muted)}
 .fxm__drops-top{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
 .fxm__drops-top--solo{grid-template-columns:minmax(0,1fr)}
 .fxm__drops-intro{display:flex;flex-direction:column;align-items:flex-start;padding-block:.4rem}
 .fxm__drops-foot{width:100%;margin-top:auto;padding-top:2rem}
+.fxm__countdown{width:100%;padding:1.4rem 1.6rem 1.5rem;background:var(--navy);color:#fff;border-radius:12px;border-top:3px solid var(--red);box-shadow:0 26px 40px -30px rgba(18,38,58,.7)}
 .fxm__countdown-label{display:block;color:#b9c9d8;font-size:.95rem;font-weight:600}
 .fxm__countdown-label strong{color:#fff;font-weight:800}
 .fxm__countdown-clock{display:flex;align-items:baseline;gap:.9rem;margin-top:.35rem}
@@ -275,9 +276,9 @@
 .fxm__cd small{color:#8fa5b8;font-size:1.1rem;font-weight:700}
 .fxm.fxm--drops .fxm__countdown-hint{max-width:42ch;margin:.9rem 0 0;color:#b9c9d8;font-size:.92rem;line-height:1.45}
 .fxm__countdown-hint strong{color:#fff}
-.fxm.fxm--drops .fxm__reminder{display:inline-block;margin-top:.9rem;color:#fff;font-size:.92rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.3em;transition:text-decoration-color .2s ease}
-.fxm.fxm--drops .fxm__reminder:hover{text-decoration-color:#fff}
-.fxm__today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;background:#fff;border-radius:12px;color:var(--text)}
+.fxm.fxm--drops .fxm__reminder{display:inline-block;margin-top:1rem;color:var(--navy);font-size:.92rem;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s ease}
+.fxm.fxm--drops .fxm__reminder:hover{color:var(--red)}
+.fxm__today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;background:#fff;border-radius:12px;color:var(--text);box-shadow:0 30px 50px -36px rgba(18,38,58,.55)}
 .fxm__today-media{position:relative;min-height:clamp(240px,24vw,320px);background:#f3eee7;color:#c8beb0}
 .fxm.fxm--drops .fxm__today-media img,.fxm.fxm--drops .fxm__today-media svg{position:absolute;inset:0;width:100%;height:100%;padding:clamp(1.25rem,2.5vw,2.25rem);object-fit:contain}
 .fxm.fxm--drops .fxm__today-media img{mix-blend-mode:multiply}
@@ -294,7 +295,8 @@
 .fxm__today-was b{color:var(--red);font-weight:800}
 .fxm.fxm--drops .fxm__today-copy .fxm__btn{min-height:48px;margin-top:.7rem;padding-inline:1.4rem}
 .fxm.fxm--drops .fxm__days{list-style:none;padding:0;margin:clamp(1.75rem,3vw,2.5rem) 0 0;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
-.fxm.fxm--drops .fxm__day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:52px;padding:.25rem;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:rgba(255,255,255,.55);font-size:.85rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:background-color .2s ease}
+.fxm.fxm--drops .fxm__day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:52px;padding:.25rem;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);color:#8a8f96;font-size:.85rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:box-shadow .2s ease,background-color .2s ease}
+.fxm.fxm--drops a.fxm__day:not(.is-past):not(.is-today):hover{box-shadow:inset 0 0 0 1px var(--red)}
 .fxm.fxm--drops .fxm__day.is-past{background:#fff;box-shadow:none;color:var(--navy)}
 .fxm.fxm--drops a.fxm__day.is-past:hover{background:#f3eee7}
 .fxm.fxm--drops .fxm__day.is-today{background:var(--red);box-shadow:none;color:#fff}
