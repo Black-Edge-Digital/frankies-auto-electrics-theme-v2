@@ -1,6 +1,6 @@
 {%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
 {%- if live contains 'yes' -%}
-  <section class="fxm fxm--news">
+  <section id="christmas-newsletter" class="fxm fxm--news">
     <div class="fxm__frame fxm__news">
       <div class="fxm__news-copy">
         <h2>{{ section.settings.heading | escape }}</h2>
@@ -26,7 +26,7 @@
 {%- endif -%}
 
 <style>
-.fxm--news{background:var(--navy);color:#fff}
+.fxm--news{background:var(--navy);color:#fff;scroll-margin-top:5rem}
 .fxm__news{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.2rem 2.5rem;padding-block:clamp(1.5rem,3vw,2.4rem)}
 .fxm .fxm__news-copy h2{margin:0;color:#fff;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .fxm .fxm__news-copy p{margin:.4rem 0 0;color:#d6e4f0;font-size:.98rem;line-height:1.5}
