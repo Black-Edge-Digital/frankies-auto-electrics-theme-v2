@@ -23,9 +23,6 @@
             if budget_url == blank
               assign budget_url = block.settings.link
             endif
-            if budget_url contains 'filter.v.price'
-              assign budget_url = blank
-            endif
           -%}
           <li {{ block.shopify_attributes }}>
             {%- if budget_url != blank -%}
