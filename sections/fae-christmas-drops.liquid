@@ -297,13 +297,26 @@
             var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             rail.scrollBy({ left: dir * rail.clientWidth * 0.7, behavior: calm ? 'auto' : 'smooth' });
           }
-          if (prev) prev.addEventListener('click', function () { step(-1); });
-          if (next) next.addEventListener('click', function () { step(1); });
+          var moved = false;
+          function place() {
+            if (moved || !rail.isConnected) return;
+            goTo(rail.querySelector('[data-fxm-today]'));
+            update();
+          }
+          function markMoved() { moved = true; }
+          if (prev) prev.addEventListener('click', function () { markMoved(); step(-1); });
+          if (next) next.addEventListener('click', function () { markMoved(); step(1); });
+          ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (type) {
+            rail.addEventListener(type, markMoved, { passive: true });
+          });
           rail.addEventListener('scroll', update, { passive: true });
           window.addEventListener('resize', update);
-          rail.addEventListener('shopify:block:select', function (e) { goTo(e.target.closest('li')); });
-          goTo(rail.querySelector('[data-fxm-today]'));
-          update();
+          rail.addEventListener('shopify:block:select', function (e) { markMoved(); goTo(e.target.closest('li')); });
+          // This script runs before the section's <style> block below is parsed, so the rail
+          // cannot scroll yet on first load. Position it again once the styles have applied.
+          place();
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place, { once: true });
+          if (document.readyState !== 'complete') window.addEventListener('load', place, { once: true });
         });
       }
       init();
