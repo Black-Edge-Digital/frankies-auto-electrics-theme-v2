@@ -17,6 +17,9 @@
         <li {{ block.shopify_attributes }}>
           <a class="fxm__gear-card" href="{{ col.url }}">
             <span class="fxm__gear-media">
+              {%- assign gear_badge = block.settings.badge | default: section.settings.badge_label -%}
+              {%- if gear_badge != blank -%}<span class="fxm__gear-badge">{{ gear_badge | escape }}</span>{%- endif -%}
+              <span class="fxm__gear-ribbon" aria-hidden="true"></span>
               {%- if card_image != blank -%}
                 {{ card_image | image_url: width: 700 | image_tag: widths: '240,360,480,700', sizes: '(min-width: 920px) 23vw, 46vw', alt: '', loading: 'lazy' }}
               {%- endif -%}
@@ -47,16 +50,109 @@
 {%- endif -%}
 
 <style>
-.fxm--gear{background:#f8f0e6}
+.fxm--gear{
+  --gear-gold:#c4a35a;
+  position:relative;
+  isolation:isolate;
+  background-color:#f8f0e6;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(196,163,90,.16) 0 1.2px,transparent 1.4px),
+    radial-gradient(circle at 78% 32%,rgba(143,29,44,.1) 0 1px,transparent 1.2px),
+    radial-gradient(circle at 42% 78%,rgba(196,163,90,.12) 0 1px,transparent 1.2px);
+  background-size:28px 28px,36px 36px,22px 22px;
+}
+.fxm--gear::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:linear-gradient(90deg,var(--red) 0 28%,var(--gear-gold) 28% 36%,var(--red) 36% 64%,var(--gear-gold) 64% 72%,var(--red) 72% 100%);
+}
 .fxm__gear-head{margin-bottom:1.4rem}
 .fxm .fxm__gear-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.fxm__gear-card{display:flex;flex-direction:column;height:100%;background:transparent}
-.fxm__gear-media{display:block;aspect-ratio:1.15/1;background:#e8e2d9;overflow:hidden}
-.fxm .fxm__gear-media img{width:100%;height:100%;object-fit:contain;display:block}
-.fxm__gear-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;flex:1;padding:1rem}
+.fxm__gear-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid color-mix(in srgb,var(--line) 80%,var(--gear-gold) 20%);
+  border-radius:14px;
+  box-shadow:0 10px 24px -18px rgba(18,38,58,.35);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.fxm__gear-card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--red) 55%,var(--gear-gold) 45%);
+  box-shadow:0 18px 34px -20px rgba(143,29,44,.35);
+}
+.fxm__gear-media{
+  position:relative;
+  display:block;
+  aspect-ratio:1.15/1;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(248,240,230,.85)),
+    repeating-linear-gradient(-45deg,rgba(143,29,44,.045) 0 8px,rgba(196,163,90,.05) 8px 16px),
+    #f4ebe0;
+  overflow:hidden;
+}
+.fxm__gear-media::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gear-gold),transparent);
+  opacity:.7;
+}
+.fxm .fxm__gear-media img{width:100%;height:100%;object-fit:contain;display:block;padding:.85rem;transition:transform .35s ease}
+.fxm__gear-card:hover .fxm__gear-media img{transform:scale(1.05)}
+.fxm__gear-badge{
+  position:absolute;
+  top:.7rem;
+  left:.7rem;
+  z-index:2;
+  padding:.28rem .55rem;
+  background:var(--red);
+  color:#fff;
+  font-size:.62rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border-radius:3px;
+  box-shadow:0 2px 0 var(--gear-gold);
+}
+.fxm__gear-ribbon{
+  position:absolute;
+  top:0;
+  right:1.1rem;
+  z-index:2;
+  width:.78rem;
+  height:2.35rem;
+  background:linear-gradient(180deg,#c4a35a 0%,#8f1d2c 38%,#6f1622 100%);
+  box-shadow:0 2px 6px rgba(18,38,58,.18);
+}
+.fxm__gear-ribbon::before,
+.fxm__gear-ribbon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-.42rem;
+  width:.55rem;
+  height:.55rem;
+  background:inherit;
+  transform-origin:top center;
+}
+.fxm__gear-ribbon::before{transform:translateX(-100%) rotate(32deg)}
+.fxm__gear-ribbon::after{transform:rotate(-32deg)}
+.fxm__gear-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;flex:1;padding:1rem 1rem 1.1rem;background:linear-gradient(180deg,#fff 0%,#fffaf4 100%)}
 .fxm__gear-copy strong{color:var(--navy);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.2}
 .fxm__gear-text{color:var(--muted);font-size:.82rem;line-height:1.35}
 .fxm__gear-copy .fxm__btn{margin-top:auto;min-height:38px;padding:.5rem .95rem;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){
+  .fxm__gear-card,.fxm .fxm__gear-media img{transition:none}
+  .fxm__gear-card:hover{transform:none}
+}
 @media(max-width:919px){.fxm .fxm__gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){.fxm .fxm__gear-grid{gap:.65rem}.fxm__gear-copy{padding:.75rem}}
 </style>
@@ -81,7 +177,7 @@
       "type": "text",
       "id": "kicker",
       "label": "Eyebrow",
-      "default": "Good gear for the long way home"
+      "default": "Shop the essentials"
     },
     {
       "type": "text",
@@ -90,10 +186,16 @@
       "default": "Good gear for the long way home."
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "subheading",
       "label": "Subheading",
       "default": "Popular upgrades and essentials for summer driving, road trips and beyond."
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Card badge",
+      "default": "Gift pick"
     },
     {
       "type": "text",
@@ -128,6 +230,11 @@
           "type": "text",
           "id": "text",
           "label": "Short description"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge override"
         },
         {
           "type": "text",
