@@ -122,8 +122,8 @@
 %}
 
 <div class="rdc_product_id" style="display: none;"{% if product_id %} data-value="{{ product_id }}"{% endif %}></div>
-<div class="rdccc rdc_compare_price" style="display: none;"{% if compare_price %} data-value="{{ compare_price | escape }}"{% endif %}></div>
-<div class="rdccc rdc_target_price" style="display: none;"{% if target.price %} data-value="{{ target.price }}"{% endif %}></div>
+{% if compare_price %}<div class="rdccc rdc_compare_price" style="display: none;" data-value="{{ compare_price | escape }}"></div>{% endif %}
+<div class="rdccc rdc_target_price" style="display: none;"{% if target.price %} data-value="{{ target.price | money_without_currency | remove: ',' }}"{% endif %}></div>
 <div class="rdccc rdc_price" style="display: none;"{% if price != blank %} data-value="{{ price | escape }}"{% endif %}></div>
 {% if target.price > 0 %}
 
@@ -242,7 +242,7 @@
         </dt>
         <dd class="{{ cn }}-item-value">
           <div class="rdccc notinsaveprice" style="display: none;"{% if compare_price %} data-value="{{ compare_price | escape }}"{% endif %}></div>
-          <div class="rdccc targetprice" style="display: none;"{% if target.price %} data-value="{{ target.price }}"{% endif %}></div>
+          <div class="rdccc targetprice" style="display: none;"{% if target.price %} data-value="{{ target.price | money_without_currency | remove: ',' }}"{% endif %}></div>
           <div class="rdccc pricee" style="display: none;"{% if price != blank %} data-value="{{ price | escape }}"{% endif %}></div>
 
           {% comment %}
