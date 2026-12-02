@@ -471,6 +471,7 @@
   </script>
 {% endif %}
 
+{%- comment -%}SMG schema fix 2 Dec 2026 (Frank approval 4:54pm and freeze lift 4:58pm AEDT, SEO Specialist chat). Organization foundingDate 1993-05 and subOrganization; store url now each store page; no geo or hasMap (no Google Business Profile data held). Undo: restore lines from backup theme 190362845277 sections/g_header.liquid.{%- endcomment -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -481,9 +482,17 @@
   "url": "https://frankiesautoelectrics.com.au",
   "logo": "https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092",
   "email": "sales@frankiesautoelectrics.com.au",
-  "foundingDate": "1993",
+  "foundingDate": "1993-05",
   "sameAs": [
     "https://www.facebook.com/www.frankiesautoelectrics.com.au/"
+  ],
+  "subOrganization": [
+    {
+      "@id": "https://frankiesautoelectrics.com.au/#store-albion-park-rail"
+    },
+    {
+      "@id": "https://frankiesautoelectrics.com.au/#store-south-nowra"
+    }
   ]
 }
 </script>
@@ -494,7 +503,9 @@
   "@type": "AutoRepair",
   "@id": "https://frankiesautoelectrics.com.au/#store-albion-park-rail",
   "name": "Frankies Auto Electrics and Car Audio Albion Park Rail",
-  "url": "https://frankiesautoelectrics.com.au/pages/contact",
+  "url": "https://frankiesautoelectrics.com.au/pages/auto-electrician-albion-park-rail",
+  "image": "https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092",
+  "logo": "https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092",
   "telephone": "+61 2 4257 2636",
   "email": "sales@frankiesautoelectrics.com.au",
   "address": {
@@ -520,17 +531,13 @@
     },
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Saturday"
-      ],
+      "dayOfWeek": "Saturday",
       "opens": "08:00",
       "closes": "16:00"
     },
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday"
-      ],
+      "dayOfWeek": "Sunday",
       "opens": "09:00",
       "closes": "16:00"
     }
@@ -549,7 +556,9 @@
   "@type": "AutoRepair",
   "@id": "https://frankiesautoelectrics.com.au/#store-south-nowra",
   "name": "Frankies Auto Electrics and Car Audio South Nowra",
-  "url": "https://frankiesautoelectrics.com.au/pages/contact",
+  "url": "https://frankiesautoelectrics.com.au/pages/auto-electrician-south-nowra",
+  "image": "https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092",
+  "logo": "https://frankiesautoelectrics.com.au/cdn/shop/files/FAE-Logo_960x.png?v=1756260092",
   "telephone": "+61 2 4423 5254",
   "email": "sales@frankiesautoelectrics.com.au",
   "address": {
@@ -575,9 +584,7 @@
     },
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Saturday"
-      ],
+      "dayOfWeek": "Saturday",
       "opens": "08:00",
       "closes": "16:00"
     }
@@ -587,6 +594,38 @@
   },
   "sameAs": [
     "https://www.facebook.com/frankies.south.nowra/"
+  ]
+}
+</script>
+{%- endif -%}
+{%- comment -%}SMG schema fix 2 Dec 2026: Service for the book installation page (its template does not output page body JSON-LD). Undo: delete from this comment to the matching endif.{%- endcomment -%}
+{%- if request.page_type == 'page' and page.handle == 'book-installation' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://frankiesautoelectrics.com.au/pages/book-installation#service",
+  "name": "Book an installation",
+  "serviceType": "Car audio, dash cam, UHF and auto electrical installation",
+  "description": "Book car audio, dash cam, UHF or auto electrical work at Albion Park Rail or South Nowra. Call, email or send a request and we confirm your time.",
+  "url": "https://frankiesautoelectrics.com.au/pages/book-installation",
+  "provider": [
+    {
+      "@id": "https://frankiesautoelectrics.com.au/#store-albion-park-rail"
+    },
+    {
+      "@id": "https://frankiesautoelectrics.com.au/#store-south-nowra"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "Illawarra NSW"
+    },
+    {
+      "@type": "Place",
+      "name": "Shoalhaven NSW"
+    }
   ]
 }
 </script>
