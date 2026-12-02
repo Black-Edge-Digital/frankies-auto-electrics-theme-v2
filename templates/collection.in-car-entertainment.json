@@ -1,1 +1,968 @@
-{"sections":{"175676867521de4621":{"type":"apps","blocks":{"breadcrumbs_category_breadcrumbs_jHa6XV":{"type":"shopify:\/\/apps\/breadcrumbs\/blocks\/category-breadcrumbs\/dba51573-4328-452d-90db-1ad2dc5be363","settings":{"override_linktext_colour":false,"linktext_colour":"#0000ee","separator_colour":"#555555","producttitle_colour":"#555555","title_decoration":"","title_transform":"","spacing_above":0,"spacing_below":0,"sep_plus_class":"breadcrumb__sep_plus5","separator_char_code":"rsaquo;","hide_old_breadcrumb":false,"show_catroot":true,"link_catroot":"\/","text_catroot":"Home","show_tags":true,"show_finalbread_as_textonly":false,"insert_jsonld":true,"insert_shortlinkfix":false,"prod_multicat_sel":"first","link_catall":"\/collections\/all","text_catall":"All Products","show_product_title":true,"truncate_limit":0,"prod_ignore_referrer":false,"old_breadcrumb_class":"breadcrumb"}}},"block_order":["breadcrumbs_category_breadcrumbs_jHa6XV"],"settings":{"heading":"","subheading":""}},"d_rich_text_wnNgtV":{"type":"d_rich-text","blocks":{"heading_jDYiRz":{"type":"heading","settings":{"heading":"{{ collection.title }}","heading_scale":100}}},"block_order":["heading_jDYiRz"],"custom_css":[],"name":"Rich text","settings":{"color_scheme":"main","content_width":100,"text_align":"center","custom_class":"","pattern":"none","pattern_scale":100,"pattern_animation":"none"}},"header":{"type":"s_collection-header","settings":{"color_scheme":"main","bg_image":"{{ collection.metafields.custom.banner.value }}","bg_image_mobile":"{{ collection.metafields.custom.banner_mobile.value }}","image_size":"origin","mobile_image_size":"origin","preserve_aspect_ratio":true,"bg_image_overlay":0,"text_position":"inside","show_collection_description":true,"show_collection_title":false,"title_alignment":"center","description_preview_lines":3,"description_preview_lines_mobile":3,"description_accordion_label":"Read more","description_accordion_less_label":"Show less"}},"tdlv_features_TPd97L":{"type":"tdlv-features","blocks":{"feature_GRaWgE":{"type":"feature","settings":{"icon":"check","crop_image":true,"heading":"30+ years experience","text":"","link":""}},"feature_gCtLnE":{"type":"feature","settings":{"icon":"building-store","crop_image":true,"heading":"Professional Fitting available","text":"","link":""}},"feature_YKnJPw":{"type":"feature","settings":{"icon":"truck-delivery","crop_image":true,"heading":"Australia wide delivery","text":"","link":""}},"feature_6fhAAi":{"type":"feature","settings":{"icon":"star","crop_image":true,"heading":"Trusted by thousands","text":"","link":""}}},"block_order":["feature_GRaWgE","feature_gCtLnE","feature_YKnJPw","feature_6fhAAi"],"name":"Trust icons","settings":{"color_scheme":"invert","section_text_align":"left","pattern":"pattern-diagonal-lines_6","pattern_scale":100,"pattern_animation":"none","enable_round_media":false,"media_size":20,"heading_scale":50}},"d_collection_list_kEdmdd":{"type":"d_collection-list","blocks":{"collection_PqBLWd":{"type":"collection","settings":{"collection":"rear-entertainment","image":"shopify:\/\/shop_images\/V900SMARTTWIN-1.webp","custom_title":""}},"collection_btd3V3":{"type":"collection","settings":{"collection":"headunits","image":"shopify:\/\/shop_images\/jvc-kw-m690bw-touchscreen-head-unit3.webp","custom_title":""}},"collection_fH9GQc":{"type":"collection","settings":{"collection":"fascias-and-harnesses","image":"shopify:\/\/shop_images\/FP9888K-1.webp","custom_title":""}},"collection_YVRqMr":{"type":"collection","settings":{"collection":"car-speakers","image":"shopify:\/\/shop_images\/Maximo-6-MKII_1.webp","custom_title":""}},"collection_e9XJpk":{"type":"collection","settings":{"collection":"speaker-adaptors-and-spacers","image":"shopify:\/\/shop_images\/APS324-1.webp","custom_title":""}},"collection_zd6XcB":{"type":"collection","settings":{"collection":"car-amplifiers","image":"shopify:\/\/shop_images\/pioneer-gm-d9705-2000w-5-channel-amplifier.webp","custom_title":""}},"collection_X3JCtz":{"type":"collection","settings":{"collection":"car-subwoofers","image":"shopify:\/\/shop_images\/Kinetic-KS124.webp","custom_title":""}},"collection_ixEK8G":{"type":"collection","settings":{"collection":"subwoofer-enclosures","custom_title":""}},"collection_hxeTYB":{"type":"collection","settings":{"collection":"package-deals","custom_title":""}},"collection_YjM4DX":{"type":"collection","settings":{"collection":"sound-deadener-and-accessories","custom_title":""}},"collection_8LcwcD":{"type":"collection","settings":{"collection":"car-audio-accessories","image":"shopify:\/\/shop_images\/BSX208-1.webp","custom_title":""}}},"block_order":["collection_PqBLWd","collection_btd3V3","collection_fH9GQc","collection_YVRqMr","collection_e9XJpk","collection_zd6XcB","collection_X3JCtz","collection_ixEK8G","collection_hxeTYB","collection_YjM4DX","collection_8LcwcD"],"name":"Collection list","settings":{"heading":"Shop by Category","subheading":"Upgrade your drive with better sound, smarter tech and everything you need to build your perfect car audio system.","columns":6,"section_button_label":""}},"child_collections":{"type":"d_child-collection-list","settings":{"heading":"","subheading":"","slide_every":"row","slides_per_view":5}},"d_rich_text_EyLUjH":{"type":"d_rich-text","blocks":{"heading_y4r3fi":{"type":"heading","settings":{"heading":"Mix & Match for the Price of 1","heading_scale":120}},"text_9RqLmH":{"type":"text","settings":{"text":"<p>Add your first item to the cart, then add your second one too — both must be in your cart for the 2nd item to be FREE at checkout!<br\/><br\/><\/p>","enlarge_text":false}},"buttons_qdaXte":{"type":"buttons","settings":{"info":"","f_button_label":"","f_button_link":"","f_button_tier":"primary","s_button_label":"","s_button_link":"","s_button_tier":"secondary"}}},"block_order":["heading_y4r3fi","text_9RqLmH","buttons_qdaXte"],"disabled":true,"name":"Rich text","settings":{"color_scheme":"main","content_width":100,"text_align":"center","custom_class":"","pattern":"none","pattern_scale":100,"pattern_animation":"none"}},"main":{"type":"s_collection","blocks":{"filters":{"type":"filters","settings":{"hide_out_of_stock_filter":false,"color_swatches":false,"collapse_filters":false,"show_view_all":true}}},"block_order":["filters"],"disabled":true,"settings":{"cards_view":"grid","columns":4,"rows":5,"pagination_type":"default","show_sort_dropdown":true,"show_active_filters":true,"sidebar_as_drawer":false,"sidebar_width":20}},"tdlv_faq_accordion_crYQFj":{"type":"tdlv-faq-accordion","name":"FAQ Accordion","settings":{"heading":"Frequently Asked Questions","heading_size":16,"heading_color":"#111111","question_size":13,"question_color":"#111111","answer_size":15,"answer_color":"#444444","divider_color":"#e5e7eb","max_width":800,"spacing_top":48,"spacing_bottom":48}}},"order":["175676867521de4621","d_rich_text_wnNgtV","header","tdlv_features_TPd97L","d_collection_list_kEdmdd","child_collections","d_rich_text_EyLUjH","main","tdlv_faq_accordion_crYQFj"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_banner_hero.png",
+        "mobile_image": "shopify://shop_images/incarentertainment_banner_hero_mob.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "In-Car\nEntertainment",
+        "text": "<p><strong>Make Every Drive Sound Better.</strong><br/>Looking to upgrade your car's sound or screen? Frankies Auto Electrics stocks car stereos, Apple CarPlay head units, speakers, amplifiers and subwoofers. We've been fitting car audio in the Illawarra and surrounding areas for over 30 years, and we ship Australia-wide.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "What is in-car entertainment?",
+        "text": "<p>In-car entertainment covers everything that upgrades your car's audio and video: the <a href=\"/collections/headunits\" title=\"Headunits\">head unit</a> (stereo/screen), <a href=\"/collections/car-speakers\" title=\"Car speakers\">speakers</a>, <a href=\"/collections/car-amplifiers\" title=\"Car amplifiers\">amplifiers</a>, <a href=\"/collections/car-subwoofers\" title=\"Car subwoofers\">subwoofers</a>, and the <a href=\"/collections/fascias-and-harnesses\" title=\"Fascias & Harnesses\">fascia + harness kits</a> that make it all fit your vehicle.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_headunit.png",
+            "eyebrow": "",
+            "title": "Headunits",
+            "text": "Apple CarPlay, Android Auto, Bluetooth, navigation and more.",
+            "button_label": "",
+            "link": "shopify://collections/headunits"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
+            "eyebrow": "",
+            "title": "Car speakers",
+            "text": "Hear what you've been missing. Upgrade clarity, detail and sound.",
+            "button_label": "",
+            "link": "shopify://collections/car-speakers"
+          }
+        },
+        "cat_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_subwoofer.png",
+            "eyebrow": "",
+            "title": "Car subwoofers",
+            "text": "Bring the bass back. Add depth and punch.",
+            "button_label": "",
+            "link": "shopify://collections/car-subwoofers"
+          }
+        },
+        "cat_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_amplifier.png",
+            "eyebrow": "",
+            "title": "Car amplifiers",
+            "text": "Give your system the power it deserves.",
+            "button_label": "",
+            "link": "shopify://collections/car-amplifiers"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop in-car entertainment",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our category ranges and find the right upgrade for your vehicle.",
+        "card_style": "overlay",
+        "columns": "4",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_rear_entertainment_455134a5-324b-40c7-806e-78ac81be0570.png",
+            "eyebrow": "",
+            "title": "Rear Entertainment",
+            "text": "Screens and systems for rear passengers.",
+            "button_label": "",
+            "link": "shopify://collections/rear-entertainment"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_fascia_and_harnesses.png",
+            "eyebrow": "",
+            "title": "Fascias & Harnesses",
+            "text": "Fit your new headunit properly.",
+            "button_label": "",
+            "link": "shopify://collections/fascias-and-harnesses"
+          }
+        },
+        "sub_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_speaker_adaptors_and_spacers.png",
+            "eyebrow": "",
+            "title": "Speaker Adaptors & Spacers",
+            "text": "Get the right speaker fitment.",
+            "button_label": "",
+            "link": "shopify://collections/speaker-adaptors-and-spacers"
+          }
+        },
+        "sub_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_subwoofer_enclosure.png",
+            "eyebrow": "",
+            "title": "Subwoofer Enclosures",
+            "text": "Get more from your subwoofer.",
+            "button_label": "",
+            "link": "shopify://collections/subwoofer-enclosures"
+          }
+        },
+        "sub_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_package_deals.png",
+            "eyebrow": "",
+            "title": "Package Deals",
+            "text": "Everything you need, matched together.",
+            "button_label": "",
+            "link": "shopify://collections/package-deals"
+          }
+        },
+        "sub_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_sound_deadener_and_accessories.png",
+            "eyebrow": "",
+            "title": "Sound Deadener & Accessories",
+            "text": "Reduce noise and vibration.",
+            "button_label": "",
+            "link": "shopify://collections/sound-deadener-and-accessories"
+          }
+        },
+        "sub_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_car_audio_accessories.png",
+            "eyebrow": "",
+            "title": "Car Audio Accessories",
+            "text": "The finishing touches for your system.",
+            "button_label": "",
+            "link": "shopify://collections/car-audio-accessories"
+          }
+        },
+        "sub_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_spl.png",
+            "eyebrow": "",
+            "title": "SPL & Competition",
+            "text": "Advanced tuning and high output.",
+            "button_label": "",
+            "link": "shopify://collections/spl-and-competition"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2",
+        "sub_3",
+        "sub_4",
+        "sub_5",
+        "sub_6",
+        "sub_7",
+        "sub_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "8",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "volume",
+            "title": "My factory stereo sounds terrible",
+            "link_label": "Start with car speakers",
+            "link": "shopify://collections/car-speakers"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "smartphone",
+            "title": "I want Apple CarPlay or Android Auto",
+            "link_label": "Start with headunits",
+            "link": "shopify://collections/headunits"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "subwoofer",
+            "title": "I want more bass",
+            "link_label": "Start with subwoofers",
+            "link": "shopify://collections/car-subwoofers"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "sliders",
+            "title": "I want my system louder and cleaner",
+            "link_label": "Start with amplifiers",
+            "link": "shopify://collections/car-amplifiers"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Headunits",
+            "collection": "headunits"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Speakers",
+            "collection": "car-speakers"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Subwoofers",
+            "collection": "car-subwoofers"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Amplifiers",
+            "collection": "car-amplifiers"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_banner_2.png",
+        "mobile_image": "shopify://shop_images/incarentertainment_banner_mobile_2.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "Better sound. Better connectivity. Better driving.",
+        "heading": "Your car doesn't have to sound like it did from the factory.",
+        "heading_size": "medium",
+        "text": "<p>From a simple speaker upgrade to a complete audio system, build an experience you'll notice every time you drive.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/jvc-kw-m690bw-touchscreen-head-unit3.webp",
+            "title": "Headunit",
+            "subtitle": "Control",
+            "text": "Your music, connectivity and entertainment system.",
+            "link_label": "Shop headunits",
+            "link": "shopify://collections/headunits"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Maximo6MKII-Coax.webp",
+            "title": "Speakers",
+            "subtitle": "Clarity",
+            "text": "Bring vocals, instruments and detail back.",
+            "link_label": "Shop speakers",
+            "link": "shopify://collections/car-speakers"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/pioneer-gm-d9705-2000w-5-channel-amplifier-4.webp",
+            "title": "Amplifier",
+            "subtitle": "Power",
+            "text": "Give your system clean, controlled power.",
+            "link_label": "Shop amplifiers",
+            "link": "shopify://collections/car-amplifiers"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/pioneer-ts-wx140da-8-space-saving-amplified-compact-active-subwoofer-side.webp",
+            "title": "Subwoofer",
+            "subtitle": "Depth",
+            "text": "Bring the low frequencies your speakers can't reproduce.",
+            "link_label": "Shop subwoofers",
+            "link": "shopify://collections/car-subwoofers"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "settings": {
+            "icon": "cable",
+            "title": "Fascia + Harness",
+            "subtitle": "Integration",
+            "link": "shopify://collections/fascias-and-harnesses"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "settings": {
+            "icon": "speaker",
+            "title": "Adaptors + Spacers",
+            "subtitle": "Fitment",
+            "link": "shopify://collections/speaker-adaptors-and-spacers"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "settings": {
+            "icon": "volume",
+            "title": "Sound Deadener",
+            "subtitle": "Refinement",
+            "link": "shopify://collections/sound-deadener-and-accessories"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "settings": {
+            "icon": "wrench",
+            "title": "Accessories",
+            "subtitle": "Installation",
+            "link": "shopify://collections/car-audio-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Start with essential upgrades and add to them to create the ultimate in-car sound.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rear_entertainment.png",
+            "eyebrow": "Rear entertainment",
+            "title": "Longer drives just got easier.",
+            "text": "Keep rear passengers entertained on road trips and long journeys.",
+            "button_label": "Shop rear entertainment",
+            "link": "shopify://collections/rear-entertainment"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/sound_deadener.png",
+            "eyebrow": "Sound deadener & accessories",
+            "title": "Hear more of your system. Less of your car.",
+            "text": "Reduce road noise, vibration and unwanted resonance for a cleaner listening experience.",
+            "button_label": "Shop sound deadener",
+            "link": "shopify://collections/sound-deadener-and-accessories"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-pioneer.png",
+            "title": "Pioneer",
+            "text": "",
+            "link": "shopify://collections/pioneer"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/shop-by-brand-morel.png",
+            "title": "Morel",
+            "text": "",
+            "link": "shopify://collections/morel"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-kenwood.png",
+            "title": "Kenwood",
+            "text": "",
+            "link": "shopify://collections/kenwood"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-rockford-fosgate.png",
+            "title": "Rockford fosgate",
+            "text": "",
+            "link": "shopify://collections/rockford-fosgate"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-aerpro.png",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-hertz.png",
+            "title": "Hertz",
+            "text": "",
+            "link": "shopify://collections/hertz"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-audison.png",
+            "title": "Audison",
+            "text": "",
+            "link": "shopify://collections/audison"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-JBL-2.png",
+            "title": "JBL",
+            "text": "",
+            "link": "shopify://collections/jbl"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>From head units and speakers to amplifiers, subwoofers and complete systems, let our experienced team handle the installation.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Will I keep my steering wheel controls?",
+            "answer": "<p>Yes, in almost all cases. Aerpro ISO harnesses and SWC (steering wheel control) patch leads are made to retain your steering wheel buttons when you fit an aftermarket head unit, matched to your specific make and model.<br/><br/></p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I add Apple CarPlay or Android Auto to my car?",
+            "answer": "<p>Yes. Head units like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a>, <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> and <a href=\"/products/pioneer-sph-da77dab\" title=\"Pioneer SPH-DA77DAB 6.8″ Wireless AV Receiver with DAB+ Digital Radio\"><strong>Pioneer SPH-DA77DAB</strong></a> all support wireless Apple CarPlay and Android Auto, so you can mirror your phone without plugging in a cable.<br/><br/></p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to fit an aftermarket stereo in my car?",
+            "answer": "<p>Usually three things: a <a href=\"/collections/headunits\" title=\"Headunits\"><strong>head unit</strong></a>, a <a href=\"/collections/headunit-installation-kits\" title=\"Headunit Installation Kits\"><strong>fascia kit</strong></a><strong> </strong>so it fits your dashboard, and a <a href=\"/collections/wiring-harnesses-and-adaptors\" title=\"Wiring Harnesses and Adaptors\"><strong>wiring harness</strong></a> so it plugs straight into your car. We can supply all three matched to your vehicle or fit them for you.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need an amplifier when upgrading speakers?",
+            "answer": "<p>Not always, but it helps. Standard head unit power is limited, so if you want noticeably louder or cleaner sound, an amplifier like the <a href=\"/products/hertz-dpower4\" title=\"Hertz DPOWER4 Class-D 600W 4-Channel Amplifier (DPower 4)\"><strong>Hertz DPOWER4</strong></a> or <a href=\"/products/morel-mdsp108a-8-channel-class-d-dsp-amplifier\" title=\"Morel MDSP108A 8-Channel Class D DSP Amplifier with 8-Channel Speaker Inputs\"><strong>Morel MDSP108A</strong></a> gives your new speakers more clean power to work with.<br/><br/></p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can Frankies Auto Electrics install my system?",
+            "answer": "<p>Yes. Our team can fit your head unit, speakers, amplifier or full system in-store at Albion Park Rail or South Nowra. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to book a time.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
