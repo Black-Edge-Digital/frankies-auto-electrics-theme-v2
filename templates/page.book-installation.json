@@ -28,6 +28,14 @@
         "font_scale": 100
       }
     },
+    "booking_form": {
+      "type": "booking-request-form",
+      "settings": {
+        "heading": "",
+        "subheading": "Fields with an asterisk are needed so we can reply. A preferred date is optional, and we confirm your time with you.",
+        "content_width": 80
+      }
+    },
     "17460599628ccdba9b": {
       "type": "apps",
       "blocks": {
@@ -52,6 +60,7 @@
       "block_order": [
         "forms_inline_RwCpGk"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "subheading": ""
@@ -61,6 +70,7 @@
   "order": [
     "header",
     "main",
+    "booking_form",
     "17460599628ccdba9b"
   ]
 }

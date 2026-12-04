@@ -1,0 +1,141 @@
+{%- comment -%}
+  Booking request form. Native Shopify contact form (no AJAX), so Shopify's own
+  captcha and spam check run on submit. Used only by templates/page.book-installation.json.
+{%- endcomment -%}
+{%- liquid
+    assign form_id = 'BookingContactForm'
+    assign cn = '#form-field'
+-%}
+
+{% render 'load-css', file: 'contact-form' %}
+
+{%- capture Form_fields -%}
+    {%- form 'contact', id: form_id -%}
+        {%- if form.posted_successfully? -%}
+            {% render 'alert', type: 'success', t_heading: 'templates.contact.form.post_success' %}
+        {%- elsif form.errors -%}
+            {%- capture Error_text -%}
+                <ul role="list">
+                    <li>
+                        <p>{{ form.errors | default_errors }}</p>
+                    </li>
+                </ul>
+            {%- endcapture -%}
+            {% render 'alert',
+                type: 'danger',
+                t_heading: 'templates.contact.form.error_heading',
+                text: Error_text
+            %}
+        {%- endif -%}
+        <div class="#grid @type:span">
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-name">* Name</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-name" name="contact[Name]" type="text" autocomplete="name" required>
+                </div>
+            </div>
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-email">* Email</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-email" name="contact[email]" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+                </div>
+            </div>
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-phone">* Phone</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-phone" name="contact[Phone]" type="tel" inputmode="tel" autocomplete="tel" placeholder="A number that will answer on the day" required>
+                </div>
+            </div>
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-workshop">Workshop</label>
+                    <select class="{{ cn }}-input" id="{{ form_id }}-workshop" name="contact[Workshop]">
+                        <option value="Not sure yet">Not sure yet</option>
+                        <option value="Albion Park Rail">Albion Park Rail</option>
+                        <option value="South Nowra">South Nowra</option>
+                    </select>
+                </div>
+            </div>
+            <div style="--span: 4; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-make">* Vehicle make</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-make" name="contact[Vehicle make]" type="text" placeholder="For example, Toyota" required>
+                </div>
+            </div>
+            <div style="--span: 4; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-model">* Vehicle model</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-model" name="contact[Vehicle model]" type="text" placeholder="For example, HiLux" required>
+                </div>
+            </div>
+            <div style="--span: 4; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-year">Vehicle year</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-year" name="contact[Vehicle year]" type="text" inputmode="numeric" placeholder="For example, 2019">
+                </div>
+            </div>
+            <div style="--span: 12; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-job">* Job wanted</label>
+                    <textarea class="{{ cn }}-input" id="{{ form_id }}-job" name="contact[Job wanted]" rows="4" placeholder="Tell us what you want fitted, or what the car is doing. If you have picked the gear, tell us which one." required></textarea>
+                </div>
+            </div>
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-date">Preferred date</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-date" name="contact[Preferred date]" type="date">
+                </div>
+            </div>
+            <div style="--span: 6; --span-mobile: 12;">
+                <div class="{{ cn }}">
+                    <label class="{{ cn }}-label" for="{{ form_id }}-order">Order number</label>
+                    <input class="{{ cn }}-input" id="{{ form_id }}-order" name="contact[Order number]" type="text" placeholder="Only if you bought the gear from us online">
+                </div>
+            </div>
+            <div style="--span: 12;">
+                {%- render 'button',
+                    type: 'submit',
+                    t_text: 'templates.contact.form.send'
+                -%}
+            </div>
+        </div>
+    {%- endform -%}
+{%- endcapture -%}
+
+{%- render 'section-body',
+    content: Form_fields,
+    heading: section.settings.heading,
+    subheading: section.settings.subheading,
+    container: true,
+    content_width: section.settings.content_width,
+    spaced: true
+-%}
+
+{% schema %}
+{
+    "name": "Booking request form",
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "Heading"
+        },
+        {
+            "type": "text",
+            "id": "subheading",
+            "label": "Subheading",
+            "default": "Fields with an asterisk are needed so we can reply. A preferred date is optional, and we confirm your time with you."
+        },
+        {
+            "type": "range",
+            "id": "content_width",
+            "label": "Desktop content width",
+            "min": 50,
+            "max": 100,
+            "step": 5,
+            "default": 80,
+            "unit": "%"
+        }
+    ]
+}
+{% endschema %}
