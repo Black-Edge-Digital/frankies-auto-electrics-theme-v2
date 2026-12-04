@@ -28,6 +28,119 @@
         "font_scale": 100
       }
     },
+    "booking_form": {
+      "type": "d_contact-form",
+      "blocks": {
+        "f_name": {
+          "type": "text",
+          "settings": {
+            "width": "6",
+            "label": "Name",
+            "placeholder": "",
+            "is_required": true
+          }
+        },
+        "f_email": {
+          "type": "email",
+          "settings": {
+            "width": "6",
+            "label": "Email",
+            "placeholder": "",
+            "is_required": true
+          }
+        },
+        "f_phone": {
+          "type": "text",
+          "settings": {
+            "width": "6",
+            "label": "Phone",
+            "placeholder": "A number that will answer on the day",
+            "is_required": true
+          }
+        },
+        "f_workshop": {
+          "type": "select",
+          "settings": {
+            "width": "6",
+            "label": "Workshop",
+            "options": "Not sure yet, Albion Park Rail, South Nowra"
+          }
+        },
+        "f_make": {
+          "type": "text",
+          "settings": {
+            "width": "4",
+            "label": "Vehicle make",
+            "placeholder": "For example, Toyota",
+            "is_required": true
+          }
+        },
+        "f_model": {
+          "type": "text",
+          "settings": {
+            "width": "4",
+            "label": "Vehicle model",
+            "placeholder": "For example, HiLux",
+            "is_required": true
+          }
+        },
+        "f_year": {
+          "type": "text",
+          "settings": {
+            "width": "4",
+            "label": "Vehicle year",
+            "placeholder": "For example, 2019",
+            "is_required": false
+          }
+        },
+        "f_job": {
+          "type": "textarea",
+          "settings": {
+            "width": "12",
+            "label": "Job wanted",
+            "placeholder": "Tell us what you want fitted, or what the car is doing. If you have picked the gear, tell us which one.",
+            "rows": 4,
+            "is_required": true
+          }
+        },
+        "f_date": {
+          "type": "date",
+          "settings": {
+            "width": "6",
+            "label": "Preferred date",
+            "placeholder": "",
+            "is_required": false
+          }
+        },
+        "f_order": {
+          "type": "text",
+          "settings": {
+            "width": "6",
+            "label": "Order number",
+            "placeholder": "Only if you bought the gear from us online",
+            "is_required": false
+          }
+        }
+      },
+      "block_order": [
+        "f_name",
+        "f_email",
+        "f_phone",
+        "f_workshop",
+        "f_make",
+        "f_model",
+        "f_year",
+        "f_job",
+        "f_date",
+        "f_order"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "Fields with an asterisk are needed so we can reply. A preferred date is optional, and we confirm your time with you.",
+        "content_width": 80,
+        "image_position": "left"
+      }
+    },
     "17460599628ccdba9b": {
       "type": "apps",
       "blocks": {
@@ -52,6 +165,7 @@
       "block_order": [
         "forms_inline_RwCpGk"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "subheading": ""
@@ -61,6 +175,7 @@
   "order": [
     "header",
     "main",
+    "booking_form",
     "17460599628ccdba9b"
   ]
 }

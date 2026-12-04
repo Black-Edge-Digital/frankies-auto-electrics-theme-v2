@@ -549,6 +549,18 @@
                       </p>
                     {% endif %}
                     
+                    {%- comment -%} FAE 4 Dec 2026: generic back order and dispatch note (snippets/preorder-note.liquid). Skipped when the tagged pre order note above already shows. {%- endcomment -%}
+                    {%- liquid
+                      assign fae_pn_allow = false
+                      if product_status == blank or is_instock
+                        unless fae_preorder_continue or is_preorder
+                          assign fae_pn_allow = true
+                        endunless
+                      endif
+                      assign fae_pn_id = "b-preorder-note-" | append: block.id
+                    -%}
+                    {% render "preorder-note", product: product, variant: variant, allowed: fae_pn_allow, section_id: section.id, listener_id: fae_pn_id %}
+
                     {% if has_addons %}
                       {% if is_instock or is_clickcollect %}
                         {{ Product_bundle }}

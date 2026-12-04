@@ -1,0 +1,33 @@
+{%- comment -%}
+  preorder-note (Frankies, 4 Dec 2026, Zeus brief fix 3)
+  Shows a back order and dispatch note beside Add to Cart when the selected variant can be bought at zero or negative stock.
+  Rule: variant.available, inventory_management shopify, inventory_policy continue, inventory_quantity 0 or less.
+  Skipped for Quad Lock (their listings say Order today), hold-cart products, and when the caller passes allowed false.
+  Always renders its product-variant-listener wrapper (even empty) so the variant switcher can swap the note per variant.
+  No per product edits. Does not change stock, availability, inventory policy or prices.
+  Params: product, variant, allowed (boolean), section_id, listener_id
+{%- endcomment -%}
+{%- liquid
+  assign pn_show = false
+  assign pn_vendor = product.vendor | downcase | strip
+  if allowed == true and variant.available and variant.inventory_management == 'shopify' and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
+    assign pn_show = true
+  endif
+  if pn_vendor == 'quad lock' or product.tags contains 'hold-cart'
+    assign pn_show = false
+  endif
+-%}
+<product-variant-listener section-id="{{ section_id }}" id="{{ listener_id }}">
+  {%- if pn_show -%}
+    <div class="fae-preorder-note" role="note" data-fae-preorder-note>
+      <p class="fae-preorder-note__title">Available to order</p>
+      <p class="fae-preorder-note__text">This item is on back order with our supplier. We will confirm your dispatch time by email once it has been ordered in.{% if settings.phone_number != blank %} If you need it by a certain date, call us on <a href="tel:{% render 'fae-tel-href', phone: settings.phone_number %}">{{ settings.phone_number }}</a> before you order.{% endif %}</p>
+    </div>
+    <style>
+      .fae-preorder-note{margin:14px 0;padding:12px 14px;border:1px solid rgba(0,0,0,.18);border-radius:6px;background:rgba(0,0,0,.04);font-size:.95em;line-height:1.45;text-align:left}
+      .fae-preorder-note p{margin:0}
+      .fae-preorder-note__title{font-weight:700;margin-bottom:4px!important}
+      .fae-preorder-note a{text-decoration:underline;white-space:nowrap}
+    </style>
+  {%- endif -%}
+</product-variant-listener>
