@@ -1,0 +1,93 @@
+{%- comment -%}
+  FAE 4 Dec 2026: Pairs well with. Shows the Search and Discovery complementary products for this product, directly under the main buy area.
+  Renders nothing when there are no results. Fetches this same section through /recommendations/products with intent=complementary.
+  Skipped when the theme's own Goes well with bundle is already on the page. Separate from the main product form.
+{%- endcomment -%}
+{%- if recommendations.performed -%}
+  {%- if recommendations.products_count > 0 -%}
+    <div class="fae-pww-inner" data-fae-pww-list>
+      <h2 class="fae-pww-heading">Pairs well with</h2>
+      <ul class="fae-pww-grid">
+        {%- for item in recommendations.products limit: 4 -%}
+          {%- if item.available -%}
+            {%- assign item_variant = item.selected_or_first_available_variant -%}
+            {%- assign item_stock = item.metafields.woo.stock_status.value | default: item.metafields.woo.stock_status | downcase | strip -%}
+            <li class="fae-pww-item" data-fae-pww-item>
+              <a class="fae-pww-media" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+                {%- if item.featured_image -%}
+                  {{ item.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '(min-width: 750px) 200px, 40vw', alt: item.featured_image.alt | default: item.title }}
+                {%- endif -%}
+              </a>
+              <div class="fae-pww-body">
+                <a class="fae-pww-title" href="{{ item.url }}">{{ item.title }}</a>
+                {%- if item_stock == 'preorder' -%}
+                  <span class="fae-pww-tag">Pre order</span>
+                {%- endif -%}
+                <span class="fae-pww-price">{{ item_variant.price | money }}</span>
+                <div class="fae-pww-actions">
+                  <a class="fae-pww-link" href="{{ item.url }}">View</a>
+                  {%- unless item.tags contains 'hold-cart' -%}
+                    <form class="fae-pww-form" method="post" action="{{ routes.cart_add_url }}" autocomplete="off">
+                      <input type="hidden" name="id" value="{{ item_variant.id }}">
+                      <input type="hidden" name="quantity" value="1">
+                      <button type="submit" class="fae-pww-add">{% if item_stock == 'preorder' %}Pre order{% else %}Add to cart{% endif %}</button>
+                    </form>
+                  {%- endunless -%}
+                </div>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  <style>
+    .fae-pww { padding: 24px 0 8px; }
+    .fae-pww-inner { max-width: 1200px; margin: 0 auto; }
+    .fae-pww-heading { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.3; }
+    .fae-pww-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .fae-pww-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px; }
+    .fae-pww-media { flex: 0 0 84px; width: 84px; }
+    .fae-pww-media img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .fae-pww-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .fae-pww-title { color: inherit; font-weight: 600; text-decoration: none; line-height: 1.3; }
+    .fae-pww-tag { font-size: 0.75rem; opacity: 0.8; }
+    .fae-pww-price { font-weight: 600; }
+    .fae-pww-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+    .fae-pww-link { color: inherit; font-size: 0.875rem; text-decoration: underline; }
+    .fae-pww-form { margin: 0; }
+    .fae-pww-add { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+  </style>
+  <div class="fae-pww #container @width:default" data-fae-pww data-url="{{ routes.product_recommendations_url }}?section_id=fae-pairs-well-with&product_id={{ product.id }}&limit=4&intent=complementary" hidden></div>
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-fae-pww]');
+      Array.prototype.forEach.call(roots, function (root) {
+        if (root.getAttribute('data-fae-pww-started')) { return; }
+        root.setAttribute('data-fae-pww-started', '1');
+        if (document.querySelector('product-bundle')) { root.remove(); return; }
+        fetch(root.getAttribute('data-url'), { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } return r.text(); })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var list = doc.querySelector('[data-fae-pww-list]');
+            if (!list || !list.querySelector('[data-fae-pww-item]')) { root.remove(); return; }
+            root.appendChild(document.importNode(list, true));
+            root.hidden = false;
+          })
+          .catch(function () { root.remove(); });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pairs well with",
+  "settings": [],
+  "presets": [
+    { "name": "Pairs well with" }
+  ]
+}
+{% endschema %}

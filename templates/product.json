@@ -9,6 +9,10 @@
  */
 {
   "sections": {
+    "fae_pairs_well_with": {
+      "type": "fae-pairs-well-with",
+      "settings": {}
+    },
     "1649081791eb3a0c3d": {
       "type": "d_promo-banner",
       "blocks": {
@@ -504,6 +508,7 @@
     "1756767579e7a34b9f",
     "175808141202f5a72b",
     "main",
+    "fae_pairs_well_with",
     "bf68ff39-3604-4104-bb9e-9f41dfaedaca",
     "pd_product_accordions_jYPBCN",
     "tdlv_faq_yEdUjc",
