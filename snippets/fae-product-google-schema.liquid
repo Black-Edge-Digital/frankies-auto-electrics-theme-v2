@@ -36,6 +36,10 @@
     assign schema_mpn = product.metafields['mm-google-shopping'].mpn.value
   endif
   assign schema_currency = cart.currency.iso_code | default: shop.currency
+  assign fae_supplier_in_stock = false
+  if product.metafields.custom.supplier_in_stock.value == true
+    assign fae_supplier_in_stock = true
+  endif
   assign schema_image = schema_variant.featured_media | default: product.featured_media
 -%}
 <script type="application/ld+json">
@@ -81,6 +85,8 @@
         if variant.inventory_management != blank and variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue'
           if is_preorder
             assign schema_availability = 'PreOrder'
+          elsif fae_supplier_in_stock
+            assign schema_availability = "InStock"
           else
             assign schema_availability = 'BackOrder'
           endif

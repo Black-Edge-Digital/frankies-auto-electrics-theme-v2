@@ -16,8 +16,16 @@
   if pn_vendor == 'quad lock' or product.tags contains 'hold-cart'
     assign pn_show = false
   endif
+  assign pn_instock = false
+  if pn_show and product.metafields.custom.supplier_in_stock.value == true
+    assign pn_show = false
+    assign pn_instock = true
+  endif
 -%}
 <product-variant-listener section-id="{{ section_id }}" id="{{ listener_id }}">
+  {%- if pn_instock -%}
+    <p class="fae-instock-note" data-fae-instock-note style="margin:14px 0;font-weight:700">In stock</p>
+  {%- endif -%}
   {%- if pn_show -%}
     <div class="fae-preorder-note" role="note" data-fae-preorder-note>
       <p class="fae-preorder-note__title">Available to order</p>
