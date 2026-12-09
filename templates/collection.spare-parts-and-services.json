@@ -198,7 +198,7 @@
             "title": "Filtration",
             "text": "Keep your engine clean and performing at its best.",
             "button_label": "",
-            "link": "shopify://collections/fascias-and-harnesses"
+            "link": "shopify://collections/filtration"
           }
         },
         "sub_3": {
@@ -209,7 +209,7 @@
             "title": "Ignition",
             "text": "Reliable spark for smooth engine performance.",
             "button_label": "",
-            "link": "shopify://collections/speaker-adaptors-and-spacers"
+            "link": "shopify://collections/ignition"
           }
         },
         "sub_4": {
@@ -220,7 +220,7 @@
             "title": "Drive Belts",
             "text": "Keep essential engine components running smoothly.",
             "button_label": "",
-            "link": "shopify://collections/subwoofer-enclosures"
+            "link": "shopify://collections/drive-belts-automotive-spare-parts"
           }
         },
         "sub_5": {
@@ -231,7 +231,7 @@
             "title": "Sensors and Senders",
             "text": "Accurate readings for reliable vehicle performance.",
             "button_label": "",
-            "link": "shopify://collections/package-deals"
+            "link": "shopify://collections/sensors-and-senders"
           }
         }
       },
