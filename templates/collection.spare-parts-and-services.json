@@ -184,10 +184,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_rear_entertainment_455134a5-324b-40c7-806e-78ac81be0570.png",
             "eyebrow": "",
-            "title": "Rear Entertainment",
-            "text": "Screens and systems for rear passengers.",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
             "button_label": "",
-            "link": "shopify://collections/rear-entertainment"
+            "link": "shopify://collections/brake-parts"
           }
         },
         "sub_2": {
@@ -195,8 +195,8 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_fascia_and_harnesses.png",
             "eyebrow": "",
-            "title": "Fascias & Harnesses",
-            "text": "Fit your new headunit properly.",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
             "button_label": "",
             "link": "shopify://collections/fascias-and-harnesses"
           }
@@ -206,8 +206,8 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_speaker_adaptors_and_spacers.png",
             "eyebrow": "",
-            "title": "Speaker Adaptors & Spacers",
-            "text": "Get the right speaker fitment.",
+            "title": "Ignition",
+            "text": "Reliable spark for smooth engine performance.",
             "button_label": "",
             "link": "shopify://collections/speaker-adaptors-and-spacers"
           }
@@ -217,8 +217,8 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_subwoofer_enclosure.png",
             "eyebrow": "",
-            "title": "Subwoofer Enclosures",
-            "text": "Get more from your subwoofer.",
+            "title": "Drive Belts",
+            "text": "Keep essential engine components running smoothly.",
             "button_label": "",
             "link": "shopify://collections/subwoofer-enclosures"
           }
@@ -228,43 +228,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_package_deals.png",
             "eyebrow": "",
-            "title": "Package Deals",
-            "text": "Everything you need, matched together.",
+            "title": "Sensors and Senders",
+            "text": "Accurate readings for reliable vehicle performance.",
             "button_label": "",
             "link": "shopify://collections/package-deals"
-          }
-        },
-        "sub_6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_sound_deadener_and_accessories.png",
-            "eyebrow": "",
-            "title": "Sound Deadener & Accessories",
-            "text": "Reduce noise and vibration.",
-            "button_label": "",
-            "link": "shopify://collections/sound-deadener-and-accessories"
-          }
-        },
-        "sub_7": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_car_audio_accessories.png",
-            "eyebrow": "",
-            "title": "Car Audio Accessories",
-            "text": "The finishing touches for your system.",
-            "button_label": "",
-            "link": "shopify://collections/car-audio-accessories"
-          }
-        },
-        "sub_8": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_spl.png",
-            "eyebrow": "",
-            "title": "SPL & Competition",
-            "text": "Advanced tuning and high output.",
-            "button_label": "",
-            "link": "shopify://collections/spl-and-competition"
           }
         }
       },
@@ -273,10 +240,7 @@
         "sub_2",
         "sub_3",
         "sub_4",
-        "sub_5",
-        "sub_6",
-        "sub_7",
-        "sub_8"
+        "sub_5"
       ],
       "settings": {
         "eyebrow": "",
@@ -286,7 +250,7 @@
         "link_url": "",
         "note": "",
         "card_style": "tile",
-        "columns": "8",
+        "columns": "5",
         "card_height": 300,
         "color_scheme": "light",
         "padding_top": 0,
