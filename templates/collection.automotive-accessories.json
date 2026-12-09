@@ -601,22 +601,22 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/rear_entertainment.png",
-            "eyebrow": "Rear entertainment",
-            "title": "Longer drives just got easier.",
-            "text": "Keep rear passengers entertained on road trips and long journeys.",
-            "button_label": "Shop rear entertainment",
-            "link": "shopify://collections/rear-entertainment"
+            "eyebrow": "INTERIOR COMFORT & PROTECTION",
+            "title": "BUILT FOR THE MESS THAT COMES WITH EVERYDAY LIFE.",
+            "text": "Protect your seats from dirt, spills and everyday wear with seat covers suited to your car, 4WD or ute.",
+            "button_label": "SHOP SEAT COVERS",
+            "link": "shopify://collections/car-4x4-seat-covers"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/sound_deadener.png",
-            "eyebrow": "Sound deadener & accessories",
-            "title": "Hear more of your system. Less of your car.",
-            "text": "Reduce road noise, vibration and unwanted resonance for a cleaner listening experience.",
-            "button_label": "Shop sound deadener",
-            "link": "shopify://collections/sound-deadener-and-accessories"
+            "eyebrow": "THROTTLE CONTROLLERS",
+            "title": "MAKE YOUR ACCELERATOR RESPOND THE WAY YOU WANT IT TO.",
+            "text": "Fine tune your throttle response to suit everyday driving, towing and off road adventures.",
+            "button_label": "SHOP THROTTLE CONTROLLERS",
+            "link": "shopify://collections/throttle-controllers"
           }
         },
         "promo_4": {
