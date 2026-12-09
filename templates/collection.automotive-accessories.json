@@ -113,6 +113,7 @@
         "card_hyrwrQ": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/prado-95-series-seat-set-background.png",
             "eyebrow": "",
             "title": "Car/4x4 Seat Covers",
             "text": "Protect your vehicle’s interior with durable canvas and premium seat covers for cars, 4WDs and utes.",
@@ -123,6 +124,7 @@
         "card_CyrNBH": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Chrome_Wrench_Set_in_Garage_Workshop.png",
             "eyebrow": "",
             "title": "Hand and Power Tools",
             "text": "Get the job done with hand tools, drill bits, spanners, saw blades and workshop essentials.",
@@ -133,7 +135,7 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_headunit.png",
+            "image": "shopify://shop_images/Smart_Cloud_Dash_Cam_on_Coastal_Road.png",
             "eyebrow": "",
             "title": "Driving Aids",
             "text": "Stay aware on the road with dash cams, blind spot cameras, parking sensors and heads up displays.",
@@ -144,7 +146,7 @@
         "cat_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_subwoofer.png",
+            "image": "shopify://shop_images/Viper_Key_Fobs_and_Security_System_Box.png",
             "eyebrow": "",
             "title": "Security",
             "text": "Keep your vehicle protected with car alarms, keyless entry systems, remote starters and vehicle trackers.",
@@ -155,7 +157,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
+            "image": "shopify://shop_images/Matte_Black_Camera_with_Red_Light_Accent.png",
             "eyebrow": "",
             "title": "Reverse Cameras",
             "text": "Get a clearer view behind your vehicle with reverse cameras, monitor kits and rear view mirror systems.",
