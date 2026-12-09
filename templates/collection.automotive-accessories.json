@@ -655,6 +655,16 @@
     "brands": {
       "type": "landing-icon-grid",
       "blocks": {
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/gnet-logo.png",
+            "title": "Gnet",
+            "text": "",
+            "link": "shopify://pages/gnet"
+          }
+        },
         "brand_1": {
           "type": "item",
           "settings": {
@@ -665,34 +675,24 @@
             "link": "shopify://collections/pioneer"
           }
         },
-        "brand_2": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/shop-by-brand-morel.png",
-            "title": "Morel",
-            "text": "",
-            "link": "shopify://collections/morel"
-          }
-        },
         "brand_3": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-kenwood.png",
+            "image": "shopify://shop_images/BRAND-gator.png",
             "title": "Kenwood",
             "text": "",
-            "link": "shopify://collections/kenwood"
+            "link": "shopify://collections/gator"
           }
         },
         "brand_4": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-rockford-fosgate.png",
-            "title": "Rockford fosgate",
+            "image": "shopify://shop_images/BRAND-stedi.png",
+            "title": "Stedi",
             "text": "",
-            "link": "shopify://collections/rockford-fosgate"
+            "link": "shopify://collections/stedi"
           }
         },
         "brand_5": {
@@ -709,36 +709,36 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-hertz.png",
-            "title": "Hertz",
+            "image": "shopify://shop_images/BRAND-msa-4x4-accessories.png",
+            "title": "MSA 4x4",
             "text": "",
-            "link": "shopify://collections/hertz"
+            "link": "shopify://collections/msa-4x4"
           }
         },
         "brand_7": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-audison.png",
-            "title": "Audison",
+            "image": "shopify://shop_images/BRAND-narva.png",
+            "title": "Narva",
             "text": "",
-            "link": "shopify://collections/audison"
+            "link": "shopify://collections/narva"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-JBL-2.png",
-            "title": "JBL",
+            "image": "shopify://shop_images/BRAND-viper.png",
+            "title": "Viper",
             "text": "",
-            "link": "shopify://collections/jbl"
+            "link": "shopify://collections/viper"
           }
         }
       },
       "block_order": [
-        "brand_1",
         "brand_2",
+        "brand_1",
         "brand_3",
         "brand_4",
         "brand_5",
@@ -813,7 +813,7 @@
         "eyebrow": "Got the gear. Need it installed?",
         "heading": "We'll take care of the rest.",
         "heading_size": "medium",
-        "text": "<p>From head units and speakers to amplifiers, subwoofers and complete systems, let our experienced team handle the installation.</p>",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.<br/><br/></p>",
         "primary_label": "Contact us for installation",
         "primary_link": "shopify://pages/contact",
         "secondary_label": "",
