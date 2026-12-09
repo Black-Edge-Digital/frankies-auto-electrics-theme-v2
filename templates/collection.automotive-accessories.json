@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/incarentertainment_banner_hero.png",
-        "mobile_image": "shopify://shop_images/incarentertainment_banner_hero_mob.png",
+        "image": "shopify://shop_images/automotive_accesories_hero_banner.png",
+        "mobile_image": "shopify://shop_images/automotive_accesories_hero_banner_mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "In-Car\nEntertainment",
-        "text": "<p><strong>Make Every Drive Sound Better.</strong><br/>Looking to upgrade your car's sound or screen? Frankies Auto Electrics stocks car stereos, Apple CarPlay head units, speakers, amplifiers and subwoofers. We've been fitting car audio in the Illawarra and surrounding areas for over 30 years, and we ship Australia-wide.</p>",
+        "heading": "AUTOMOTIVE ACCESSORIES",
+        "text": "<p><strong>Add Comfort, Safety and Convenience.</strong><br/>Make every drive safer, more comfortable and better suited to your needs. Shop automotive accessories at Frankie's, including dash cams, reverse cameras, vehicle security, seat covers, throttle controllers and auto electrical essentials for your car, 4WD, ute or van.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "What is in-car entertainment?",
-        "text": "<p>In-car entertainment covers everything that upgrades your car's audio and video: the <a href=\"/collections/headunits\" title=\"Headunits\">head unit</a> (stereo/screen), <a href=\"/collections/car-speakers\" title=\"Car speakers\">speakers</a>, <a href=\"/collections/car-amplifiers\" title=\"Car amplifiers\">amplifiers</a>, <a href=\"/collections/car-subwoofers\" title=\"Car subwoofers\">subwoofers</a>, and the <a href=\"/collections/fascias-and-harnesses\" title=\"Fascias & Harnesses\">fascia + harness kits</a> that make it all fit your vehicle.</p>",
+        "heading": "What Are Automotive Accessories?",
+        "text": "<p>Automotive accessories cover a wide range of add-ons that improve comfort, safety, convenience and performance, including <a href=\"/collections/driving-aids\" title=\"Driving Aids\">driving aids</a>, <a href=\"/collections/reverse-cameras\" title=\"Reverse Cameras\">reverse cameras</a>, <a href=\"/collections/security\" title=\"Security\">security</a>, <a href=\"/collections/auto-electrical\" title=\"Auto Electrical\">auto electrical gear </a>and more for your car, 4WD, ute or van.</p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
@@ -110,26 +110,35 @@
     "categories": {
       "type": "landing-image-cards",
       "blocks": {
+        "card_hyrwrQ": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Car/4x4 Seat Covers",
+            "text": "Protect your vehicle’s interior with durable canvas and premium seat covers for cars, 4WDs and utes.",
+            "button_label": "",
+            "link": "shopify://collections/car-4x4-seat-covers"
+          }
+        },
+        "card_CyrNBH": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Hand and Power Tools",
+            "text": "Get the job done with hand tools, drill bits, spanners, saw blades and workshop essentials.",
+            "button_label": "",
+            "link": "shopify://collections/hand-and-power-tools"
+          }
+        },
         "cat_1": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_headunit.png",
             "eyebrow": "",
-            "title": "Headunits",
-            "text": "Apple CarPlay, Android Auto, Bluetooth, navigation and more.",
+            "title": "Driving Aids",
+            "text": "Stay aware on the road with dash cams, blind spot cameras, parking sensors and heads up displays.",
             "button_label": "",
-            "link": "shopify://collections/headunits"
-          }
-        },
-        "cat_2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
-            "eyebrow": "",
-            "title": "Car speakers",
-            "text": "Hear what you've been missing. Upgrade clarity, detail and sound.",
-            "button_label": "",
-            "link": "shopify://collections/car-speakers"
+            "link": "shopify://collections/driving-aids"
           }
         },
         "cat_3": {
@@ -137,10 +146,31 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_subwoofer.png",
             "eyebrow": "",
-            "title": "Car subwoofers",
-            "text": "Bring the bass back. Add depth and punch.",
+            "title": "Security",
+            "text": "Keep your vehicle protected with car alarms, keyless entry systems, remote starters and vehicle trackers.",
             "button_label": "",
-            "link": "shopify://collections/car-subwoofers"
+            "link": "shopify://collections/security"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
+            "eyebrow": "",
+            "title": "Reverse Cameras",
+            "text": "Get a clearer view behind your vehicle with reverse cameras, monitor kits and rear view mirror systems.",
+            "button_label": "",
+            "link": "shopify://collections/reverse-cameras"
+          }
+        },
+        "card_yzDwMX": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Gauges and Accessories",
+            "text": "Keep track of your vehicle’s performance with automotive gauges, gauge holders and mounting accessories.",
+            "button_label": "",
+            "link": "shopify://collections/gauges-and-accessories"
           }
         },
         "cat_4": {
@@ -148,22 +178,36 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_amplifier.png",
             "eyebrow": "",
-            "title": "Car amplifiers",
-            "text": "Give your system the power it deserves.",
+            "title": "Auto Electrical",
+            "text": "Find automotive cables, switches, relays, connectors and wiring essentials for repairs and electrical upgrades.",
             "button_label": "",
-            "link": "shopify://collections/car-amplifiers"
+            "link": "shopify://collections/auto-electrical"
+          }
+        },
+        "card_AdGaMx": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Throttle Controllers",
+            "text": "Reduce throttle response delay and customise accelerator sensitivity to suit your driving style.",
+            "button_label": "",
+            "link": "shopify://collections/throttle-controllers"
           }
         }
       },
       "block_order": [
+        "card_hyrwrQ",
+        "card_CyrNBH",
         "cat_1",
-        "cat_2",
         "cat_3",
-        "cat_4"
+        "cat_2",
+        "card_yzDwMX",
+        "cat_4",
+        "card_AdGaMx"
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "Shop in-car entertainment",
+        "heading": "Shop Automotive Accessories",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
@@ -278,6 +322,7 @@
         "sub_7",
         "sub_8"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "",
@@ -299,36 +344,36 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "volume",
-            "title": "My factory stereo sounds terrible",
-            "link_label": "Start with car speakers",
-            "link": "shopify://collections/car-speakers"
+            "icon": "camera",
+            "title": "I want to feel safer on the road",
+            "link_label": "Start with driving aids",
+            "link": "shopify://collections/driving-aids"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "smartphone",
-            "title": "I want Apple CarPlay or Android Auto",
-            "link_label": "Start with headunits",
-            "link": "shopify://collections/headunits"
+            "icon": "car",
+            "title": "I struggle to see when reversing",
+            "link_label": "Start with reverse cameras",
+            "link": "shopify://collections/reverse-cameras"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "subwoofer",
-            "title": "I want more bass",
-            "link_label": "Start with subwoofers",
-            "link": "shopify://collections/car-subwoofers"
+            "icon": "shield-check",
+            "title": "I want to protect my vehicle from theft",
+            "link_label": "Start with vehicle security",
+            "link": "shopify://collections/security"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "sliders",
-            "title": "I want my system louder and cleaner",
-            "link_label": "Start with amplifiers",
+            "icon": "bolt",
+            "title": "I want a more responsive accelerator",
+            "link_label": "Start with throttle controllers",
             "link": "shopify://collections/car-amplifiers"
           }
         }
@@ -361,29 +406,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Headunits",
-            "collection": "headunits"
+            "label": "Dash Camera",
+            "collection": "dash-cameras"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Speakers",
-            "collection": "car-speakers"
+            "label": "Reverse Camera",
+            "collection": "reverse-cameras"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Subwoofers",
-            "collection": "car-subwoofers"
+            "label": "Throttle Controller",
+            "collection": "throttle-controllers"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Amplifiers",
-            "collection": "car-amplifiers"
+            "label": "Parking Sensors",
+            "collection": "parking-sensors"
           }
         }
       },
@@ -413,15 +458,15 @@
     "factory": {
       "type": "landing-banner",
       "settings": {
-        "image": "shopify://shop_images/incarentertainment_banner_2.png",
-        "mobile_image": "shopify://shop_images/incarentertainment_banner_mobile_2.png",
+        "image": "shopify://shop_images/automotive_accesories_lifestyle_banner.png",
+        "mobile_image": "shopify://shop_images/automotive_accesories_lifestyle_banner_mobile.png",
         "overlay": 80,
-        "content_position": "right",
+        "content_position": "left",
         "logo_width": 220,
-        "eyebrow": "Better sound. Better connectivity. Better driving.",
-        "heading": "Your car doesn't have to sound like it did from the factory.",
+        "eyebrow": "SEE MORE. PROTECT MORE. DRIVE WITH CONFIDENCE.",
+        "heading": "THE LITTLE UPGRADES MAKE THE BIGGEST DIFFERENCE.",
         "heading_size": "medium",
-        "text": "<p>From a simple speaker upgrade to a complete audio system, build an experience you'll notice every time you drive.</p>",
+        "text": "<p>Whether it's making parking easier, protecting your vehicle or improving everyday comfort, the right accessories can change the way you drive.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -707,6 +752,8 @@
         "heading_align": "split",
         "note": "Explore our full range. Brands you can trust.",
         "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
         "grid_columns": "8",
         "icon_size": 40,
         "accent_icons": false,
@@ -786,6 +833,7 @@
         "link_label": "View all",
         "link_url": "",
         "note": "",
+        "layout": "grid",
         "columns": "4",
         "compact": true,
         "collection": "",
@@ -852,6 +900,8 @@
         "heading_align": "split",
         "note": "",
         "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
         "grid_columns": "4",
         "icon_size": 32,
         "accent_icons": true,
