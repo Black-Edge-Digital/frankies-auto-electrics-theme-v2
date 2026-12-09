@@ -168,6 +168,7 @@
         "card_yzDwMX": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Blue_Digital_Voltmeter_on_Diamond_Plate.png",
             "eyebrow": "",
             "title": "Gauges and Accessories",
             "text": "Keep track of your vehicle’s performance with automotive gauges, gauge holders and mounting accessories.",
@@ -178,7 +179,7 @@
         "cat_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_amplifier.png",
+            "image": "shopify://shop_images/Car_USB_Charge_Audio_Module.png",
             "eyebrow": "",
             "title": "Auto Electrical",
             "text": "Find automotive cables, switches, relays, connectors and wiring essentials for repairs and electrical upgrades.",
@@ -189,6 +190,7 @@
         "card_AdGaMx": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/High-Detail_EVC_Dashboard_Controller.png",
             "eyebrow": "",
             "title": "Throttle Controllers",
             "text": "Reduce throttle response delay and customise accelerator sensitivity to suit your driving style.",
