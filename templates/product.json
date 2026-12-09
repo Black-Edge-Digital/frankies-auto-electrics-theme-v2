@@ -9,10 +9,6 @@
  */
 {
   "sections": {
-    "fae_pairs_well_with": {
-      "type": "fae-pairs-well-with",
-      "settings": {}
-    },
     "1649081791eb3a0c3d": {
       "type": "d_promo-banner",
       "blocks": {
@@ -291,7 +287,7 @@
           "settings": {
             "heading": "Shipping information",
             "icon": "info",
-            "content": "<p>Australia wide flat rate shipping is $15.95. Larger or heavier items may cost more; we will confirm when your order is processed. In stock items are dispatched within 1 to 2 business days. Report transit damage within 24 hours with photos so we can lodge a freight claim.</p>",
+            "content": "<p>Australia wide flat rate shipping is $15.95. Larger or heavier items may cost more; we will confirm when your order is processed. In stock items are dispatched within 1 to 2 business days. Please report transit damage within 24 hours with photos so we can claim on freight insurance. This does not limit your rights under the Australian Consumer Law.</p>",
             "prev_attach": false
           }
         },
@@ -348,6 +344,10 @@
         "product_bundle_heading": "Goes well with",
         "product_bundle_variant_selector": false
       }
+    },
+    "fae_pairs_well_with": {
+      "type": "fae-pairs-well-with",
+      "settings": {}
     },
     "bf68ff39-3604-4104-bb9e-9f41dfaedaca": {
       "type": "d_product-description",
