@@ -115,10 +115,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_headunit.png",
             "eyebrow": "",
-            "title": "Headunits",
-            "text": "Apple CarPlay, Android Auto, Bluetooth, navigation and more.",
+            "title": "Starter Motors",
+            "text": "Reliable starts, every time you turn the key.",
             "button_label": "",
-            "link": "shopify://collections/headunits"
+            "link": "shopify://collections/starter-motors"
           }
         },
         "cat_2": {
@@ -126,10 +126,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
             "eyebrow": "",
-            "title": "Car speakers",
-            "text": "Hear what you've been missing. Upgrade clarity, detail and sound.",
+            "title": "Air Conditioning",
+            "text": "Stay cool and comfortable on every drive.",
             "button_label": "",
-            "link": "shopify://collections/car-speakers"
+            "link": "shopify://collections/air-conditioning"
           }
         },
         "cat_3": {
@@ -137,10 +137,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_subwoofer.png",
             "eyebrow": "",
-            "title": "Car subwoofers",
-            "text": "Bring the bass back. Add depth and punch.",
+            "title": "Oil and Fuel Caps",
+            "text": "Keep fluids secure and contaminants out.",
             "button_label": "",
-            "link": "shopify://collections/car-subwoofers"
+            "link": "shopify://collections/oil-and-fuel-caps"
           }
         },
         "cat_4": {
@@ -148,10 +148,10 @@
           "settings": {
             "image": "shopify://shop_images/incarentertainment_banner_amplifier.png",
             "eyebrow": "",
-            "title": "Car amplifiers",
-            "text": "Give your system the power it deserves.",
+            "title": "Clutches",
+            "text": "Smooth gear changes and reliable power transfer.",
             "button_label": "",
-            "link": "shopify://collections/car-amplifiers"
+            "link": "shopify://collections/clutches"
           }
         }
       },
