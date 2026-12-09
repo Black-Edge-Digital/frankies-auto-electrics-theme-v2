@@ -482,81 +482,81 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/jvc-kw-m690bw-touchscreen-head-unit3.webp",
-            "title": "Headunit",
-            "subtitle": "Control",
-            "text": "Your music, connectivity and entertainment system.",
-            "link_label": "Shop headunits",
-            "link": "shopify://collections/headunits"
+            "image": "shopify://shop_images/GONQ-PRO-4-1.webp",
+            "title": "DRIVING AIDS",
+            "subtitle": "Awareness",
+            "text": "Keep a record of your journeys and stay aware of your surroundings.",
+            "link_label": "SHOP DRIVING AIDS",
+            "link": "shopify://collections/driving-aids"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Maximo6MKII-Coax.webp",
-            "title": "Speakers",
-            "subtitle": "Clarity",
-            "text": "Bring vocals, instruments and detail back.",
-            "link_label": "Shop speakers",
-            "link": "shopify://collections/car-speakers"
+            "image": "shopify://shop_images/axis-sd20-02-front-view.png",
+            "title": "REVERSE CAMERAS",
+            "subtitle": "Visibility",
+            "text": "Get a clearer view behind your vehicle when parking or manoeuvring.",
+            "link_label": "SHOP REVERSE CAMERAS",
+            "link": "shopify://collections/reverse-cameras"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/pioneer-gm-d9705-2000w-5-channel-amplifier-4.webp",
-            "title": "Amplifier",
-            "subtitle": "Power",
-            "text": "Give your system clean, controlled power.",
-            "link_label": "Shop amplifiers",
-            "link": "shopify://collections/car-amplifiers"
+            "image": "shopify://shop_images/central-locking-keyless-entry-kit-mongoose-mcl3000-remote-controlled.webp",
+            "title": "SECURITY",
+            "subtitle": "Protection",
+            "text": "Protect your vehicle with alarms, immobilisers and tracking systems.",
+            "link_label": "SHOP SECURITY",
+            "link": "shopify://collections/security"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/pioneer-ts-wx140da-8-space-saving-amplified-compact-active-subwoofer-side.webp",
-            "title": "Subwoofer",
-            "subtitle": "Depth",
-            "text": "Bring the low frequencies your speakers can't reproduce.",
-            "link_label": "Shop subwoofers",
-            "link": "shopify://collections/car-subwoofers"
+            "image": "shopify://shop_images/short-toy-usb-c-dsk-3.webp",
+            "title": "AUTO ELECTRICAL",
+            "subtitle": "Reliability",
+            "text": "Power and connect your vehicle accessories with the right electrical components.",
+            "link_label": "SHOP AUTO ELECTRICAL",
+            "link": "shopify://collections/auto-electrical"
           }
         },
         "addon_1": {
           "type": "addon",
           "settings": {
-            "icon": "cable",
-            "title": "Fascia + Harness",
-            "subtitle": "Integration",
-            "link": "shopify://collections/fascias-and-harnesses"
+            "icon": "car",
+            "title": "Car/4x4 Seat Covers",
+            "subtitle": "Comfort & Protection",
+            "link": "shopify://collections/car-4x4-seat-covers"
           }
         },
         "addon_2": {
           "type": "addon",
           "settings": {
-            "icon": "speaker",
-            "title": "Adaptors + Spacers",
-            "subtitle": "Fitment",
-            "link": "shopify://collections/speaker-adaptors-and-spacers"
+            "icon": "wrench",
+            "title": "Hand and Power Tools",
+            "subtitle": "Repairs & Installation",
+            "link": "shopify://collections/hand-and-power-tools"
           }
         },
         "addon_3": {
           "type": "addon",
           "settings": {
-            "icon": "volume",
-            "title": "Sound Deadener",
-            "subtitle": "Refinement",
-            "link": "shopify://collections/sound-deadener-and-accessories"
+            "icon": "cable",
+            "title": "Gauges and Accessories",
+            "subtitle": "Performance Monitoring",
+            "link": "shopify://collections/gauges-and-accessories"
           }
         },
         "addon_4": {
           "type": "addon",
           "settings": {
-            "icon": "wrench",
-            "title": "Accessories",
-            "subtitle": "Installation",
-            "link": "shopify://collections/car-audio-accessories"
+            "icon": "sliders",
+            "title": "Throttle Controllers",
+            "subtitle": "Driving Response",
+            "link": "shopify://collections/throttle-controllers"
           }
         }
       },
@@ -574,7 +574,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Start with essential upgrades and add to them to create the ultimate in-car sound.",
+        "note": "Start with practical upgrades that improve visibility, security, comfort and everyday driving.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
