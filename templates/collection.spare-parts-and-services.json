@@ -843,15 +843,15 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "Will I keep my steering wheel controls?",
-            "answer": "<p>Yes, in almost all cases. Aerpro ISO harnesses and SWC (steering wheel control) patch leads are made to retain your steering wheel buttons when you fit an aftermarket head unit, matched to your specific make and model.<br/><br/></p>"
+            "question": "How do I know which spare parts fit my vehicle?",
+            "answer": "<p>Check your vehicle's make, model, year and engine specifications against the product's compatibility details. If you're unsure, contact our team for assistance.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Can I add Apple CarPlay or Android Auto to my car?",
-            "answer": "<p>Yes. Head units like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a>, <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> and <a href=\"/products/pioneer-sph-da77dab\" title=\"Pioneer SPH-DA77DAB 6.8″ Wireless AV Receiver with DAB+ Digital Radio\"><strong>Pioneer SPH-DA77DAB</strong></a> all support wireless Apple CarPlay and Android Auto, so you can mirror your phone without plugging in a cable.<br/><br/></p>"
+            "question": "How do I know if my brake pads or rotors need replacing?",
+            "answer": "<p>Squealing, grinding, vibrations or reduced braking performance may indicate worn brake components. Have your braking system professionally inspected if you notice these symptoms.</p>"
           }
         },
         "faq_5": {
@@ -864,8 +864,8 @@
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Do I need an amplifier when upgrading speakers?",
-            "answer": "<p>Not always, but it helps. Standard head unit power is limited, so if you want noticeably louder or cleaner sound, an amplifier like the <a href=\"/products/hertz-dpower4\" title=\"Hertz DPOWER4 Class-D 600W 4-Channel Amplifier (DPower 4)\"><strong>Hertz DPOWER4</strong></a> or <a href=\"/products/morel-mdsp108a-8-channel-class-d-dsp-amplifier\" title=\"Morel MDSP108A 8-Channel Class D DSP Amplifier with 8-Channel Speaker Inputs\"><strong>Morel MDSP108A</strong></a> gives your new speakers more clean power to work with.<br/><br/></p>"
+            "question": "What's the difference between genuine and aftermarket spare parts?",
+            "answer": "<p>Genuine parts are supplied under the vehicle manufacturer's brand, while aftermarket parts are produced by independent manufacturers. Quality aftermarket parts can offer excellent performance and value when correctly matched to your vehicle.</p>"
           }
         },
         "faq_6": {
