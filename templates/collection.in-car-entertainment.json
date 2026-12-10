@@ -405,6 +405,7 @@
         "show_rating": true,
         "atc_label": "Add to cart",
         "soldout_label": "Sold out",
+        "view_label": "View details",
         "color_scheme": "light",
         "padding_top": 56,
         "padding_bottom": 56

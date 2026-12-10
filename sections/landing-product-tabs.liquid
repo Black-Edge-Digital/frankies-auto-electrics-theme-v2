@@ -49,7 +49,8 @@
                       compact: true,
                       show_rating: s.show_rating,
                       atc_label: s.atc_label,
-                      soldout_label: s.soldout_label
+                      soldout_label: s.soldout_label,
+                      view_label: s.view_label
                     -%}
                   </li>
                 {%- endfor -%}
@@ -90,6 +91,7 @@
     {"type":"header","content":"Labels"},
     {"type":"text","id":"atc_label","label":"Add to cart","default":"Add to cart"},
     {"type":"text","id":"soldout_label","label":"Sold out","default":"Sold out"},
+    {"type":"text","id":"view_label","label":"View product","default":"View details","info":"Leave blank to hide the button"},
     {"type":"header","content":"Section"},
     {"type":"select","id":"color_scheme","label":"Background","options":[{"value":"light","label":"White"},{"value":"soft","label":"Light grey"},{"value":"dark","label":"Dark"}],"default":"light"},
     {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":120,"step":4,"unit":"px","default":56},

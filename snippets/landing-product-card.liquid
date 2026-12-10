@@ -85,7 +85,9 @@
           {%- else -%}
             <button type="button" class="landing-btn landing-btn--accent" disabled>{{ soldout_label }}</button>
           {%- endif -%}
-          <a class="landing-btn landing-btn--outline" href="{{ p.url }}">{{ view_label }}</a>
+          {%- if view_label != blank -%}
+            <a class="landing-btn landing-btn--outline" href="{{ p.url }}">{{ view_label }}</a>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
