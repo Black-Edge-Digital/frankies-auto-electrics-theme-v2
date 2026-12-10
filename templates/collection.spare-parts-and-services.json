@@ -325,29 +325,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Headunits",
-            "collection": "headunits"
+            "label": "Starter Motor",
+            "collection": "starter-motors"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Speakers",
-            "collection": "car-speakers"
+            "label": "Brake Pads",
+            "collection": "brake-pads"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Subwoofers",
-            "collection": "car-subwoofers"
+            "label": "Oil Filter",
+            "collection": "oil-filter"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Amplifiers",
-            "collection": "car-amplifiers"
+            "label": "Ignition Coil",
+            "collection": "ignition-coil"
           }
         }
       },
