@@ -113,7 +113,7 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_headunit.png",
+            "image": "shopify://shop_images/Starter_Motors.png",
             "eyebrow": "",
             "title": "Starter Motors",
             "text": "Reliable starts, every time you turn the key.",
@@ -124,7 +124,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_speakers.png",
+            "image": "shopify://shop_images/Air_Conditioning.png",
             "eyebrow": "",
             "title": "Air Conditioning",
             "text": "Stay cool and comfortable on every drive.",
@@ -135,7 +135,7 @@
         "cat_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_subwoofer.png",
+            "image": "shopify://shop_images/Oil_and_Fuel_Caps.png",
             "eyebrow": "",
             "title": "Oil and Fuel Caps",
             "text": "Keep fluids secure and contaminants out.",
@@ -146,7 +146,7 @@
         "cat_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_amplifier.png",
+            "image": "shopify://shop_images/Clutches.png",
             "eyebrow": "",
             "title": "Clutches",
             "text": "Smooth gear changes and reliable power transfer.",
@@ -182,7 +182,7 @@
         "sub_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_rear_entertainment_455134a5-324b-40c7-806e-78ac81be0570.png",
+            "image": "shopify://shop_images/Brake_Parts.png",
             "eyebrow": "",
             "title": "Brake Parts",
             "text": "Stop with confidence. Drive with peace of mind.",
@@ -193,7 +193,7 @@
         "sub_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_fascia_and_harnesses.png",
+            "image": "shopify://shop_images/Filtration.png",
             "eyebrow": "",
             "title": "Filtration",
             "text": "Keep your engine clean and performing at its best.",
@@ -204,7 +204,7 @@
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_speaker_adaptors_and_spacers.png",
+            "image": "shopify://shop_images/Ignition.png",
             "eyebrow": "",
             "title": "Ignition",
             "text": "Reliable spark for smooth engine performance.",
@@ -215,7 +215,7 @@
         "sub_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_subwoofer_enclosure.png",
+            "image": "shopify://shop_images/Filtration_987d9717-b2e3-447b-a3ad-806ba64c2469.png",
             "eyebrow": "",
             "title": "Drive Belts",
             "text": "Keep essential engine components running smoothly.",
@@ -226,7 +226,7 @@
         "sub_5": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/incarentertainment_banner_package_deals.png",
+            "image": "shopify://shop_images/Sensor_and_Senders.png",
             "eyebrow": "",
             "title": "Sensors and Senders",
             "text": "Accurate readings for reliable vehicle performance.",
