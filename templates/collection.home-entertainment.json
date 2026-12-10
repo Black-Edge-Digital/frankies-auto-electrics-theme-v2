@@ -142,24 +142,12 @@
             "button_label": "",
             "link": "shopify://collections/oil-and-fuel-caps"
           }
-        },
-        "cat_4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Clutches.png",
-            "eyebrow": "",
-            "title": "PORTABLE SPEAKERS",
-            "text": "Take your music wherever life takes you.",
-            "button_label": "",
-            "link": "shopify://collections/portable-speakers"
-          }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3",
-        "cat_4"
+        "cat_3"
       ],
       "settings": {
         "eyebrow": "",
@@ -169,7 +157,7 @@
         "link_url": "",
         "note": "Explore our category ranges and find the right upgrade for your vehicle.",
         "card_style": "overlay",
-        "columns": "4",
+        "columns": "3",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
@@ -250,7 +238,7 @@
         "link_url": "",
         "note": "",
         "card_style": "tile",
-        "columns": "5",
+        "columns": "4",
         "card_height": 300,
         "color_scheme": "light",
         "padding_top": 0,
