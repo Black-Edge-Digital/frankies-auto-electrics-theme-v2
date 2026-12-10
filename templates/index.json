@@ -403,6 +403,16 @@
         "subheading": "Hand-picked ideas for the road, the beach and beyond."
       }
     },
+    "christmas_preorders": {
+      "type": "fae-christmas-preorders",
+      "settings": {
+        "starts_at": "2000-01-01T00:00:00+11:00",
+        "eyebrow": "Christmas pre-orders",
+        "text": "Pre-order now. Ships from 14 January while our supplier is closed for Christmas.",
+        "button_text": "Shop HELIX & MATCH",
+        "button_link": "/search?q=HELIX%20MATCH&type=product"
+      }
+    },
     "christmas_gift_guide": {
       "type": "fae-christmas-gift-guide",
       "blocks": {
@@ -582,6 +592,7 @@
     "christmas_hero",
     "christmas_drops",
     "christmas_edit",
+    "christmas_preorders",
     "christmas_gift_guide",
     "christmas_gear",
     "christmas_road_trip",

@@ -1,0 +1,143 @@
+{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+  <section class="fxm fxm--preorders">
+    <div class="fxm__frame">
+      <div class="fxm__preorders-banner">
+        <div class="fxm__preorders-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="fxm__kicker">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <div class="fxm__preorders-brand" aria-label="HELIX and MATCH">
+            <strong>HELIX</strong>
+            <span aria-hidden="true">×</span>
+            <strong>MATCH</strong>
+          </div>
+          {%- if section.settings.text != blank -%}
+            <p>{{ section.settings.text | escape | newline_to_br }}</p>
+          {%- endif -%}
+          {%- if section.settings.button_text != blank and section.settings.button_link != blank -%}
+            <a class="fxm__btn" href="{{ section.settings.button_link }}">
+              {{ section.settings.button_text | escape }}
+              <span aria-hidden="true">›</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="fxm__preorders-media">
+          {%- if section.settings.image != blank -%}
+            <picture>
+              {%- if section.settings.mobile_image != blank -%}
+                <source
+                  media="(max-width: 699px)"
+                  srcset="{{ section.settings.mobile_image | image_url: width: 900 }}"
+                >
+              {%- endif -%}
+              {{
+                section.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  widths: '640,800,1000,1200,1600',
+                  sizes: '(min-width: 920px) 57vw, 100vw',
+                  alt: '',
+                  loading: 'lazy'
+              }}
+            </picture>
+          {%- else -%}
+            <div class="fxm__preorders-fallback" aria-hidden="true">
+              <span class="fxm__preorders-unit fxm__preorders-unit--helix">HELIX<br><small>DSP ULTRA S</small></span>
+              <span class="fxm__preorders-unit fxm__preorders-unit--match">MATCH<br><small>UP 10DSP</small></span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% render 'fae-christmas-base' %}
+{%- endif -%}
+
+<style>
+.fxm--preorders{padding-block:clamp(1rem,2vw,1.5rem);background:#f8f0e6}
+.fxm__preorders-banner{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:clamp(230px,23vw,310px);overflow:hidden;background:#eee3d5}
+.fxm__preorders-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(1.5rem,3.8vw,3.4rem)}
+.fxm--preorders .fxm__kicker{margin-bottom:.55rem}
+.fxm__preorders-brand{display:flex;align-items:center;gap:.55rem;color:#17283a;font-size:clamp(1.65rem,3.2vw,2.7rem);font-style:italic;letter-spacing:-.05em;line-height:1}
+.fxm__preorders-brand strong:last-child{color:#bd452c}
+.fxm__preorders-brand span{color:#bd452c;font-size:.55em;font-style:normal}
+.fxm .fxm__preorders-copy p:not(.fxm__kicker){max-width:43ch;margin:.7rem 0 1rem;color:#2f3d48;font-size:clamp(.9rem,1.2vw,1.02rem);font-weight:700;line-height:1.35}
+.fxm__preorders-media{position:relative;min-height:230px;overflow:hidden;background:linear-gradient(125deg,#d9cbbb 0%,#b69470 54%,#702925 100%)}
+.fxm__preorders-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#eee3d5 0%,rgba(238,227,213,.2) 20%,transparent 42%)}
+.fxm__preorders-media picture,.fxm__preorders-media img{display:block;width:100%;height:100%}
+.fxm__preorders-media img{object-fit:cover}
+.fxm__preorders-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(.7rem,2vw,1.4rem);padding:2rem;background:radial-gradient(circle at 75% 20%,rgba(212,39,43,.75) 0 4%,transparent 5%),radial-gradient(circle at 88% 40%,rgba(237,194,61,.8) 0 3%,transparent 4%),linear-gradient(145deg,transparent 0 48%,rgba(27,74,45,.8) 49% 62%,transparent 63%)}
+.fxm__preorders-unit{position:relative;z-index:1;width:min(42%,240px);padding:clamp(1rem,2.4vw,1.8rem) 1rem;background:linear-gradient(145deg,#2c3034,#08090a);box-shadow:0 18px 26px rgba(0,0,0,.32);color:#e8e8e8;font-size:clamp(1rem,2vw,1.65rem);font-style:italic;font-weight:800;letter-spacing:.04em}
+.fxm__preorders-unit small{color:#9ba0a4;font-size:.42em;font-style:normal;letter-spacing:.12em}
+.fxm__preorders-unit--helix{transform:rotate(-5deg)}
+.fxm__preorders-unit--match{transform:rotate(4deg);color:#e56746}
+@media(max-width:699px){
+  .fxm--preorders{padding-block:1rem}
+  .fxm__preorders-banner{grid-template-columns:minmax(0,1fr)}
+  .fxm__preorders-copy{padding:1.7rem 1.25rem}
+  .fxm__preorders-media{min-height:220px}
+  .fxm__preorders-media::after{background:linear-gradient(180deg,#eee3d5 0%,rgba(238,227,213,.08) 18%,transparent 38%)}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Christmas pre-orders",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Christmas pre-orders"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Pre-order now. Ships from 14 January while our supplier is closed for Christmas."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button",
+      "default": "Shop HELIX & MATCH"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image",
+      "info": "Use a wide product image with the products positioned to the right."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Optional portrait or square crop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas pre-orders"
+    }
+  ]
+}
+{% endschema %}
