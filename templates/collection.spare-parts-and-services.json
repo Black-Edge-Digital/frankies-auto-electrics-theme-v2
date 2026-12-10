@@ -401,62 +401,62 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/jvc-kw-m690bw-touchscreen-head-unit3.webp",
-            "title": "Headunit",
-            "subtitle": "Control",
-            "text": "Your music, connectivity and entertainment system.",
-            "link_label": "Shop headunits",
-            "link": "shopify://collections/headunits"
+            "image": "shopify://shop_images/ImageCache-47.webp",
+            "title": "REPLACE",
+            "subtitle": "Reliability",
+            "text": "Replace worn or faulty components for dependable starts.",
+            "link_label": "Shop STARTER MOTORS",
+            "link": "shopify://collections/starter-motors"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Maximo6MKII-Coax.webp",
-            "title": "Speakers",
-            "subtitle": "Clarity",
-            "text": "Bring vocals, instruments and detail back.",
-            "link_label": "Shop speakers",
-            "link": "shopify://collections/car-speakers"
+            "image": "shopify://shop_images/A1522-1.webp",
+            "title": "SERVICE",
+            "subtitle": "Protection",
+            "text": "Keep your engine protected with quality replacement filters.",
+            "link_label": "Shop Filtration",
+            "link": "shopify://collections/filtration"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/pioneer-gm-d9705-2000w-5-channel-amplifier-4.webp",
-            "title": "Amplifier",
-            "subtitle": "Power",
-            "text": "Give your system clean, controlled power.",
-            "link_label": "Shop amplifiers",
-            "link": "shopify://collections/car-amplifiers"
+            "image": "shopify://shop_images/RDA7671-PAIR.webp",
+            "title": "Brake Parts",
+            "subtitle": "Safety",
+            "text": "Improve braking performance for confident everyday driving.",
+            "link_label": "Shop brake parts",
+            "link": "shopify://collections/brake-parts"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/pioneer-ts-wx140da-8-space-saving-amplified-compact-active-subwoofer-side.webp",
-            "title": "Subwoofer",
-            "subtitle": "Depth",
-            "text": "Bring the low frequencies your speakers can't reproduce.",
-            "link_label": "Shop subwoofers",
-            "link": "shopify://collections/car-subwoofers"
+            "image": "shopify://shop_images/6PK1230-01.webp",
+            "title": "MAINTAIN",
+            "subtitle": "Performance",
+            "text": "Keep essential engine components running smoothly.",
+            "link_label": "Shop drive belts",
+            "link": "shopify://collections/drive-belts-automotive-spare-parts"
           }
         },
         "addon_1": {
           "type": "addon",
           "settings": {
             "icon": "cable",
-            "title": "Fascia + Harness",
-            "subtitle": "Integration",
-            "link": "shopify://collections/fascias-and-harnesses"
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": ""
           }
         },
         "addon_2": {
           "type": "addon",
           "settings": {
             "icon": "speaker",
-            "title": "Adaptors + Spacers",
-            "subtitle": "Fitment",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
             "link": "shopify://collections/speaker-adaptors-and-spacers"
           }
         },
