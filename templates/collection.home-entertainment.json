@@ -115,8 +115,8 @@
           "settings": {
             "image": "shopify://shop_images/Starter_Motors.png",
             "eyebrow": "",
-            "title": "Starter Motors",
-            "text": "Reliable starts, every time you turn the key.",
+            "title": "Cables and Accessories",
+            "text": "Connect and complete your entertainment setup.",
             "button_label": "",
             "link": "shopify://collections/starter-motors"
           }
@@ -163,7 +163,7 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "SHOP SPARE PARTS AND SERVICE",
+        "heading": "SHOP HOME ENTERTAINMENT",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
