@@ -163,7 +163,7 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "Shop in-car entertainment",
+        "heading": "SHOP SPARE PARTS AND SERVICE",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
@@ -457,25 +457,25 @@
             "icon": "speaker",
             "title": "Oil and Fuel Caps",
             "subtitle": "Fluid Protection",
-            "link": "shopify://collections/speaker-adaptors-and-spacers"
+            "link": "shopify://collections/oil-and-fuel-caps"
           }
         },
         "addon_3": {
           "type": "addon",
           "settings": {
             "icon": "volume",
-            "title": "Sound Deadener",
-            "subtitle": "Refinement",
-            "link": "shopify://collections/sound-deadener-and-accessories"
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
           }
         },
         "addon_4": {
           "type": "addon",
           "settings": {
             "icon": "wrench",
-            "title": "Accessories",
-            "subtitle": "Installation",
-            "link": "shopify://collections/car-audio-accessories"
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
           }
         }
       },
@@ -493,7 +493,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Start with essential upgrades and add to them to create the ultimate in-car sound.",
+        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
@@ -519,23 +519,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/rear_entertainment.png",
-            "eyebrow": "Rear entertainment",
-            "title": "Longer drives just got easier.",
-            "text": "Keep rear passengers entertained on road trips and long journeys.",
-            "button_label": "Shop rear entertainment",
-            "link": "shopify://collections/rear-entertainment"
+            "image": "shopify://shop_images/Performance_Brake_Assembly_in_the_Workshop.png",
+            "eyebrow": "Brake Parts",
+            "title": "BRAKE PARTS FOR A SAFER DRIVE.",
+            "text": "Reliable stopping power for every journey, from daily commutes to weekend adventures.",
+            "button_label": "Shop Brake Parts",
+            "link": "shopify://collections/brake-parts"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/sound_deadener.png",
-            "eyebrow": "Sound deadener & accessories",
-            "title": "Hear more of your system. Less of your car.",
-            "text": "Reduce road noise, vibration and unwanted resonance for a cleaner listening experience.",
-            "button_label": "Shop sound deadener",
-            "link": "shopify://collections/sound-deadener-and-accessories"
+            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
+            "eyebrow": "Filtration",
+            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
+            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
+            "button_label": "Shop Filtration",
+            "link": "shopify://collections/filtration"
           }
         },
         "promo_4": {
