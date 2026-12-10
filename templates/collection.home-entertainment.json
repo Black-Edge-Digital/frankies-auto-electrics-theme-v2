@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/Spare_Parts_and_Service_-_Hero_Banner.png",
-        "mobile_image": "shopify://shop_images/Spare_Parts_and_Service_-_Mobile_Hero_Banner.png",
+        "image": "shopify://shop_images/home_entertainment_hero_banner.png",
+        "mobile_image": "shopify://shop_images/home_entertainment_hero_banner_mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "SPARE PARTS AND SERVICE",
-        "text": "<p><strong>Keep Your Vehicle Running at its Best.</strong><br/>Quality spare parts and service items for a wide range of vehicles. From starters and brake parts to filters, ignition and more, we stock the parts you need to keep your car, 4WD, ute or van in top condition.</p>",
+        "heading": "HOME ENTERTAINMENT",
+        "text": "<p><strong>Bring Every Moment to Life.</strong><br/>Create a next-level entertainment setup at home with quality TVs, speakers, home audio and home theatre gear. From big-screen movies to everyday listening, we've got the gear to make it sound and look amazing.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT ARE SPARE PARTS AND SERVICE ITEMS?",
-        "text": "<p>Spare parts and service items are the essential components that keep your vehicle reliable, safe and performing at its best, including <a href=\"/collections/starter-motors\" title=\"Starter Motors\">starter motors</a>, <a href=\"/collections/brake-parts\" title=\"Brake Parts\">brake parts</a>, <a href=\"/collections/filtration\" title=\"Filtration\">filters</a>, <a href=\"/collections/ignition\" title=\"Ignition\">ignition parts</a>, <a href=\"/collections/air-conditioning\" title=\"Air Conditioning\">air conditioning components,</a> <a href=\"/collections/oil-and-fuel-caps\" title=\"Oil and Fuel Caps\">oil and fuel caps</a>, <a href=\"/collections/clutches\" title=\"Clutches\">clutches,</a> <a href=\"/collections/drive-belts-automotive-spare-parts\" title=\"Drive Belts\">drive belts</a>, and <a href=\"/collections/sensors-and-senders\" title=\"Sensors and Senders\">sensors and senders</a>.</p>",
+        "heading": "WHAT IS HOME ENTERTAINMENT?",
+        "text": "<p>Home entertainment covers the audio and visual gear that brings movies, music and more to life at home, including <a href=\"/collections/home-cinema\" title=\"Home Cinema\">home cinema systems</a>, <a href=\"/collections/home-audio\" title=\"Home Audio\">home audio</a>, <a href=\"/collections/televisions\" title=\"Televisions\">television accessories</a>, <a href=\"/collections/speakers\" title=\"Speakers\">speakers</a>, <a href=\"/collections/headphones\" title=\"Headphones\">headphones</a>, <a href=\"/collections/portable-speakers\" title=\"Portable Speakers\">portable speakers</a>, and <a href=\"/collections/cables-and-accessories\" title=\"Cables And Accessories\">cables and accessories</a>.<br/><br/></p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
@@ -369,6 +369,7 @@
         "show_rating": true,
         "atc_label": "Add to cart",
         "soldout_label": "Sold out",
+        "view_label": "View details",
         "color_scheme": "light",
         "padding_top": 56,
         "padding_bottom": 56
