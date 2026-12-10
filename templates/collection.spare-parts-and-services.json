@@ -608,50 +608,50 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-rockford-fosgate.png",
-            "title": "Rockford fosgate",
+            "image": "shopify://shop_images/BRAND-bendix.png",
+            "title": "Bendix",
             "text": "",
-            "link": "shopify://collections/rockford-fosgate"
+            "link": "shopify://collections/bendix"
           }
         },
         "brand_5": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-aerpro.png",
+            "image": "shopify://shop_images/BRAND-drivetech.png",
             "title": "Aerpro",
             "text": "",
-            "link": "shopify://collections/aerpro"
+            "link": "shopify://collections/drivetech4x4"
           }
         },
         "brand_6": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-hertz.png",
+            "image": "shopify://shop_images/BRAND-gmf-4x4.png",
             "title": "Hertz",
             "text": "",
-            "link": "shopify://collections/hertz"
+            "link": "shopify://collections/gmf4x4"
           }
         },
         "brand_7": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-audison.png",
-            "title": "Audison",
+            "image": "shopify://shop_images/BRAND-ryco.png",
+            "title": "RYCO",
             "text": "",
-            "link": "shopify://collections/audison"
+            "link": "shopify://collections/ryco"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-JBL-2.png",
-            "title": "JBL",
+            "image": "shopify://shop_images/BRAND-simarine.png",
+            "title": "Simarine",
             "text": "",
-            "link": "shopify://collections/jbl"
+            "link": "shopify://collections/simarine"
           }
         }
       },
