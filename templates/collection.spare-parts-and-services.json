@@ -588,10 +588,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/shop-by-brand-morel.png",
-            "title": "Morel",
+            "image": "shopify://shop_images/BRAND-denso.png",
+            "title": "Denso",
             "text": "",
-            "link": "shopify://collections/morel"
+            "link": ""
           }
         },
         "brand_3": {
