@@ -405,6 +405,7 @@
     },
     "christmas_preorders": {
       "type": "fae-christmas-preorders",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "eyebrow": "Christmas pre-orders",
