@@ -263,37 +263,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "volume",
-            "title": "My factory stereo sounds terrible",
-            "link_label": "Start with car speakers",
-            "link": "shopify://collections/car-speakers"
+            "icon": "chip",
+            "title": "My car is having trouble starting",
+            "link_label": "Explore starter motors and ignition",
+            "link": "shopify://collections/ignition"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "smartphone",
-            "title": "I want Apple CarPlay or Android Auto",
-            "link_label": "Start with headunits",
-            "link": "shopify://collections/headunits"
+            "icon": "alert",
+            "title": "My brakes are noisy or worn",
+            "link_label": "Explore brake parts",
+            "link": "shopify://collections/brake-parts"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "subwoofer",
-            "title": "I want more bass",
-            "link_label": "Start with subwoofers",
-            "link": "shopify://collections/car-subwoofers"
+            "icon": "wrench",
+            "title": "My vehicle is due for a service",
+            "link_label": "Explore filtration",
+            "link": "shopify://collections/filtration"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "sliders",
-            "title": "I want my system louder and cleaner",
-            "link_label": "Start with amplifiers",
-            "link": "shopify://collections/car-amplifiers"
+            "icon": "sun",
+            "title": "My air con isn't cooling properly",
+            "link_label": "Explore air conditioning",
+            "link": "shopify://collections/air-conditioning"
           }
         }
       },
