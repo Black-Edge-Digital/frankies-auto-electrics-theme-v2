@@ -598,10 +598,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-kenwood.png",
-            "title": "Kenwood",
+            "image": "shopify://shop_images/brand-clutchindustries.jpg",
+            "title": "Clutch Industries",
             "text": "",
-            "link": "shopify://collections/kenwood"
+            "link": "shopify://collections/clutch-industries"
           }
         },
         "brand_4": {
