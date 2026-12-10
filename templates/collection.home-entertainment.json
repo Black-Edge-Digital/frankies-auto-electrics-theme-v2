@@ -1,0 +1,937 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/Spare_Parts_and_Service_-_Hero_Banner.png",
+        "mobile_image": "shopify://shop_images/Spare_Parts_and_Service_-_Mobile_Hero_Banner.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "SPARE PARTS AND SERVICE",
+        "text": "<p><strong>Keep Your Vehicle Running at its Best.</strong><br/>Quality spare parts and service items for a wide range of vehicles. From starters and brake parts to filters, ignition and more, we stock the parts you need to keep your car, 4WD, ute or van in top condition.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT ARE SPARE PARTS AND SERVICE ITEMS?",
+        "text": "<p>Spare parts and service items are the essential components that keep your vehicle reliable, safe and performing at its best, including <a href=\"/collections/starter-motors\" title=\"Starter Motors\">starter motors</a>, <a href=\"/collections/brake-parts\" title=\"Brake Parts\">brake parts</a>, <a href=\"/collections/filtration\" title=\"Filtration\">filters</a>, <a href=\"/collections/ignition\" title=\"Ignition\">ignition parts</a>, <a href=\"/collections/air-conditioning\" title=\"Air Conditioning\">air conditioning components,</a> <a href=\"/collections/oil-and-fuel-caps\" title=\"Oil and Fuel Caps\">oil and fuel caps</a>, <a href=\"/collections/clutches\" title=\"Clutches\">clutches,</a> <a href=\"/collections/drive-belts-automotive-spare-parts\" title=\"Drive Belts\">drive belts</a>, and <a href=\"/collections/sensors-and-senders\" title=\"Sensors and Senders\">sensors and senders</a>.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Starter_Motors.png",
+            "eyebrow": "",
+            "title": "Starter Motors",
+            "text": "Reliable starts, every time you turn the key.",
+            "button_label": "",
+            "link": "shopify://collections/starter-motors"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Air_Conditioning.png",
+            "eyebrow": "",
+            "title": "Air Conditioning",
+            "text": "Stay cool and comfortable on every drive.",
+            "button_label": "",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "cat_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Oil_and_Fuel_Caps.png",
+            "eyebrow": "",
+            "title": "Oil and Fuel Caps",
+            "text": "Keep fluids secure and contaminants out.",
+            "button_label": "",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "cat_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Clutches.png",
+            "eyebrow": "",
+            "title": "Clutches",
+            "text": "Smooth gear changes and reliable power transfer.",
+            "button_label": "",
+            "link": "shopify://collections/clutches"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP SPARE PARTS AND SERVICE",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our category ranges and find the right upgrade for your vehicle.",
+        "card_style": "overlay",
+        "columns": "4",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brake_Parts.png",
+            "eyebrow": "",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
+            "button_label": "",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration.png",
+            "eyebrow": "",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
+            "button_label": "",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "sub_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Ignition.png",
+            "eyebrow": "",
+            "title": "Ignition",
+            "text": "Reliable spark for smooth engine performance.",
+            "button_label": "",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "sub_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration_987d9717-b2e3-447b-a3ad-806ba64c2469.png",
+            "eyebrow": "",
+            "title": "Drive Belts",
+            "text": "Keep essential engine components running smoothly.",
+            "button_label": "",
+            "link": "shopify://collections/drive-belts-automotive-spare-parts"
+          }
+        },
+        "sub_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Sensor_and_Senders.png",
+            "eyebrow": "",
+            "title": "Sensors and Senders",
+            "text": "Accurate readings for reliable vehicle performance.",
+            "button_label": "",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2",
+        "sub_3",
+        "sub_4",
+        "sub_5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "5",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "chip",
+            "title": "My car is having trouble starting",
+            "link_label": "Explore starter motors and ignition",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "alert",
+            "title": "My brakes are noisy or worn",
+            "link_label": "Explore brake parts",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "wrench",
+            "title": "My vehicle is due for a service",
+            "link_label": "Explore filtration",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "sun",
+            "title": "My air con isn't cooling properly",
+            "link_label": "Explore air conditioning",
+            "link": "shopify://collections/air-conditioning"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Starter Motor",
+            "collection": "starter-motors"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Brake Pads",
+            "collection": "brake-pads"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Oil Filter",
+            "collection": "oil-filter"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Ignition Coil",
+            "collection": "ignition-coil"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/spare_parts_and_service_lifestyle_banner.png",
+        "mobile_image": "shopify://shop_images/spare_parts_and_service_lifestyle_banner_mobile.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "BETTER PARTS. BETTER PERFORMANCE. BETTER DRIVING.",
+        "heading": "KEEP YOUR VEHICLE RUNNING LIKE IT SHOULD.",
+        "heading_size": "medium",
+        "text": "<p>From everyday maintenance to essential replacements, find the right parts to keep your vehicle running smoothly, reliably and at its best.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ImageCache-47.webp",
+            "title": "REPLACE",
+            "subtitle": "Reliability",
+            "text": "Replace worn or faulty components for dependable starts.",
+            "link_label": "Shop STARTER MOTORS",
+            "link": "shopify://collections/starter-motors"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/A1522-1.webp",
+            "title": "SERVICE",
+            "subtitle": "Protection",
+            "text": "Keep your engine protected with quality replacement filters.",
+            "link_label": "Shop Filtration",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/RDA7671-PAIR.webp",
+            "title": "Brake Parts",
+            "subtitle": "Safety",
+            "text": "Improve braking performance for confident everyday driving.",
+            "link_label": "Shop brake parts",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/6PK1230-01.webp",
+            "title": "MAINTAIN",
+            "subtitle": "Performance",
+            "text": "Keep essential engine components running smoothly.",
+            "link_label": "Shop drive belts",
+            "link": "shopify://collections/drive-belts-automotive-spare-parts"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "settings": {
+            "icon": "cable",
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "settings": {
+            "icon": "speaker",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "settings": {
+            "icon": "volume",
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "settings": {
+            "icon": "wrench",
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Performance_Brake_Assembly_in_the_Workshop.png",
+            "eyebrow": "Brake Parts",
+            "title": "BRAKE PARTS FOR A SAFER DRIVE.",
+            "text": "Reliable stopping power for every journey, from daily commutes to weekend adventures.",
+            "button_label": "Shop Brake Parts",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
+            "eyebrow": "Filtration",
+            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
+            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
+            "button_label": "Shop Filtration",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-oex.png",
+            "title": "OEX",
+            "text": "",
+            "link": "shopify://collections/oex"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-denso.png",
+            "title": "Denso",
+            "text": "",
+            "link": "shopify://collections/denso"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/brand-clutchindustries.jpg",
+            "title": "Clutch Industries",
+            "text": "",
+            "link": "shopify://collections/clutch-industries"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-bendix.png",
+            "title": "Bendix",
+            "text": "",
+            "link": "shopify://collections/bendix"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-drivetech.png",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/drivetech4x4"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-gmf-4x4.png",
+            "title": "Hertz",
+            "text": "",
+            "link": "shopify://collections/gmf4x4"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-ryco.png",
+            "title": "RYCO",
+            "text": "",
+            "link": "shopify://collections/ryco"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-simarine.png",
+            "title": "Simarine",
+            "text": "",
+            "link": "shopify://collections/simarine"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I know which spare parts fit my vehicle?",
+            "answer": "<p>Check your vehicle's make, model, year and engine specifications against the product's compatibility details. If you're unsure, contact our team for assistance.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I know if my brake pads or rotors need replacing?",
+            "answer": "<p>Squealing, grinding, vibrations or reduced braking performance may indicate worn brake components. Have your braking system professionally inspected if you notice these symptoms.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to fit an aftermarket stereo in my car?",
+            "answer": "<p>Usually three things: a <a href=\"/collections/headunits\" title=\"Headunits\"><strong>head unit</strong></a>, a <a href=\"/collections/headunit-installation-kits\" title=\"Headunit Installation Kits\"><strong>fascia kit</strong></a><strong> </strong>so it fits your dashboard, and a <a href=\"/collections/wiring-harnesses-and-adaptors\" title=\"Wiring Harnesses and Adaptors\"><strong>wiring harness</strong></a> so it plugs straight into your car. We can supply all three matched to your vehicle or fit them for you.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What's the difference between genuine and aftermarket spare parts?",
+            "answer": "<p>Genuine parts are supplied under the vehicle manufacturer's brand, while aftermarket parts are produced by independent manufacturers. Quality aftermarket parts can offer excellent performance and value when correctly matched to your vehicle.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can Frankies Auto Electrics install my system?",
+            "answer": "<p>Yes. Our team can fit your head unit, speakers, amplifier or full system in-store at Albion Park Rail or South Nowra. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to book a time.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
