@@ -578,10 +578,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-pioneer.png",
-            "title": "Pioneer",
+            "image": "shopify://shop_images/BRAND-oex.png",
+            "title": "OEX",
             "text": "",
-            "link": "shopify://collections/pioneer"
+            "link": "shopify://collections/oex"
           }
         },
         "brand_2": {
