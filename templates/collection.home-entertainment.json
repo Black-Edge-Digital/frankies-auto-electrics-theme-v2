@@ -126,10 +126,10 @@
           "settings": {
             "image": "shopify://shop_images/Air_Conditioning.png",
             "eyebrow": "",
-            "title": "Air Conditioning",
-            "text": "Stay cool and comfortable on every drive.",
+            "title": "HEADPHONES",
+            "text": "Enjoy your favourite sounds without distractions.",
             "button_label": "",
-            "link": "shopify://collections/air-conditioning"
+            "link": "shopify://collections/headphones"
           }
         },
         "cat_3": {
@@ -137,8 +137,8 @@
           "settings": {
             "image": "shopify://shop_images/Oil_and_Fuel_Caps.png",
             "eyebrow": "",
-            "title": "Oil and Fuel Caps",
-            "text": "Keep fluids secure and contaminants out.",
+            "title": "HOME CINEMA",
+            "text": "Bring the big-screen experience into your home.",
             "button_label": "",
             "link": "shopify://collections/oil-and-fuel-caps"
           }
@@ -148,10 +148,10 @@
           "settings": {
             "image": "shopify://shop_images/Clutches.png",
             "eyebrow": "",
-            "title": "Clutches",
-            "text": "Smooth gear changes and reliable power transfer.",
+            "title": "PORTABLE SPEAKERS",
+            "text": "Take your music wherever life takes you.",
             "button_label": "",
-            "link": "shopify://collections/clutches"
+            "link": "shopify://collections/portable-speakers"
           }
         }
       },
