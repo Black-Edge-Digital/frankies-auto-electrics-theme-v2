@@ -378,34 +378,34 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/ImageCache-47.webp",
-            "title": "REPLACE",
-            "subtitle": "Reliability",
-            "text": "Replace worn or faulty components for dependable starts.",
-            "link_label": "Shop STARTER MOTORS",
-            "link": "shopify://collections/starter-motors"
+            "image": "shopify://shop_images/PSW955M-1.webp",
+            "title": "MOUNT",
+            "subtitle": "Viewing Comfort",
+            "text": "Position your TV securely for a comfortable viewing experience.",
+            "link_label": "SHOP TV BRACKETS",
+            "link": "shopify://collections/televisions"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/A1522-1.webp",
-            "title": "SERVICE",
-            "subtitle": "Protection",
-            "text": "Keep your engine protected with quality replacement filters.",
-            "link_label": "Shop Filtration",
-            "link": "shopify://collections/filtration"
+            "title": "UPGRADE",
+            "subtitle": "Immersive Sound",
+            "text": "Bring movies and music to life with quality home cinema equipment.",
+            "link_label": "SHOP HOME CINEMA",
+            "link": "shopify://collections/home-cinema"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/RDA7671-PAIR.webp",
-            "title": "Brake Parts",
-            "subtitle": "Safety",
-            "text": "Improve braking performance for confident everyday driving.",
-            "link_label": "Shop brake parts",
-            "link": "shopify://collections/brake-parts"
+            "title": "ENHANCE",
+            "subtitle": "Audio Performance",
+            "text": "Enjoy clearer, richer sound with the right home audio equipment.",
+            "link_label": "SHOP HOME AUDIO",
+            "link": "shopify://collections/home-audio"
           }
         },
         "step_4": {
