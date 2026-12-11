@@ -181,7 +181,7 @@
         "sub_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Filtration.png",
+            "image": "shopify://shop_images/Speakers_566ecaed-9d9b-4300-ae84-1b6421ee3b98.png",
             "eyebrow": "",
             "title": "SPEAKERS",
             "text": "Fill your space with clear, powerful sound.",
@@ -192,7 +192,7 @@
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Ignition.png",
+            "image": "shopify://shop_images/Televisions.png",
             "eyebrow": "",
             "title": "TELEVISIONS",
             "text": "Experience stunning visuals and lifelike picture quality.",
@@ -203,7 +203,7 @@
         "sub_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Filtration_987d9717-b2e3-447b-a3ad-806ba64c2469.png",
+            "image": "shopify://shop_images/Home_Audio.png",
             "eyebrow": "",
             "title": "HOME AUDIO",
             "text": "Enjoy rich, immersive sound in every room.",
