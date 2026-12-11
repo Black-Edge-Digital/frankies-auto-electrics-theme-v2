@@ -301,29 +301,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Starter Motor",
-            "collection": "starter-motors"
+            "label": "Portable Speaker",
+            "collection": "portable-speakers"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Brake Pads",
-            "collection": "brake-pads"
+            "label": "Headphones",
+            "collection": "headphones"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Oil Filter",
-            "collection": "oil-filter"
+            "label": "Television",
+            "collection": "televisions"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Ignition Coil",
-            "collection": "ignition-coil"
+            "label": "Home Audio System",
+            "collection": "home-audio"
           }
         }
       },
