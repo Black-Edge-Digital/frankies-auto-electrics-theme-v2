@@ -113,7 +113,7 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Starter_Motors.png",
+            "image": "shopify://shop_images/Cables_And_Accessories.png",
             "eyebrow": "",
             "title": "Cables and Accessories",
             "text": "Connect and complete your entertainment setup.",
@@ -124,7 +124,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Air_Conditioning.png",
+            "image": "shopify://shop_images/Headphones.png",
             "eyebrow": "",
             "title": "HEADPHONES",
             "text": "Enjoy your favourite sounds without distractions.",
