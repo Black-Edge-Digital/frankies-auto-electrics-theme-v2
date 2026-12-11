@@ -810,29 +810,29 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I know which spare parts fit my vehicle?",
-            "answer": "<p>Check your vehicle's make, model, year and engine specifications against the product's compatibility details. If you're unsure, contact our team for assistance.</p>"
+            "question": "How do I choose the right TV bracket for my television?",
+            "answer": "<p>Check your TV's screen size, weight and VESA mounting pattern to ensure compatibility. Consider your preferred viewing position and whether you need a fixed, tilting or adjustable wall mount.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "How do I know if my brake pads or rotors need replacing?",
-            "answer": "<p>Squealing, grinding, vibrations or reduced braking performance may indicate worn brake components. Have your braking system professionally inspected if you notice these symptoms.</p>"
+            "question": "Can I use portable speakers at home and outdoors?",
+            "answer": "<p>Yes. Portable speakers are ideal for everyday listening, backyard gatherings and outdoor adventures. Check the product specifications for battery life, connectivity and water resistance.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "What do I need to fit an aftermarket stereo in my car?",
-            "answer": "<p>Usually three things: a <a href=\"/collections/headunits\" title=\"Headunits\"><strong>head unit</strong></a>, a <a href=\"/collections/headunit-installation-kits\" title=\"Headunit Installation Kits\"><strong>fascia kit</strong></a><strong> </strong>so it fits your dashboard, and a <a href=\"/collections/wiring-harnesses-and-adaptors\" title=\"Wiring Harnesses and Adaptors\"><strong>wiring harness</strong></a> so it plugs straight into your car. We can supply all three matched to your vehicle or fit them for you.</p>"
+            "question": "What equipment do I need to improve my home cinema setup?",
+            "answer": "<p>Quality speakers, compatible audio equipment and the right cables and accessories can help create a more immersive home cinema experience.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "What's the difference between genuine and aftermarket spare parts?",
-            "answer": "<p>Genuine parts are supplied under the vehicle manufacturer's brand, while aftermarket parts are produced by independent manufacturers. Quality aftermarket parts can offer excellent performance and value when correctly matched to your vehicle.</p>"
+            "question": "Do you sell speaker cables and audio accessories?",
+            "answer": "<p>Yes. We stock speaker cables, speaker switch boxes and other audio accessories to help you connect, upgrade and complete your home entertainment setup.</p>"
           }
         },
         "faq_6": {
@@ -854,8 +854,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can Frankies Auto Electrics install my system?",
-            "answer": "<p>Yes. Our team can fit your head unit, speakers, amplifier or full system in-store at Albion Park Rail or South Nowra. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to book a time.<br/><br/></p>"
+            "question": "Can you help me choose compatible home entertainment products?",
+            "answer": "<p>Absolutely. Our team can help you find suitable TV brackets, audio equipment, speakers and accessories based on your existing equipment, space, needs and budget.. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.<br/><br/></p>"
           }
         }
       },
