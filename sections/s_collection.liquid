@@ -123,7 +123,9 @@
             fallback_msg: No_products_msg,
             columns: product_columns,
             mobile_columns: product_columns_mobile,
-            cards_view: section.settings.cards_view
+            cards_view: section.settings.cards_view,
+            show_stock_status: section.settings.show_stock_status,
+            preorder_note: section.settings.preorder_note
         %}
         {% if section.settings.pagination_type == 'default' %}
             {% render 'collection-pagination', paginate: paginate, anchor: '' %}
@@ -272,6 +274,22 @@
             "id": "show_active_filters",
             "label": "Show active filters",
             "default": true
+        },
+        {
+            "type": "header",
+            "content": "Product cards"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_stock_status",
+            "label": "Show 'In stock' on cards",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "preorder_note",
+            "label": "Pre-order note on cards",
+            "info": "Shown on products tagged pre-order that are at zero stock and set to continue selling."
         },
         {
             "type": "header",
