@@ -170,7 +170,7 @@
         "sub_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Brake_Parts.png",
+            "image": "shopify://shop_images/Portable_Speakers.png",
             "eyebrow": "",
             "title": "PORTABLE SPEAKERS",
             "text": "Take your music wherever life takes you.",
@@ -205,10 +205,10 @@
           "settings": {
             "image": "shopify://shop_images/Filtration_987d9717-b2e3-447b-a3ad-806ba64c2469.png",
             "eyebrow": "",
-            "title": "Drive Belts",
-            "text": "Keep essential engine components running smoothly.",
+            "title": "HOME AUDIO",
+            "text": "Enjoy rich, immersive sound in every room.",
             "button_label": "",
-            "link": "shopify://collections/drive-belts-automotive-spare-parts"
+            "link": "shopify://collections/home-audio"
           }
         }
       },
