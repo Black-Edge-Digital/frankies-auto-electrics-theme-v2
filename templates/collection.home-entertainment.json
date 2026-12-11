@@ -389,7 +389,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/A1522-1.webp",
+            "image": "shopify://shop_images/SA600WM_599x599-1.webp",
             "title": "UPGRADE",
             "subtitle": "Immersive Sound",
             "text": "Bring movies and music to life with quality home cinema equipment.",
@@ -400,7 +400,7 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/RDA7671-PAIR.webp",
+            "image": "shopify://shop_images/Harmony-Series.webp",
             "title": "ENHANCE",
             "subtitle": "Audio Performance",
             "text": "Enjoy clearer, richer sound with the right home audio equipment.",
@@ -411,48 +411,39 @@
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/6PK1230-01.webp",
-            "title": "MAINTAIN",
-            "subtitle": "Performance",
-            "text": "Keep essential engine components running smoothly.",
-            "link_label": "Shop drive belts",
-            "link": "shopify://collections/drive-belts-automotive-spare-parts"
+            "image": "shopify://shop_images/ALF103-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Seamless Connectivity",
+            "text": "Complete your entertainment setup with the right cables and accessories.",
+            "link_label": "SHOP CABLES AND ACCESSORIES",
+            "link": "shopify://collections/cables-and-accessories"
           }
         },
         "addon_1": {
           "type": "addon",
           "settings": {
-            "icon": "cable",
-            "title": "Ignition",
-            "subtitle": "Engine Performance",
-            "link": "shopify://collections/ignition"
+            "icon": "speaker",
+            "title": "Speakers",
+            "subtitle": "Powerful Sound",
+            "link": "shopify://collections/speakers"
           }
         },
         "addon_2": {
           "type": "addon",
           "settings": {
-            "icon": "speaker",
-            "title": "Oil and Fuel Caps",
-            "subtitle": "Fluid Protection",
-            "link": "shopify://collections/oil-and-fuel-caps"
+            "icon": "volume",
+            "title": "Headphones",
+            "subtitle": "Personal Listening",
+            "link": "shopify://collections/headphones"
           }
         },
         "addon_3": {
           "type": "addon",
           "settings": {
-            "icon": "volume",
-            "title": "Air Conditioning",
-            "subtitle": "Driving Comfort",
-            "link": "shopify://collections/air-conditioning"
-          }
-        },
-        "addon_4": {
-          "type": "addon",
-          "settings": {
-            "icon": "wrench",
-            "title": "Sensors and Senders",
-            "subtitle": "Accurate Monitoring",
-            "link": "shopify://collections/sensors-and-senders"
+            "icon": "sliders",
+            "title": "Portable Speakers",
+            "subtitle": "Sound on the Go",
+            "link": "shopify://collections/portable-speakers"
           }
         }
       },
@@ -463,8 +454,7 @@
         "step_4",
         "addon_1",
         "addon_2",
-        "addon_3",
-        "addon_4"
+        "addon_3"
       ],
       "settings": {
         "eyebrow": "",
