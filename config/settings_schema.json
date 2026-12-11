@@ -1963,5 +1963,32 @@
         "default": "overlay"
       }
     ]
+  },
+  {
+    "name": "Pre-order banner",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown above Add to cart on products tagged pre-order that are at zero stock and set to continue selling. A product can override the text with the custom.preorder_note metafield."
+      },
+      {
+        "type": "text",
+        "id": "preorder_banner_heading",
+        "label": "Heading",
+        "default": "Pre order now."
+      },
+      {
+        "type": "textarea",
+        "id": "preorder_banner_text",
+        "label": "Text",
+        "default": "Ships from 14 January while our supplier is closed for Christmas."
+      },
+      {
+        "type": "checkbox",
+        "id": "preorder_banner_festive",
+        "label": "Show Christmas decoration",
+        "default": true
+      }
+    ]
   }
 ]
