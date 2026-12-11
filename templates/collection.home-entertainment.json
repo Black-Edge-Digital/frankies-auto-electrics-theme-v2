@@ -575,10 +575,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-bendix.png",
-            "title": "Bendix",
+            "image": "shopify://shop_images/BRAND-vibe.png",
+            "title": "Vibe",
             "text": "",
-            "link": "shopify://collections/bendix"
+            "link": "shopify://collections/vibe"
           }
         },
         "brand_5": {
