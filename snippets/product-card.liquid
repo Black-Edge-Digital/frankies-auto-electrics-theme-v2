@@ -36,6 +36,23 @@
     assign single_available_variant = true
   endif
 
+  assign fae_card_preorder = false
+  if variant.inventory_management != blank and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
+    for fae_t in product.tags
+      assign fae_t_down = fae_t | downcase | strip
+      if fae_t_down == 'pre-order' or fae_t_down == 'preorder' or fae_t_down == 'pre order'
+        assign fae_card_preorder = true
+        break
+      endif
+    endfor
+  endif
+  assign fae_card_cta_text = blank
+  assign fae_card_cta_key = 'products.product.add_to_cart'
+  if fae_card_preorder
+    assign fae_card_cta_text = 'Pre-order now'
+    assign fae_card_cta_key = blank
+  endif
+
   assign quick_view = false
   assign add_to_cart = false
 
@@ -91,7 +108,8 @@
         {% if settings.product_card_enable_express_add_to_cart and single_available_variant %}
                 {%- capture Button -%}
                     {% render 'button',
-                        t_text: 'products.product.add_to_cart',
+                        text: fae_card_cta_text,
+                        t_text: fae_card_cta_key,
                         loading: true,
                         atts: 'data-element="to-cart-button"',
                         block: true,
@@ -137,7 +155,8 @@
         {% if settings.product_card_enable_express_add_to_cart and single_available_variant %}
             {%- capture Button -%}
                 {% render 'button',
-                    t_text: 'products.product.add_to_cart',
+                    text: fae_card_cta_text,
+                    t_text: fae_card_cta_key,
                     loading: true,
                     atts: 'data-element="to-cart-button"',
                     block: true,
@@ -196,6 +215,9 @@
 {%- assign fae_card_rrp_mode = fae_card_rrp_mode | strip -%}
 
 {%- capture Badges -%}
+    {%- if fae_card_preorder -%}
+        <div class="#badge @type:fae-preorder">Pre-order</div>
+    {%- endif -%}
     {%- if settings.product_card_badge_sold_out and product.available == false -%}
         <div class="#badge @type:sold-out">{{ 'products.product.sold_out' | t }}</div>
     {%- endif -%}
@@ -434,6 +456,17 @@
       </h3>
       {%- if settings.product_card_price_position == 'after' -%}
         {{ Price }}
+      {%- endif -%}
+      {%- if fae_card_preorder and preorder_note != blank -%}
+        <p class="fae-card-preorder-note">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg>
+          <span>{{ preorder_note | escape }}</span>
+        </p>
+      {%- elsif show_stock_status and variant.available and variant.inventory_quantity > 0 -%}
+        <p class="fae-card-stock">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          <span>In stock</span>
+        </p>
       {%- endif -%}
       {%- if settings.product_card_rating_position == 'bottom' -%}
         {{ Reviews }}
