@@ -487,11 +487,11 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Performance_Brake_Assembly_in_the_Workshop.png",
-            "eyebrow": "Brake Parts",
-            "title": "BRAKE PARTS FOR A SAFER DRIVE.",
-            "text": "Reliable stopping power for every journey, from daily commutes to weekend adventures.",
-            "button_label": "Shop Brake Parts",
-            "link": "shopify://collections/brake-parts"
+            "eyebrow": "PORTABLE SPEAKERS",
+            "title": "BIG SOUND. WHEREVER YOU GO.",
+            "text": "Enjoy your favourite music anywhere, from relaxing at home to backyard gatherings and weekend adventures.",
+            "button_label": "SHOP PORTABLE SPEAKERS",
+            "link": "shopify://collections/portable-speakers"
           }
         },
         "promo_3": {
@@ -545,8 +545,8 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-oex.png",
-            "title": "OEX",
+            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
+            "title": "Aerpro",
             "text": "",
             "link": "shopify://collections/oex"
           }
@@ -555,20 +555,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-denso.png",
-            "title": "Denso",
+            "image": "shopify://shop_images/BRAND-JBL-2.png",
+            "title": "JBL",
             "text": "",
-            "link": "shopify://collections/denso"
+            "link": "shopify://collections/jbl"
           }
         },
         "brand_3": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/brand-clutchindustries.jpg",
-            "title": "Clutch Industries",
+            "image": "shopify://shop_images/BRAND-anker.png",
+            "title": "Anker",
             "text": "",
-            "link": "shopify://collections/clutch-industries"
+            "link": "shopify://collections/anker"
           }
         },
         "brand_4": {
