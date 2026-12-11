@@ -411,7 +411,9 @@
         "eyebrow": "Christmas pre-orders",
         "text": "Pre-order now. Ships from 14 January while our supplier is closed for Christmas.",
         "button_text": "Shop HELIX & MATCH",
-        "button_link": "/search?q=HELIX%20MATCH&type=product"
+        "button_link": "/search?q=HELIX%20MATCH&type=product",
+        "image": "shopify://shop_images/helix_matchhomepage_banner_f6136f2e-84d5-496e-b178-dd55e30d345b.png",
+        "mobile_image": "shopify://shop_images/helix_matchhomepage_mobile_banner.png"
       }
     },
     "christmas_gift_guide": {
