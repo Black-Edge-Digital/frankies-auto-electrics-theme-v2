@@ -538,7 +538,12 @@
                       endif
                     -%}
                     {% if fae_preorder_continue %}
-                      <p class="fae-backorder-note" style="margin-top: 14px;">Pre order. Stock is on its way to Australia and we will ship as soon as it lands.</p>
+                      {%- assign fae_pb_text = product.metafields.custom.preorder_note.value | default: settings.preorder_banner_text -%}
+                      {% render 'fae-preorder-banner',
+                        heading: settings.preorder_banner_heading,
+                        text: fae_pb_text,
+                        decorate: settings.preorder_banner_festive
+                      %}
                     {% elsif is_preorder %}
                       <p style="margin-top: 14px;">
                         {% if preorder_eta != blank %}
