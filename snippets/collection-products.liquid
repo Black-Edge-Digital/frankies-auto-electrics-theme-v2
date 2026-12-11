@@ -7,6 +7,8 @@
     # - fallback_msg
     # - limit (optional)
     # - cards_view  'grid' | 'list' | 'switchable'
+    # - show_stock_status (optional)
+    # - preorder_note (optional)
 
     assign NS = 'collection-products'
     assign cn = '#' | append: NS
@@ -29,7 +31,9 @@
                 {% render 'product-card', 
                     product: product,
                     image_srcsize_desktop: product_image_srcsize_desktop,
-                    image_srcsize_mobile: product_image_srcsize_mobile
+                    image_srcsize_mobile: product_image_srcsize_mobile,
+                    show_stock_status: show_stock_status,
+                    preorder_note: preorder_note
                 %}
             {% endfor %}
         </div>
