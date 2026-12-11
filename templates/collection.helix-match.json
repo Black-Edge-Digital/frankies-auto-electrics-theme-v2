@@ -57,6 +57,7 @@
         "logo_helix": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/brand_helix.png",
             "name": "HELIX",
             "color": "#1a1d21"
           }
@@ -64,6 +65,7 @@
         "logo_match": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/match_logo_1.png",
             "name": "MATCH",
             "color": "#f07a24"
           }
