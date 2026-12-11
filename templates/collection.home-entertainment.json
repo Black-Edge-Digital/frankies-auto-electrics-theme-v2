@@ -172,10 +172,10 @@
           "settings": {
             "image": "shopify://shop_images/Brake_Parts.png",
             "eyebrow": "",
-            "title": "Brake Parts",
-            "text": "Stop with confidence. Drive with peace of mind.",
+            "title": "PORTABLE SPEAKERS",
+            "text": "Take your music wherever life takes you.",
             "button_label": "",
-            "link": "shopify://collections/brake-parts"
+            "link": "shopify://collections/portable-speakers"
           }
         },
         "sub_2": {
@@ -210,25 +210,13 @@
             "button_label": "",
             "link": "shopify://collections/drive-belts-automotive-spare-parts"
           }
-        },
-        "sub_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Sensor_and_Senders.png",
-            "eyebrow": "",
-            "title": "Sensors and Senders",
-            "text": "Accurate readings for reliable vehicle performance.",
-            "button_label": "",
-            "link": "shopify://collections/sensors-and-senders"
-          }
         }
       },
       "block_order": [
         "sub_1",
         "sub_2",
         "sub_3",
-        "sub_4",
-        "sub_5"
+        "sub_4"
       ],
       "settings": {
         "eyebrow": "",
