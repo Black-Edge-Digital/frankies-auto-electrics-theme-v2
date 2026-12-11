@@ -1,0 +1,53 @@
+# Keeps the preview branch (the preview theme in Shopify) up to date with main (the live theme).
+# Every change to main - a save in the live theme editor or a merge - is copied into preview.
+# If the same file was changed on both, nothing is copied and an issue is opened for Theo.
+name: Copy live changes into preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-preview
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview
+          fetch-depth: 0
+      - name: Merge main into preview
+        id: merge
+        run: |
+          git config user.name "preview-sync"
+          git config user.email "preview-sync@users.noreply.github.com"
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "Preview already has everything from main."
+            exit 0
+          fi
+          if git merge --no-edit origin/main -m "Copy live changes into preview"; then
+            git push origin HEAD:preview
+          else
+            echo "files=$(git diff --name-only --diff-filter=U | paste -sd ', ' -)" >> "$GITHUB_OUTPUT"
+            git merge --abort
+            exit 1
+          fi
+      - name: Tell Theo
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILES: ${{ steps.merge.outputs.files }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Preview not updated: the same file changed on live and on preview" \
+            --assignee tdlvalerio \
+            --body "A change on the live theme (main) could not be copied into preview, because the same file was changed on both: ${FILES:-see the run}. Nothing was changed on preview. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
