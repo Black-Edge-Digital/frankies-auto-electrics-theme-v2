@@ -406,6 +406,26 @@
     "christmas_preorders": {
       "type": "fae-christmas-preorders",
       "disabled": true,
+      "blocks": {
+        "logo_helix": {
+          "type": "logo",
+          "settings": {
+            "name": "HELIX",
+            "color": "#17283a"
+          }
+        },
+        "logo_match": {
+          "type": "logo",
+          "settings": {
+            "name": "MATCH",
+            "color": "#bd452c"
+          }
+        }
+      },
+      "block_order": [
+        "logo_helix",
+        "logo_match"
+      ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "eyebrow": "Christmas pre-orders",
