@@ -585,40 +585,40 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-drivetech.png",
-            "title": "Aerpro",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
             "text": "",
-            "link": "shopify://collections/drivetech4x4"
+            "link": "shopify://collections/uniden"
           }
         },
         "brand_6": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-gmf-4x4.png",
-            "title": "Hertz",
+            "image": "shopify://shop_images/BRAND-fusion.png",
+            "title": "Fusion",
             "text": "",
-            "link": "shopify://collections/gmf4x4"
+            "link": "shopify://collections/fusion"
           }
         },
         "brand_7": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-ryco.png",
-            "title": "RYCO",
+            "image": "shopify://shop_images/BRAND-loctek.png",
+            "title": "Loctek",
             "text": "",
-            "link": "shopify://collections/ryco"
+            "link": "shopify://collections/loctek"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-simarine.png",
-            "title": "Simarine",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
             "text": "",
-            "link": "shopify://collections/simarine"
+            "link": "shopify://collections/dna"
           }
         }
       },
