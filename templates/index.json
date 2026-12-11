@@ -405,11 +405,11 @@
     },
     "christmas_preorders": {
       "type": "fae-christmas-preorders",
-      "disabled": true,
       "blocks": {
         "logo_helix": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/brand_helix.png",
             "name": "HELIX",
             "color": "#17283a"
           }
@@ -417,6 +417,7 @@
         "logo_match": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/match_logo_1.png",
             "name": "MATCH",
             "color": "#bd452c"
           }
@@ -426,6 +427,7 @@
         "logo_helix",
         "logo_match"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "eyebrow": "Christmas pre-orders",
