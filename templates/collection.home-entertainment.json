@@ -239,37 +239,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "chip",
-            "title": "My car is having trouble starting",
-            "link_label": "Explore starter motors and ignition",
-            "link": "shopify://collections/ignition"
+            "icon": "play",
+            "title": "I want a better movie experience",
+            "link_label": "Explore home cinema",
+            "link": "shopify://collections/home-cinema"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "alert",
-            "title": "My brakes are noisy or worn",
-            "link_label": "Explore brake parts",
-            "link": "shopify://collections/brake-parts"
+            "icon": "speaker",
+            "title": "I want better sound at home",
+            "link_label": "Explore home audio",
+            "link": "shopify://collections/home-audio"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "wrench",
-            "title": "My vehicle is due for a service",
-            "link_label": "Explore filtration",
+            "icon": "music",
+            "title": "I want to enjoy music on my own",
+            "link_label": "Explore headphones",
             "link": "shopify://collections/filtration"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "sun",
-            "title": "My air con isn't cooling properly",
-            "link_label": "Explore air conditioning",
-            "link": "shopify://collections/air-conditioning"
+            "icon": "cable",
+            "title": "I need help connecting my devices",
+            "link_label": "Explore cables and accessories",
+            "link": "shopify://collections/cables-and-accessories"
           }
         }
       },
