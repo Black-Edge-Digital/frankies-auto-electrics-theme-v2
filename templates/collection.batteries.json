@@ -115,8 +115,8 @@
           "settings": {
             "image": "shopify://shop_images/Cables_And_Accessories.png",
             "eyebrow": "",
-            "title": "Cables and Accessories",
-            "text": "Connect and complete your entertainment setup.",
+            "title": "Car / Automotive Batteries",
+            "text": "Reliable starting power for every drive.",
             "button_label": "",
             "link": "shopify://collections/cables-and-accessories"
           }
@@ -126,8 +126,8 @@
           "settings": {
             "image": "shopify://shop_images/Headphones.png",
             "eyebrow": "",
-            "title": "HEADPHONES",
-            "text": "Enjoy your favourite sounds without distractions.",
+            "title": "Electric Vehicle Batteries",
+            "text": "Power your electric driving experience.",
             "button_label": "",
             "link": "shopify://collections/headphones"
           }
@@ -137,8 +137,8 @@
           "settings": {
             "image": "shopify://shop_images/Home_Cinema.png",
             "eyebrow": "",
-            "title": "HOME CINEMA",
-            "text": "Bring the big-screen experience into your home.",
+            "title": "General Purpose Batteries",
+            "text": "Versatile power for everyday applications.",
             "button_label": "",
             "link": "shopify://collections/oil-and-fuel-caps"
           }
@@ -147,8 +147,8 @@
           "type": "card",
           "settings": {
             "eyebrow": "",
-            "title": "Card title",
-            "text": "Short supporting text.",
+            "title": "Motorcycle Batteries",
+            "text": "Reliable starting power for every ride.",
             "button_label": "",
             "link": ""
           }
@@ -166,7 +166,7 @@
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
-        "note": "Explore our category ranges and find the right upgrade for your vehicle.",
+        "note": "Explore our range of batteries for automotive, marine, leisure and more.",
         "card_style": "overlay",
         "columns": "4",
         "card_height": 280,
@@ -183,8 +183,8 @@
           "settings": {
             "image": "shopify://shop_images/Portable_Speakers.png",
             "eyebrow": "",
-            "title": "PORTABLE SPEAKERS",
-            "text": "Take your music wherever life takes you.",
+            "title": "Marine Batteries",
+            "text": "Dependable power for life on the water.",
             "button_label": "",
             "link": "shopify://collections/portable-speakers"
           }
@@ -194,8 +194,8 @@
           "settings": {
             "image": "shopify://shop_images/Speakers_566ecaed-9d9b-4300-ae84-1b6421ee3b98.png",
             "eyebrow": "",
-            "title": "SPEAKERS",
-            "text": "Fill your space with clear, powerful sound.",
+            "title": "Deep Cycle Batteries",
+            "text": "Long-lasting power for your next adventure.",
             "button_label": "",
             "link": "shopify://collections/speakers"
           }
@@ -205,8 +205,8 @@
           "settings": {
             "image": "shopify://shop_images/Televisions.png",
             "eyebrow": "",
-            "title": "TELEVISIONS",
-            "text": "Experience stunning visuals and lifelike picture quality.",
+            "title": "Coin Batteries",
+            "text": "Compact power for your everyday devices.",
             "button_label": "",
             "link": "shopify://collections/televisions"
           }
@@ -216,8 +216,8 @@
           "settings": {
             "image": "shopify://shop_images/Home_Audio.png",
             "eyebrow": "",
-            "title": "HOME AUDIO",
-            "text": "Enjoy rich, immersive sound in every room.",
+            "title": "Battery Accessories",
+            "text": "Charge, protect and maintain your battery.",
             "button_label": "",
             "link": "shopify://collections/home-audio"
           }
