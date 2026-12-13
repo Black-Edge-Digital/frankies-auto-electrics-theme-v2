@@ -313,29 +313,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Portable Speaker",
-            "collection": "portable-speakers"
+            "label": "Automotive High Performance Batteries",
+            "collection": "automotive-high-performance-batteries"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Headphones",
-            "collection": "headphones"
+            "label": "Deep Cycle Battery",
+            "collection": "deep-cycle-batteries"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Television",
-            "collection": "televisions"
+            "label": "Motorcycle Batteries",
+            "collection": "motorcycle-batteries"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Home Audio System",
-            "collection": "home-audio"
+            "label": "Battery Chargers",
+            "collection": "battery-chargers"
           }
         }
       },
