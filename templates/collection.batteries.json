@@ -142,12 +142,23 @@
             "button_label": "",
             "link": "shopify://collections/oil-and-fuel-caps"
           }
+        },
+        "card_XKUHBX": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Card title",
+            "text": "Short supporting text.",
+            "button_label": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3"
+        "cat_3",
+        "card_XKUHBX"
       ],
       "settings": {
         "eyebrow": "",
@@ -157,7 +168,7 @@
         "link_url": "",
         "note": "Explore our category ranges and find the right upgrade for your vehicle.",
         "card_style": "overlay",
-        "columns": "3",
+        "columns": "4",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
