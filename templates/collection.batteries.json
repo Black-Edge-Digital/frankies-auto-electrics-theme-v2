@@ -1,0 +1,904 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/home_entertainment_hero_banner.png",
+        "mobile_image": "shopify://shop_images/home_entertainment_hero_banner_mobile.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "HOME ENTERTAINMENT",
+        "text": "<p><strong>Bring Every Moment to Life.</strong><br/>Create a next-level entertainment setup at home with quality TVs, speakers, home audio and home theatre gear. From big-screen movies to everyday listening, we've got the gear to make it sound and look amazing.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT IS HOME ENTERTAINMENT?",
+        "text": "<p>Home entertainment covers the audio and visual gear that brings movies, music and more to life at home, including <a href=\"/collections/home-cinema\" title=\"Home Cinema\">home cinema systems</a>, <a href=\"/collections/home-audio\" title=\"Home Audio\">home audio</a>, <a href=\"/collections/televisions\" title=\"Televisions\">television accessories</a>, <a href=\"/collections/speakers\" title=\"Speakers\">speakers</a>, <a href=\"/collections/headphones\" title=\"Headphones\">headphones</a>, <a href=\"/collections/portable-speakers\" title=\"Portable Speakers\">portable speakers</a>, and <a href=\"/collections/cables-and-accessories\" title=\"Cables And Accessories\">cables and accessories</a>.<br/><br/></p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Cables_And_Accessories.png",
+            "eyebrow": "",
+            "title": "Cables and Accessories",
+            "text": "Connect and complete your entertainment setup.",
+            "button_label": "",
+            "link": "shopify://collections/cables-and-accessories"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Headphones.png",
+            "eyebrow": "",
+            "title": "HEADPHONES",
+            "text": "Enjoy your favourite sounds without distractions.",
+            "button_label": "",
+            "link": "shopify://collections/headphones"
+          }
+        },
+        "cat_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Home_Cinema.png",
+            "eyebrow": "",
+            "title": "HOME CINEMA",
+            "text": "Bring the big-screen experience into your home.",
+            "button_label": "",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP HOME ENTERTAINMENT",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our category ranges and find the right upgrade for your vehicle.",
+        "card_style": "overlay",
+        "columns": "3",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Portable_Speakers.png",
+            "eyebrow": "",
+            "title": "PORTABLE SPEAKERS",
+            "text": "Take your music wherever life takes you.",
+            "button_label": "",
+            "link": "shopify://collections/portable-speakers"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Speakers_566ecaed-9d9b-4300-ae84-1b6421ee3b98.png",
+            "eyebrow": "",
+            "title": "SPEAKERS",
+            "text": "Fill your space with clear, powerful sound.",
+            "button_label": "",
+            "link": "shopify://collections/speakers"
+          }
+        },
+        "sub_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Televisions.png",
+            "eyebrow": "",
+            "title": "TELEVISIONS",
+            "text": "Experience stunning visuals and lifelike picture quality.",
+            "button_label": "",
+            "link": "shopify://collections/televisions"
+          }
+        },
+        "sub_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Home_Audio.png",
+            "eyebrow": "",
+            "title": "HOME AUDIO",
+            "text": "Enjoy rich, immersive sound in every room.",
+            "button_label": "",
+            "link": "shopify://collections/home-audio"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2",
+        "sub_3",
+        "sub_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "4",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "play",
+            "title": "I want a better movie experience",
+            "link_label": "Explore home cinema",
+            "link": "shopify://collections/home-cinema"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "speaker",
+            "title": "I want better sound at home",
+            "link_label": "Explore home audio",
+            "link": "shopify://collections/home-audio"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "music",
+            "title": "I want to enjoy music on my own",
+            "link_label": "Explore headphones",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "cable",
+            "title": "I need help connecting my devices",
+            "link_label": "Explore cables and accessories",
+            "link": "shopify://collections/cables-and-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Portable Speaker",
+            "collection": "portable-speakers"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Headphones",
+            "collection": "headphones"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Television",
+            "collection": "televisions"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Home Audio System",
+            "collection": "home-audio"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/Home_Entertainment_Lifestyle_Banner.png",
+        "mobile_image": "shopify://shop_images/Home_Entertainment_Lifestyle_Mobile_Banner.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "BETTER SOUND. SMARTER SETUPS. BETTER ENTERTAINMENT.",
+        "heading": "MAKE EVERY MOMENT SOUND BETTER.",
+        "heading_size": "medium",
+        "text": "<p>From immersive movie nights to everyday listening, upgrade your home entertainment setup with quality audio equipment, TV mounting solutions and essential accessories.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/PSW955M-1.webp",
+            "title": "MOUNT",
+            "subtitle": "Viewing Comfort",
+            "text": "Position your TV securely for a comfortable viewing experience.",
+            "link_label": "SHOP TV BRACKETS",
+            "link": "shopify://collections/televisions"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/SA600WM_599x599-1.webp",
+            "title": "UPGRADE",
+            "subtitle": "Immersive Sound",
+            "text": "Bring movies and music to life with quality home cinema equipment.",
+            "link_label": "SHOP HOME CINEMA",
+            "link": "shopify://collections/home-cinema"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Harmony-Series.webp",
+            "title": "ENHANCE",
+            "subtitle": "Audio Performance",
+            "text": "Enjoy clearer, richer sound with the right home audio equipment.",
+            "link_label": "SHOP HOME AUDIO",
+            "link": "shopify://collections/home-audio"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ALF103-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Seamless Connectivity",
+            "text": "Complete your entertainment setup with the right cables and accessories.",
+            "link_label": "SHOP CABLES AND ACCESSORIES",
+            "link": "shopify://collections/cables-and-accessories"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "settings": {
+            "icon": "speaker",
+            "title": "Speakers",
+            "subtitle": "Powerful Sound",
+            "link": "shopify://collections/speakers"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "settings": {
+            "icon": "volume",
+            "title": "Headphones",
+            "subtitle": "Personal Listening",
+            "link": "shopify://collections/headphones"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "settings": {
+            "icon": "sliders",
+            "title": "Portable Speakers",
+            "subtitle": "Sound on the Go",
+            "link": "shopify://collections/portable-speakers"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Portable_Speakers_Banner_2.png",
+            "eyebrow": "PORTABLE SPEAKERS",
+            "title": "BIG SOUND. WHEREVER YOU GO.",
+            "text": "Enjoy your favourite music anywhere, from relaxing at home to backyard gatherings and weekend adventures.",
+            "button_label": "SHOP PORTABLE SPEAKERS",
+            "link": "shopify://collections/portable-speakers"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
+            "eyebrow": "Filtration",
+            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
+            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
+            "button_label": "Shop Filtration",
+            "link": "shopify://collections/filtration"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/oex"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-JBL-2.png",
+            "title": "JBL",
+            "text": "",
+            "link": "shopify://collections/jbl"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-anker.png",
+            "title": "Anker",
+            "text": "",
+            "link": "shopify://collections/anker"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-vibe.png",
+            "title": "Vibe",
+            "text": "",
+            "link": "shopify://collections/vibe"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
+            "text": "",
+            "link": "shopify://collections/uniden"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-fusion.png",
+            "title": "Fusion",
+            "text": "",
+            "link": "shopify://collections/fusion"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-loctek.png",
+            "title": "Loctek",
+            "text": "",
+            "link": "shopify://collections/loctek"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the right TV bracket for my television?",
+            "answer": "<p>Check your TV's screen size, weight and VESA mounting pattern to ensure compatibility. Consider your preferred viewing position and whether you need a fixed, tilting or adjustable wall mount.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use portable speakers at home and outdoors?",
+            "answer": "<p>Yes. Portable speakers are ideal for everyday listening, backyard gatherings and outdoor adventures. Check the product specifications for battery life, connectivity and water resistance.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What equipment do I need to improve my home cinema setup?",
+            "answer": "<p>Quality speakers, compatible audio equipment and the right cables and accessories can help create a more immersive home cinema experience.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you sell speaker cables and audio accessories?",
+            "answer": "<p>Yes. We stock speaker cables, speaker switch boxes and other audio accessories to help you connect, upgrade and complete your home entertainment setup.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help me choose compatible home entertainment products?",
+            "answer": "<p>Absolutely. Our team can help you find suitable TV brackets, audio equipment, speakers and accessories based on your existing equipment, space, needs and budget.. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
