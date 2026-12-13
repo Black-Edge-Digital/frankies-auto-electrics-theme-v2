@@ -251,37 +251,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "play",
-            "title": "I want a better movie experience",
-            "link_label": "Explore home cinema",
-            "link": "shopify://collections/home-cinema"
+            "icon": "car",
+            "title": "I need a replacement battery for my vehicle",
+            "link_label": "Explore automotive batteries",
+            "link": "shopify://collections/carautomotive-batteries"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "speaker",
-            "title": "I want better sound at home",
-            "link_label": "Explore home audio",
-            "link": "shopify://collections/home-audio"
+            "icon": "gps",
+            "title": "I need reliable power for camping and off-grid adventures",
+            "link_label": "Explore deep cycle batteries",
+            "link": "shopify://collections/deep-cycle-batteries"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "music",
-            "title": "I want to enjoy music on my own",
-            "link_label": "Explore headphones",
-            "link": "shopify://collections/filtration"
+            "icon": "radar",
+            "title": "I need dependable power for my boat",
+            "link_label": "Explore marine batteries",
+            "link": "shopify://collections/marine-batteries"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
             "icon": "cable",
-            "title": "I need help connecting my devices",
-            "link_label": "Explore cables and accessories",
-            "link": "shopify://collections/cables-and-accessories"
+            "title": "I want to charge and maintain my battery",
+            "link_label": "Explore battery accessories",
+            "link": "shopify://collections/battery-accessories"
           }
         }
       },
