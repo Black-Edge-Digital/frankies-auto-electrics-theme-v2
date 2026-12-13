@@ -124,7 +124,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Headphones.png",
+            "image": "shopify://shop_images/Electric_Vehicle_Batteries.png",
             "eyebrow": "",
             "title": "Electric Vehicle Batteries",
             "text": "Power your electric driving experience.",
@@ -135,7 +135,7 @@
         "cat_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Home_Cinema.png",
+            "image": "shopify://shop_images/General_Purpose_Batteries.png",
             "eyebrow": "",
             "title": "General Purpose Batteries",
             "text": "Versatile power for everyday applications.",
@@ -146,6 +146,7 @@
         "card_XKUHBX": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Motorcycle_Batteries.png",
             "eyebrow": "",
             "title": "Motorcycle Batteries",
             "text": "Reliable starting power for every ride.",
@@ -181,7 +182,7 @@
         "sub_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Portable_Speakers.png",
+            "image": "shopify://shop_images/Marine_Batteries.png",
             "eyebrow": "",
             "title": "Marine Batteries",
             "text": "Dependable power for life on the water.",
@@ -192,7 +193,7 @@
         "sub_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Speakers_566ecaed-9d9b-4300-ae84-1b6421ee3b98.png",
+            "image": "shopify://shop_images/Deep_Cycle_Batteries.png",
             "eyebrow": "",
             "title": "Deep Cycle Batteries",
             "text": "Long-lasting power for your next adventure.",
@@ -203,7 +204,7 @@
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Televisions.png",
+            "image": "shopify://shop_images/Coin_Batteries.png",
             "eyebrow": "",
             "title": "Coin Batteries",
             "text": "Compact power for your everyday devices.",
@@ -214,7 +215,7 @@
         "sub_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Home_Audio.png",
+            "image": "shopify://shop_images/Battery_Accessories.png",
             "eyebrow": "",
             "title": "Battery Accessories",
             "text": "Charge, protect and maintain your battery.",
