@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/home_entertainment_hero_banner.png",
-        "mobile_image": "shopify://shop_images/home_entertainment_hero_banner_mobile.png",
+        "image": "shopify://shop_images/Batteries_Landing_Banner.png",
+        "mobile_image": "shopify://shop_images/Batteries_Landing_Banner_Mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "HOME ENTERTAINMENT",
-        "text": "<p><strong>Bring Every Moment to Life.</strong><br/>Create a next-level entertainment setup at home with quality TVs, speakers, home audio and home theatre gear. From big-screen movies to everyday listening, we've got the gear to make it sound and look amazing.</p>",
+        "heading": "BATTERIES",
+        "text": "<p><strong>Reliable Power. Wherever Life Takes You.</strong><br/>A wide range of batteries for cars, 4WDs, caravans, boats and more. From everyday starting power to deep cycle and specialty batteries, we'll help you find the right solution for your vehicle or setup.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
