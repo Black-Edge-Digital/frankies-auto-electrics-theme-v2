@@ -825,29 +825,29 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I choose the right TV bracket for my television?",
-            "answer": "<p>Check your TV's screen size, weight and VESA mounting pattern to ensure compatibility. Consider your preferred viewing position and whether you need a fixed, tilting or adjustable wall mount.</p>"
+            "question": "How do I choose the right battery for my vehicle?",
+            "answer": "<p>Check your vehicle's make, model, year and battery specifications, including size, capacity and starting power. Our team can help you find a suitable replacement for your vehicle.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Can I use portable speakers at home and outdoors?",
-            "answer": "<p>Yes. Portable speakers are ideal for everyday listening, backyard gatherings and outdoor adventures. Check the product specifications for battery life, connectivity and water resistance.</p>"
+            "question": "Do you sell battery chargers and accessories?",
+            "answer": "<p>Yes. We stock battery chargers, maintainers, battery boxes, isolators and monitoring accessories to help you charge, protect and maintain your battery system.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "What equipment do I need to improve my home cinema setup?",
-            "answer": "<p>Quality speakers, compatible audio equipment and the right cables and accessories can help create a more immersive home cinema experience.</p>"
+            "question": "What's the difference between starting and deep cycle batteries?",
+            "answer": "<p>Starting batteries deliver a short burst of power to start your engine, while deep cycle batteries provide sustained power for applications such as caravans, camping equipment and off-grid systems.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Do you sell speaker cables and audio accessories?",
-            "answer": "<p>Yes. We stock speaker cables, speaker switch boxes and other audio accessories to help you connect, upgrade and complete your home entertainment setup.</p>"
+            "question": "Can I have batteries delivered to my location?",
+            "answer": "<p>For safety reasons and due to battery transport requirements, most of our batteries are available for in-store pickup only. Delivery is available for selected batteries and locations. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> with our team to confirm delivery availability or arrange collection from our Albion Park Rail or South Nowra store.</p>"
           }
         },
         "faq_6": {
@@ -869,8 +869,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose compatible home entertainment products?",
-            "answer": "<p>Absolutely. Our team can help you find suitable TV brackets, audio equipment, speakers and accessories based on your existing equipment, space, needs and budget.. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.<br/><br/></p>"
+            "question": "Can you help me choose and install the right battery?",
+            "answer": "<p>Absolutely. Our team can help you find a suitable battery based on your vehicle, equipment, power requirements and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by our Albion Park Rail or South Nowra store for expert advice and installation options.</p>"
           }
         }
       },
