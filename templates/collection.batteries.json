@@ -570,50 +570,50 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-JBL-2.png",
-            "title": "JBL",
+            "image": "shopify://shop_images/BRAND-motobatt.png",
+            "title": "Motobatt",
             "text": "",
-            "link": "shopify://collections/jbl"
+            "link": "shopify://collections/motobatt"
           }
         },
         "brand_3": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-anker.png",
-            "title": "Anker",
+            "image": "shopify://shop_images/BRAND-ctek.png",
+            "title": "CTEK",
             "text": "",
-            "link": "shopify://collections/anker"
+            "link": "shopify://collections/ctek"
           }
         },
         "brand_4": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-vibe.png",
-            "title": "Vibe",
+            "image": "shopify://shop_images/BRAND-supercharge-batteries.png",
+            "title": "Supercharge",
             "text": "",
-            "link": "shopify://collections/vibe"
+            "link": "shopify://collections/supercharge"
           }
         },
         "brand_5": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-uniden.png",
-            "title": "Uniden",
+            "image": "shopify://shop_images/BRAND-ritar.png",
+            "title": "Ritar",
             "text": "",
-            "link": "shopify://collections/uniden"
+            "link": "shopify://collections/ritar"
           }
         },
         "brand_6": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-fusion.png",
-            "title": "Fusion",
+            "image": "shopify://shop_images/BRAND-projecta.png",
+            "title": "Projecta",
             "text": "",
-            "link": "shopify://collections/fusion"
+            "link": "shopify://collections/projecta"
           }
         },
         "brand_7": {
