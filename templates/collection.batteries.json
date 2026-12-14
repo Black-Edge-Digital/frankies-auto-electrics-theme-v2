@@ -187,7 +187,7 @@
             "title": "Marine Batteries",
             "text": "Dependable power for life on the water.",
             "button_label": "",
-            "link": "shopify://collections/portable-speakers"
+            "link": "shopify://collections/marine-batteries"
           }
         },
         "sub_2": {
@@ -198,7 +198,7 @@
             "title": "Deep Cycle Batteries",
             "text": "Long-lasting power for your next adventure.",
             "button_label": "",
-            "link": "shopify://collections/speakers"
+            "link": "shopify://collections/deep-cycle-batteries"
           }
         },
         "sub_3": {
@@ -209,7 +209,7 @@
             "title": "Coin Batteries",
             "text": "Compact power for your everyday devices.",
             "button_label": "",
-            "link": "shopify://collections/televisions"
+            "link": "shopify://collections/coin-batteries"
           }
         },
         "sub_4": {
@@ -220,7 +220,7 @@
             "title": "Battery Accessories",
             "text": "Charge, protect and maintain your battery.",
             "button_label": "",
-            "link": "shopify://collections/home-audio"
+            "link": "shopify://collections/battery-accessories"
           }
         }
       },
