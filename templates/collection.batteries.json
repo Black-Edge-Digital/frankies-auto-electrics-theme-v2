@@ -129,7 +129,7 @@
             "title": "Electric Vehicle Batteries",
             "text": "Power your electric driving experience.",
             "button_label": "",
-            "link": "shopify://collections/headphones"
+            "link": "shopify://collections/electric-vehicle-batteries"
           }
         },
         "cat_3": {
@@ -140,7 +140,7 @@
             "title": "General Purpose Batteries",
             "text": "Versatile power for everyday applications.",
             "button_label": "",
-            "link": "shopify://collections/oil-and-fuel-caps"
+            "link": "shopify://collections/general-purpose-batteries"
           }
         },
         "card_XKUHBX": {
@@ -151,7 +151,7 @@
             "title": "Motorcycle Batteries",
             "text": "Reliable starting power for every ride.",
             "button_label": "",
-            "link": ""
+            "link": "shopify://collections/motorcycle-batteries"
           }
         }
       },
