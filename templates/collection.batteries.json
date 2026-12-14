@@ -620,20 +620,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-loctek.png",
-            "title": "Loctek",
+            "image": "shopify://shop_images/BRAND-oex.png",
+            "title": "OEX",
             "text": "",
-            "link": "shopify://collections/loctek"
+            "link": "shopify://collections/oex"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-dna.png",
-            "title": "DNA",
+            "image": "shopify://shop_images/BRAND-stinger.png",
+            "title": "Stinger",
             "text": "",
-            "link": "shopify://collections/dna"
+            "link": "shopify://collections/stinger"
           }
         }
       },
