@@ -293,7 +293,7 @@
             "title": "BASKET PACKS",
             "text": "Make more room for your adventure essentials.",
             "button_label": "",
-            "link": ""
+            "link": "shopify://collections/basket-packs"
           }
         },
         "card_VezxfC": {
@@ -303,7 +303,7 @@
             "title": "4WD AND OFF-ROAD ACCESSORIES",
             "text": "Equip your vehicle for life beyond the bitumen.",
             "button_label": "",
-            "link": ""
+            "link": "shopify://collections/4wd-and-off-road-accessories"
           }
         }
       },
