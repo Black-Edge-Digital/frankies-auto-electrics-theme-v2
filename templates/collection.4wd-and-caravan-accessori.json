@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/home_entertainment_hero_banner.png",
-        "mobile_image": "shopify://shop_images/home_entertainment_hero_banner_mobile.png",
+        "image": "shopify://shop_images/4WD_AND_CARAVAN_ACCESSORIES.png",
+        "mobile_image": "shopify://shop_images/4WD_AND_CARAVAN_ACCESSORIES_Mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "HOME ENTERTAINMENT",
-        "text": "<p><strong>Bring Every Moment to Life.</strong><br/>Create a next-level entertainment setup at home with quality TVs, speakers, home audio and home theatre gear. From big-screen movies to everyday listening, we've got the gear to make it sound and look amazing.</p>",
+        "heading": "4WD AND CARAVAN ACCESSORIES",
+        "text": "<p><strong>Built for Adventure. Ready for Anywhere.</strong><br/>Gear up for your next trip with a wide range of 4WD and caravan accessories at Frankie's Auto Electrics. From power and storage to towing, recovery and communication, we've got the gear to keep you going further with confidence.<br/><br/></p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT IS HOME ENTERTAINMENT?",
-        "text": "<p>Home entertainment covers the audio and visual gear that brings movies, music and more to life at home, including <a href=\"/collections/home-cinema\" title=\"Home Cinema\">home cinema systems</a>, <a href=\"/collections/home-audio\" title=\"Home Audio\">home audio</a>, <a href=\"/collections/televisions\" title=\"Televisions\">television accessories</a>, <a href=\"/collections/speakers\" title=\"Speakers\">speakers</a>, <a href=\"/collections/headphones\" title=\"Headphones\">headphones</a>, <a href=\"/collections/portable-speakers\" title=\"Portable Speakers\">portable speakers</a>, and <a href=\"/collections/cables-and-accessories\" title=\"Cables And Accessories\">cables and accessories</a>.<br/><br/></p>",
+        "heading": "WHAT ARE 4WD AND CARAVAN ACCESSORIES?",
+        "text": "<p>4WD and caravan accessories are add-ons and equipment that improve your vehicle's capability, comfort, safety and convenience when travelling, touring or camping, including <a href=\"/collections/dual-battery-accessories\" title=\"Dual Battery Accessories\">dual battery systems</a>,<a href=\"/collections/4wd-recovery-gear\" title=\"4WD Recovery Gear\"> recovery gear</a>, <a href=\"/collections/towing-mirrors\" title=\"Towing Mirrors\">towing mirrors</a>, <a href=\"/collections/fridge-slides-accessories\" title=\"Fridge Slides & Accessories\">fridge slides</a>, <a href=\"/collections/power-control-4wd-caravan-accessories\" title=\"Power and Control\">power solutions</a> and <a href=\"/collections/cb-uhf-radios-and-accessories\" title=\"CB/UHF Radios and Accessories\">communication equipment.</a><br/><br/><br/><br/></p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
@@ -115,10 +115,10 @@
           "settings": {
             "image": "shopify://shop_images/Cables_And_Accessories.png",
             "eyebrow": "",
-            "title": "Cables and Accessories",
-            "text": "Connect and complete your entertainment setup.",
+            "title": "BRAKE CONTROLLERS AND ACCESSORIES",
+            "text": "Enjoy smoother, safer and more controlled towing.",
             "button_label": "",
-            "link": "shopify://collections/cables-and-accessories"
+            "link": "shopify://collections/brake-controllers-and-accessories"
           }
         },
         "cat_2": {
@@ -126,10 +126,10 @@
           "settings": {
             "image": "shopify://shop_images/Headphones.png",
             "eyebrow": "",
-            "title": "HEADPHONES",
-            "text": "Enjoy your favourite sounds without distractions.",
+            "title": "CB/UHF RADIOS AND ACCESSORIES",
+            "text": "Stay connected wherever the road takes you.",
             "button_label": "",
-            "link": "shopify://collections/headphones"
+            "link": "shopify://collections/cb-uhf-radios-and-accessories"
           }
         },
         "cat_3": {
@@ -137,17 +137,72 @@
           "settings": {
             "image": "shopify://shop_images/Home_Cinema.png",
             "eyebrow": "",
-            "title": "HOME CINEMA",
-            "text": "Bring the big-screen experience into your home.",
+            "title": "DRAWER SYSTEMS",
+            "text": "Keep your gear organised, secure and within reach.",
             "button_label": "",
-            "link": "shopify://collections/oil-and-fuel-caps"
+            "link": "shopify://collections/drawer-systems"
+          }
+        },
+        "card_wDPkXC": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "FRIDGE MOUNTING SYSTEMS",
+            "text": "Secure your fridge and make access effortless.",
+            "button_label": "",
+            "link": "shopify://collections/fridge-mounting-systems"
+          }
+        },
+        "card_bwcAig": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "POWER AND CONTROL",
+            "text": "Manage your power wherever adventure takes you.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_7cHQ7t": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "GPS NAVIGATION",
+            "text": "Find your way on and off the beaten track.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_ffgfgk": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "TRADIE GEAR",
+            "text": "Stay equipped and organised for every job.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_HMFGha": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "VEHICLE ANTENNAS",
+            "text": "Improve signal reception wherever you travel.",
+            "button_label": "",
+            "link": ""
           }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3"
+        "cat_3",
+        "card_wDPkXC",
+        "card_bwcAig",
+        "card_7cHQ7t",
+        "card_ffgfgk",
+        "card_HMFGha"
       ],
       "settings": {
         "eyebrow": "",
@@ -157,66 +212,110 @@
         "link_url": "",
         "note": "Explore our category ranges and find the right upgrade for your vehicle.",
         "card_style": "overlay",
-        "columns": "3",
+        "columns": "4",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
         "padding_bottom": 16
       }
     },
-    "subcategories": {
+    "landing_image_cards_PmJx7g": {
       "type": "landing-image-cards",
       "blocks": {
-        "sub_1": {
+        "card_HpUDPy": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Portable_Speakers.png",
             "eyebrow": "",
-            "title": "PORTABLE SPEAKERS",
-            "text": "Take your music wherever life takes you.",
+            "title": "DUAL BATTERY ACCESSORIES",
+            "text": "Keep your essential gear powered on every adventure.",
             "button_label": "",
             "link": "shopify://collections/portable-speakers"
           }
         },
-        "sub_2": {
+        "card_HJkffc": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Speakers_566ecaed-9d9b-4300-ae84-1b6421ee3b98.png",
             "eyebrow": "",
-            "title": "SPEAKERS",
-            "text": "Fill your space with clear, powerful sound.",
+            "title": "SOLAR PANELS AND REGULATORS",
+            "text": "Harness the sun for reliable off-grid power.",
             "button_label": "",
             "link": "shopify://collections/speakers"
           }
         },
-        "sub_3": {
+        "card_Q6rydP": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Televisions.png",
             "eyebrow": "",
-            "title": "TELEVISIONS",
-            "text": "Experience stunning visuals and lifelike picture quality.",
+            "title": "TOWING MIRRORS",
+            "text": "Tow with greater confidence and control.",
             "button_label": "",
             "link": "shopify://collections/televisions"
           }
         },
-        "sub_4": {
+        "card_ABpREX": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Home_Audio.png",
             "eyebrow": "",
-            "title": "HOME AUDIO",
-            "text": "Enjoy rich, immersive sound in every room.",
+            "title": "WIND TURBINE",
+            "text": "Generate renewable power beyond the grid.",
             "button_label": "",
             "link": "shopify://collections/home-audio"
+          }
+        },
+        "card_RjNa7q": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "4WD RECOVERY GEAR",
+            "text": "Be prepared for challenging terrain and unexpected situations.\n04. TOWING ACCESSORIES",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_H6WVEm": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "SWITCHES AND POWER ACCESSORIES",
+            "text": "Take control of your vehicle's electrical setup.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_EdFBhA": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "BASKET PACKS",
+            "text": "Make more room for your adventure essentials.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_VezxfC": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "4WD AND OFF-ROAD ACCESSORIES",
+            "text": "Equip your vehicle for life beyond the bitumen.",
+            "button_label": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "sub_1",
-        "sub_2",
-        "sub_3",
-        "sub_4"
+        "card_HpUDPy",
+        "card_HJkffc",
+        "card_Q6rydP",
+        "card_ABpREX",
+        "card_RjNa7q",
+        "card_H6WVEm",
+        "card_EdFBhA",
+        "card_VezxfC"
       ],
       "settings": {
         "eyebrow": "",
@@ -226,7 +325,7 @@
         "link_url": "",
         "note": "",
         "card_style": "tile",
-        "columns": "4",
+        "columns": "8",
         "card_height": 300,
         "color_scheme": "light",
         "padding_top": 0,
@@ -889,7 +988,7 @@
     "trust",
     "quick_answer",
     "categories",
-    "subcategories",
+    "landing_image_cards_PmJx7g",
     "guide",
     "popular",
     "factory",
