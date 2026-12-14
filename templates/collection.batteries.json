@@ -366,15 +366,15 @@
     "factory": {
       "type": "landing-banner",
       "settings": {
-        "image": "shopify://shop_images/Home_Entertainment_Lifestyle_Banner.png",
-        "mobile_image": "shopify://shop_images/Home_Entertainment_Lifestyle_Mobile_Banner.png",
+        "image": "shopify://shop_images/Batteries_Lifestyle_Banner.png",
+        "mobile_image": "shopify://shop_images/Batteries_Lifestyle_Banner_mobile.png",
         "overlay": 80,
         "content_position": "right",
         "logo_width": 220,
-        "eyebrow": "BETTER SOUND. SMARTER SETUPS. BETTER ENTERTAINMENT.",
-        "heading": "MAKE EVERY MOMENT SOUND BETTER.",
+        "eyebrow": "RELIABLE POWER. SMARTER SETUPS. GREATER CONFIDENCE.",
+        "heading": "POWER YOU CAN COUNT ON.",
         "heading_size": "medium",
-        "text": "<p>From immersive movie nights to everyday listening, upgrade your home entertainment setup with quality audio equipment, TV mounting solutions and essential accessories.</p>",
+        "text": "<p>From everyday drives to off-grid adventures, keep your journey powered with reliable batteries, charging solutions and essential accessories built for your lifestyle.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -390,58 +390,60 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/PSW955M-1.webp",
-            "title": "MOUNT",
-            "subtitle": "Viewing Comfort",
-            "text": "Position your TV securely for a comfortable viewing experience.",
-            "link_label": "SHOP TV BRACKETS",
-            "link": "shopify://collections/televisions"
+            "image": "shopify://shop_images/supercharge-mf66h-01-main.png",
+            "title": "CHOOSE",
+            "subtitle": "Reliable Power",
+            "text": "Find the right battery type and capacity for your vehicle, equipment or application.",
+            "link_label": "SHOP AUTOMOTIVE BATTERIES",
+            "link": "shopify://collections/carautomotive-batteries"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/SA600WM_599x599-1.webp",
-            "title": "UPGRADE",
-            "subtitle": "Immersive Sound",
-            "text": "Bring movies and music to life with quality home cinema equipment.",
-            "link_label": "SHOP HOME CINEMA",
-            "link": "shopify://collections/home-cinema"
+            "image": "shopify://shop_images/ctek-mxs-5-0-5a-12v-charger-2.webp",
+            "title": "CHARGE",
+            "subtitle": "Optimal Performance",
+            "text": "Keep your battery charged and ready to go with quality battery chargers and maintainers.",
+            "link_label": "SHOP BATTERY CHARGERS",
+            "link": "shopify://collections/battery-chargers"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Harmony-Series.webp",
-            "title": "ENHANCE",
-            "subtitle": "Audio Performance",
-            "text": "Enjoy clearer, richer sound with the right home audio equipment.",
-            "link_label": "SHOP HOME AUDIO",
-            "link": "shopify://collections/home-audio"
+            "image": "shopify://shop_images/TDR17012-3.jpg",
+            "title": "MONITOR",
+            "subtitle": "Power Management",
+            "text": "Stay informed about your battery's health, charge level and performance with reliable monitoring solutions.",
+            "link_label": "SHOP BATTERY MONITORS",
+            "link": "shopify://collections/battery-controllers-and-monitors"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/ALF103-1.webp",
-            "title": "CONNECT",
-            "subtitle": "Seamless Connectivity",
-            "text": "Complete your entertainment setup with the right cables and accessories.",
-            "link_label": "SHOP CABLES AND ACCESSORIES",
-            "link": "shopify://collections/cables-and-accessories"
+            "title": "PROTECT",
+            "subtitle": "Safe & Secure Setup",
+            "text": "Protect your battery and complete your setup with battery boxes, brackets and isolators.",
+            "link_label": "SHOP BATTERY ACCESSORIES",
+            "link": "shopify://collections/battery-accessories"
           }
         },
         "addon_1": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "speaker",
-            "title": "Speakers",
-            "subtitle": "Powerful Sound",
+            "title": "Automotive Batteries",
+            "subtitle": "Everyday Starting Power",
             "link": "shopify://collections/speakers"
           }
         },
         "addon_2": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "volume",
             "title": "Headphones",
@@ -451,6 +453,7 @@
         },
         "addon_3": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "sliders",
             "title": "Portable Speakers",
@@ -498,23 +501,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Portable_Speakers_Banner_2.png",
-            "eyebrow": "PORTABLE SPEAKERS",
-            "title": "BIG SOUND. WHEREVER YOU GO.",
-            "text": "Enjoy your favourite music anywhere, from relaxing at home to backyard gatherings and weekend adventures.",
-            "button_label": "SHOP PORTABLE SPEAKERS",
-            "link": "shopify://collections/portable-speakers"
+            "image": "shopify://shop_images/Deep_Cycle_Batteries_card.png",
+            "eyebrow": "DEEP CYCLE BATTERIES",
+            "title": "LONGER-LASTING POWER. MORE POSSIBILITIES.",
+            "text": "Keep your equipment powered for longer with dependable deep cycle batteries designed for sustained performance, repeated use and off-grid applications.",
+            "button_label": "SHOP DEEP CYCLE BATTERIES",
+            "link": "shopify://collections/deep-cycle-batteries"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
-            "eyebrow": "Filtration",
-            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
-            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
-            "button_label": "Shop Filtration",
-            "link": "shopify://collections/filtration"
+            "image": "shopify://shop_images/Battery_Charger_card.png",
+            "eyebrow": "BATTERY CHARGERS",
+            "title": "STAY CHARGED. STAY READY.",
+            "text": "Keep your battery in top condition with reliable charging and maintenance solutions for everyday use and long-term storage.",
+            "button_label": "SHOP BATTERY CHARGERS",
+            "link": "shopify://collections/battery-chargers"
           }
         },
         "promo_4": {
