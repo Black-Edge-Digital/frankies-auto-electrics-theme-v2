@@ -190,6 +190,7 @@
         "card_HMFGha": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/VEHICLE_ANTENNAS.png",
             "eyebrow": "",
             "title": "VEHICLE ANTENNAS",
             "text": "Improve signal reception wherever you travel.",
@@ -229,7 +230,7 @@
         "card_HpUDPy": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Portable_Speakers.png",
+            "image": "shopify://shop_images/DUAL_BATTERY_ACCESSORIES.png",
             "eyebrow": "",
             "title": "DUAL BATTERY ACCESSORIES",
             "text": "Keep your essential gear powered on every adventure.",
@@ -418,8 +419,8 @@
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Television",
-            "collection": "televisions"
+            "label": "Brake Controller",
+            "collection": "brake-controllers"
           }
         },
         "tab_amplifiers": {
