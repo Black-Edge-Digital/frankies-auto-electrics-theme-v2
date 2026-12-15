@@ -482,7 +482,7 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/PSW955M-1.webp",
+            "image": "shopify://shop_images/XRS370C4P_27c86cdc-2d84-42ed-ae54-39f53439609c.png",
             "title": "COMMUNICATE",
             "subtitle": "Reliable Communication",
             "text": "Stay connected on and off the road with reliable UHF radios and antenna solutions.",
@@ -493,61 +493,61 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/SA600WM_599x599-1.webp",
-            "title": "UPGRADE",
-            "subtitle": "Immersive Sound",
-            "text": "Bring movies and music to life with quality home cinema equipment.",
-            "link_label": "SHOP HOME CINEMA",
-            "link": "shopify://collections/home-cinema"
+            "image": "shopify://shop_images/1090000-1.webp",
+            "title": "POWER",
+            "subtitle": "Off-Grid Power",
+            "text": "Keep your essentials running with dual battery systems and solar charging solutions.",
+            "link_label": "SHOP DUAL BATTERY ACCESSORIES",
+            "link": "shopify://collections/dual-battery-accessories"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Harmony-Series.webp",
-            "title": "ENHANCE",
-            "subtitle": "Audio Performance",
-            "text": "Enjoy clearer, richer sound with the right home audio equipment.",
-            "link_label": "SHOP HOME AUDIO",
-            "link": "shopify://collections/home-audio"
+            "image": "shopify://shop_images/MSA-4X4-Towing-Mirrors-Black_b0d63522-bfc8-4eb8-97fa-5566051222f4.webp",
+            "title": "TOW",
+            "subtitle": "Enhanced Towing Visibility",
+            "text": "Improve your rearward visibility when towing caravans and trailers with quality towing mirrors.",
+            "link_label": "SHOP TOWING MIRRORS",
+            "link": "shopify://collections/towing-mirrors"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/ALF103-1.webp",
-            "title": "CONNECT",
-            "subtitle": "Seamless Connectivity",
-            "text": "Complete your entertainment setup with the right cables and accessories.",
-            "link_label": "SHOP CABLES AND ACCESSORIES",
-            "link": "shopify://collections/cables-and-accessories"
+            "image": "shopify://shop_images/TDR02301-3.jpg",
+            "title": "EXPLORE",
+            "subtitle": "Off-Road Readiness",
+            "text": "Be prepared for challenging terrain with reliable 4WD recovery gear and off-road essentials.",
+            "link_label": "SHOP 4WD RECOVERY GEAR",
+            "link": "shopify://collections/4wd-recovery-gear"
           }
         },
         "addon_1": {
           "type": "addon",
           "settings": {
             "icon": "speaker",
-            "title": "Speakers",
-            "subtitle": "Powerful Sound",
-            "link": "shopify://collections/speakers"
+            "title": "Drawer Systems",
+            "subtitle": "Smarter Storage",
+            "link": "shopify://collections/drawer-systems"
           }
         },
         "addon_2": {
           "type": "addon",
           "settings": {
             "icon": "volume",
-            "title": "Headphones",
-            "subtitle": "Personal Listening",
-            "link": "shopify://collections/headphones"
+            "title": "Fridge Mounting Systems",
+            "subtitle": "Secure and Easy Access",
+            "link": "shopify://collections/fridge-mounting-systems"
           }
         },
         "addon_3": {
           "type": "addon",
           "settings": {
             "icon": "sliders",
-            "title": "Portable Speakers",
-            "subtitle": "Sound on the Go",
-            "link": "shopify://collections/portable-speakers"
+            "title": "GPS Navigation",
+            "subtitle": "Confident Exploration",
+            "link": "shopify://collections/gps-navigation"
           }
         }
       },
