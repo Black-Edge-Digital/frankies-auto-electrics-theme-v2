@@ -411,8 +411,8 @@
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Headphones",
-            "collection": "headphones"
+            "label": "Dual Battery Chargers",
+            "collection": "dual-battery-chargers"
           }
         },
         "tab_subwoofers": {
