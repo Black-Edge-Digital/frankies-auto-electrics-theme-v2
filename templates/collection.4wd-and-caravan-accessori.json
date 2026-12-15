@@ -252,7 +252,7 @@
         "card_Q6rydP": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Televisions.png",
+            "image": "shopify://shop_images/TOWING_MIRRORS_030c94cb-e7d4-48ad-9cd8-42d17ebe0568.png",
             "eyebrow": "",
             "title": "TOWING MIRRORS",
             "text": "Tow with greater confidence and control.",
@@ -263,7 +263,7 @@
         "card_ABpREX": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Home_Audio.png",
+            "image": "shopify://shop_images/WIND_TURBINE.png",
             "eyebrow": "",
             "title": "WIND TURBINE",
             "text": "Generate renewable power beyond the grid.",
@@ -274,6 +274,7 @@
         "card_RjNa7q": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/4WD_RECOVERY_GEAR.png",
             "eyebrow": "",
             "title": "4WD RECOVERY GEAR",
             "text": "Be prepared for challenging terrain and unexpected situations.",
@@ -284,6 +285,7 @@
         "card_H6WVEm": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/SWITCHES_AND_POWER_ACCESSORIES.png",
             "eyebrow": "",
             "title": "SWITCHES AND POWER ACCESSORIES",
             "text": "Take control of your vehicle's electrical setup.",
@@ -294,6 +296,7 @@
         "card_EdFBhA": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/BASKET_PACKS.png",
             "eyebrow": "",
             "title": "BASKET PACKS",
             "text": "Make more room for your adventure essentials.",
@@ -304,6 +307,7 @@
         "card_VezxfC": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/4WD_AND_OFF-ROAD_ACCESSORIES.png",
             "eyebrow": "",
             "title": "4WD AND OFF-ROAD ACCESSORIES",
             "text": "Equip your vehicle for life beyond the bitumen.",
