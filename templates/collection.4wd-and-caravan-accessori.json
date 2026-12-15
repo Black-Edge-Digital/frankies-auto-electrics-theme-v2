@@ -343,37 +343,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "play",
-            "title": "I want a better movie experience",
-            "link_label": "Explore home cinema",
-            "link": "shopify://collections/home-cinema"
+            "icon": "wifi",
+            "title": "I want to stay connected on the road",
+            "link_label": "Explore CB/UHF radios",
+            "link": "shopify://collections/cb-and-uhf-radios"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "speaker",
-            "title": "I want better sound at home",
-            "link_label": "Explore home audio",
-            "link": "shopify://collections/home-audio"
+            "icon": "truck",
+            "title": "I want to tow with confidence",
+            "link_label": "Explore towing mirrors",
+            "link": "shopify://collections/towing-mirrors"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "music",
-            "title": "I want to enjoy music on my own",
-            "link_label": "Explore headphones",
-            "link": "shopify://collections/filtration"
+            "icon": "bolt",
+            "title": "I want reliable power off-grid",
+            "link_label": "Explore dual battery accessories",
+            "link": "shopify://collections/dual-battery-accessories"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "cable",
-            "title": "I need help connecting my devices",
-            "link_label": "Explore cables and accessories",
-            "link": "shopify://collections/cables-and-accessories"
+            "icon": "map-pin",
+            "title": "I want to be prepared for off-road adventures",
+            "link_label": "Explore 4WD recovery gear",
+            "link": "shopify://collections/4wd-recovery-gear"
           }
         }
       },
