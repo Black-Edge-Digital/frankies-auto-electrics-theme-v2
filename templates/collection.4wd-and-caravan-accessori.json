@@ -669,7 +669,7 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-anker.png",
+            "image": "shopify://shop_images/shop-by-brand-gme.png",
             "title": "GME",
             "text": "",
             "link": "shopify://collections/gme"
@@ -679,10 +679,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-vibe.png",
-            "title": "Vibe",
+            "image": "shopify://shop_images/BRAND-anker.png",
+            "title": "Anker",
             "text": "",
-            "link": "shopify://collections/vibe"
+            "link": "shopify://collections/anker"
           }
         },
         "brand_5": {
