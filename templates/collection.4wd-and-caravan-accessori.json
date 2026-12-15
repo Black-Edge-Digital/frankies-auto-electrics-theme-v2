@@ -659,7 +659,7 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-JBL-2.png",
+            "image": "shopify://shop_images/BRAND-ctek.png",
             "title": "CTEK",
             "text": "",
             "link": "shopify://collections/ctek"
@@ -670,9 +670,9 @@
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/BRAND-anker.png",
-            "title": "Anker",
+            "title": "GME",
             "text": "",
-            "link": "shopify://collections/anker"
+            "link": "shopify://collections/gme"
           }
         },
         "brand_4": {
