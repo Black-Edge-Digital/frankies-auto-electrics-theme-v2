@@ -921,22 +921,22 @@
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Can I use portable speakers at home and outdoors?",
-            "answer": "<p>Yes. Portable speakers are ideal for everyday listening, backyard gatherings and outdoor adventures. Check the product specifications for battery life, connectivity and water resistance.</p>"
+            "question": "How do I improve visibility when towing a caravan?",
+            "answer": "<p>Towing mirrors provide an extended rearward view, helping you see beyond your caravan or trailer. Check product compatibility with your vehicle before purchasing.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "What equipment do I need to improve my home cinema setup?",
-            "answer": "<p>Quality speakers, compatible audio equipment and the right cables and accessories can help create a more immersive home cinema experience.</p>"
+            "question": "How can I keep my equipment powered while travelling off-grid?",
+            "answer": "<p>Dual battery accessories, portable power stations and solar regulators can help keep your essential equipment powered during camping and touring adventures.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Do you sell speaker cables and audio accessories?",
-            "answer": "<p>Yes. We stock speaker cables, speaker switch boxes and other audio accessories to help you connect, upgrade and complete your home entertainment setup.</p>"
+            "question": "Do you offer professional installation for 4WD and caravan accessories?",
+            "answer": "<p>Yes. We offer professional installation at our Albion Park Rail and South Nowra stores. Contact our team to discuss your installation requirements.</p>"
           }
         },
         "faq_6": {
@@ -958,8 +958,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose compatible home entertainment products?",
-            "answer": "<p>Absolutely. Our team can help you find suitable TV brackets, audio equipment, speakers and accessories based on your existing equipment, space, needs and budget.. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.<br/><br/></p>"
+            "question": "Can you help me choose the right accessories for my 4WD or caravan?",
+            "answer": "<p>Absolutely. Our team can recommend suitable accessories based on your vehicle, existing setup, travel plans and budget. <strong>Get in touch</strong> or drop by either store to ask directly.</p>"
           }
         }
       },
