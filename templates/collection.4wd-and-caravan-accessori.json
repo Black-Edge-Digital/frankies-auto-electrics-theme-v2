@@ -591,11 +591,11 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Portable_Speakers_Banner_2.png",
-            "eyebrow": "PORTABLE SPEAKERS",
-            "title": "BIG SOUND. WHEREVER YOU GO.",
-            "text": "Enjoy your favourite music anywhere, from relaxing at home to backyard gatherings and weekend adventures.",
-            "button_label": "SHOP PORTABLE SPEAKERS",
-            "link": "shopify://collections/portable-speakers"
+            "eyebrow": "POWER SOLUTIONS",
+            "title": "OFF-GRID POWER FOR LONGER TRIPS.",
+            "text": "Keep your adventure running smoothly with portable power stations, switches and power management accessories for your 4WD or caravan.",
+            "button_label": "SHOP POWER AND CONTROL",
+            "link": "shopify://collections/power-control-4wd-caravan-accessories"
           }
         },
         "promo_3": {
