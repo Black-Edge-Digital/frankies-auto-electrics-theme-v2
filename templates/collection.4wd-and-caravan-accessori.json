@@ -483,11 +483,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/PSW955M-1.webp",
-            "title": "MOUNT",
-            "subtitle": "Viewing Comfort",
-            "text": "Position your TV securely for a comfortable viewing experience.",
-            "link_label": "SHOP TV BRACKETS",
-            "link": "shopify://collections/televisions"
+            "title": "COMMUNICATE",
+            "subtitle": "Reliable Communication",
+            "text": "Stay connected on and off the road with reliable UHF radios and antenna solutions.",
+            "link_label": "SHOP CB/UHF RADIOS AND ACCESSORIES",
+            "link": ""
           }
         },
         "step_2": {
@@ -564,7 +564,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
+        "note": "Create a complete 4WD or caravan setup tailored to your next adventure.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
