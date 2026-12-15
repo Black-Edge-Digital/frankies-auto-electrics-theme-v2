@@ -590,7 +590,7 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Portable_Speakers_Banner_2.png",
+            "image": "shopify://shop_images/Power_Solutions.png",
             "eyebrow": "POWER SOLUTIONS",
             "title": "OFF-GRID POWER FOR LONGER TRIPS.",
             "text": "Keep your adventure running smoothly with portable power stations, switches and power management accessories for your 4WD or caravan.",
@@ -959,7 +959,7 @@
           "type": "faq",
           "settings": {
             "question": "Can you help me choose the right accessories for my 4WD or caravan?",
-            "answer": "<p>Absolutely. Our team can recommend suitable accessories based on your vehicle, existing setup, travel plans and budget. <strong>Get in touch</strong> or drop by either store to ask directly.</p>"
+            "answer": "<p>Absolutely. Our team can recommend suitable accessories based on your vehicle, existing setup, travel plans and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.</p>"
           }
         }
       },
