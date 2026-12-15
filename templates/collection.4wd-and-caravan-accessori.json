@@ -605,11 +605,11 @@
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
-            "eyebrow": "Filtration",
-            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
-            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
-            "button_label": "Shop Filtration",
+            "image": "shopify://shop_images/RECOVERY_GEAR_-_Lifestyle.png",
+            "eyebrow": "RECOVERY GEAR",
+            "title": "RECOVERY GEAR FOR PEACE OF MIND.",
+            "text": "Be ready for the unexpected with reliable recovery equipment designed for challenging terrain and off-road adventures.",
+            "button_label": "SHOP RECOVERY GEAR",
             "link": "shopify://collections/filtration"
           }
         },
