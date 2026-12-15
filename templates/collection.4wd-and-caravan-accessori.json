@@ -426,8 +426,8 @@
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Home Audio System",
-            "collection": "home-audio"
+            "label": "Solar Regulator",
+            "collection": "solar-regulator"
           }
         }
       },
