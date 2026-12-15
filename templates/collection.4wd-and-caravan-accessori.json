@@ -179,6 +179,7 @@
         "card_ffgfgk": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/TRADIE_GEAR.png",
             "eyebrow": "",
             "title": "TRADIE GEAR",
             "text": "Stay equipped and organised for every job.",
