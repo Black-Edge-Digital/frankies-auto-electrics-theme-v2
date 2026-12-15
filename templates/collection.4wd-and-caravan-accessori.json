@@ -709,10 +709,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-loctek.png",
-            "title": "Stinger",
+            "image": "shopify://shop_images/BRAND-msa-4x4-accessories.png",
+            "title": "MSA 4X4",
             "text": "",
-            "link": ""
+            "link": "shopify://collections/msa-4x4"
           }
         },
         "brand_8": {
