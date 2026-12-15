@@ -404,8 +404,8 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Portable Speaker",
-            "collection": "portable-speakers"
+            "label": "CB and UHF Radios",
+            "collection": "cb-and-uhf-radios"
           }
         },
         "tab_speakers": {
