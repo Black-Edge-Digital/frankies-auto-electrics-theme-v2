@@ -146,6 +146,7 @@
         "card_wDPkXC": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/FRIDGE_MOUNTING_SYSTEMS.png",
             "eyebrow": "",
             "title": "FRIDGE MOUNTING SYSTEMS",
             "text": "Secure your fridge and make access effortless.",
@@ -156,6 +157,7 @@
         "card_bwcAig": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/POWER_AND_CONTROL.png",
             "eyebrow": "",
             "title": "POWER AND CONTROL",
             "text": "Manage your power wherever adventure takes you.",
@@ -166,6 +168,7 @@
         "card_7cHQ7t": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/GPS_NAVIGATION.png",
             "eyebrow": "",
             "title": "GPS NAVIGATION",
             "text": "Find your way on and off the beaten track.",
