@@ -25,8 +25,8 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_BANNER.png",
-        "mobile_image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_MOBILE_BANNER.png",
+        "image": "shopify://shop_images/EXTERIOR_ACCESSORIES.png",
+        "mobile_image": "shopify://shop_images/EXTERIOR_ACCESSORIES_MOBILE_VERSION.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
