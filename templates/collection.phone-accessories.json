@@ -570,10 +570,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-denso.png",
-            "title": "Denso",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
             "text": "",
-            "link": "shopify://collections/denso"
+            "link": "shopify://collections/uniden"
           }
         },
         "brand_3": {
