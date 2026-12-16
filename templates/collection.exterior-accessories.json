@@ -115,8 +115,8 @@
           "settings": {
             "image": "shopify://shop_images/BLUETOOTH_KITS_AND_ACCESSORIES.png",
             "eyebrow": "",
-            "title": "BLUETOOTH KITS AND ACCESSORIES",
-            "text": "Stay connected with hands-free calls and audio.",
+            "title": "CAR CARE",
+            "text": "Keep your vehicle clean, polished and looking its best.",
             "button_label": "",
             "link": "shopify://collections/bluetooth-kits-and-accessories"
           }
@@ -126,32 +126,10 @@
           "settings": {
             "image": "shopify://shop_images/DEVICE_CARRY_CASE.png",
             "eyebrow": "",
-            "title": "DEVICE CARRY CASE",
-            "text": "Keep your device protected wherever you go.",
+            "title": "HEAT SHIELD AND UNDERBODY SPRAY",
+            "text": "Protect your vehicle against heat, rust and road grime.",
             "button_label": "",
-            "link": "shopify://collections/device-carry-case"
-          }
-        },
-        "cat_3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/PHONE_CHARGERS.png",
-            "eyebrow": "",
-            "title": "PHONE CHARGERS",
-            "text": "Fast, reliable charging on every journey.",
-            "button_label": "",
-            "link": "shopify://collections/phone-chargers"
-          }
-        },
-        "card_LpPzbY": {
-          "type": "card",
-          "disabled": true,
-          "settings": {
-            "eyebrow": "",
-            "title": "POWERBANK",
-            "text": "Portable power when you need it most.",
-            "button_label": "",
-            "link": ""
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
           }
         },
         "card_jhEJLX": {
@@ -159,18 +137,16 @@
           "settings": {
             "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
             "eyebrow": "",
-            "title": "Quad Lock Phone Cases and Accessories",
+            "title": "PAINT AND AEROSOLS",
             "text": "Secure mounting for every drive and adventure.",
             "button_label": "",
-            "link": "shopify://collections/quad-lock-phone-cases-and-accessories"
+            "link": "shopify://collections/paint-and-aerosols"
           }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3",
-        "card_LpPzbY",
         "card_jhEJLX"
       ],
       "settings": {
@@ -181,7 +157,7 @@
         "link_url": "",
         "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
         "card_style": "overlay",
-        "columns": "4",
+        "columns": "3",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
