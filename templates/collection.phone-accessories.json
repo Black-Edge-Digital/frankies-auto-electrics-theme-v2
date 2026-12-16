@@ -402,22 +402,22 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/RDA7671-PAIR.webp",
-            "title": "Brake Parts",
-            "subtitle": "Safety",
-            "text": "Improve braking performance for confident everyday driving.",
-            "link_label": "Shop brake parts",
-            "link": "shopify://collections/brake-parts"
+            "title": "CHARGE",
+            "subtitle": "Reliable Power",
+            "text": "Keep your devices charged and ready with convenient in-car charging solutions for every journey.",
+            "link_label": "SHOP PHONE CHARGERS",
+            "link": "shopify://collections/phone-chargers"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/6PK1230-01.webp",
-            "title": "MAINTAIN",
-            "subtitle": "Performance",
-            "text": "Keep essential engine components running smoothly.",
-            "link_label": "Shop drive belts",
-            "link": "shopify://collections/drive-belts-automotive-spare-parts"
+            "title": "CONNECT",
+            "subtitle": "Wireless Connectivity",
+            "text": "Enjoy hands-free calls and wireless audio with Bluetooth accessories that complement your existing setup.",
+            "link_label": "SHOP BLUETOOTH KITS",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
           }
         },
         "addon_1": {
