@@ -137,21 +137,30 @@
           "settings": {
             "image": "shopify://shop_images/Oil_and_Fuel_Caps.png",
             "eyebrow": "",
-            "title": "Oil and Fuel Caps",
-            "text": "Keep fluids secure and contaminants out.",
+            "title": "PHONE CHARGERS",
+            "text": "Fast, reliable charging on every journey.",
             "button_label": "",
             "link": "shopify://collections/oil-and-fuel-caps"
           }
         },
-        "cat_4": {
+        "card_LpPzbY": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Clutches.png",
             "eyebrow": "",
-            "title": "Clutches",
-            "text": "Smooth gear changes and reliable power transfer.",
+            "title": "POWERBANK",
+            "text": "Portable power when you need it most.",
             "button_label": "",
-            "link": "shopify://collections/clutches"
+            "link": ""
+          }
+        },
+        "card_jhEJLX": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Quad Lock Phone Cases and Accessories",
+            "text": "Secure mounting for every drive and adventure.",
+            "button_label": "",
+            "link": ""
           }
         }
       },
@@ -159,7 +168,8 @@
         "cat_1",
         "cat_2",
         "cat_3",
-        "cat_4"
+        "card_LpPzbY",
+        "card_jhEJLX"
       ],
       "settings": {
         "eyebrow": "",
@@ -169,7 +179,7 @@
         "link_url": "",
         "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
         "card_style": "overlay",
-        "columns": "4",
+        "columns": "5",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
@@ -200,48 +210,13 @@
             "button_label": "",
             "link": "shopify://collections/filtration"
           }
-        },
-        "sub_3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Ignition.png",
-            "eyebrow": "",
-            "title": "Ignition",
-            "text": "Reliable spark for smooth engine performance.",
-            "button_label": "",
-            "link": "shopify://collections/ignition"
-          }
-        },
-        "sub_4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Filtration_987d9717-b2e3-447b-a3ad-806ba64c2469.png",
-            "eyebrow": "",
-            "title": "Drive Belts",
-            "text": "Keep essential engine components running smoothly.",
-            "button_label": "",
-            "link": "shopify://collections/drive-belts-automotive-spare-parts"
-          }
-        },
-        "sub_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Sensor_and_Senders.png",
-            "eyebrow": "",
-            "title": "Sensors and Senders",
-            "text": "Accurate readings for reliable vehicle performance.",
-            "button_label": "",
-            "link": "shopify://collections/sensors-and-senders"
-          }
         }
       },
       "block_order": [
         "sub_1",
-        "sub_2",
-        "sub_3",
-        "sub_4",
-        "sub_5"
+        "sub_2"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "",
@@ -250,7 +225,7 @@
         "link_url": "",
         "note": "",
         "card_style": "tile",
-        "columns": "5",
+        "columns": "3",
         "card_height": 300,
         "color_scheme": "light",
         "padding_top": 0,
