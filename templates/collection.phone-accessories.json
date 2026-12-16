@@ -240,37 +240,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "chip",
-            "title": "My car is having trouble starting",
-            "link_label": "Explore starter motors and ignition",
-            "link": "shopify://collections/ignition"
+            "icon": "music",
+            "title": "I want hands-free calls and music",
+            "link_label": "Explore Bluetooth kits",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "alert",
-            "title": "My brakes are noisy or worn",
-            "link_label": "Explore brake parts",
-            "link": "shopify://collections/brake-parts"
+            "icon": "bolt",
+            "title": "I need to charge my phone on the go",
+            "link_label": "Explore phone chargers",
+            "link": "shopify://collections/phone-chargers"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "wrench",
-            "title": "My vehicle is due for a service",
-            "link_label": "Explore filtration",
-            "link": "shopify://collections/filtration"
+            "icon": "shield-check",
+            "title": "I want to protect my phone from everyday damage",
+            "link_label": "Explore Quad Lock phone cases",
+            "link": "shopify://collections/quad-lock-phone-cases"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "sun",
-            "title": "My air con isn't cooling properly",
-            "link_label": "Explore air conditioning",
-            "link": "shopify://collections/air-conditioning"
+            "icon": "smartphone",
+            "title": "I want to protect my screen from scratches",
+            "link_label": "Explore Quad Lock screen protectors",
+            "link": "shopify://collections/quad-lock-screen-protectors"
           }
         }
       },
