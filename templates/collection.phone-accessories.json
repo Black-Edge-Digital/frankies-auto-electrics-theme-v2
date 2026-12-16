@@ -380,11 +380,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/ImageCache-47.webp",
-            "title": "REPLACE",
-            "subtitle": "Reliability",
-            "text": "Replace worn or faulty components for dependable starts.",
-            "link_label": "Shop STARTER MOTORS",
-            "link": "shopify://collections/starter-motors"
+            "title": "MOUNT",
+            "subtitle": "Convenience",
+            "text": "Keep your phone securely mounted and positioned for easy navigation and everyday use.",
+            "link_label": "SHOP QUAD LOCK ACCESSORIES",
+            "link": "shopify://collections/quad-lock-accessories"
           }
         },
         "step_2": {
@@ -422,6 +422,7 @@
         },
         "addon_1": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "cable",
             "title": "Ignition",
@@ -431,6 +432,7 @@
         },
         "addon_2": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "speaker",
             "title": "Oil and Fuel Caps",
@@ -440,6 +442,7 @@
         },
         "addon_3": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "volume",
             "title": "Air Conditioning",
@@ -449,6 +452,7 @@
         },
         "addon_4": {
           "type": "addon",
+          "disabled": true,
           "settings": {
             "icon": "wrench",
             "title": "Sensors and Senders",
@@ -471,7 +475,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
+        "note": "Create a smarter mobile setup with the right accessories for everyday convenience, reliable charging, device protection and seamless connectivity.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
