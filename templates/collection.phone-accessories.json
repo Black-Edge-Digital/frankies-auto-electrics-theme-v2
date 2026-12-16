@@ -501,23 +501,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Performance_Brake_Assembly_in_the_Workshop.png",
-            "eyebrow": "Brake Parts",
-            "title": "BRAKE PARTS FOR A SAFER DRIVE.",
-            "text": "Reliable stopping power for every journey, from daily commutes to weekend adventures.",
+            "image": "shopify://shop_images/featured_collection_quadlock_2.png",
+            "eyebrow": "Quad Lock Phone Cases and Accessories",
+            "title": "SECURE YOUR PHONE.EXPLORE WITH CONFIDENCE.",
+            "text": "Keep your phone protected and securely mounted with Quad Lock cases, mounts and accessories designed for everyday journeys and outdoor adventures.",
             "button_label": "Shop Brake Parts",
-            "link": "shopify://collections/brake-parts"
+            "link": "shopify://collections/quad-lock-phone-cases-and-accessories"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Automotive_Filters_on_Workshop_Bench.png",
-            "eyebrow": "Filtration",
-            "title": "FILTRATION FOR A HEALTHIER ENGINE.",
-            "text": "Keep contaminants out, protect your engine and maintain peak performance.",
-            "button_label": "Shop Filtration",
-            "link": "shopify://collections/filtration"
+            "image": "shopify://shop_images/featured_collection_charger_2.png",
+            "eyebrow": "CHARGING ESSENTIALS",
+            "title": "STAY CHARGED.STAY CONNECTED.",
+            "text": "Keep your devices powered and ready with wireless chargers, multi-port charging solutions and everyday charging accessories for home, work and travel.",
+            "button_label": "SHOP CHARGERS",
+            "link": "shopify://collections/phone-chargers"
           }
         },
         "promo_4": {
