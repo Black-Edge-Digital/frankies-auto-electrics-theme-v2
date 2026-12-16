@@ -135,16 +135,17 @@
         "cat_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Oil_and_Fuel_Caps.png",
+            "image": "shopify://shop_images/PHONE_CHARGERS.png",
             "eyebrow": "",
             "title": "PHONE CHARGERS",
             "text": "Fast, reliable charging on every journey.",
             "button_label": "",
-            "link": "shopify://collections/oil-and-fuel-caps"
+            "link": "shopify://collections/phone-chargers"
           }
         },
         "card_LpPzbY": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "eyebrow": "",
             "title": "POWERBANK",
@@ -156,11 +157,12 @@
         "card_jhEJLX": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
             "eyebrow": "",
             "title": "Quad Lock Phone Cases and Accessories",
             "text": "Secure mounting for every drive and adventure.",
             "button_label": "",
-            "link": ""
+            "link": "shopify://collections/quad-lock-phone-cases-and-accessories"
           }
         }
       },
@@ -179,7 +181,7 @@
         "link_url": "",
         "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
         "card_style": "overlay",
-        "columns": "5",
+        "columns": "4",
         "card_height": 280,
         "color_scheme": "light",
         "padding_top": 56,
