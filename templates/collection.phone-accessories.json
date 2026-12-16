@@ -115,10 +115,10 @@
           "settings": {
             "image": "shopify://shop_images/Starter_Motors.png",
             "eyebrow": "",
-            "title": "Starter Motors",
-            "text": "Reliable starts, every time you turn the key.",
+            "title": "BLUETOOTH KITS AND ACCESSORIES",
+            "text": "Stay connected with hands-free calls and audio.",
             "button_label": "",
-            "link": "shopify://collections/starter-motors"
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
           }
         },
         "cat_2": {
@@ -126,10 +126,10 @@
           "settings": {
             "image": "shopify://shop_images/Air_Conditioning.png",
             "eyebrow": "",
-            "title": "Air Conditioning",
-            "text": "Stay cool and comfortable on every drive.",
+            "title": "DEVICE CARRY CASE",
+            "text": "Keep your device protected wherever you go.",
             "button_label": "",
-            "link": "shopify://collections/air-conditioning"
+            "link": "shopify://collections/device-carry-case"
           }
         },
         "cat_3": {
@@ -163,11 +163,11 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "SHOP SPARE PARTS AND SERVICE",
+        "heading": "SHOP PHONE ACCESSORIES",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
-        "note": "Explore our category ranges and find the right upgrade for your vehicle.",
+        "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
         "card_style": "overlay",
         "columns": "4",
         "card_height": 280,
