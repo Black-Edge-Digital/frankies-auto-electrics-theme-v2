@@ -600,20 +600,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-drivetech.png",
-            "title": "Aerpro",
+            "image": "shopify://shop_images/BRAND-quad-lock.png",
+            "title": "Quad Lock",
             "text": "",
-            "link": "shopify://collections/drivetech4x4"
+            "link": "shopify://collections/quad-lock"
           }
         },
         "brand_6": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-gmf-4x4.png",
-            "title": "Hertz",
+            "image": "shopify://shop_images/BRAND-gme.png",
+            "title": "GME",
             "text": "",
-            "link": "shopify://collections/gmf4x4"
+            "link": "shopify://collections/gme"
           }
         },
         "brand_7": {
