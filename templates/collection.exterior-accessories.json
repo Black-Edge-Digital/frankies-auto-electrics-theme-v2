@@ -1,0 +1,919 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_BANNER.png",
+        "mobile_image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_MOBILE_BANNER.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "PHONE ACCESSORIES",
+        "text": "<p><strong>Stay Connected. Wherever You Go.<br/></strong>Keep your phone charged, mounted and hands-free on every drive. From Bluetooth kits to chargers, powerbanks and Quad Lock mounts, we've got the accessories to keep you connected on the road and beyond.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT ARE PHONE ACCESSORIES?",
+        "text": "<p>Phone accessories help keep your devices protected, powered and connected wherever you go, including <a href=\"/collections/bluetooth-kits-and-accessories\" title=\"Bluetooth Kits and Accessories\"><strong>Bluetooth kits and accessories</strong></a>, <a href=\"/collections/device-carry-case\" title=\"Device Carry Case\"><strong>device carry cases</strong></a>, <a href=\"/collections/phone-chargers\" title=\"Phone Chargers\"><strong>phone chargers</strong></a>, <a href=\"/collections/powerbank\" title=\"Powerbank\"><strong>powerbanks</strong></a> and <a href=\"/collections/quad-lock-phone-cases-and-accessories\" title=\"Quad Lock Phone Cases and Accessories\"><strong>Quad Lock Accessories</strong>.</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/BLUETOOTH_KITS_AND_ACCESSORIES.png",
+            "eyebrow": "",
+            "title": "BLUETOOTH KITS AND ACCESSORIES",
+            "text": "Stay connected with hands-free calls and audio.",
+            "button_label": "",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/DEVICE_CARRY_CASE.png",
+            "eyebrow": "",
+            "title": "DEVICE CARRY CASE",
+            "text": "Keep your device protected wherever you go.",
+            "button_label": "",
+            "link": "shopify://collections/device-carry-case"
+          }
+        },
+        "cat_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/PHONE_CHARGERS.png",
+            "eyebrow": "",
+            "title": "PHONE CHARGERS",
+            "text": "Fast, reliable charging on every journey.",
+            "button_label": "",
+            "link": "shopify://collections/phone-chargers"
+          }
+        },
+        "card_LpPzbY": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "",
+            "title": "POWERBANK",
+            "text": "Portable power when you need it most.",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "card_jhEJLX": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
+            "eyebrow": "",
+            "title": "Quad Lock Phone Cases and Accessories",
+            "text": "Secure mounting for every drive and adventure.",
+            "button_label": "",
+            "link": "shopify://collections/quad-lock-phone-cases-and-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "card_LpPzbY",
+        "card_jhEJLX"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP PHONE ACCESSORIES",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
+        "card_style": "overlay",
+        "columns": "4",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brake_Parts.png",
+            "eyebrow": "",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
+            "button_label": "",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration.png",
+            "eyebrow": "",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
+            "button_label": "",
+            "link": "shopify://collections/filtration"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "3",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "music",
+            "title": "I want hands-free calls and music",
+            "link_label": "Explore Bluetooth kits",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "bolt",
+            "title": "I need to charge my phone on the go",
+            "link_label": "Explore phone chargers",
+            "link": "shopify://collections/phone-chargers"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "shield-check",
+            "title": "I want to protect my phone from everyday damage",
+            "link_label": "Explore Quad Lock phone cases",
+            "link": "shopify://collections/quad-lock-phone-cases"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "smartphone",
+            "title": "I want to protect my screen from scratches",
+            "link_label": "Explore Quad Lock screen protectors",
+            "link": "shopify://collections/quad-lock-screen-protectors"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Quad Lock Phone Case",
+            "collection": "quad-lock-phone-cases"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Device Carry Pouches",
+            "collection": "device-carry-case"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Phone Charger",
+            "collection": "phone-chargers"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Quad Lock Accessories",
+            "collection": "quad-lock-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/lifestyle_banner_phone_accessories.png",
+        "mobile_image": "shopify://shop_images/lifestyle_mobile_banner_phone_accessories.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "STAY POWERED. STAY PROTECTED. STAY CONNECTED.",
+        "heading": "KEEP YOUR WORLD WITHIN REACH.",
+        "heading_size": "medium",
+        "text": "<p>From the daily commute to weekend adventures, discover phone accessories that keep your devices charged, protected and connected wherever life takes you.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MOTO_BallAdaptor_600x600_1911-197.png",
+            "title": "MOUNT",
+            "subtitle": "Convenience",
+            "text": "Keep your phone securely mounted and positioned for easy navigation and everyday use.",
+            "link_label": "SHOP QUAD LOCK ACCESSORIES",
+            "link": "shopify://collections/quad-lock-accessories"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/QMC-IP16XL_1.jpg",
+            "title": "PROTECT",
+            "subtitle": "Device Protection",
+            "text": "Protect your phone from everyday wear, scratches and accidental bumps with a compatible protective case.",
+            "link_label": "SHOP QUAD LOCK PHONE CASES",
+            "link": "shopify://collections/quad-lock-phone-cases"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/TOYUSB02QC.webp",
+            "title": "CHARGE",
+            "subtitle": "Reliable Power",
+            "text": "Keep your devices charged and ready with convenient in-car charging solutions for every journey.",
+            "link_label": "SHOP PHONE CHARGERS",
+            "link": "shopify://collections/phone-chargers"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MOT8250_1.jpg",
+            "title": "CONNECT",
+            "subtitle": "Wireless Connectivity",
+            "text": "Enjoy hands-free calls and wireless audio with Bluetooth accessories that complement your existing setup.",
+            "link_label": "SHOP BLUETOOTH KITS",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "cable",
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "speaker",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "volume",
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "wrench",
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Create a smarter mobile setup with the right accessories for everyday convenience, reliable charging, device protection and seamless connectivity.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/featured_collection_quadlock_2.png",
+            "eyebrow": "Quad Lock Phone Cases and Accessories",
+            "title": "SECURE YOUR PHONE.EXPLORE WITH CONFIDENCE.",
+            "text": "Keep your phone protected and securely mounted with Quad Lock cases, mounts and accessories designed for everyday journeys and outdoor adventures.",
+            "button_label": "Shop Brake Parts",
+            "link": "shopify://collections/quad-lock-phone-cases-and-accessories"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/featured_collection_charger_2.png",
+            "eyebrow": "CHARGING ESSENTIALS",
+            "title": "STAY CHARGED.STAY CONNECTED.",
+            "text": "Keep your devices powered and ready with wireless chargers, multi-port charging solutions and everyday charging accessories for home, work and travel.",
+            "button_label": "SHOP CHARGERS",
+            "link": "shopify://collections/phone-chargers"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
+            "text": "",
+            "link": "shopify://collections/uniden"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
+            "text": "",
+            "link": "shopify://collections/scosche"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-mcdodo.png",
+            "title": "McDodo",
+            "text": "",
+            "link": "shopify://collections/mcdodo"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-quad-lock.png",
+            "title": "Quad Lock",
+            "text": "",
+            "link": "shopify://collections/quad-lock"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-gme.png",
+            "title": "GME",
+            "text": "",
+            "link": "shopify://collections/gme"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
+            "text": "",
+            "link": "shopify://collections/scosche"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the right phone accessories for my device?",
+            "answer": "<p>Consider your phone's make, model and everyday needs. Check product compatibility when choosing phone cases, screen protectors, chargers and mounting accessories.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I add Bluetooth connectivity to my existing car audio system?",
+            "answer": "<p>Yes. Compatible Bluetooth kits and audio adaptors can add wireless music streaming and hands-free calling to your existing car audio system, depending on your vehicle and equipment.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are Quad Lock accessories compatible with all phones?",
+            "answer": "<p>Quad Lock offers phone cases, screen protectors and mounting accessories for a range of popular smartphones. Check the product specifications to ensure compatibility with your device.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of phone charger should I choose?",
+            "answer": "<p>Consider your device's charging requirements, connector type and where you plan to use it. We offer in-car chargers, wireless chargers and multi-port charging solutions to suit different needs.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help me choose compatible phone accessories?",
+            "answer": "<p>Absolutely. Our team can help you find suitable phone cases, chargers, Bluetooth kits and mounting accessories based on your device, vehicle, lifestyle and budget. <strong>Get in touch</strong> or drop by either store to ask directly.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
