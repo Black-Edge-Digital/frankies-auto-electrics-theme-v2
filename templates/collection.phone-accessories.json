@@ -391,11 +391,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/A1522-1.webp",
-            "title": "SERVICE",
-            "subtitle": "Protection",
-            "text": "Keep your engine protected with quality replacement filters.",
-            "link_label": "Shop Filtration",
-            "link": "shopify://collections/filtration"
+            "title": "PROTECT",
+            "subtitle": "Device Protection",
+            "text": "Protect your phone from everyday wear, scratches and accidental bumps with a compatible protective case.",
+            "link_label": "SHOP QUAD LOCK PHONE CASES",
+            "link": "shopify://collections/quad-lock-phone-cases"
           }
         },
         "step_3": {
