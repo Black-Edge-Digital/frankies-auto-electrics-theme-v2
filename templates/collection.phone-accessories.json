@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/Spare_Parts_and_Service_-_Hero_Banner.png",
-        "mobile_image": "shopify://shop_images/Spare_Parts_and_Service_-_Mobile_Hero_Banner.png",
+        "image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_BANNER.png",
+        "mobile_image": "shopify://shop_images/PHONE_ACCESSORIES_HERO_MOBILE_BANNER.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "SPARE PARTS AND SERVICE",
-        "text": "<p><strong>Keep Your Vehicle Running at its Best.</strong><br/>Quality spare parts and service items for a wide range of vehicles. From starters and brake parts to filters, ignition and more, we stock the parts you need to keep your car, 4WD, ute or van in top condition.</p>",
+        "heading": "PHONE ACCESSORIES",
+        "text": "<p><strong>Stay Connected. Wherever You Go.<br/></strong>Keep your phone charged, mounted and hands-free on every drive. From Bluetooth kits to chargers, powerbanks and Quad Lock mounts, we've got the accessories to keep you connected on the road and beyond.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
