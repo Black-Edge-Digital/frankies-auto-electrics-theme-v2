@@ -580,20 +580,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/brand-clutchindustries.jpg",
-            "title": "Clutch Industries",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
             "text": "",
-            "link": "shopify://collections/clutch-industries"
+            "link": "shopify://collections/scosche"
           }
         },
         "brand_4": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-bendix.png",
-            "title": "Bendix",
+            "image": "shopify://shop_images/BRAND-mcdodo.png",
+            "title": "McDodo",
             "text": "",
-            "link": "shopify://collections/bendix"
+            "link": "shopify://collections/mcdodo"
           }
         },
         "brand_5": {
