@@ -620,20 +620,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-ryco.png",
-            "title": "RYCO",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
             "text": "",
-            "link": "shopify://collections/ryco"
+            "link": "shopify://collections/dna"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-simarine.png",
-            "title": "Simarine",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
             "text": "",
-            "link": "shopify://collections/simarine"
+            "link": "shopify://collections/scosche"
           }
         }
       },
