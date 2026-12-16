@@ -302,29 +302,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Starter Motor",
-            "collection": "starter-motors"
+            "label": "Quad Lock Phone Case",
+            "collection": "quad-lock-phone-cases"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Brake Pads",
-            "collection": "brake-pads"
+            "label": "Device Carry Pouches",
+            "collection": "device-carry-case"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Oil Filter",
-            "collection": "oil-filter"
+            "label": "Phone Charger",
+            "collection": "phone-chargers"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Ignition Coil",
-            "collection": "ignition-coil"
+            "label": "Quad Lock Accessories",
+            "collection": "quad-lock-accessories"
           }
         }
       },
