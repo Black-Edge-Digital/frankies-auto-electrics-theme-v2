@@ -113,7 +113,7 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/BLUETOOTH_KITS_AND_ACCESSORIES.png",
+            "image": "shopify://shop_images/CAR_CARE.png",
             "eyebrow": "",
             "title": "CAR CARE",
             "text": "Keep your vehicle clean, polished and looking its best.",
@@ -124,7 +124,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/DEVICE_CARRY_CASE.png",
+            "image": "shopify://shop_images/HEAT_SHIELD_AND_UNDERBODY_SPRAY.png",
             "eyebrow": "",
             "title": "HEAT SHIELD AND UNDERBODY SPRAY",
             "text": "Protect your vehicle against heat, rust and road grime.",
@@ -135,7 +135,7 @@
         "card_jhEJLX": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
+            "image": "shopify://shop_images/PAINT_AND_AEROSOLS.png",
             "eyebrow": "",
             "title": "PAINT AND AEROSOLS",
             "text": "Secure mounting for every drive and adventure.",
