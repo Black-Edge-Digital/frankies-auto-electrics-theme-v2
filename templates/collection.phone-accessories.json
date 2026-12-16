@@ -113,7 +113,7 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Starter_Motors.png",
+            "image": "shopify://shop_images/BLUETOOTH_KITS_AND_ACCESSORIES.png",
             "eyebrow": "",
             "title": "BLUETOOTH KITS AND ACCESSORIES",
             "text": "Stay connected with hands-free calls and audio.",
@@ -124,7 +124,7 @@
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Air_Conditioning.png",
+            "image": "shopify://shop_images/DEVICE_CARRY_CASE.png",
             "eyebrow": "",
             "title": "DEVICE CARRY CASE",
             "text": "Keep your device protected wherever you go.",
