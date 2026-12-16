@@ -390,7 +390,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/A1522-1.webp",
+            "image": "shopify://shop_images/QMC-IP16XL_1.jpg",
             "title": "PROTECT",
             "subtitle": "Device Protection",
             "text": "Protect your phone from everyday wear, scratches and accidental bumps with a compatible protective case.",
@@ -401,7 +401,7 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/RDA7671-PAIR.webp",
+            "image": "shopify://shop_images/TOYUSB02QC.webp",
             "title": "CHARGE",
             "subtitle": "Reliable Power",
             "text": "Keep your devices charged and ready with convenient in-car charging solutions for every journey.",
