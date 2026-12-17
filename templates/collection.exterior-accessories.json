@@ -576,10 +576,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-mcdodo.png",
-            "title": "McDodo",
+            "image": "shopify://shop_images/brand-Meguiars.jpg",
+            "title": "Meguiar's",
             "text": "",
-            "link": "shopify://collections/mcdodo"
+            "link": "shopify://collections/meguiars"
           }
         },
         "brand_5": {
