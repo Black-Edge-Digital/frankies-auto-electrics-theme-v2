@@ -546,10 +546,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-uniden.png",
-            "title": "Uniden",
+            "image": "shopify://shop_images/BRAND-bendix.png",
+            "title": "Bendix",
             "text": "",
-            "link": "shopify://collections/uniden"
+            "link": "shopify://collections/bendix"
           }
         },
         "brand_3": {
