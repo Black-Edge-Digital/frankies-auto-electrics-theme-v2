@@ -292,8 +292,8 @@
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Phone Charger",
-            "collection": "phone-chargers"
+            "label": "Underbody Spray",
+            "collection": "heat-shield-and-underbody-spray"
           }
         },
         "tab_amplifiers": {
