@@ -389,11 +389,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/MOT8250_1.jpg",
-            "title": "CONNECT",
-            "subtitle": "Wireless Connectivity",
-            "text": "Enjoy hands-free calls and wireless audio with Bluetooth accessories that complement your existing setup.",
-            "link_label": "SHOP BLUETOOTH KITS",
-            "link": "shopify://collections/bluetooth-kits-and-accessories"
+            "title": "MAINTAIN",
+            "subtitle": "Finishing Touches",
+            "text": "Keep your vehicle looking polished with quality applicators, microfibre cloths, chamois and sponges.",
+            "link_label": "SHOP APPLICATORS, CLOTHS, CHAMOIS AND SPONGES",
+            "link": "shopify://collections/applicators-cloths-chamois-and-sponges"
           }
         },
         "addon_1": {
