@@ -278,8 +278,8 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Quad Lock Phone Case",
-            "collection": "quad-lock-phone-cases"
+            "label": "Wash and Maintain",
+            "collection": "wash-and-maintain"
           }
         },
         "tab_speakers": {
