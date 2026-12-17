@@ -216,37 +216,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "music",
-            "title": "I want hands-free calls and music",
-            "link_label": "Explore Bluetooth kits",
-            "link": "shopify://collections/bluetooth-kits-and-accessories"
+            "icon": "check",
+            "title": "I want to keep my car clean and shiny",
+            "link_label": "Explore car care products",
+            "link": "shopify://collections/car-care"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "bolt",
-            "title": "I need to charge my phone on the go",
-            "link_label": "Explore phone chargers",
-            "link": "shopify://collections/phone-chargers"
+            "icon": "sun",
+            "title": "I want to protect my vehicle from excess heat",
+            "link_label": "Explore heat shields",
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "shield-check",
-            "title": "I want to protect my phone from everyday damage",
-            "link_label": "Explore Quad Lock phone cases",
-            "link": "shopify://collections/quad-lock-phone-cases"
+            "icon": "star",
+            "title": "I want to keep my car smelling fresh",
+            "link_label": "Explore air fresheners",
+            "link": "shopify://collections/air-fresheners"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "smartphone",
-            "title": "I want to protect my screen from scratches",
-            "link_label": "Explore Quad Lock screen protectors",
-            "link": "shopify://collections/quad-lock-screen-protectors"
+            "icon": "shield-check",
+            "title": "I want to restore or refresh my vehicle's paintwork",
+            "link_label": "Explore paint and aerosols",
+            "link": "shopify://collections/paint-and-aerosols"
           }
         }
       },
