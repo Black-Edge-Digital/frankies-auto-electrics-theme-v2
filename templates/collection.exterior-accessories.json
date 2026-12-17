@@ -356,11 +356,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/MOTO_BallAdaptor_600x600_1911-197.png",
-            "title": "MOUNT",
-            "subtitle": "Convenience",
-            "text": "Keep your phone securely mounted and positioned for easy navigation and everyday use.",
-            "link_label": "SHOP QUAD LOCK ACCESSORIES",
-            "link": "shopify://collections/quad-lock-accessories"
+            "title": "CLEAN",
+            "subtitle": "Everyday Cleaning",
+            "text": "Remove dirt, dust and road grime with quality car wash and cleaning products for a spotless finish.",
+            "link_label": "SHOP WASH AND MAINTAIN",
+            "link": "shopify://collections/wash-and-maintain"
           }
         },
         "step_2": {
