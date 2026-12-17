@@ -299,8 +299,8 @@
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Quad Lock Accessories",
-            "collection": "quad-lock-accessories"
+            "label": "Paint and Aerosols",
+            "collection": "paint-and-aerosols"
           }
         }
       },
