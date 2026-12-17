@@ -557,9 +557,9 @@
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/BRAND-scosche.png",
-            "title": "Scosche",
+            "title": "Car Builder",
             "text": "",
-            "link": "shopify://collections/scosche"
+            "link": "shopify://collections/car-builders"
           }
         },
         "brand_4": {
