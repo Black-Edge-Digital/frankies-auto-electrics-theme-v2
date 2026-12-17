@@ -564,9 +564,10 @@
         },
         "brand_3": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-dna.png",
+            "image": "shopify://shop_images/bg4_d2e09376-f521-4176-a78c-8110096d2627.webp",
             "title": "Fireball",
             "text": "",
             "link": "shopify://collections/fireball"
