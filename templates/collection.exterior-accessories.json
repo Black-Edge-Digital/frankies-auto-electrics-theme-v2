@@ -285,8 +285,8 @@
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Device Carry Pouches",
-            "collection": "device-carry-case"
+            "label": "Applicators, Cloths, Chamois and Sponges",
+            "collection": "applicators-cloths-chamois-and-sponges"
           }
         },
         "tab_subwoofers": {
