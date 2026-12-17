@@ -355,7 +355,7 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/MOTO_BallAdaptor_600x600_1911-197.png",
+            "image": "shopify://shop_images/FB2-SNWFM-500-01.webp",
             "title": "CLEAN",
             "subtitle": "Everyday Cleaning",
             "text": "Remove dirt, dust and road grime with quality car wash and cleaning products for a spotless finish.",
@@ -366,7 +366,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/QMC-IP16XL_1.jpg",
+            "image": "shopify://shop_images/pshs_01_PeelShield_Parent.jpg",
             "title": "PROTECT",
             "subtitle": "Lasting Protection",
             "text": "Help protect your vehicle against excess heat, rust and everyday road exposure with heat shields and protective coatings.",
@@ -377,7 +377,7 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/TOYUSB02QC.webp",
+            "image": "shopify://shop_images/carrep_heat_01_CARREP_HEP.jpg",
             "title": "REFRESH",
             "subtitle": "Paint Restoration",
             "text": "Restore and refresh your vehicle’s finish with automotive paints, primers and aerosols.",
