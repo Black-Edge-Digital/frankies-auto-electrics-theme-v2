@@ -552,14 +552,24 @@
             "link": "shopify://collections/bendix"
           }
         },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
         "brand_3": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-scosche.png",
-            "title": "Car Builder",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "Fireball",
             "text": "",
-            "link": "shopify://collections/car-builders"
+            "link": "shopify://collections/dna"
           }
         },
         "brand_4": {
@@ -592,16 +602,6 @@
             "link": "shopify://collections/gme"
           }
         },
-        "brand_7": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/BRAND-dna.png",
-            "title": "DNA",
-            "text": "",
-            "link": "shopify://collections/dna"
-          }
-        },
         "brand_8": {
           "type": "item",
           "settings": {
@@ -616,11 +616,11 @@
       "block_order": [
         "brand_1",
         "brand_2",
+        "brand_7",
         "brand_3",
         "brand_4",
         "brand_5",
         "brand_6",
-        "brand_7",
         "brand_8"
       ],
       "settings": {
