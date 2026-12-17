@@ -801,29 +801,29 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I choose the right phone accessories for my device?",
-            "answer": "<p>Consider your phone's make, model and everyday needs. Check product compatibility when choosing phone cases, screen protectors, chargers and mounting accessories.</p>"
+            "question": "How do I choose the right car care products for my vehicle?",
+            "answer": "<p>Consider your vehicle’s paint finish, surface condition and cleaning needs. We offer a range of car washes, detailing products, applicators and protective coatings to help keep your vehicle looking its best.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Can I add Bluetooth connectivity to my existing car audio system?",
-            "answer": "<p>Yes. Compatible Bluetooth kits and audio adaptors can add wireless music streaming and hands-free calling to your existing car audio system, depending on your vehicle and equipment.</p>"
+            "question": "What is the difference between heat shields and underbody sprays?",
+            "answer": "<p>Heat shields help reduce heat transfer from components such as exhaust systems, while suitable underbody sprays help protect against moisture, corrosion and road grime.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "Are Quad Lock accessories compatible with all phones?",
-            "answer": "<p>Quad Lock offers phone cases, screen protectors and mounting accessories for a range of popular smartphones. Check the product specifications to ensure compatibility with your device.</p>"
+            "question": "Are car care products safe for all paint finishes?",
+            "answer": "<p>Many car care products are suitable for modern automotive paint finishes. Always check the product specifications and application instructions to ensure suitability for your vehicle’s surface.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "What type of phone charger should I choose?",
-            "answer": "<p>Consider your device's charging requirements, connector type and where you plan to use it. We offer in-car chargers, wireless chargers and multi-port charging solutions to suit different needs.</p>"
+            "question": "What type of automotive paint or aerosol should I choose?",
+            "answer": "<p>Consider the surface material, existing paint finish and intended application. We offer automotive paints, primers and aerosols for surface preparation, touch-ups and restoration projects.</p>"
           }
         },
         "faq_6": {
@@ -845,8 +845,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose compatible phone accessories?",
-            "answer": "<p>Absolutely. Our team can help you find suitable phone cases, chargers, Bluetooth kits and mounting accessories based on your device, vehicle, lifestyle and budget. <strong>Get in touch</strong> or drop by either store to ask directly.</p>"
+            "question": "Can you help me choose the right exterior accessories?",
+            "answer": "<p>Absolutely. Our team can help you find suitable car care products, heat shields, protective coatings and automotive paints based on your vehicle, needs and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.</p>"
           }
         }
       },
