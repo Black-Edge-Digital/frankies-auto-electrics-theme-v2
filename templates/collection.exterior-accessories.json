@@ -378,11 +378,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/TOYUSB02QC.webp",
-            "title": "CHARGE",
-            "subtitle": "Reliable Power",
-            "text": "Keep your devices charged and ready with convenient in-car charging solutions for every journey.",
-            "link_label": "SHOP PHONE CHARGERS",
-            "link": "shopify://collections/phone-chargers"
+            "title": "REFRESH",
+            "subtitle": "Paint Restoration",
+            "text": "Restore and refresh your vehicle’s finish with automotive paints, primers and aerosols.",
+            "link_label": "SHOP PAINT AND AEROSOLS",
+            "link": "shopify://collections/paint-and-aerosols"
           }
         },
         "step_4": {
