@@ -606,10 +606,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-scosche.png",
-            "title": "Scosche",
+            "image": "shopify://shop_images/BRAND-Autobac-1200x300-3.png",
+            "title": "Autobacs",
             "text": "",
-            "link": "shopify://collections/scosche"
+            "link": "shopify://collections/autobacs"
           }
         }
       },
