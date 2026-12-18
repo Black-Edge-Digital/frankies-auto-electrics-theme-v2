@@ -151,11 +151,11 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "SHOP PHONE ACCESSORIES",
+        "heading": "SHOP EXTERIOR ACCESSORIES",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
-        "note": "Explore our range of phone accessories for your vehicle and lifestyle.",
+        "note": "Explore our range of exterior care, protection and paint solutions.",
         "card_style": "overlay",
         "columns": "3",
         "card_height": 280,
@@ -586,10 +586,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-quad-lock.png",
-            "title": "Quad Lock",
+            "image": "shopify://shop_images/brand-salty_captain.png",
+            "title": "Salty Captain",
             "text": "",
-            "link": "shopify://collections/quad-lock"
+            "link": "shopify://collections/salty-captain"
           }
         },
         "brand_6": {
