@@ -596,10 +596,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-gme.png",
-            "title": "GME",
+            "image": "shopify://shop_images/carbuilders-logo.webp",
+            "title": "Car Builders",
             "text": "",
-            "link": "shopify://collections/gme"
+            "link": "shopify://collections/car-builders"
           }
         },
         "brand_8": {
