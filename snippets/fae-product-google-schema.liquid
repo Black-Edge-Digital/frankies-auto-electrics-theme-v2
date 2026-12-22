@@ -83,7 +83,9 @@
       if variant.available
         assign schema_availability = 'InStock'
         if variant.inventory_management != blank and variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue'
-          if is_preorder
+          if product.gift_card? and product.id == 7867483488349
+            assign schema_availability = 'InStock'
+          elsif is_preorder
             assign schema_availability = 'PreOrder'
           elsif fae_supplier_in_stock
             assign schema_availability = "InStock"

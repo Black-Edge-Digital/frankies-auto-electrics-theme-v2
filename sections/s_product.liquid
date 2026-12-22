@@ -37,6 +37,11 @@
 
   assign product_status = product.metafields.woo.stock_status | downcase | replace: '_', '' | replace: '-', '' | replace: ' ', ''
   assign preorder_eta = product.metafields.custom.preorder_eta
+  assign fae_digital_gift = false
+  if product.gift_card? and product.id == 7867483488349
+    assign fae_digital_gift = true
+    assign product_status = ''
+  endif
 
   if product_status != blank
     if product_status == 'instock'
@@ -321,7 +326,7 @@
                         {%- comment -%} FAE conversion 29 Oct: no delivery line on Hertz and Audison (in store and best offer only) {%- endcomment -%}
                         {%- assign fae_v = product.vendor | downcase | strip -%}
                         {%- assign fae_show_taxes = block.settings.show_taxes -%}
-                        {%- if fae_v == 'hertz' or fae_v == 'audison' -%}{%- assign fae_show_taxes = false -%}{%- endif -%}
+                        {%- if fae_digital_gift or fae_v == 'hertz' or fae_v == 'audison' -%}{%- assign fae_show_taxes = false -%}{%- endif -%}
                         {%- comment -%} FAE gate 29 Oct: no delivery line where the product cannot be bought online or is pick up only {%- endcomment -%}
                         {%- if is_instore or is_instore_installation or is_clickcollect or is_cfp or is_call_to_order or is_cte or is_discontinued or is_oos or is_oos_show_rrp or is_soldout -%}{%- assign fae_show_taxes = false -%}{%- endif -%}
                         {% render 'product-price',
@@ -408,7 +413,7 @@
                   {% if block.settings.heading contains 'Shipping' %}
                     {%- comment -%} FAE 4 Nov: no Shipping information tab on Quad Lock {%- endcomment -%}
                     {%- assign fae_tab_v = product.vendor | downcase | strip -%}
-                    {% unless is_instore or fae_tab_v == 'quad lock' %}
+                    {% unless fae_digital_gift or is_instore or fae_tab_v == 'quad lock' %}
                       {% render 'product-collapse', block: block, product: product %}
                     {% endunless %}
                   {% else %}
@@ -422,7 +427,7 @@
                         </div>
                     {%- endif -%}
                 {% when 'free_ship_message' %}
-                    {%- if block.settings.message != blank -%}
+                    {%- if block.settings.message != blank and fae_digital_gift == false -%}
                         <div class="product-freeshipping-message">
                             <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.25 19.6848C8.25 20.5132 7.57843 21.1848 6.75 21.1848C5.92157 21.1848 5.25 20.5132 5.25 19.6848M8.25 19.6848C8.25 18.8564 7.57843 18.1848 6.75 18.1848C5.92157 18.1848 5.25 18.8564 5.25 19.6848M8.25 19.6848H14.25M5.25 19.6848H3.375C2.75368 19.6848 2.25 19.1811 2.25 18.5598V15.1853M19.5 19.6848C19.5 20.5132 18.8284 21.1848 18 21.1848C17.1716 21.1848 16.5 20.5132 16.5 19.6848M19.5 19.6848C19.5 18.8564 18.8284 18.1848 18 18.1848C17.1716 18.1848 16.5 18.8564 16.5 19.6848M19.5 19.6848L20.625 19.6848C21.2463 19.6848 21.7537 19.1805 21.7154 18.5604C21.5054 15.1528 20.3473 12.0017 18.5016 9.36765C18.1394 8.85073 17.5529 8.54255 16.9227 8.50797H14.25M16.5 19.6848H14.25M14.25 8.50797V7.5496C14.25 6.98211 13.8275 6.50202 13.263 6.44344C11.6153 6.27245 9.94291 6.18481 8.25 6.18481C6.55709 6.18481 4.88466 6.27245 3.23698 6.44344C2.67252 6.50202 2.25 6.98211 2.25 7.5496V15.1853M14.25 8.50797V15.1853M14.25 19.6848V15.1853M14.25 15.1853H2.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -537,7 +542,9 @@
                         assign fae_preorder_continue = true
                       endif
                     -%}
-                    {% if fae_preorder_continue %}
+                    {% if fae_digital_gift %}
+                      <p class="fae-instock-note" style="margin:14px 0;font-weight:700">Digital gift card. Sent by email, no postage.</p>
+                    {% elsif fae_preorder_continue %}
                       {%- assign fae_pb_text = product.metafields.custom.preorder_note.value | default: settings.preorder_banner_text -%}
                       {% render 'fae-preorder-banner',
                         heading: settings.preorder_banner_heading,
@@ -557,11 +564,13 @@
                     {%- comment -%} FAE 4 Dec 2026: generic back order and dispatch note (snippets/preorder-note.liquid). Skipped when the tagged pre order note above already shows. {%- endcomment -%}
                     {%- liquid
                       assign fae_pn_allow = false
-                      if product_status == blank or is_instock
-                        unless fae_preorder_continue or is_preorder
-                          assign fae_pn_allow = true
-                        endunless
-                      endif
+                      unless fae_digital_gift
+                        if product_status == blank or is_instock
+                          unless fae_preorder_continue or is_preorder
+                            assign fae_pn_allow = true
+                          endunless
+                        endif
+                      endunless
                       assign fae_pn_id = "b-preorder-note-" | append: block.id
                     -%}
                     {% render "preorder-note", product: product, variant: variant, allowed: fae_pn_allow, section_id: section.id, listener_id: fae_pn_id %}
@@ -693,12 +702,14 @@
                     
 
                 {% when 'variant_selector' %}
+                    {%- assign fae_variant_price_display = block.settings.price_display -%}
+                    {%- if fae_digital_gift -%}{%- assign fae_variant_price_display = 'none' -%}{%- endif -%}
                     {%- unless product.has_only_default_variant -%}
                         {% render 'product-variant-selector', 
                             picker_type: block.settings.picker_type,
                             color_swatches: block.settings.color_swatches,
                             buttons_columns: block.settings.swatches_grid_columns,
-                            price_display: block.settings.price_display,
+                            price_display: fae_variant_price_display,
                             product_form_id: product_form_id,
                             show_variant_image: block.settings.show_variant_image,
                             show_stock_alert: block.settings.show_stock_alert,
