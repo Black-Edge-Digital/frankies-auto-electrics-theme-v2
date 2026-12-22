@@ -14,8 +14,6 @@
     {% render 'price', product: product %}
 {% endcomment %}
 {%- assign cn = '#price' -%}
-{%- capture fae_rrp_mode -%}{%- render 'fae-rrp-mode', product: product, variant: variant, reference_only: rdc_display_rrp -%}{%- endcapture -%}
-{%- assign fae_rrp_mode = fae_rrp_mode | strip -%}
 
 {%- capture Price_range -%}
   <span class="{{ cn }}-value-range">&#8212;</span>
@@ -55,7 +53,7 @@
 
   assign price_variable_display = settings.product_price_variable_display
 
-  if fae_rrp_mode == blank and display_compare and target.compare_at_price and target.price_varies != true and target.compare_at_price > target.price
+  if display_compare and target.compare_at_price and target.price_varies != true and target.compare_at_price > target.price
     assign compare_price = target.compare_at_price
   endif
 
@@ -232,7 +230,7 @@
     <div class="{{ cn }}-inner">
       <div class="rdccc rdcdisplayrrp_price" style="display: none;"{% if rdc_display_rrp %} data-display-rrp="{{ rdc_display_rrp | escape }}"{% endif %}{% if compare_price %} data-compare-price="{{ compare_price | escape }}"{% endif %}></div>
       {%- if rdc_display_rrp != true -%}
-      <div class="{{ cn }}-item @regular {% if fae_rrp_mode == blank %}{% if target.compare_at_price > target.price or discount_code %}@on-sale{% endif %}{% endif %} {% if target.price_varies == true %}@variable{% endif %}">
+      <div class="{{ cn }}-item @regular {% if target.compare_at_price > target.price or discount_code %}@on-sale{% endif %} {% if target.price_varies == true %}@variable{% endif %}">
         <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
           {%- if compare_price -%}
             {{ 'products.product.price.sale_price' | t }}
@@ -278,7 +276,7 @@
             {% endif %}
       {% endif %} {% endcomment %}
 
-      {% if discount_code == true and fae_rrp_mode == blank %}
+      {% if discount_code == true %}
 
         <div class="{{ cn }}-item @compare">
           <dt class="{{ cn }}-item-heading {% unless show_titles %}visually-hidden{% endunless %}">
@@ -343,8 +341,6 @@
           {% endif %}
       </div>
     {%- endif -%}
-  
-    {% render 'fae-verified-rrp', product: product, variant: variant, reference_only: rdc_display_rrp %}
 
     {% if display_units %}
         {% render 'unit-price', variant: unit_target %}
