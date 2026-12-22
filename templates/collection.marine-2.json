@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/Batteries_Landing_Banner.png",
-        "mobile_image": "shopify://shop_images/Batteries_Landing_Banner_Mobile.png",
+        "image": "shopify://shop_images/marine_hero_banner.png",
+        "mobile_image": "shopify://shop_images/marine_hero_mobile_banner.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "BATTERIES",
-        "text": "<p><strong>Reliable Power. Wherever Life Takes You.</strong><br/>A wide range of batteries for cars, 4WDs, caravans, boats and more. From everyday starting power to deep cycle and specialty batteries, we'll help you find the right solution for your vehicle or setup.</p>",
+        "heading": "MARINE",
+        "text": "<p><strong>Reliable Gear. Better Adventures on the Water.</strong><br/>Marine audio, communication and boating accessories built for life on the water. Tough, reliable and designed to handle the elements, so you can enjoy every trip with confidence.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT ARE THE DIFFERENT TYPES OF BATTERIES?",
-        "text": "<p>Batteries are available in different types to suit how you use your vehicle or equipment, including <a href=\"/collections/carautomotive-batteries\" title=\"Car/Automotive Batteries\">car/automotive batteries</a>, <a href=\"/collections/deep-cycle-batteries\" title=\"Deep Cycle Batteries\">deep cycle batteries</a>, <a href=\"/collections/marine-batteries\" title=\"Marine Batteries\">marine batteries</a>, <a href=\"/collections/electric-vehicle-batteries\" title=\"Electric Vehicle Batteries\">electric vehicle batteries</a>, <a href=\"/collections/general-purpose-batteries\" title=\"General Purpose Batteries\">general purpose batteries</a>, <a href=\"/collections/motorcycle-batteries\" title=\"Motorcycle Batteries\">motorcycle batteries</a> and <a href=\"/collections/coin-batteries\" title=\"Coin Batteries\">coin batteries</a>.</p>",
+        "heading": "WHAT IS MARINE AUDIO AND EQUIPMENT?",
+        "text": "<p>Marine audio and equipment are made for boating and water use, designed to handle harsh marine conditions like salt, sun and moisture, including <a href=\"/collections/marine-headunits-and-accessories\" title=\"Marine Headunits and Accessories\">marine headunits</a>, <a href=\"/collections/marine-speakers-and-accessories\" title=\"Marine Speakers and Accessories\">marine speakers</a>, <a href=\"/collections/marine-amplifiers\" title=\"Marine Amplifiers\">marine amplifiers</a>, <a href=\"/collections/marine-subwoofers\" title=\"Marine Subwoofers\">marine subwoofers</a>, <a href=\"/collections/vhf-radios\" title=\"VHF Radios\">VHF radios</a> and <a href=\"/collections/marine-accessories\" title=\"Marine Accessories\">marine accessories.</a></p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
