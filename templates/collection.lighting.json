@@ -622,20 +622,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/brand-mb_quart.png",
-            "title": "MB Quart",
+            "image": "shopify://shop_images/BRAND-stedi.png",
+            "title": "Stedi",
             "text": "",
-            "link": "shopify://collections/mb-quart"
+            "link": "shopify://collections/stedi"
           }
         },
         "brand_8": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-stinger.png",
-            "title": "Stinger",
+            "image": "shopify://shop_images/BRAND-ultra-vision-lighting.png",
+            "title": "Ultra Vision Lighting",
             "text": "",
-            "link": "shopify://collections/stinger"
+            "link": "shopify://collections/ultra-vision-lighting"
           }
         }
       },
