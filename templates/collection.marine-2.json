@@ -827,15 +827,15 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I choose the right battery for my vehicle?",
-            "answer": "<p>Check your vehicle's make, model, year and battery specifications, including size, capacity and starting power. Our team can help you find a suitable replacement for your vehicle.</p>"
+            "question": "How do I choose the right marine audio system for my boat?",
+            "answer": "<p>Consider your boat's size, available installation space and audio preferences. Our team can help you find the right marine head unit, speakers, amplifiers and subwoofers for your setup.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Do you sell battery chargers and accessories?",
-            "answer": "<p>Yes. We stock battery chargers, maintainers, battery boxes, isolators and monitoring accessories to help you charge, protect and maintain your battery system.</p>"
+            "question": "Do you sell VHF radios and marine accessories?",
+            "answer": "<p>Yes, we stock a range of VHF radios, marine antennas, audio controllers and essential accessories to enhance your boating experience.</p>"
           }
         },
         "faq_5": {
@@ -848,8 +848,8 @@
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Can I have batteries delivered to my location?",
-            "answer": "<p>For safety reasons and due to battery transport requirements, most of our batteries are available for in-store pickup only. Delivery is available for selected batteries and locations. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> with our team to confirm delivery availability or arrange collection from our Albion Park Rail or South Nowra store.</p>"
+            "question": "Can I have marine products delivered to my location?",
+            "answer": "<p>We offer Australia-wide delivery on eligible marine audio equipment, VHF radios and accessories. Delivery options may vary depending on the product and your location.</p>"
           }
         },
         "faq_6": {
@@ -871,8 +871,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose and install the right battery?",
-            "answer": "<p>Absolutely. Our team can help you find a suitable battery based on your vehicle, equipment, power requirements and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by our Albion Park Rail or South Nowra store for expert advice and installation options.</p>"
+            "question": "Can you help me choose and install marine audio equipment?",
+            "answer": "<p>Yes, our team can help you select compatible marine audio equipment and discuss professional installation options at our Albion Park Rail and South Nowra stores.</p>"
           }
         }
       },
