@@ -1969,7 +1969,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Shown above Add to cart on products tagged pre-order that are at zero stock and set to continue selling. With a Preorder ETA (custom.preorder_eta) the text is: Preorder until [ETA]. Orders placed now dispatch once stock resumes from [ETA]. Without one, the text below is shown. A product note (custom.preorder_note) overrides both."
+        "content": "Shown above Add to cart on products tagged pre-order that are at zero stock and set to continue selling. With a Preorder ETA (custom.preorder_eta) the text is: Preorder until [ETA]. Orders placed now dispatch once stock resumes from [ETA]. Without one, the text below is shown. A product note (custom.preorder_note) overrides both. The ETA must be an exact date (14 January 2027): once it has passed, or if it is not an exact date, the banner is hidden and the normal back order note and Add to cart button show."
       },
       {
         "type": "text",

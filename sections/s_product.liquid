@@ -542,6 +542,12 @@
                         assign fae_preorder_continue = true
                       endif
                     -%}
+                    {%- comment -%} FAE 23 Dec 2026 (Theo): once the Preorder ETA has passed (or isn't an exact date) the pre-order banner goes and the normal back-order note shows. {%- endcomment -%}
+                    {%- if fae_preorder_continue -%}
+                      {%- capture fae_pb_state -%}{%- render 'fae-preorder-state', product: product -%}{%- endcapture -%}
+                      {%- assign fae_pb_state = fae_pb_state | strip -%}
+                      {%- if fae_pb_state == 'expired' or fae_pb_state == 'unreadable' -%}{%- assign fae_preorder_continue = false -%}{%- endif -%}
+                    {%- endif -%}
                     {% if fae_digital_gift %}
                       <p class="fae-instock-note" style="margin:14px 0;font-weight:700">Digital gift card. Sent by email, no postage.</p>
                     {% elsif fae_preorder_continue %}
