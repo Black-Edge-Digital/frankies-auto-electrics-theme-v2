@@ -592,20 +592,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-hertz.png",
-            "title": "Hertz",
+            "image": "shopify://shop_images/BRAND-great-whites.png",
+            "title": "Great Whites",
             "text": "",
-            "link": "shopify://collections/hertz"
+            "link": "shopify://collections/great-whites"
           }
         },
         "brand_5": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/shop-by-brand-rockford-fosgate.png",
-            "title": "Rockford Fosgate",
+            "image": "shopify://shop_images/BRAND-hulk-4x4-1.png",
+            "title": "Hulk 4x4",
             "text": "",
-            "link": "shopify://collections/rockford-fosgate"
+            "link": "shopify://collections/hulk-4x4"
           }
         },
         "brand_6": {
