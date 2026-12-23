@@ -562,10 +562,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-clarion.png",
-            "title": "Clarion",
+            "image": "shopify://shop_images/BRAND-aerpro.png",
+            "title": "Aerpro",
             "text": "",
-            "link": "shopify://collections/clarion"
+            "link": "shopify://collections/aerpro"
           }
         },
         "brand_2": {
@@ -582,10 +582,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-fusion.png",
-            "title": "Fusion",
+            "image": "shopify://shop_images/BRAND-ecco.png",
+            "title": "ECCO",
             "text": "",
-            "link": "shopify://collections/fusion"
+            "link": "shopify://collections/ecco"
           }
         },
         "brand_4": {
