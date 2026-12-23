@@ -827,29 +827,29 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I choose the right marine audio system for my boat?",
-            "answer": "<p>Consider your boat's size, available installation space and audio preferences. Our team can help you find the right marine head unit, speakers, amplifiers and subwoofers for your setup.</p>"
+            "question": "What's the difference between LED and halogen lights?",
+            "answer": "<p>LED lights are generally more energy-efficient and longer lasting, while halogen globes are a cost-effective option for everyday replacements. The right choice depends on your vehicle, lighting requirements and budget.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Do you sell VHF radios and marine accessories?",
-            "answer": "<p>Yes, we stock a range of VHF radios, marine antennas, audio controllers and essential accessories to enhance your boating experience.</p>"
+            "question": "Can I replace my halogen globes with LED globes?",
+            "answer": "<p>It depends on your vehicle's headlight housing, electrical system and applicable Australian road regulations. Speak with our team to find a compatible lighting upgrade for your vehicle.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "What's the difference between starting and deep cycle batteries?",
-            "answer": "<p>Starting batteries deliver a short burst of power to start your engine, while deep cycle batteries provide sustained power for applications such as caravans, camping equipment and off-grid systems.</p>"
+            "question": "What do I need to install driving lights on my vehicle?",
+            "answer": "<p>You'll typically need compatible driving lights, mounting brackets, a wiring harness and a relay. Our team can help you select the right components for a secure and reliable installation.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Can I have marine products delivered to my location?",
-            "answer": "<p>We offer Australia-wide delivery on eligible marine audio equipment, VHF radios and accessories. Delivery options may vary depending on the product and your location.</p>"
+            "question": "What lighting do I need for my trailer or caravan?",
+            "answer": "<p>Depending on its size and configuration, your trailer or caravan may require tail lights, brake lights, indicators, number plate lights, clearance lights and reflectors. We stock a range of lighting solutions to suit different towing setups.</p>"
           }
         },
         "faq_6": {
@@ -871,8 +871,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose and install marine audio equipment?",
-            "answer": "<p>Yes, our team can help you select compatible marine audio equipment and discuss professional installation options at our Albion Park Rail and South Nowra stores.</p>"
+            "question": "Can Frankies Auto Electrics install my lighting setup?",
+            "answer": "<p>Yes. Our team can professionally install driving lights, light bars and other automotive lighting accessories at our Albion Park Rail and South Nowra stores. <a href=\"/pages/contact\" title=\"Contact\">Get in touch</a> or visit either store to book a time.</p>"
           }
         }
       },
