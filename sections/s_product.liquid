@@ -560,7 +560,7 @@
                         assign fae_pb_festive = false
                         if fae_pb_text == blank
                           if fae_pb_eta != blank
-                            assign fae_pb_text = 'Ships from ' | append: fae_pb_eta | append: '.'
+                            assign fae_pb_text = 'Preorder until ' | append: fae_pb_eta | append: '. Orders placed now dispatch once stock resumes from ' | append: fae_pb_eta | append: '.'
                             assign fae_pb_festive = settings.preorder_banner_festive
                           else
                             assign fae_pb_text = settings.preorder_banner_text
