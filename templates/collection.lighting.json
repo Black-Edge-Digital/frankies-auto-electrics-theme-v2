@@ -392,44 +392,44 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/MA4B-1.webp",
-            "title": "CONNECT",
-            "subtitle": "Seamless Entertainment",
-            "text": "Start with a marine headunit to control your music and entertainment on board.",
-            "link_label": "SHOP MARINE HEADUNITS",
-            "link": "shopify://collections/marine-head-units"
+            "image": "shopify://shop_images/auxiliary-lighting_led-autolamps_MAXILAMPC3XRW_1.jpg",
+            "title": "CHOOSE",
+            "subtitle": "The Right Lighting",
+            "text": "Choose the right LED or halogen lights to suit your vehicle and driving needs.",
+            "link_label": "SHOP LED LIGHTING",
+            "link": "shopify://collections/led-lighting"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/1-9e0d4ab819-9py7bix.webp",
-            "title": "LISTEN",
-            "subtitle": "Clear, Powerful Sound",
-            "text": "Enjoy your favourite music with speakers designed for marine conditions.",
-            "link_label": "SHOP MARINE SPEAKERS",
-            "link": "shopify://collections/marine-speakers"
+            "image": "shopify://shop_images/stedi-number-plate-led-light-mount-bracket.webp",
+            "title": "MOUNT",
+            "subtitle": "Secure and Reliable Fit",
+            "text": "Keep your driving lights securely in place with compatible brackets and mounts.",
+            "link_label": "SHOP BRACKETS AND MOUNTS",
+            "link": "shopify://collections/driving-light-brackets-and-mounts"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/PM300X1-1.webp",
-            "title": "AMPLIFY",
-            "subtitle": "Enhanced Audio Performance",
-            "text": "Boost your sound with a quality marine amplifier.",
-            "link_label": "SHOP MARINE AMPLIFIERS",
-            "link": "shopify://collections/marine-amplifiers"
+            "image": "shopify://shop_images/RBWKD-_2.webp",
+            "title": "CONNECT",
+            "subtitle": "Reliable Power Connection",
+            "text": "Complete your installation with quality wiring, connectors and lighting accessories.",
+            "link_label": "SHOP LIGHTING ACCESSORIES",
+            "link": "shopify://collections/lighting-accessories"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/ALF103-1.webp",
+            "image": "shopify://shop_images/03-313.webp",
             "title": "ENHANCE",
-            "subtitle": "Deep, Rich Bass",
-            "text": "Complete your audio setup with a marine subwoofer for a fuller listening experience.",
-            "link_label": "SHOP MARINE SUBWOOFERS",
+            "subtitle": "Improved Road Visibility",
+            "text": "Enhance your vehicle or trailer's visibility with quality reflectors for added safety.",
+            "link_label": "SHOP REFLECTORS",
             "link": "shopify://collections/marine-subwoofers"
           }
         },
