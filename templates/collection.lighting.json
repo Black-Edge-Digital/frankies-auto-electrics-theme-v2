@@ -503,23 +503,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/MARINE_AUDIO_-_Banner_d31c9a85-c3e3-4306-aefd-528d8ea07c18.png",
-            "eyebrow": "MARINE SPEAKERS",
-            "title": "SOUND WITHOUT LIMITS.",
-            "text": "Enjoy powerful, crystal-clear sound on the water with marine audio gear built for the elements.",
-            "button_label": "SHOP MARINE SPEAKERS",
-            "link": "shopify://collections/marine-speakers"
+            "image": "shopify://shop_images/LED_DRIVING_LIGHTS_-1.png",
+            "eyebrow": "LED DRIVING LIGHTS",
+            "title": "POWER, RANGE AND RELIABILITY.",
+            "text": "Light up the road ahead with powerful LED driving lights built for long-distance visibility and demanding driving conditions.",
+            "button_label": "SHOP DRIVING LIGHTS",
+            "link": "shopify://collections/driving-lights"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/VHF_RADIOS_-_Banner.png",
-            "eyebrow": "VHF RADIOS",
-            "title": "STAY CONNECTED. EXPLORE WITH CONFIDENCE.",
-            "text": "Enjoy greater peace of mind on the water with reliable marine VHF radios built for clear communication and safer boating adventures.",
-            "button_label": "SHOP VHF RADIOS",
-            "link": "shopify://collections/vhf-radios"
+            "image": "shopify://shop_images/TRAILER_LIGHTING.png",
+            "eyebrow": "TRAILER LIGHTING",
+            "title": "SAFE, LEGAL AND ROAD-READY.",
+            "text": "Keep your trailer visible with reliable tail lights, indicators and reflectors designed for everyday towing and demanding road conditions.",
+            "button_label": "SHOP TRAILER LIGHTING",
+            "link": "shopify://collections/caravan-and-trailer-led-lights"
           }
         },
         "promo_4": {
