@@ -205,7 +205,7 @@
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/MARINE_ACCESSORIES.png",
+            "image": "shopify://shop_images/MARINE_ACCESSORIES_3b9be6a4-dc6d-471e-9973-389ba9be7f5a.png",
             "eyebrow": "",
             "title": "MARINE ACCESSORIES",
             "text": "Essential gear for better boating adventures.",
@@ -392,45 +392,45 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/supercharge-mf66h-01-main.png",
-            "title": "CHOOSE",
-            "subtitle": "Reliable Power",
-            "text": "Find the right battery type and capacity for your vehicle, equipment or application.",
-            "link_label": "SHOP AUTOMOTIVE BATTERIES",
-            "link": "shopify://collections/carautomotive-batteries"
+            "image": "shopify://shop_images/MA4B-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Seamless Entertainment",
+            "text": "Start with a marine headunit to control your music and entertainment on board.",
+            "link_label": "SHOP MARINE HEADUNITS",
+            "link": "shopify://collections/marine-head-units"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/ctek-mxs-5-0-5a-12v-charger-2.webp",
-            "title": "CHARGE",
-            "subtitle": "Optimal Performance",
-            "text": "Keep your battery charged and ready to go with quality battery chargers and maintainers.",
-            "link_label": "SHOP BATTERY CHARGERS",
-            "link": "shopify://collections/battery-chargers"
+            "image": "shopify://shop_images/1-9e0d4ab819-9py7bix.webp",
+            "title": "LISTEN",
+            "subtitle": "Clear, Powerful Sound",
+            "text": "Enjoy your favourite music with speakers designed for marine conditions.",
+            "link_label": "SHOP MARINE SPEAKERS",
+            "link": "shopify://collections/marine-speakers"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/TDR17012-3.jpg",
-            "title": "MONITOR",
-            "subtitle": "Power Management",
-            "text": "Stay informed about your battery's health, charge level and performance with reliable monitoring solutions.",
-            "link_label": "SHOP BATTERY MONITORS",
-            "link": "shopify://collections/battery-controllers-and-monitors"
+            "image": "shopify://shop_images/PM300X1-1.webp",
+            "title": "AMPLIFY",
+            "subtitle": "Enhanced Audio Performance",
+            "text": "Boost your sound with a quality marine amplifier.",
+            "link_label": "SHOP MARINE AMPLIFIERS",
+            "link": "shopify://collections/marine-amplifiers"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/ALF103-1.webp",
-            "title": "PROTECT",
-            "subtitle": "Safe & Secure Setup",
-            "text": "Protect your battery and complete your setup with battery boxes, brackets and isolators.",
-            "link_label": "SHOP BATTERY ACCESSORIES",
-            "link": "shopify://collections/battery-accessories"
+            "title": "ENHANCE",
+            "subtitle": "Deep, Rich Bass",
+            "text": "Complete your audio setup with a marine subwoofer for a fuller listening experience.",
+            "link_label": "SHOP MARINE SUBWOOFERS",
+            "link": "shopify://collections/marine-subwoofers"
           }
         },
         "addon_1": {
@@ -477,7 +477,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Start with essential replacements and routine maintenance to keep your vehicle performing at its best.",
+        "note": "Create your ideal marine audio system with quality components built for life on the water.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
