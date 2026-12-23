@@ -30,8 +30,8 @@
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "MARINE",
-        "text": "<p><strong>Reliable Gear. Better Adventures on the Water.</strong><br/>Marine audio, communication and boating accessories built for life on the water. Tough, reliable and designed to handle the elements, so you can enjoy every trip with confidence.</p>",
+        "heading": "LIGHTING",
+        "text": "<p><strong>See Further. Drive with Confidence.</strong><br/>High-performance lighting for work, play and everyday driving. From driving lights and light bars to halogen and LED upgrades, we've got the right gear to light the way.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT IS MARINE AUDIO AND EQUIPMENT?",
-        "text": "<p>Marine audio and equipment are made for boating and water use, designed to handle harsh marine conditions like salt, sun and moisture, including <a href=\"/collections/marine-headunits-and-accessories\" title=\"Marine Headunits and Accessories\">marine headunits</a>, <a href=\"/collections/marine-speakers-and-accessories\" title=\"Marine Speakers and Accessories\">marine speakers</a>, <a href=\"/collections/marine-amplifiers\" title=\"Marine Amplifiers\">marine amplifiers</a>, <a href=\"/collections/marine-subwoofers\" title=\"Marine Subwoofers\">marine subwoofers</a>, <a href=\"/collections/vhf-radios\" title=\"VHF Radios\">VHF radios</a> and <a href=\"/collections/marine-accessories\" title=\"Marine Accessories\">marine accessories.</a></p>",
+        "heading": "WHAT IS AUTOMOTIVE LIGHTING?",
+        "text": "<p>Automotive lighting includes a range of lights and accessories that improve visibility, safety and style, including <a href=\"/collections/driving-light-brackets-and-mounts\" title=\"Driving Light Brackets and Mounts\">driving light brackets and mounts</a>, <a href=\"/collections/halogen-globes\" title=\"Halogen Globes\">halogen globes</a>, <a href=\"/collections/lighting-accessories\" title=\"Lighting Accessories\">lighting accessories</a>, <a href=\"/collections/led-lighting\" title=\"LED Lighting\">LED lighting</a>, <a href=\"/collections/reflectors\" title=\"Reflectors\">reflectors</a>, and <a href=\"/collections/flashlights\" title=\"Flashlights\">flashlights</a>.</p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
