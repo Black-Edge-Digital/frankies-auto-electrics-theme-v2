@@ -205,7 +205,7 @@
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/MARINE_ACCESSORIES_3b9be6a4-dc6d-471e-9973-389ba9be7f5a.png",
+            "image": "shopify://shop_images/FLASHLIGHTS.png",
             "eyebrow": "",
             "title": "FLASHLIGHTS",
             "text": "Portable lighting whenever you need it.",
@@ -254,9 +254,9 @@
           "type": "option",
           "settings": {
             "icon": "volume",
-            "title": "I want to upgrade my boat's entertainment system.",
-            "link_label": "Explore marine headunits",
-            "link": "shopify://collections/marine-headunits-and-accessories"
+            "title": "I want brighter lighting for better visibility on the road.",
+            "link_label": "Explore LED lighting",
+            "link": "shopify://collections/led-lighting"
           }
         },
         "option_2": {
