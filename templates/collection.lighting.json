@@ -1,0 +1,921 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/marine_hero_banner.png",
+        "mobile_image": "shopify://shop_images/marine_hero_mobile_banner.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "MARINE",
+        "text": "<p><strong>Reliable Gear. Better Adventures on the Water.</strong><br/>Marine audio, communication and boating accessories built for life on the water. Tough, reliable and designed to handle the elements, so you can enjoy every trip with confidence.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT IS MARINE AUDIO AND EQUIPMENT?",
+        "text": "<p>Marine audio and equipment are made for boating and water use, designed to handle harsh marine conditions like salt, sun and moisture, including <a href=\"/collections/marine-headunits-and-accessories\" title=\"Marine Headunits and Accessories\">marine headunits</a>, <a href=\"/collections/marine-speakers-and-accessories\" title=\"Marine Speakers and Accessories\">marine speakers</a>, <a href=\"/collections/marine-amplifiers\" title=\"Marine Amplifiers\">marine amplifiers</a>, <a href=\"/collections/marine-subwoofers\" title=\"Marine Subwoofers\">marine subwoofers</a>, <a href=\"/collections/vhf-radios\" title=\"VHF Radios\">VHF radios</a> and <a href=\"/collections/marine-accessories\" title=\"Marine Accessories\">marine accessories.</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/marine_headunits_and_accessories.png",
+            "eyebrow": "",
+            "title": "MARINE HEADUNITS AND ACCESSORIES",
+            "text": "Enjoy seamless entertainment on the water.",
+            "button_label": "",
+            "link": "shopify://collections/marine-headunits-and-accessories"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png",
+            "eyebrow": "",
+            "title": "MARINE SPEAKERS AND ACCESSORIES",
+            "text": "Clear, powerful sound for every adventure.",
+            "button_label": "",
+            "link": "shopify://collections/marine-speakers-and-accessories"
+          }
+        },
+        "cat_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/MARINE_AMPLIFIERS.png",
+            "eyebrow": "",
+            "title": "MARINE AMPLIFIERS",
+            "text": "Boost your marine audio performance.",
+            "button_label": "",
+            "link": "shopify://collections/marine-amplifiers"
+          }
+        },
+        "card_XKUHBX": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Motorcycle_Batteries.png",
+            "eyebrow": "",
+            "title": "MARINE SUBWOOFERS",
+            "text": "Deep, rich bass built for the water.",
+            "button_label": "",
+            "link": "shopify://collections/motorcycle-batteries"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "card_XKUHBX"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP MARINE",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our range of marine audio, communication and boating accessories.",
+        "card_style": "overlay",
+        "columns": "3",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/MARINE_SUBWOOFERS.png",
+            "eyebrow": "",
+            "title": "MARINE SUBWOOFERS",
+            "text": "Long-lasting power for your next adventure.",
+            "button_label": "",
+            "link": "shopify://collections/marine-subwoofers"
+          }
+        },
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/VHF_RADIOS.png",
+            "eyebrow": "",
+            "title": "VHF RADIOS",
+            "text": "Stay connected wherever you sail.",
+            "button_label": "",
+            "link": "shopify://collections/vhf-radios"
+          }
+        },
+        "sub_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/MARINE_ACCESSORIES_3b9be6a4-dc6d-471e-9973-389ba9be7f5a.png",
+            "eyebrow": "",
+            "title": "MARINE ACCESSORIES",
+            "text": "Essential gear for better boating adventures.",
+            "button_label": "",
+            "link": "shopify://collections/marine-accessories"
+          }
+        },
+        "sub_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Battery_Accessories.png",
+            "eyebrow": "",
+            "title": "Battery Accessories",
+            "text": "Charge, protect and maintain your battery.",
+            "button_label": "",
+            "link": "shopify://collections/battery-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "sub_2",
+        "sub_1",
+        "sub_3",
+        "sub_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "3",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "volume",
+            "title": "I want to upgrade my boat's entertainment system.",
+            "link_label": "Explore marine headunits",
+            "link": "shopify://collections/marine-headunits-and-accessories"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "speaker",
+            "title": "I want clearer, more powerful sound on the water.",
+            "link_label": "Explore marine speakers",
+            "link": "shopify://collections/marine-speakers-and-accessories"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "play",
+            "title": "I need reliable communication while boating.",
+            "link_label": "Explore VHF radios",
+            "link": "shopify://collections/vhf-radios"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "chip",
+            "title": "I want to equip my boat with essential accessories.",
+            "link_label": "Explore marine accessories",
+            "link": "shopify://collections/marine-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Marine Headunit",
+            "collection": "marine-head-units"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Marine Speakers",
+            "collection": "marine-speakers"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Marine Amplifier",
+            "collection": "marine-amplifiers"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Marine Subwoofer",
+            "collection": "marine-subwoofers"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/marine_lifestyle_banner.png",
+        "mobile_image": "shopify://shop_images/marine_lifestyle_mobile_banner.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "BETTER SOUND. RELIABLE COMMUNICATION. GREATER ADVENTURES.",
+        "heading": "BUILT FOR LIFE ON THE WATER.",
+        "heading_size": "medium",
+        "text": "<p>From weekend fishing trips to offshore adventures, enhance your boating experience with quality marine audio, reliable communication and essential boating accessories.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MA4B-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Seamless Entertainment",
+            "text": "Start with a marine headunit to control your music and entertainment on board.",
+            "link_label": "SHOP MARINE HEADUNITS",
+            "link": "shopify://collections/marine-head-units"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/1-9e0d4ab819-9py7bix.webp",
+            "title": "LISTEN",
+            "subtitle": "Clear, Powerful Sound",
+            "text": "Enjoy your favourite music with speakers designed for marine conditions.",
+            "link_label": "SHOP MARINE SPEAKERS",
+            "link": "shopify://collections/marine-speakers"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/PM300X1-1.webp",
+            "title": "AMPLIFY",
+            "subtitle": "Enhanced Audio Performance",
+            "text": "Boost your sound with a quality marine amplifier.",
+            "link_label": "SHOP MARINE AMPLIFIERS",
+            "link": "shopify://collections/marine-amplifiers"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ALF103-1.webp",
+            "title": "ENHANCE",
+            "subtitle": "Deep, Rich Bass",
+            "text": "Complete your audio setup with a marine subwoofer for a fuller listening experience.",
+            "link_label": "SHOP MARINE SUBWOOFERS",
+            "link": "shopify://collections/marine-subwoofers"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "speaker",
+            "title": "Automotive Batteries",
+            "subtitle": "Everyday Starting Power",
+            "link": "shopify://collections/speakers"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "volume",
+            "title": "Headphones",
+            "subtitle": "Personal Listening",
+            "link": "shopify://collections/headphones"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "sliders",
+            "title": "Portable Speakers",
+            "subtitle": "Sound on the Go",
+            "link": "shopify://collections/portable-speakers"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Create your ideal marine audio system with quality components built for life on the water.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/MARINE_AUDIO_-_Banner_d31c9a85-c3e3-4306-aefd-528d8ea07c18.png",
+            "eyebrow": "MARINE SPEAKERS",
+            "title": "SOUND WITHOUT LIMITS.",
+            "text": "Enjoy powerful, crystal-clear sound on the water with marine audio gear built for the elements.",
+            "button_label": "SHOP MARINE SPEAKERS",
+            "link": "shopify://collections/marine-speakers"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/VHF_RADIOS_-_Banner.png",
+            "eyebrow": "VHF RADIOS",
+            "title": "STAY CONNECTED. EXPLORE WITH CONFIDENCE.",
+            "text": "Enjoy greater peace of mind on the water with reliable marine VHF radios built for clear communication and safer boating adventures.",
+            "button_label": "SHOP VHF RADIOS",
+            "link": "shopify://collections/vhf-radios"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-clarion.png",
+            "title": "Clarion",
+            "text": "",
+            "link": "shopify://collections/clarion"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-fusion.png",
+            "title": "Fusion",
+            "text": "",
+            "link": "shopify://collections/fusion"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-hertz.png",
+            "title": "Hertz",
+            "text": "",
+            "link": "shopify://collections/hertz"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/shop-by-brand-rockford-fosgate.png",
+            "title": "Rockford Fosgate",
+            "text": "",
+            "link": "shopify://collections/rockford-fosgate"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/brand-jl_audio.png",
+            "title": "JL Audio",
+            "text": "",
+            "link": "shopify://collections/jl-audio"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/brand-mb_quart.png",
+            "title": "MB Quart",
+            "text": "",
+            "link": "shopify://collections/mb-quart"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-stinger.png",
+            "title": "Stinger",
+            "text": "",
+            "link": "shopify://collections/stinger"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the right marine audio system for my boat?",
+            "answer": "<p>Consider your boat's size, available installation space and audio preferences. Our team can help you find the right marine head unit, speakers, amplifiers and subwoofers for your setup.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you sell VHF radios and marine accessories?",
+            "answer": "<p>Yes, we stock a range of VHF radios, marine antennas, audio controllers and essential accessories to enhance your boating experience.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What's the difference between starting and deep cycle batteries?",
+            "answer": "<p>Starting batteries deliver a short burst of power to start your engine, while deep cycle batteries provide sustained power for applications such as caravans, camping equipment and off-grid systems.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I have marine products delivered to my location?",
+            "answer": "<p>We offer Australia-wide delivery on eligible marine audio equipment, VHF radios and accessories. Delivery options may vary depending on the product and your location.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help me choose and install marine audio equipment?",
+            "answer": "<p>Yes, our team can help you select compatible marine audio equipment and discuss professional installation options at our Albion Park Rail and South Nowra stores.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
