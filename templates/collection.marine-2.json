@@ -118,29 +118,29 @@
             "title": "MARINE HEADUNITS AND ACCESSORIES",
             "text": "Enjoy seamless entertainment on the water.",
             "button_label": "",
-            "link": "shopify://collections/carautomotive-batteries"
+            "link": "shopify://collections/marine-headunits-and-accessories"
           }
         },
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Electric_Vehicle_Batteries.png",
+            "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png",
             "eyebrow": "",
             "title": "MARINE SPEAKERS AND ACCESSORIES",
             "text": "Clear, powerful sound for every adventure.",
             "button_label": "",
-            "link": "shopify://collections/electric-vehicle-batteries"
+            "link": "shopify://collections/marine-speakers-and-accessories"
           }
         },
         "cat_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/General_Purpose_Batteries.png",
+            "image": "shopify://shop_images/MARINE_AMPLIFIERS.png",
             "eyebrow": "",
             "title": "MARINE AMPLIFIERS",
             "text": "Boost your marine audio performance.",
             "button_label": "",
-            "link": "shopify://collections/general-purpose-batteries"
+            "link": "shopify://collections/marine-amplifiers"
           }
         },
         "card_XKUHBX": {
@@ -183,34 +183,34 @@
         "sub_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Deep_Cycle_Batteries.png",
+            "image": "shopify://shop_images/MARINE_SUBWOOFERS.png",
             "eyebrow": "",
             "title": "MARINE SUBWOOFERS",
             "text": "Long-lasting power for your next adventure.",
             "button_label": "",
-            "link": "shopify://collections/deep-cycle-batteries"
+            "link": "shopify://collections/marine-subwoofers"
           }
         },
         "sub_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Marine_Batteries.png",
+            "image": "shopify://shop_images/VHF_RADIOS.png",
             "eyebrow": "",
             "title": "VHF RADIOS",
             "text": "Stay connected wherever you sail.",
             "button_label": "",
-            "link": "shopify://collections/marine-batteries"
+            "link": "shopify://collections/vhf-radios"
           }
         },
         "sub_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Coin_Batteries.png",
+            "image": "shopify://shop_images/MARINE_ACCESSORIES.png",
             "eyebrow": "",
             "title": "MARINE ACCESSORIES",
             "text": "Essential gear for better boating adventures.",
             "button_label": "",
-            "link": "shopify://collections/coin-batteries"
+            "link": "shopify://collections/marine-accessories"
           }
         },
         "sub_4": {
@@ -253,37 +253,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "car",
-            "title": "I need a replacement battery for my vehicle",
-            "link_label": "Explore automotive batteries",
-            "link": "shopify://collections/carautomotive-batteries"
+            "icon": "volume",
+            "title": "I want to upgrade my boat's entertainment system.",
+            "link_label": "Explore marine headunits",
+            "link": "shopify://collections/marine-headunits-and-accessories"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "gps",
-            "title": "I need reliable power for camping and off-grid adventures",
-            "link_label": "Explore deep cycle batteries",
-            "link": "shopify://collections/deep-cycle-batteries"
+            "icon": "speaker",
+            "title": "I want clearer, more powerful sound on the water.",
+            "link_label": "Explore marine speakers",
+            "link": "shopify://collections/marine-speakers-and-accessories"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "radar",
-            "title": "I need dependable power for my boat",
-            "link_label": "Explore marine batteries",
-            "link": "shopify://collections/marine-batteries"
+            "icon": "play",
+            "title": "I need reliable communication while boating.",
+            "link_label": "Explore VHF radios",
+            "link": "shopify://collections/vhf-radios"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "cable",
-            "title": "I want to charge and maintain my battery",
-            "link_label": "Explore battery accessories",
-            "link": "shopify://collections/battery-accessories"
+            "icon": "chip",
+            "title": "I want to equip my boat with essential accessories.",
+            "link_label": "Explore marine accessories",
+            "link": "shopify://collections/marine-accessories"
           }
         }
       },
