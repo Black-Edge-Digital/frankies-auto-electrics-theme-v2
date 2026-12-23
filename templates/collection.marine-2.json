@@ -503,23 +503,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Deep_Cycle_Batteries_card.png",
-            "eyebrow": "DEEP CYCLE BATTERIES",
-            "title": "LONGER-LASTING POWER. MORE POSSIBILITIES.",
-            "text": "Keep your equipment powered for longer with dependable deep cycle batteries designed for sustained performance, repeated use and off-grid applications.",
-            "button_label": "SHOP DEEP CYCLE BATTERIES",
-            "link": "shopify://collections/deep-cycle-batteries"
+            "image": "shopify://shop_images/MARINE_AUDIO_-_Banner_d31c9a85-c3e3-4306-aefd-528d8ea07c18.png",
+            "eyebrow": "MARINE SPEAKERS",
+            "title": "SOUND WITHOUT LIMITS.",
+            "text": "Enjoy powerful, crystal-clear sound on the water with marine audio gear built for the elements.",
+            "button_label": "SHOP MARINE SPEAKERS",
+            "link": "shopify://collections/marine-speakers"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Battery_Charger_card.png",
-            "eyebrow": "BATTERY CHARGERS",
-            "title": "STAY CHARGED. STAY READY.",
-            "text": "Keep your battery in top condition with reliable charging and maintenance solutions for everyday use and long-term storage.",
-            "button_label": "SHOP BATTERY CHARGERS",
-            "link": "shopify://collections/battery-chargers"
+            "image": "shopify://shop_images/VHF_RADIOS_-_Banner.png",
+            "eyebrow": "VHF RADIOS",
+            "title": "STAY CONNECTED. EXPLORE WITH CONFIDENCE.",
+            "text": "Enjoy greater peace of mind on the water with reliable marine VHF radios built for clear communication and safer boating adventures.",
+            "button_label": "SHOP VHF RADIOS",
+            "link": "shopify://collections/vhf-radios"
           }
         },
         "promo_4": {
