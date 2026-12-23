@@ -582,30 +582,30 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-ctek.png",
-            "title": "CTEK",
+            "image": "shopify://shop_images/BRAND-fusion.png",
+            "title": "Fusion",
             "text": "",
-            "link": "shopify://collections/ctek"
+            "link": "shopify://collections/fusion"
           }
         },
         "brand_4": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-supercharge-batteries.png",
-            "title": "Supercharge",
+            "image": "shopify://shop_images/BRAND-hertz.png",
+            "title": "Hertz",
             "text": "",
-            "link": "shopify://collections/supercharge"
+            "link": "shopify://collections/hertz"
           }
         },
         "brand_5": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-ritar.png",
-            "title": "Ritar",
+            "image": "shopify://shop_images/shop-by-brand-rockford-fosgate.png",
+            "title": "Rockford Fosgate",
             "text": "",
-            "link": "shopify://collections/ritar"
+            "link": "shopify://collections/rockford-fosgate"
           }
         },
         "brand_6": {
