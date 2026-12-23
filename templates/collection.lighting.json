@@ -253,7 +253,7 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "volume",
+            "icon": "star",
             "title": "I want brighter lighting for better visibility on the road.",
             "link_label": "Explore LED lighting",
             "link": "shopify://collections/led-lighting"
@@ -262,28 +262,28 @@
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "speaker",
-            "title": "I want clearer, more powerful sound on the water.",
-            "link_label": "Explore marine speakers",
-            "link": "shopify://collections/marine-speakers-and-accessories"
+            "icon": "car",
+            "title": "I need reliable replacement globes for my vehicle.",
+            "link_label": "Explore halogen globes",
+            "link": "shopify://collections/halogen-globes"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "play",
-            "title": "I need reliable communication while boating.",
-            "link_label": "Explore VHF radios",
-            "link": "shopify://collections/vhf-radios"
+            "icon": "wrench",
+            "title": "I want to mount and connect my driving lights securely.",
+            "link_label": "Explore lighting accessories",
+            "link": "shopify://collections/lighting-accessories"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "chip",
-            "title": "I want to equip my boat with essential accessories.",
-            "link_label": "Explore marine accessories",
-            "link": "shopify://collections/marine-accessories"
+            "icon": "shield-check",
+            "title": "I want to improve the visibility of my trailer or caravan.",
+            "link_label": "Explore reflectors",
+            "link": "shopify://collections/reflectors"
           }
         }
       },
