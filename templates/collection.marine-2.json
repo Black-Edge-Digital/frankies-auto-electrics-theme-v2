@@ -612,10 +612,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-projecta.png",
-            "title": "Projecta",
+            "image": "shopify://shop_images/brand-jl_audio.png",
+            "title": "JL Audio",
             "text": "",
-            "link": "shopify://collections/projecta"
+            "link": "shopify://collections/jl-audio"
           }
         },
         "brand_7": {
