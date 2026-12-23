@@ -315,29 +315,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Marine Headunit",
-            "collection": "marine-head-units"
+            "label": "LED Light Bar",
+            "collection": "led-light-bars"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Marine Speakers",
-            "collection": "marine-speakers"
+            "label": "Driving Light",
+            "collection": "driving-lights"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Marine Amplifier",
-            "collection": "marine-amplifiers"
+            "label": "Halogen Globe",
+            "collection": "halogen-globes"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Marine Subwoofer",
-            "collection": "marine-subwoofers"
+            "label": "Caravan and Trailer LED Lights",
+            "collection": "caravan-and-trailer-led-lights"
           }
         }
       },
