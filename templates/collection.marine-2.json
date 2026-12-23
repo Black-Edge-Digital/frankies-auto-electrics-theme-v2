@@ -562,20 +562,20 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
-            "title": "Aerpro",
+            "image": "shopify://shop_images/BRAND-clarion.png",
+            "title": "Clarion",
             "text": "",
-            "link": "shopify://collections/oex"
+            "link": "shopify://collections/clarion"
           }
         },
         "brand_2": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-motobatt.png",
-            "title": "Motobatt",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
             "text": "",
-            "link": "shopify://collections/motobatt"
+            "link": "shopify://collections/dna"
           }
         },
         "brand_3": {
