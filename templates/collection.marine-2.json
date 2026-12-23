@@ -622,10 +622,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-oex.png",
-            "title": "OEX",
+            "image": "shopify://shop_images/brand-mb_quart.png",
+            "title": "MB Quart",
             "text": "",
-            "link": "shopify://collections/oex"
+            "link": "shopify://collections/mb-quart"
           }
         },
         "brand_8": {
