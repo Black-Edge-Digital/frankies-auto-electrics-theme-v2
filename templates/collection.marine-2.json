@@ -315,29 +315,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Automotive High Performance Batteries",
-            "collection": "automotive-high-performance-batteries"
+            "label": "Marine Headunit",
+            "collection": "marine-head-units"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Deep Cycle Battery",
-            "collection": "deep-cycle-batteries"
+            "label": "Marine Speakers",
+            "collection": "marine-speakers"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Motorcycle Batteries",
-            "collection": "motorcycle-batteries"
+            "label": "Marine Amplifier",
+            "collection": "marine-amplifiers"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Battery Chargers",
-            "collection": "battery-chargers"
+            "label": "Marine Subwoofer",
+            "collection": "marine-subwoofers"
           }
         }
       },
