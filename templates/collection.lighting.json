@@ -602,10 +602,10 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-hulk-4x4-1.png",
-            "title": "Hulk 4x4",
+            "image": "shopify://shop_images/shop-by-brand-led-autolamps.jpg",
+            "title": "LED Autolamps",
             "text": "",
-            "link": "shopify://collections/hulk-4x4"
+            "link": "shopify://collections/led-autolamps"
           }
         },
         "brand_6": {
