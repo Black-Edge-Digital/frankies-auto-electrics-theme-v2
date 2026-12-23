@@ -1969,7 +1969,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Shown above Add to cart on products tagged pre-order that are at zero stock and set to continue selling. A product can override the text with the custom.preorder_note metafield."
+        "content": "Shown above Add to cart on products tagged pre-order that are at zero stock and set to continue selling. With a Preorder ETA (custom.preorder_eta) the text is Ships from [ETA]. Without one, the text below is shown. A product note (custom.preorder_note) overrides both."
       },
       {
         "type": "text",
@@ -1980,13 +1980,13 @@
       {
         "type": "textarea",
         "id": "preorder_banner_text",
-        "label": "Text",
-        "default": "Ships from 14 January while our supplier is closed for Christmas."
+        "label": "Text when there is no Preorder ETA",
+        "default": "We will email you a dispatch date once our supplier confirms it."
       },
       {
         "type": "checkbox",
         "id": "preorder_banner_festive",
-        "label": "Show Christmas decoration",
+        "label": "Show Christmas decoration (only on products with a Preorder ETA)",
         "default": true
       }
     ]

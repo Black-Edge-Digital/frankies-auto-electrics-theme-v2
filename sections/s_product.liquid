@@ -545,11 +545,32 @@
                     {% if fae_digital_gift %}
                       <p class="fae-instock-note" style="margin:14px 0;font-weight:700">Digital gift card. Sent by email, no postage.</p>
                     {% elsif fae_preorder_continue %}
-                      {%- assign fae_pb_text = product.metafields.custom.preorder_note.value | default: settings.preorder_banner_text -%}
+                      {%- comment -%} FAE 23 Dec 2026 (Theo): the ship date comes from the product's Preorder ETA (custom.preorder_eta), never one
+                        date for every pre-order product. A product note (custom.preorder_note) still wins; no ETA = no date, no Christmas decoration. {%- endcomment -%}
+                      {%- liquid
+                        assign fae_pb_eta = product.metafields.custom.preorder_eta.value | strip
+                        assign fae_pb_eta_down = fae_pb_eta | downcase
+                        if fae_pb_eta_down contains 'from '
+                          assign fae_pb_eta_start = fae_pb_eta_down | slice: 0, 5
+                          if fae_pb_eta_start == 'from '
+                            assign fae_pb_eta = fae_pb_eta | slice: 5, 200
+                          endif
+                        endif
+                        assign fae_pb_text = product.metafields.custom.preorder_note.value
+                        assign fae_pb_festive = false
+                        if fae_pb_text == blank
+                          if fae_pb_eta != blank
+                            assign fae_pb_text = 'Ships from ' | append: fae_pb_eta | append: '.'
+                            assign fae_pb_festive = settings.preorder_banner_festive
+                          else
+                            assign fae_pb_text = settings.preorder_banner_text
+                          endif
+                        endif
+                      -%}
                       {% render 'fae-preorder-banner',
                         heading: settings.preorder_banner_heading,
                         text: fae_pb_text,
-                        decorate: settings.preorder_banner_festive
+                        decorate: fae_pb_festive
                       %}
                     {% elsif is_preorder %}
                       <p style="margin-top: 14px;">
