@@ -1,0 +1,46 @@
+{%- comment -%}
+  FAE 23 Dec 2026 (Theo): is a tagged pre-order product's Preorder ETA (custom.preorder_eta) still current?
+  Prints one word, for {% capture %}:
+    none       - no ETA (the banner shows without a date, or the product's own note)
+    ok         - an exact date ("14 January 2027", "14 Jan 2027", "from 14 January 2027") that is today or later
+    expired    - an exact date before today (shop time zone): no pre-order banner, normal back-order note and button
+    unreadable - an ETA that is not an exact day, month and year ("End of January"): treated like expired
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign fps_eta = product.metafields.custom.preorder_eta.value | strip
+  assign fps_down = fps_eta | downcase | replace: ',', ' '
+  assign fps_start = fps_down | slice: 0, 5
+  if fps_start == 'from '
+    assign fps_down = fps_down | slice: 5, 200
+  endif
+  assign fps_parts = fps_down | strip | split: ' '
+  assign fps_state = 'unreadable'
+  if fps_eta == blank
+    assign fps_state = 'none'
+  elsif fps_parts.size == 3
+    assign fps_day = fps_parts[0] | plus: 0
+    assign fps_year = fps_parts[2] | plus: 0
+    assign fps_mon = fps_parts[1] | slice: 0, 3
+    assign fps_month = 0
+    assign fps_months = 'jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec' | split: ','
+    for fps_m in fps_months
+      if fps_m == fps_mon
+        assign fps_month = forloop.index
+        break
+      endif
+    endfor
+    if fps_day >= 1 and fps_day <= 31 and fps_month > 0 and fps_year >= 2024 and fps_year <= 2100
+      assign fps_ymd = fps_year | times: 10000
+      assign fps_md = fps_month | times: 100 | plus: fps_day
+      assign fps_ymd = fps_ymd | plus: fps_md
+      assign fps_today = 'now' | date: '%Y%m%d' | plus: 0
+      if fps_ymd >= fps_today
+        assign fps_state = 'ok'
+      else
+        assign fps_state = 'expired'
+      endif
+    endif
+  endif
+  echo fps_state
+-%}

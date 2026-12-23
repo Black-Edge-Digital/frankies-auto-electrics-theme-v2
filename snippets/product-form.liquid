@@ -63,6 +63,14 @@
         if fae_tagged_preorder and variant.inventory_management != blank and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
             assign fae_preorder_continue = true
         endif
+    -%}
+    {%- comment -%} FAE 23 Dec 2026 (Theo): button says Pre order only while the Preorder ETA is current (same rule as the banner). {%- endcomment -%}
+    {%- if fae_preorder_continue -%}
+        {%- capture fae_pf_state -%}{%- render 'fae-preorder-state', product: product -%}{%- endcapture -%}
+        {%- assign fae_pf_state = fae_pf_state | strip -%}
+        {%- if fae_pf_state == 'expired' or fae_pf_state == 'unreadable' -%}{%- assign fae_preorder_continue = false -%}{%- endif -%}
+    {%- endif -%}
+    {%- liquid
         assign button_t_text = 'products.product.sold_out'
         assign loading = false
         assign button_atts = 'disabled'
