@@ -1,0 +1,536 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- liquid
+  assign s = section.settings
+  assign arrow = '<svg class="fbd__arw" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+-%}
+<div class="fbd">
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <section class="fbd__hero{% if s.hero_image != blank %} fbd__hero--photo{% endif %}" aria-label="{{ s.hero_line_1 | escape }} {{ s.hero_line_2 | escape }}">
+    {%- if s.hero_image != blank -%}
+      <div class="fbd__hero-bg">
+        {{ s.hero_image | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+      </div>
+    {%- endif -%}
+    <div class="fbd__frame fbd__hero-in">
+      <div class="fbd__hero-copy">
+        <h1 class="fbd__hero-title"><span>{{ s.hero_line_1 | escape }}</span> <span class="fbd__hero-red">{{ s.hero_line_2 | escape }}</span></h1>
+        {%- if s.hero_text != blank -%}<p class="fbd__hero-text">{{ s.hero_text | escape }}</p>{%- endif -%}
+        {%- if s.hero_button != blank -%}
+          <a class="fbd__btn fbd__btn--yellow" href="{{ s.hero_link | default: '/collections/all' }}">{{ s.hero_button | escape }} {{ arrow }}</a>
+        {%- endif -%}
+      </div>
+      <div class="fbd__hero-stage">
+        {%- if s.tag_big != blank -%}
+          <p class="fbd__tag"><span>{{ s.tag_top | escape }}</span><strong>{{ s.tag_big | escape }}</strong><span>{{ s.tag_bottom | escape }}</span></p>
+        {%- endif -%}
+        {%- unless s.hero_image != blank -%}
+          <ul class="fbd__hero-products" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'hero_product' -%}
+                {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+                {%- if img != blank -%}
+                  <li class="fbd__hp fbd__hp--{{ forloop.index }}" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.product.url | default: s.hero_link }}">
+                      {{ img | image_url: width: 600 | image_tag: widths: '240,360,480,600', sizes: '(min-width: 990px) 16vw, 30vw', alt: block.settings.product.title, loading: 'eager' }}
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endunless -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Trust bar {%- endcomment -%}
+  <section class="fbd__trust" aria-label="Why shop with Frankies">
+    <ul class="fbd__frame fbd__trust-list" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'trust' -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="fbd__trust-ico">{%- render 'fae-boxing-icon', name: block.settings.icon -%}</span>
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  {%- comment -%} Top deals {%- endcomment -%}
+  <section class="fbd__sec">
+    <div class="fbd__frame">
+      <p class="fbd__kicker">{{ s.deals_kicker | escape }}</p>
+      <h2 class="fbd__h2">{{ s.deals_heading | escape }}</h2>
+      <ul class="fbd__deals" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'deal' -%}
+            {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="fbd__deal{% if block.settings.image == blank %} fbd__deal--product{% endif %}" href="{{ block.settings.link | default: s.hero_link }}">
+                <span class="fbd__deal-media">
+                  {%- if img != blank -%}{{ img | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 750px) 32vw, 92vw', alt: '', loading: 'lazy' }}{%- endif -%}
+                </span>
+                <span class="fbd__deal-foot">
+                  <strong>{{ block.settings.title | escape }}</strong>
+                  <span class="fbd__round">{{ arrow }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Shop by brand {%- endcomment -%}
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <div class="fbd__brands">
+        <div class="fbd__brands-copy">
+          <h2><span>{{ s.brands_line_1 | escape }}</span> {{ s.brands_line_2 | escape }}</h2>
+          {%- if s.brands_text != blank -%}<p>{{ s.brands_text | escape }}</p>{%- endif -%}
+          {%- if s.brands_button != blank -%}
+            <a class="fbd__btn fbd__btn--yellow" href="{{ s.brands_link | default: s.hero_link }}">{{ s.brands_button | escape }} {{ arrow }}</a>
+          {%- endif -%}
+        </div>
+        <ul class="fbd__brand-tiles" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'brand' -%}
+              {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+              <li {{ block.shopify_attributes }}>
+                <a class="fbd__brand" href="{{ block.settings.link }}">
+                  <span class="fbd__brand-logo">
+                    {%- if block.settings.logo != blank -%}
+                      {{ block.settings.logo | image_url: width: 400 | image_tag: alt: block.settings.name, loading: 'lazy' }}
+                    {%- else -%}
+                      {{ block.settings.name | escape }}
+                    {%- endif -%}
+                  </span>
+                  <span class="fbd__brand-media">
+                    {%- if img != blank -%}{{ img | image_url: width: 500 | image_tag: widths: '240,360,500', sizes: '(min-width: 990px) 15vw, 45vw', alt: '', loading: 'lazy' }}{%- endif -%}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Shop by category {%- endcomment -%}
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <p class="fbd__kicker">{{ s.cats_kicker | escape }}</p>
+      <h2 class="fbd__h2">{{ s.cats_heading | escape }}</h2>
+      <ul class="fbd__cats" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="fbd__cat" href="{{ block.settings.link }}">
+                <span class="fbd__cat-media">
+                  {%- if img != blank -%}{{ img | image_url: width: 400 | image_tag: widths: '200,300,400', sizes: '(min-width: 990px) 14vw, 30vw', alt: '', loading: 'lazy' }}{%- endif -%}
+                </span>
+                <strong>{{ block.settings.title | escape }}</strong>
+                <span class="fbd__round fbd__round--red">{{ arrow }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Installation banner {%- endcomment -%}
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <div class="fbd__install">
+        <div class="fbd__install-media">
+          {%- if s.install_image != blank -%}
+            {{ s.install_image | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '(min-width: 750px) 58vw, 100vw', alt: '', loading: 'lazy' }}
+          {%- endif -%}
+        </div>
+        <div class="fbd__install-copy">
+          <h2>{{ s.install_heading | escape }}</h2>
+          <ul class="fbd__ticks" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'install_point' -%}
+                <li {{ block.shopify_attributes }}><span aria-hidden="true">✓</span>{{ block.settings.text | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if s.install_button != blank -%}
+            <a class="fbd__btn" href="{{ s.install_link | default: '/pages/book-installation' }}">{{ s.install_button | escape }} {{ arrow }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Featured brands {%- endcomment -%}
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <p class="fbd__kicker fbd__kicker--plain">{{ s.logos_kicker | escape }}</p>
+      <ul class="fbd__logos" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'logo' and block.settings.logo != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link }}">{{ block.settings.logo | image_url: width: 400 | image_tag: alt: block.settings.name, loading: 'lazy' }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Gift card and stores {%- endcomment -%}
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame fbd__duo">
+      <div class="fbd__panel fbd__gift">
+        <div class="fbd__gift-media">
+          {%- if s.gift_image != blank -%}
+            {{ s.gift_image | image_url: width: 700 | image_tag: widths: '300,500,700', sizes: '(min-width: 990px) 20vw, 45vw', alt: '', loading: 'lazy' }}
+          {%- endif -%}
+        </div>
+        <div>
+          <h2>{{ s.gift_heading | escape }}</h2>
+          {%- if s.gift_text != blank -%}<p>{{ s.gift_text | escape }}</p>{%- endif -%}
+          {%- if s.gift_button != blank -%}
+            <a class="fbd__btn" href="{{ s.gift_link }}">{{ s.gift_button | escape }} {{ arrow }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="fbd__panel fbd__stores">
+        <h2>{{ s.stores_heading | escape }}</h2>
+        {%- if s.stores_text != blank -%}<p>{{ s.stores_text | escape }}</p>{%- endif -%}
+        <ul class="fbd__store-list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'store' -%}
+              <li {{ block.shopify_attributes }}>
+                <a class="fbd__store" href="{{ block.settings.link | default: '/pages/contact' }}">
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 600 | image_tag: widths: '300,450,600', sizes: '(min-width: 990px) 18vw, 45vw', alt: '', loading: 'lazy' }}
+                  {%- endif -%}
+                  <strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>{{ block.settings.name | escape }}</strong>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Newsletter {%- endcomment -%}
+  <section class="fbd__news" id="boxing-day-newsletter">
+    <div class="fbd__frame fbd__news-in">
+      <span class="fbd__news-ico" aria-hidden="true"><svg viewBox="0 0 48 36"><rect x="2" y="2" width="44" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 4l21 16L45 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span>
+      <div class="fbd__news-copy">
+        <h2>{{ s.news_heading | escape }}</h2>
+        {%- if s.news_text != blank -%}<p>{{ s.news_text | escape }}</p>{%- endif -%}
+      </div>
+      {%- form 'customer', id: 'fae-boxing-newsletter', class: 'fbd__news-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="fbd__news-msg">{{ s.news_success | escape }}</p>
+        {%- else -%}
+          <label class="fbd__sr" for="fae-boxing-email">{{ s.news_placeholder | escape }}</label>
+          <input id="fae-boxing-email" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ s.news_placeholder | escape }}">
+          <button class="fbd__btn" type="submit">{{ s.news_button | escape }}</button>
+          {%- if form.errors -%}<p class="fbd__news-msg fbd__news-msg--error">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </section>
+
+</div>
+{%- endif -%}
+
+<style>
+.fbd{--ink:#0b1724;--ink-2:#132438;--red:#d7191f;--red-dark:#b01217;--yellow:#ffc72c;--cream:#f8f2ea;--line:#ece3d6;--text:#121c27;--muted:#5b6672;color:var(--text);font-family:inherit}
+.fbd *{box-sizing:border-box}
+.fbd a{color:inherit;text-decoration:none}
+.fbd a:focus-visible,.fbd button:focus-visible,.fbd input:focus-visible{outline:3px solid #2b8fd0;outline-offset:3px}
+.fbd ul{list-style:none;margin:0;padding:0}
+.fbd h1,.fbd h2,.fbd p{margin:0}
+.fbd img{display:block;max-width:100%}
+.fbd__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fbd__sec{padding-block:clamp(1.75rem,3.5vw,2.75rem) 0}
+.fbd__sec--tight{padding-top:clamp(1.25rem,2.5vw,2rem)}
+.fbd__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbd__arw{width:1.1em;height:1.1em;flex:none}
+.fbd .fbd__btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.7rem 1.35rem;background:var(--red);color:#fff;font-size:.95rem;font-weight:800;line-height:1.1;border:0;border-radius:999px;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
+.fbd .fbd__btn:hover{background:var(--red-dark)}
+.fbd .fbd__btn--yellow{background:var(--yellow);color:#111;box-shadow:0 6px 22px rgba(255,199,44,.35)}
+.fbd .fbd__btn--yellow:hover{background:#ffd75e}
+.fbd__kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:.35rem!important;color:var(--red);font-size:.8rem;font-weight:900;font-style:italic;letter-spacing:.06em;text-transform:uppercase}
+.fbd__kicker::after{content:"";width:1.8rem;height:2px;background:currentColor}
+.fbd__kicker--plain::after{display:none}
+.fbd .fbd__h2{color:var(--ink);font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+
+/* Hero */
+.fbd__hero{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 70% 40%,#1b3150 0%,#0d1a2a 55%,#070f19 100%);color:#fff;isolation:isolate}
+.fbd__hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 52%,rgba(43,143,208,.35) 52.3%,transparent 53.2%),linear-gradient(115deg,transparent 8%,rgba(215,25,31,.28) 8.2%,transparent 9.4%)}
+.fbd__hero-bg{position:absolute;inset:0;z-index:-1}
+.fbd__hero-bg img{width:100%;height:100%;object-fit:cover}
+.fbd__hero--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,15,25,.85),rgba(7,15,25,.2) 70%)}
+.fbd__hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:2rem;min-height:clamp(380px,34vw,470px);padding-block:clamp(2rem,4vw,3rem)}
+.fbd__hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem}
+.fbd .fbd__hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;font-size:clamp(2.8rem,6.2vw,5.6rem);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+.fbd__hero-title span:first-child{color:#fff;text-shadow:0 4px 0 #9aa6b4,0 10px 30px rgba(0,0,0,.45)}
+.fbd .fbd__hero-red{display:inline-block;padding:.08em .28em .1em;background:var(--red);color:#fff;transform:skewX(-8deg);box-shadow:0 10px 30px rgba(215,25,31,.4)}
+.fbd .fbd__hero-text{max-width:34ch;color:#d4dde7;font-size:1.05rem;line-height:1.45}
+.fbd__hero-stage{position:relative;min-height:330px}
+.fbd .fbd__tag{position:absolute;top:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(150px,15vw,200px);aspect-ratio:1;padding:1rem;background:var(--red);color:#fff;font-weight:900;font-style:italic;line-height:.9;text-transform:uppercase;text-align:center;border-radius:18px 18px 18px 50px;transform:rotate(8deg);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.fbd__tag span{font-size:clamp(1.1rem,1.7vw,1.6rem)}
+.fbd__tag strong{font-size:clamp(3rem,5vw,4.4rem);letter-spacing:-.04em}
+.fbd__hero-products{position:absolute;inset:0}
+.fbd__hp{position:absolute;width:30%;aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 45%,#fff 0%,#eef2f6 62%,#d9e0e8 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
+.fbd__hp:hover{transform:translateY(-4px)}
+.fbd__hp a{display:block;width:100%;height:100%;padding:10%}
+.fbd__hp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.fbd__hp--1{left:0;top:30%;width:36%}
+.fbd__hp--2{left:30%;top:52%;width:27%}
+.fbd__hp--3{left:38%;top:4%;width:28%}
+.fbd__hp--4{left:60%;top:45%;width:30%}
+.fbd__hp--5{left:6%;top:0;width:24%}
+
+/* Trust */
+.fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
+.fbd__trust-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fbd__trust-list li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.1rem .75rem;text-align:center}
+.fbd__trust-list li+li{border-left:1px solid var(--line)}
+.fbd__trust-ico{display:block;width:34px;height:34px;margin-bottom:.3rem;color:var(--ink)}
+.fbd__trust-ico svg{width:100%;height:100%}
+.fbd__trust-list strong{color:var(--ink);font-size:.98rem;font-weight:800}
+.fbd__trust-list span{color:var(--muted);font-size:.82rem;line-height:1.35}
+
+/* Deals */
+.fbd__deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem!important}
+.fbd__deal{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(11,23,36,.15)}
+.fbd__deal-media{position:absolute;inset:0}
+.fbd__deal-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.fbd__deal:hover .fbd__deal-media img{transform:scale(1.04)}
+.fbd__deal--product{background:radial-gradient(circle at 70% 40%,#fff 0%,#eef2f6 55%,#cfd8e2 100%)}
+.fbd__deal--product .fbd__deal-media{left:38%;padding:6% 6% 6% 0}
+.fbd__deal--product .fbd__deal-media img{object-fit:contain;mix-blend-mode:multiply}
+.fbd__deal--product::before{content:"";position:absolute;inset:0 45% 0 0;z-index:1;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 62%,transparent 100%)}
+.fbd__deal::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(5,12,20,.85))}
+.fbd__deal--product::after{display:none}
+.fbd__deal-foot{position:absolute;inset:auto 1.1rem 1rem;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.fbd__deal-foot strong{max-width:9ch;font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:900;line-height:1}
+.fbd__round{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink)}
+.fbd__round--red{background:var(--red);color:#fff;width:34px;height:34px}
+
+/* Brands */
+.fbd__brands{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);overflow:hidden;border-radius:14px;background:linear-gradient(120deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff}
+.fbd__brands-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;padding:clamp(1.5rem,3vw,2.4rem)}
+.fbd__brands-copy h2{display:flex;flex-direction:column;font-size:clamp(2rem,3.8vw,3.3rem);font-weight:900;font-style:italic;line-height:.92;text-transform:uppercase;color:#7fe3ff}
+.fbd__brands-copy h2 span{font-size:.62em;color:#7fe3ff}
+.fbd__brands-copy p{max-width:26ch;color:#d4dde7;font-size:1rem;line-height:1.45}
+.fbd__brand-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fbd__brand{display:flex;flex-direction:column;height:100%;min-height:260px;border-left:4px solid var(--ink);background:linear-gradient(180deg,#1d3654 0%,#2f4a69 38%,#f3f5f8 38.2%,#fff 100%);transition:filter .2s ease}
+.fbd__brand:hover{filter:brightness(1.06)}
+.fbd__brand-logo{display:flex;align-items:center;justify-content:center;height:38%;padding:1rem;color:#fff;font-weight:900;font-size:1.2rem}
+.fbd__brand-logo img{max-height:48px;width:auto;filter:brightness(0) invert(1)}
+.fbd__brand-media{flex:1;display:flex;align-items:center;justify-content:center;padding:1rem}
+.fbd__brand-media img{max-height:150px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+
+/* Categories */
+.fbd__cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin-top:1.2rem!important}
+.fbd__cat{display:flex;flex-direction:column;align-items:center;gap:.6rem;height:100%;padding:1rem .75rem 1.1rem;background:var(--cream);border:1px solid var(--line);border-radius:12px;text-align:center;transition:border-color .2s ease,box-shadow .2s ease}
+.fbd__cat:hover{border-color:var(--red);box-shadow:0 8px 22px rgba(11,23,36,.1)}
+.fbd__cat-media{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3}
+.fbd__cat-media img{max-height:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.fbd__cat strong{color:var(--ink);font-size:.92rem;font-weight:800;line-height:1.2}
+
+/* Install */
+.fbd__install{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden;border-radius:14px;background:var(--ink);color:#fff}
+.fbd__install-media{position:relative;min-height:240px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.fbd__install-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fbd__install-media::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:#2bb8ff}
+.fbd__install-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;padding:clamp(1.4rem,3vw,2.2rem)}
+.fbd__install-copy h2{max-width:16ch;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.fbd__ticks{display:grid;grid-template-columns:repeat(2,auto);gap:.5rem 1.6rem}
+.fbd__ticks li{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+.fbd__ticks span{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:.7rem;font-weight:900}
+
+/* Logos */
+.fbd__logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:.4rem}
+.fbd__logos img{height:38px;width:auto;object-fit:contain;transition:opacity .2s ease}
+.fbd__logos a:hover img{opacity:.7}
+
+/* Gift card and stores */
+.fbd__duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.fbd__panel{padding:clamp(1.2rem,2.5vw,1.8rem);background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.fbd__panel h2{color:var(--ink);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.fbd__panel p{margin-top:.45rem!important;color:var(--muted);font-size:.95rem;line-height:1.45}
+.fbd__gift{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:1.2rem}
+.fbd__gift .fbd__btn{margin-top:1rem}
+.fbd__gift-media img{width:100%;height:auto;filter:drop-shadow(0 12px 22px rgba(11,23,36,.25))}
+.fbd__store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1rem!important}
+.fbd__store{position:relative;display:flex;align-items:flex-end;min-height:120px;overflow:hidden;border-radius:10px;background:var(--ink-2)}
+.fbd__store img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.fbd__store:hover img{transform:scale(1.04)}
+.fbd__store::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(5,12,20,.9))}
+.fbd__store strong{position:relative;z-index:1;display:flex;align-items:center;gap:.4rem;padding:.7rem .8rem;color:#fff;font-size:.92rem}
+.fbd__store svg{width:16px;height:16px;flex:none}
+
+/* Newsletter */
+.fbd__news{margin-top:clamp(1.5rem,3vw,2.25rem);background:linear-gradient(120deg,var(--ink) 0%,#10324a 100%);color:#fff}
+.fbd__news-in{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.2rem 2rem;padding-block:clamp(1.4rem,3vw,2rem)}
+.fbd__news-ico{display:block;width:44px;color:#fff}
+.fbd__news-copy h2{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:900;line-height:1.1}
+.fbd__news-copy p{margin-top:.3rem!important;color:#c8d4e0;font-size:.95rem;line-height:1.45}
+.fbd__news-form{display:flex;flex-wrap:wrap;gap:.6rem}
+.fbd__news-form input[type=email]{flex:1 1 220px;min-width:0;min-height:46px;padding:.6rem 1rem;border:0;border-radius:6px;background:#fff;color:var(--text);font-size:.95rem}
+.fbd__news-form .fbd__btn{border-radius:6px}
+.fbd .fbd__news-msg{flex:1 0 100%;color:#c8d4e0;font-size:.95rem}
+.fbd .fbd__news-msg--error{color:#ffb3bb}
+
+@media(max-width:989px){
+.fbd__hero-in{grid-template-columns:1fr;gap:1rem}
+.fbd__hero-stage{min-height:300px;max-width:560px;width:100%;margin-inline:auto}
+.fbd__trust-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fbd__trust-list li:nth-child(4){border-left:0}
+.fbd__brands{grid-template-columns:1fr}
+.fbd__cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fbd__install{grid-template-columns:1fr}
+.fbd__install-media{clip-path:none}
+.fbd__install-media::after{display:none}
+.fbd__duo{grid-template-columns:1fr}
+.fbd__news-in{grid-template-columns:auto minmax(0,1fr)}
+.fbd__news-form{grid-column:1/-1}
+}
+@media(max-width:699px){
+.fbd__frame{width:calc(100% - 2rem)}
+.fbd__hero-copy{align-items:center;text-align:center}
+.fbd .fbd__hero-title{align-items:center}
+.fbd__hero-stage{min-height:250px}
+.fbd .fbd__tag{width:120px;border-radius:14px 14px 14px 36px}
+.fbd__trust-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__trust-list li{border-left:0!important;border-top:1px solid var(--line)}
+.fbd__trust-list li:last-child:nth-child(odd){grid-column:1/-1}
+.fbd__deals{grid-template-columns:1fr}
+.fbd__brand-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__brand{min-height:210px;border-top:4px solid var(--ink)}
+.fbd__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__ticks{grid-template-columns:1fr}
+.fbd__gift{grid-template-columns:1fr}
+.fbd__gift-media{max-width:260px}
+.fbd__logos{justify-content:center}
+.fbd__logos img{height:30px}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day homepage",
+  "tag": "div",
+  "enabled_on": { "templates": ["index", "page"] },
+  "settings": [
+    { "type": "header", "content": "When it shows" },
+    { "type": "text", "id": "starts_at", "label": "Show from (ISO 8601)", "default": "2026-12-26T00:00:00+11:00", "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor." },
+    { "type": "text", "id": "ends_at", "label": "Hide from (ISO 8601)", "default": "2027-01-04T00:00:00+11:00", "info": "Sydney time. Leave blank for no end." },
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background photo (optional)", "info": "Leave blank to show the product photos from the Hero product blocks." },
+    { "type": "text", "id": "hero_line_1", "label": "Headline line 1", "default": "Boxing Day" },
+    { "type": "text", "id": "hero_line_2", "label": "Headline line 2", "default": "Blowout" },
+    { "type": "text", "id": "hero_text", "label": "Text" },
+    { "type": "text", "id": "hero_button", "label": "Button", "default": "Shop Boxing Day Deals" },
+    { "type": "url", "id": "hero_link", "label": "Button link" },
+    { "type": "text", "id": "tag_top", "label": "Price tag top", "default": "Up to" },
+    { "type": "text", "id": "tag_big", "label": "Price tag big", "default": "50%" },
+    { "type": "text", "id": "tag_bottom", "label": "Price tag bottom", "default": "Off" },
+    { "type": "header", "content": "Top deals" },
+    { "type": "text", "id": "deals_kicker", "label": "Eyebrow", "default": "Boxing Day top deals" },
+    { "type": "text", "id": "deals_heading", "label": "Heading", "default": "Massive savings on the gear you love." },
+    { "type": "header", "content": "Shop by brand" },
+    { "type": "text", "id": "brands_line_1", "label": "Heading line 1", "default": "Shop by" },
+    { "type": "text", "id": "brands_line_2", "label": "Heading line 2", "default": "Brand" },
+    { "type": "text", "id": "brands_text", "label": "Text", "default": "Big savings from the brands you know and trust." },
+    { "type": "text", "id": "brands_button", "label": "Button", "default": "View Brand Deals" },
+    { "type": "url", "id": "brands_link", "label": "Button link" },
+    { "type": "header", "content": "Shop by category" },
+    { "type": "text", "id": "cats_kicker", "label": "Eyebrow", "default": "Shop by category" },
+    { "type": "text", "id": "cats_heading", "label": "Heading", "default": "Find a deal in every department." },
+    { "type": "header", "content": "Installation" },
+    { "type": "image_picker", "id": "install_image", "label": "Photo" },
+    { "type": "text", "id": "install_heading", "label": "Heading", "default": "Get it fitted before your next trip." },
+    { "type": "text", "id": "install_button", "label": "Button", "default": "Book an Installation" },
+    { "type": "url", "id": "install_link", "label": "Button link" },
+    { "type": "header", "content": "Featured brands" },
+    { "type": "text", "id": "logos_kicker", "label": "Eyebrow", "default": "Featured brands" },
+    { "type": "header", "content": "Gift card" },
+    { "type": "image_picker", "id": "gift_image", "label": "Gift card image" },
+    { "type": "text", "id": "gift_heading", "label": "Heading", "default": "Frankies Gift Card" },
+    { "type": "textarea", "id": "gift_text", "label": "Text", "default": "The perfect gift for car, audio and adventure lovers." },
+    { "type": "text", "id": "gift_button", "label": "Button", "default": "Buy a Gift Card" },
+    { "type": "url", "id": "gift_link", "label": "Button link" },
+    { "type": "header", "content": "Stores" },
+    { "type": "text", "id": "stores_heading", "label": "Heading", "default": "Visit Our Stores" },
+    { "type": "text", "id": "stores_text", "label": "Text", "default": "Get expert advice, see the gear in person and book your install." },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "news_heading", "label": "Heading", "default": "Stay in the loop." },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "Be the first to know about deals, new gear and upcoming events." },
+    { "type": "text", "id": "news_placeholder", "label": "Email placeholder", "default": "Enter your email address" },
+    { "type": "text", "id": "news_button", "label": "Button", "default": "Sign me up" },
+    { "type": "text", "id": "news_success", "label": "Thank you message", "default": "Thanks, you’re on the list." }
+  ],
+  "blocks": [
+    { "type": "hero_product", "name": "Hero product", "limit": 5, "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional)", "info": "Uses the product's main photo when blank." }
+    ] },
+    { "type": "trust", "name": "Trust item", "limit": 5, "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+        { "value": "truck", "label": "Delivery" },
+        { "value": "tools", "label": "Advice" },
+        { "value": "car", "label": "Installation" },
+        { "value": "shield", "label": "Trusted" },
+        { "value": "star", "label": "Experience" }
+      ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "AU-Wide Delivery" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
+    { "type": "deal", "name": "Top deal card", "limit": 3, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Car Audio Deals" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional)", "info": "A wide lifestyle photo. When blank, the product photo is used." },
+      { "type": "product", "id": "product", "label": "Product photo" }
+    ] },
+    { "type": "brand", "name": "Brand tile", "limit": 4, "settings": [
+      { "type": "text", "id": "name", "label": "Brand", "default": "Brand" },
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown in white." },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "product", "id": "product", "label": "Product photo" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional)" }
+    ] },
+    { "type": "category", "name": "Category tile", "limit": 6, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Category" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "product", "id": "product", "label": "Product photo" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional)" }
+    ] },
+    { "type": "install_point", "name": "Installation point", "limit": 6, "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Car audio" }
+    ] },
+    { "type": "logo", "name": "Featured brand logo", "limit": 10, "settings": [
+      { "type": "text", "id": "name", "label": "Brand", "default": "Brand" },
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] },
+    { "type": "store", "name": "Store", "limit": 2, "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Store" },
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "Boxing Day homepage" }]
+}
+{% endschema %}

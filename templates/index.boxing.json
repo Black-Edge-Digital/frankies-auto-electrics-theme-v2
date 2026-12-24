@@ -1,0 +1,362 @@
+{
+  "sections": {
+    "boxing_day": {
+      "type": "fae-boxing-day",
+      "blocks": {
+        "hero_product_1": {
+          "type": "hero_product",
+          "settings": {
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "hero_product_2": {
+          "type": "hero_product",
+          "settings": {
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "hero_product_3": {
+          "type": "hero_product",
+          "settings": {
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "hero_product_4": {
+          "type": "hero_product",
+          "settings": {
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "hero_product_5": {
+          "type": "hero_product",
+          "settings": {
+            "product": "ultra-vision-nm40s"
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "title": "AU-Wide Delivery",
+            "text": "Get your gear wherever you are"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "tools",
+            "title": "Expert Advice",
+            "text": "Real support from our team"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "car",
+            "title": "Professional Installation",
+            "text": "At our Albion Park Rail and South Nowra stores"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "title": "Trusted Brands",
+            "text": "Quality gear you can rely on"
+          }
+        },
+        "trust_5": {
+          "type": "trust",
+          "settings": {
+            "icon": "star",
+            "title": "30+ Years",
+            "text": "Local experience you can trust"
+          }
+        },
+        "deal_1": {
+          "type": "deal",
+          "settings": {
+            "title": "Car Audio Deals",
+            "link": "shopify://collections/deals-you-cant-missed",
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "deal_2": {
+          "type": "deal",
+          "settings": {
+            "title": "Head Unit Deals",
+            "link": "shopify://collections/kenwood-on-sale",
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "deal_3": {
+          "type": "deal",
+          "settings": {
+            "title": "Dash Cam Deals",
+            "link": "shopify://collections/dash-cameras",
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "name": "Kenwood",
+            "logo": "shopify://shop_images/BRAND-kenwood.png",
+            "link": "shopify://collections/kenwood-on-sale",
+            "product": "kenwood-dmx5023s"
+          }
+        },
+        "brand_2": {
+          "type": "brand",
+          "settings": {
+            "name": "Uniden",
+            "logo": "shopify://shop_images/BRAND-uniden.png",
+            "link": "shopify://collections/uniden",
+            "product": "uniden-xtrak-50-pro"
+          }
+        },
+        "brand_3": {
+          "type": "brand",
+          "settings": {
+            "name": "IROAD",
+            "logo": "shopify://shop_images/BRAND-iroad.png",
+            "link": "shopify://collections/iroad",
+            "product": "iroad-x11-pro-dual-channel-qhd-dash-cam-with-sony-starvis-2-sensors-and-24-7-parking-surveillance"
+          }
+        },
+        "brand_4": {
+          "type": "brand",
+          "settings": {
+            "name": "eufy",
+            "logo": "shopify://shop_images/BRAND-eufy.png",
+            "link": "shopify://collections/eufy-on-sale",
+            "product": "eufy-e8851cd1"
+          }
+        },
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Head Units",
+            "link": "shopify://collections/headunits",
+            "product": "kenwood-dmx5023s"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "Speakers",
+            "link": "shopify://collections/car-speakers",
+            "product": "kenwood-kfc-ps1796"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "Subwoofers",
+            "link": "shopify://collections/car-subwoofers",
+            "product": "rockford-fosgate-p1s212"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "title": "Dash Cams",
+            "link": "shopify://collections/dash-cameras",
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "title": "UHF / CB Radios",
+            "link": "shopify://collections/cb-and-uhf-radios",
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "title": "Lighting",
+            "link": "shopify://collections/lighting",
+            "product": "ultra-vision-nm40s"
+          }
+        },
+        "install_point_1": {
+          "type": "install_point",
+          "settings": {
+            "text": "Car audio"
+          }
+        },
+        "install_point_2": {
+          "type": "install_point",
+          "settings": {
+            "text": "Dash cams"
+          }
+        },
+        "install_point_3": {
+          "type": "install_point",
+          "settings": {
+            "text": "UHF / CB radios"
+          }
+        },
+        "install_point_4": {
+          "type": "install_point",
+          "settings": {
+            "text": "4WD gear"
+          }
+        },
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "name": "Uniden",
+            "logo": "shopify://shop_images/BRAND-uniden.png",
+            "link": "shopify://collections/uniden"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "name": "Aerpro",
+            "logo": "shopify://shop_images/BRAND-aerpro.png",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "name": "Kenwood",
+            "logo": "shopify://shop_images/BRAND-kenwood.png",
+            "link": "shopify://collections/kenwood"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "name": "IROAD",
+            "logo": "shopify://shop_images/BRAND-iroad.png",
+            "link": "shopify://collections/iroad"
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "name": "eufy",
+            "logo": "shopify://shop_images/BRAND-eufy.png",
+            "link": "shopify://collections/eufy"
+          }
+        },
+        "logo_6": {
+          "type": "logo",
+          "settings": {
+            "name": "Helix",
+            "logo": "shopify://shop_images/brand_helix.png",
+            "link": "shopify://collections/helix"
+          }
+        },
+        "logo_7": {
+          "type": "logo",
+          "settings": {
+            "name": "Match",
+            "logo": "shopify://shop_images/match_logo_1.png",
+            "link": "shopify://collections/match"
+          }
+        },
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "name": "Albion Park Rail",
+            "image": "shopify://shop_images/home_page_banner_12_store.png",
+            "link": "/pages/contact"
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "name": "South Nowra",
+            "image": "shopify://shop_images/frankies_auto_electrics_store.png",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "hero_product_1",
+        "hero_product_2",
+        "hero_product_3",
+        "hero_product_4",
+        "hero_product_5",
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "trust_5",
+        "deal_1",
+        "deal_2",
+        "deal_3",
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6",
+        "install_point_1",
+        "install_point_2",
+        "install_point_3",
+        "install_point_4",
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5",
+        "logo_6",
+        "logo_7",
+        "store_1",
+        "store_2"
+      ],
+      "settings": {
+        "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "",
+        "hero_line_1": "Boxing Day",
+        "hero_line_2": "Blowout",
+        "hero_text": "",
+        "hero_button": "Shop Boxing Day Deals",
+        "hero_link": "shopify://collections/deals-you-cant-missed",
+        "tag_top": "Up to",
+        "tag_big": "50%",
+        "tag_bottom": "Off",
+        "deals_kicker": "Boxing Day top deals",
+        "deals_heading": "Massive savings on the gear you love.",
+        "brands_line_1": "Shop by",
+        "brands_line_2": "Brand",
+        "brands_text": "Big savings from the brands you know and trust.",
+        "brands_button": "View Brand Deals",
+        "brands_link": "shopify://collections/deals-you-cant-missed",
+        "cats_kicker": "Shop by category",
+        "cats_heading": "Find a deal in every department.",
+        "install_image": "shopify://shop_images/Installation_image.png",
+        "install_heading": "Get it fitted before your next trip.",
+        "install_button": "Book an Installation",
+        "install_link": "/pages/book-installation",
+        "logos_kicker": "Featured brands",
+        "gift_image": "shopify://shop_images/eGift-card.png",
+        "gift_heading": "Frankies Gift Card",
+        "gift_text": "The perfect gift for car, audio and adventure lovers.",
+        "gift_button": "Buy a Gift Card",
+        "gift_link": "shopify://products/frankies-auto-electics-gift-card",
+        "stores_heading": "Visit Our Stores",
+        "stores_text": "Get expert advice, see the gear in person and book your install.",
+        "news_heading": "Stay in the loop.",
+        "news_text": "Be the first to know about deals, new gear and upcoming events.",
+        "news_placeholder": "Enter your email address",
+        "news_button": "Sign me up",
+        "news_success": "Thanks, you’re on the list."
+      }
+    }
+  },
+  "order": [
+    "boxing_day"
+  ]
+}

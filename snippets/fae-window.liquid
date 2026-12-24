@@ -1,0 +1,23 @@
+{%- comment -%}
+  Prints 'yes' when a dated homepage section should show.
+  - starts_at: show from this time (ISO 8601, Sydney time, e.g. 2026-12-26T00:00:00+11:00). Blank = never on the live store.
+  - ends_at: hide from this time. Blank = no end.
+  - The theme editor always shows the section, so it can be edited before it goes live.
+{%- endcomment -%}
+{%- liquid
+  if request.design_mode
+    echo 'yes'
+  elsif starts_at != blank
+    assign start_seconds = starts_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    assign end_seconds = 0
+    if ends_at != blank
+      assign end_seconds = ends_at | date: '%s' | plus: 0
+    endif
+    if start_seconds > 0 and now_seconds >= start_seconds
+      if end_seconds == 0 or now_seconds < end_seconds
+        echo 'yes'
+      endif
+    endif
+  endif
+-%}

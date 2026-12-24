@@ -1,4 +1,4 @@
-{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at -%}{%- endcapture -%}
+{%- capture live -%}{%- render 'fae-christmas-gate', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
 {%- if live contains 'yes' -%}
   <section class="fxm fxm--preorders">
     <div class="fxm__frame">
@@ -108,6 +108,12 @@
       "id": "starts_at",
       "label": "Show from (ISO 8601)",
       "info": "Shows on the live store from this time (Sydney time). Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Hides on the live store from this time (Sydney time). Leave blank for no end."
     },
     {
       "type": "text",
