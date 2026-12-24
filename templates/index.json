@@ -11,45 +11,38 @@
   "sections": {
     "boxing_hero": {
       "type": "fae-boxing-hero",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "hero_line_1": "Boxing Day",
-        "hero_line_2": "Blowout",
-        "hero_text": "",
-        "hero_button": "Shop Boxing Day Deals",
-        "hero_link": "shopify://collections/deals-you-cant-missed",
-        "tag_top": "Up to",
-        "tag_big": "50%",
-        "tag_bottom": "Off",
-        "banner_alt": "Boxing Day Blowout. Up to 50% off."
-      },
       "blocks": {
         "hero_product_1": {
           "type": "hero_product",
+          "disabled": true,
           "settings": {
             "product": "kenwood-dmx9021s"
           }
         },
         "hero_product_2": {
           "type": "hero_product",
+          "disabled": true,
           "settings": {
             "product": "rockford-fosgate-p2d4-15"
           }
         },
         "hero_product_3": {
           "type": "hero_product",
+          "disabled": true,
           "settings": {
             "product": "uniden-xtrak80adv"
           }
         },
         "hero_product_4": {
           "type": "hero_product",
+          "disabled": true,
           "settings": {
             "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
           }
         },
         "hero_product_5": {
           "type": "hero_product",
+          "disabled": true,
           "settings": {
             "product": "ultra-vision-nm40s"
           }
@@ -61,13 +54,26 @@
         "hero_product_3",
         "hero_product_4",
         "hero_product_5"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "banner_desktop": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout_-_Hero.png",
+        "banner_mobile": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout.png",
+        "banner_link": "",
+        "banner_alt": "",
+        "hero_line_1": "",
+        "hero_line_2": "",
+        "hero_text": "",
+        "hero_button": "",
+        "hero_link": "",
+        "tag_top": "",
+        "tag_big": "",
+        "tag_bottom": "Of"
+      }
     },
     "boxing_trust": {
       "type": "fae-boxing-trust",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00"
-      },
       "blocks": {
         "trust_1": {
           "type": "trust",
@@ -116,15 +122,14 @@
         "trust_3",
         "trust_4",
         "trust_5"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": ""
+      }
     },
     "boxing_deals": {
       "type": "fae-boxing-deals",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "deals_kicker": "Boxing Day top deals",
-        "deals_heading": "Massive savings on the gear you love."
-      },
       "blocks": {
         "deal_1": {
           "type": "deal",
@@ -155,18 +160,16 @@
         "deal_1",
         "deal_2",
         "deal_3"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "deals_kicker": "Boxing Day top deals",
+        "deals_heading": "Massive savings on the gear you love."
+      }
     },
     "boxing_brands": {
       "type": "fae-boxing-brands",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "brands_line_1": "Shop by",
-        "brands_line_2": "Brand",
-        "brands_text": "Big savings from the brands you know and trust.",
-        "brands_button": "View Brand Deals",
-        "brands_link": "shopify://collections/deals-you-cant-missed"
-      },
       "blocks": {
         "brand_1": {
           "type": "brand",
@@ -210,15 +213,19 @@
         "brand_2",
         "brand_3",
         "brand_4"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "brands_line_1": "Shop by",
+        "brands_line_2": "Brand",
+        "brands_text": "Big savings from the brands you know and trust.",
+        "brands_button": "View Brand Deals",
+        "brands_link": "shopify://collections/deals-you-cant-missed"
+      }
     },
     "boxing_categories": {
       "type": "fae-boxing-categories",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "cats_kicker": "Shop by category",
-        "cats_heading": "Find a deal in every department."
-      },
       "blocks": {
         "category_1": {
           "type": "category",
@@ -276,17 +283,16 @@
         "category_4",
         "category_5",
         "category_6"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "cats_kicker": "Shop by category",
+        "cats_heading": "Find a deal in every department."
+      }
     },
     "boxing_install": {
       "type": "fae-boxing-install",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "install_image": "shopify://shop_images/Installation_image.png",
-        "install_heading": "Get it fitted before your next trip.",
-        "install_button": "Book an Installation",
-        "install_link": "/pages/book-installation"
-      },
       "blocks": {
         "install_point_1": {
           "type": "install_point",
@@ -318,14 +324,18 @@
         "install_point_2",
         "install_point_3",
         "install_point_4"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "install_image": "shopify://shop_images/Installation_image.png",
+        "install_heading": "Get it fitted before your next trip.",
+        "install_button": "Book an Installation",
+        "install_link": "/pages/book-installation"
+      }
     },
     "boxing_logos": {
       "type": "fae-boxing-logos",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "logos_kicker": "Featured brands"
-      },
       "blocks": {
         "logo_1": {
           "type": "logo",
@@ -392,20 +402,15 @@
         "logo_5",
         "logo_6",
         "logo_7"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "logos_kicker": "Featured brands"
+      }
     },
     "boxing_gift_stores": {
       "type": "fae-boxing-gift-stores",
-      "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
-        "gift_image": "shopify://shop_images/eGift-card.png",
-        "gift_heading": "Frankies Gift Card",
-        "gift_text": "The perfect gift for car, audio and adventure lovers.",
-        "gift_button": "Buy a Gift Card",
-        "gift_link": "shopify://products/frankies-auto-electics-gift-card",
-        "stores_heading": "Visit Our Stores",
-        "stores_text": "Get expert advice, see the gear in person and book your install."
-      },
       "blocks": {
         "store_1": {
           "type": "store",
@@ -427,12 +432,24 @@
       "block_order": [
         "store_1",
         "store_2"
-      ]
+      ],
+      "settings": {
+        "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
+        "gift_image": "shopify://shop_images/eGift-card.png",
+        "gift_heading": "Frankies Gift Card",
+        "gift_text": "The perfect gift for car, audio and adventure lovers.",
+        "gift_button": "Buy a Gift Card",
+        "gift_link": "shopify://products/frankies-auto-electics-gift-card",
+        "stores_heading": "Visit Our Stores",
+        "stores_text": "Get expert advice, see the gear in person and book your install."
+      }
     },
     "boxing_newsletter": {
       "type": "fae-boxing-newsletter",
       "settings": {
         "starts_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "",
         "news_heading": "Stay in the loop.",
         "news_text": "Be the first to know about deals, new gear and upcoming events.",
         "news_placeholder": "Enter your email address",
@@ -444,14 +461,14 @@
       "type": "fae-christmas-hero",
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "image": "shopify://shop_images/Santa_s_Beachside_LandCruiser_Adventure.png",
         "eyebrow": "Frankie’s Christmas",
         "headline": "Christmas takes",
         "headline_accent": "the coast.",
         "intro": "The good gear goes in first. Find gifts for the drivers who take the long way home.",
         "button_text": "Shop the Christmas Gift Guide",
-        "button_link": "https://frankiesautoelectrics.com.au/collections/christmas-gift-guide",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "button_link": "https://frankiesautoelectrics.com.au/collections/christmas-gift-guide"
       }
     },
     "christmas_drops": {
@@ -774,6 +791,7 @@
       ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "start_date": "2026-12-01T00:00:00+11:00",
         "preview_day": 0,
         "kicker": "1 to 24 December",
@@ -789,8 +807,7 @@
         "final_label": "Last chance, ends in",
         "hint_label": "Hint:",
         "reminder_text": "Get the next drop in your inbox",
-        "reminder_link": "#christmas-newsletter",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "reminder_link": "#christmas-newsletter"
       }
     },
     "christmas_edit": {
@@ -831,10 +848,10 @@
       ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "kicker": "Hand-picked for Christmas",
         "heading": "The Frankie’s Christmas Edit.",
-        "subheading": "Hand-picked ideas for the road, the beach and beyond.",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "subheading": "Hand-picked ideas for the road, the beach and beyond."
       }
     },
     "christmas_gift_guide": {
@@ -881,14 +898,14 @@
       ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "image": "shopify://shop_images/Frankies_Beach_Sunset_Gift_Display.png",
         "kicker": "Christmas gift guide",
         "heading": "Find the right gear this Christmas.",
         "text": "Our hand-picked Gift Guide makes it easy to choose something they’ll actually use.",
         "button_text": "Find their gift",
         "button_link": "shopify://collections/christmas-summer-sale",
-        "budget_title": "Shop by budget",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "budget_title": "Shop by budget"
       }
     },
     "christmas_gear": {
@@ -939,35 +956,35 @@
       ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "kicker": "Shop the essentials",
         "heading": "Good gear for the long way home.",
         "subheading": "Popular upgrades and essentials for summer driving, road trips and beyond.",
-        "button_label": "View deal",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "button_label": "View deal"
       }
     },
     "christmas_road_trip": {
       "type": "fae-christmas-road-trip",
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "image": "shopify://shop_images/Installation_image.png",
         "heading": "Ready for the summer road trip?",
         "text": "Get it fitted right the first time. Our team can install your new audio, dash cam and 4WD gear.",
         "button_text": "Book an installation",
-        "button_link": "/pages/book-installation",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "button_link": "/pages/book-installation"
       }
     },
     "christmas_gift_card": {
       "type": "fae-christmas-gift-card",
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "image": "shopify://shop_images/eGift-card.png",
         "heading": "Frankie’s Gift Card",
         "text": "Not sure what to get? A Frankie’s Gift Card lets them choose the gear they really want.",
         "button_text": "Buy a Gift Card",
-        "button_link": "shopify://products/frankies-auto-electics-gift-card",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "button_link": "shopify://products/frankies-auto-electics-gift-card"
       }
     },
     "christmas_stores": {
@@ -1000,21 +1017,21 @@
       ],
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "kicker": "Visit us in store",
-        "heading": "Your local auto electrics and car audio specialists.",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "heading": "Your local auto electrics and car audio specialists."
       }
     },
     "christmas_newsletter": {
       "type": "fae-christmas-newsletter",
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
+        "ends_at": "2026-12-24T00:00:00+11:00",
         "heading": "A little heads-up from Santa.",
         "text": "Be the first to know about Christmas deals, new gear and what’s coming up at Frankie’s.",
         "placeholder": "Enter your email address",
         "button_text": "Sign me up",
-        "success_text": "Thanks, you’re on the list.",
-        "ends_at": "2026-12-24T00:00:00+11:00"
+        "success_text": "Thanks, you’re on the list."
       }
     }
   },
