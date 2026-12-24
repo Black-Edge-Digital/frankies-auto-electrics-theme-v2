@@ -12,6 +12,7 @@
             {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
             <li {{ block.shopify_attributes }}>
               <a class="fbd__deal{% if block.settings.image == blank %} fbd__deal--product{% endif %}" href="{{ block.settings.link | default: '/collections/deals-you-cant-missed' }}">
+                {%- if block.settings.badge != blank -%}<span class="fbd__deal-badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
                 <span class="fbd__deal-media">
                   {%- if img != blank -%}{{ img | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 750px) 32vw, 92vw', alt: '', loading: 'lazy' }}{%- endif -%}
                 </span>
@@ -34,24 +35,32 @@
 
 <style>
 /* Deals */
-.fbd__deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem!important}
-.fbd .fbd__deal{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(11,23,36,.15)}
-.fbd__deal-media{position:absolute;inset:0}
+.fbd .fbd__deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.fbd .fbd__deal{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(11,23,36,.15);transition:transform .25s ease,box-shadow .25s ease}
+.fbd .fbd__deal:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,23,36,.22)}
+.fbd__deal-media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
 .fbd__deal-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.fbd__deal:hover .fbd__deal-media img{transform:scale(1.04)}
-.fbd .fbd__deal--product{background:radial-gradient(circle at 70% 40%,#fff 0%,#eef2f6 55%,#cfd8e2 100%)}
-.fbd__deal--product .fbd__deal-media{left:38%;padding:6% 6% 6% 0}
-.fbd__deal--product .fbd__deal-media img{object-fit:contain;mix-blend-mode:multiply}
-.fbd__deal--product::before{content:"";position:absolute;inset:0 45% 0 0;z-index:1;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 62%,transparent 100%)}
-.fbd__deal::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(5,12,20,.85))}
-.fbd__deal--product::after{display:none}
-.fbd__deal-foot{position:absolute;inset:auto 1.1rem 1rem;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
-.fbd__deal-foot strong{max-width:9ch;font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:900;line-height:1}
+.fbd__deal:hover .fbd__deal-media img{transform:scale(1.05)}
+/* Catalogue photo: product on a light spotlight */
+.fbd .fbd__deal--product .fbd__deal-media{background:radial-gradient(circle at 50% 55%,#fff 0%,#f1f4f7 55%,#dde3ea 100%)}
+.fbd__deal--product .fbd__deal-media img{padding:6% 10%;object-fit:contain;mix-blend-mode:multiply}
+/* Title bar */
+.fbd__deal-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;background:var(--ink);border-top:3px solid var(--red)}
+.fbd__deal-foot strong{font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:900;line-height:1.1}
+.fbd .fbd__deal .fbd__round{background:var(--red);color:#fff}
+.fbd__deal-badge{position:absolute;top:.8rem;left:.8rem;z-index:2;padding:.3rem .6rem;background:var(--red);color:#fff;font-size:.78rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em;border-radius:6px;transform:rotate(-3deg)}
 
-@media(max-width:699px){
-.fbd__deals{grid-template-columns:1fr}
+@media(max-width:989px){
+.fbd .fbd__deals{gap:.7rem}
+.fbd__deal-foot{padding:.8rem .9rem}
 }
-</style>
+@media(max-width:699px){
+.fbd .fbd__deals{grid-template-columns:1fr}
+.fbd .fbd__deal{flex-direction:row;align-items:stretch}
+.fbd .fbd__deal-media{flex:0 0 42%;aspect-ratio:1}
+.fbd .fbd__deal-foot{flex:1;border-top:0;border-left:3px solid var(--red)}
+.fbd .fbd__deal-foot strong{font-size:1.2rem}
+}</style>
 
 {% schema %}
 {
@@ -107,6 +116,12 @@
           "default": "Car Audio Deals"
         },
         {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge (optional)",
+          "info": "Small red label on the photo, e.g. Up to 40% off. Leave blank for none."
+        },
+        {
           "type": "url",
           "id": "link",
           "label": "Link"
@@ -115,7 +130,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Photo (optional)",
-          "info": "A wide lifestyle photo. When blank, the product photo is used."
+          "info": "Optional. A lifestyle photo (16:10) replaces the product photo."
         },
         {
           "type": "product",
