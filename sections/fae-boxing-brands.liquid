@@ -61,9 +61,19 @@
 .fbd__brands{grid-template-columns:1fr}
 }
 @media(max-width:699px){
-.fbd__brand-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fbd__brand{min-height:210px;border-top:4px solid var(--ink)}
+.fbd .fbd__brands{grid-template-columns:minmax(0,.95fr) minmax(0,1.65fr);border-radius:10px}
+.fbd .fbd__brands-copy{gap:.45rem;padding:.8rem .6rem .8rem .8rem}
+.fbd .fbd__brands-copy h2{font-size:1.45rem}
+.fbd .fbd__brands-copy p{font-size:.66rem;line-height:1.3}
+.fbd .fbd__brands-copy .fbd__btn{min-height:0;gap:.25rem;padding:.4rem .55rem;font-size:.62rem;white-space:nowrap}
+.fbd .fbd__brand-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fbd .fbd__brand{min-height:150px;border-left:2px solid var(--ink)}
+.fbd .fbd__brand-logo{padding:.3rem}
+.fbd .fbd__brand-logo img{max-height:16px}
+.fbd .fbd__brand-media{padding:.3rem}
+.fbd .fbd__brand-media img{max-height:70px}
 }
+
 </style>
 
 {% schema %}
