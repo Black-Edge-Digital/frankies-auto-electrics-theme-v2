@@ -135,7 +135,7 @@
           "type": "deal",
           "settings": {
             "title": "Car Audio Deals",
-            "link": "shopify://collections/deals-you-cant-missed",
+            "link": "shopify://collections/car-audio-deals",
             "image": "shopify://shop_images/Car_Audio_on_Sale.png",
             "product": "rockford-fosgate-p2d4-15"
           }
