@@ -9,8 +9,8 @@
         {%- if block.type == 'trust' -%}
           <li {{ block.shopify_attributes }}>
             <span class="fbd__trust-ico">{%- render 'fae-boxing-icon', name: block.settings.icon -%}</span>
-            <strong>{{ block.settings.title | escape }}</strong>
-            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+            <span class="fbd__trust-copy"><strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}</span>
           </li>
         {%- endif -%}
       {%- endfor -%}
@@ -31,6 +31,7 @@
 .fbd__trust-list li+li{border-left:1px solid var(--line)}
 .fbd__trust-ico{display:block;width:34px;height:34px;margin-bottom:.3rem;color:var(--ink)}
 .fbd__trust-ico svg{width:100%;height:100%}
+.fbd__trust-copy{display:flex;flex-direction:column;align-items:center;gap:.2rem}
 .fbd__trust-list strong{color:var(--ink);font-size:.98rem;font-weight:800}
 .fbd__trust-list span{color:var(--muted);font-size:.82rem;line-height:1.35}
 
@@ -39,9 +40,13 @@
 .fbd .fbd__trust-list li:nth-child(4){border-left:0}
 }
 @media(max-width:699px){
-.fbd .fbd__trust-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fbd .fbd__trust-list li{border-left:0!important;border-top:1px solid var(--line)}
-.fbd .fbd__trust-list li:last-child:nth-child(odd){grid-column:1/-1}
+.fbd .fbd__trust-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.fbd .fbd__trust-list li{flex-direction:row;align-items:center;gap:.6rem;padding:.75rem .8rem;text-align:left;background:var(--cream);border:0!important}
+.fbd .fbd__trust-list li:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+.fbd .fbd__trust-ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;padding:7px;border-radius:50%;background:#fff;color:var(--red);box-shadow:0 2px 6px rgba(11,23,36,.08)}
+.fbd .fbd__trust-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;min-width:0}
+.fbd .fbd__trust-list strong{font-size:.86rem;line-height:1.15}
+.fbd .fbd__trust-copy span{font-size:.75rem;line-height:1.25}
 }
 </style>
 
