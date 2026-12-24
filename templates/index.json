@@ -135,6 +135,7 @@
           "type": "deal",
           "settings": {
             "title": "Car Audio Deals",
+            "badge": "",
             "link": "shopify://collections/car-audio-deals",
             "image": "shopify://shop_images/Car_Audio_on_Sale.png",
             "product": "rockford-fosgate-p2d4-15"
@@ -144,6 +145,7 @@
           "type": "deal",
           "settings": {
             "title": "Head Unit Deals",
+            "badge": "",
             "link": "shopify://collections/headunits-on-sale",
             "image": "shopify://shop_images/Headunit_on_Sale.png",
             "product": "kenwood-dmx9021s"
@@ -153,6 +155,7 @@
           "type": "deal",
           "settings": {
             "title": "Dash Cam Deals",
+            "badge": "",
             "link": "shopify://collections/dash-cameras-on-sale",
             "image": "shopify://shop_images/Dashcam_on_Sale.png",
             "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
@@ -180,7 +183,8 @@
             "name": "Kenwood",
             "logo": "shopify://shop_images/BRAND-kenwood.png",
             "link": "shopify://collections/kenwood",
-            "product": "kenwood-dmx5023s"
+            "product": "kenwood-dmx5023s",
+            "image": "shopify://shop_images/Kenwood_3_44a04a3f-d4e4-4247-8496-06db3e0c5527.png"
           }
         },
         "brand_2": {
@@ -189,7 +193,8 @@
             "name": "Uniden",
             "logo": "shopify://shop_images/BRAND-uniden.png",
             "link": "shopify://collections/uniden",
-            "product": "uniden-xtrak-50-pro"
+            "product": "uniden-xtrak-50-pro",
+            "image": "shopify://shop_images/Uniden_-_Boxing_Day.png"
           }
         },
         "brand_3": {
@@ -198,7 +203,8 @@
             "name": "IROAD",
             "logo": "shopify://shop_images/gnet-logo_0e9fc2da-9e35-4053-a8bd-b6b0bc3a9a39.png",
             "link": "shopify://collections/gnet",
-            "product": "gnet-g-on2-pro-dashcam-gps-wifi"
+            "product": "gnet-g-on2-pro-dashcam-gps-wifi",
+            "image": "shopify://shop_images/Gnet_-_Boxing_Day.png"
           }
         },
         "brand_4": {
@@ -207,7 +213,8 @@
             "name": "eufy",
             "logo": "shopify://shop_images/BRAND-eufy.png",
             "link": "shopify://collections/eufy",
-            "product": "eufy-e8851cd1"
+            "product": "eufy-e8851cd1",
+            "image": "shopify://shop_images/Eufy_-_Boxing_Day.png"
           }
         }
       },
