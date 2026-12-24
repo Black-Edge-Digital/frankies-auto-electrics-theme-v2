@@ -19,9 +19,12 @@
       {%- endform -%}
     </div>
   </section>
+  {%- comment -%} Hides the sections below on the live store only, so they can still be edited in the theme editor. {%- endcomment -%}
+  {%- unless request.design_mode -%}
   <style>
     #shopify-section-{{ section.id }} ~ .shopify-section{display:none}
   </style>
+  {%- endunless -%}
   {% render 'fae-christmas-base' %}
 {%- endif -%}
 

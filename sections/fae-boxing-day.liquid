@@ -6,7 +6,19 @@
 -%}
 <div class="fbd">
 
-  {%- comment -%} Hero {%- endcomment -%}
+  {%- comment -%} Hero: a finished banner image when one is set, otherwise the built hero {%- endcomment -%}
+  {%- if s.banner_desktop != blank -%}
+  <section class="fbd__banner" aria-label="{{ s.banner_alt | escape }}">
+    <a href="{{ s.banner_link | default: s.hero_link | default: '/collections/all' }}">
+      <picture>
+        {%- if s.banner_mobile != blank -%}
+          <source media="(max-width: 699px)" srcset="{{ s.banner_mobile | image_url: width: 750 }} 750w, {{ s.banner_mobile | image_url: width: 1100 }} 1100w" sizes="100vw" width="{{ s.banner_mobile.width }}" height="{{ s.banner_mobile.height }}">
+        {%- endif -%}
+        {{ s.banner_desktop | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: s.banner_alt, loading: 'eager', fetchpriority: 'high' }}
+      </picture>
+    </a>
+  </section>
+  {%- else -%}
   <section class="fbd__hero{% if s.hero_image != blank %} fbd__hero--photo{% endif %}" aria-label="{{ s.hero_line_1 | escape }} {{ s.hero_line_2 | escape }}">
     {%- if s.hero_image != blank -%}
       <div class="fbd__hero-bg">
@@ -44,6 +56,7 @@
       </div>
     </div>
   </section>
+  {%- endif -%}
 
   {%- comment -%} Trust bar {%- endcomment -%}
   <section class="fbd__trust" aria-label="Why shop with Frankies">
@@ -300,6 +313,10 @@
 .fbd__hp--4{left:64%;top:52%;width:26%}
 .fbd__hp--5{left:5%;top:0;width:20%}
 
+/* Finished banner */
+.fbd__banner a{display:block}
+.fbd__banner img{width:100%;height:auto}
+
 /* Trust */
 .fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
 .fbd__trust-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -440,7 +457,13 @@
     { "type": "header", "content": "When it shows" },
     { "type": "text", "id": "starts_at", "label": "Show from (ISO 8601)", "default": "2026-12-26T00:00:00+11:00", "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor." },
     { "type": "text", "id": "ends_at", "label": "Hide from (ISO 8601)", "default": "2027-01-04T00:00:00+11:00", "info": "Sydney time. Leave blank for no end." },
-    { "type": "header", "content": "Hero" },
+    { "type": "header", "content": "Hero banner (finished image)" },
+    { "type": "paragraph", "content": "Upload a finished banner here to use it as the whole hero. The headline, price tag, button and product photos below are then hidden." },
+    { "type": "image_picker", "id": "banner_desktop", "label": "Banner image (desktop)", "info": "Wide image, about 2400 x 800px." },
+    { "type": "image_picker", "id": "banner_mobile", "label": "Banner image (mobile)", "info": "Optional. Square or tall, about 1200 x 1200px. Uses the desktop image when blank." },
+    { "type": "url", "id": "banner_link", "label": "Banner link", "info": "Uses the hero button link when blank." },
+    { "type": "text", "id": "banner_alt", "label": "Banner description", "default": "Boxing Day Blowout. Up to 50% off.", "info": "Read out by screen readers." },
+    { "type": "header", "content": "Hero (built from text and product photos)" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero background photo (optional)", "info": "Leave blank to show the product photos from the Hero product blocks." },
     { "type": "text", "id": "hero_line_1", "label": "Headline line 1", "default": "Boxing Day" },
     { "type": "text", "id": "hero_line_2", "label": "Headline line 2", "default": "Blowout" },
