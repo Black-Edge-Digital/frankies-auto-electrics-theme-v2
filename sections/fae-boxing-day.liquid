@@ -285,20 +285,20 @@
 .fbd__hero-title span:first-child{color:#fff;text-shadow:0 4px 0 #9aa6b4,0 10px 30px rgba(0,0,0,.45)}
 .fbd .fbd__hero-red{display:inline-block;padding:.08em .28em .1em;background:var(--red);color:#fff;transform:skewX(-8deg);box-shadow:0 10px 30px rgba(215,25,31,.4)}
 .fbd .fbd__hero-text{max-width:34ch;color:#d4dde7;font-size:1.05rem;line-height:1.45}
-.fbd__hero-stage{position:relative;min-height:330px}
+.fbd__hero-stage{position:relative;min-height:380px}
 .fbd .fbd__tag{position:absolute;top:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(150px,15vw,200px);aspect-ratio:1;padding:1rem;background:var(--red);color:#fff;font-weight:900;font-style:italic;line-height:.9;text-transform:uppercase;text-align:center;border-radius:18px 18px 18px 50px;transform:rotate(8deg);box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .fbd__tag span{font-size:clamp(1.1rem,1.7vw,1.6rem)}
 .fbd__tag strong{font-size:clamp(3rem,5vw,4.4rem);letter-spacing:-.04em}
 .fbd__hero-products{position:absolute;inset:0}
-.fbd__hp{position:absolute;width:30%;aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 45%,#fff 0%,#eef2f6 62%,#d9e0e8 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
+.fbd__hp{position:absolute;width:26%;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff 0%,#eef2f6 62%,#d9e0e8 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
 .fbd__hp:hover{transform:translateY(-4px)}
-.fbd__hp a{display:block;width:100%;height:100%;padding:10%}
+.fbd__hp a{display:block;width:100%;height:100%;padding:9%}
 .fbd__hp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.fbd__hp--1{left:0;top:30%;width:36%}
-.fbd__hp--2{left:30%;top:52%;width:27%}
-.fbd__hp--3{left:38%;top:4%;width:28%}
-.fbd__hp--4{left:60%;top:45%;width:30%}
-.fbd__hp--5{left:6%;top:0;width:24%}
+.fbd__hp--1{left:0;top:36%;width:32%}
+.fbd__hp--2{left:35%;top:46%;width:26%}
+.fbd__hp--3{left:35%;top:0;width:24%}
+.fbd__hp--4{left:64%;top:52%;width:26%}
+.fbd__hp--5{left:5%;top:0;width:20%}
 
 /* Trust */
 .fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
@@ -312,7 +312,7 @@
 
 /* Deals */
 .fbd__deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem!important}
-.fbd__deal{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(11,23,36,.15)}
+.fbd .fbd__deal{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(11,23,36,.15)}
 .fbd__deal-media{position:absolute;inset:0}
 .fbd__deal-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .fbd__deal:hover .fbd__deal-media img{transform:scale(1.04)}
@@ -339,14 +339,14 @@
 .fbd__brand-logo{display:flex;align-items:center;justify-content:center;height:38%;padding:1rem;color:#fff;font-weight:900;font-size:1.2rem}
 .fbd__brand-logo img{max-height:48px;width:auto;filter:brightness(0) invert(1)}
 .fbd__brand-media{flex:1;display:flex;align-items:center;justify-content:center;padding:1rem}
-.fbd__brand-media img{max-height:150px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.fbd .fbd__brand-media img{max-height:150px;max-width:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
 
 /* Categories */
 .fbd__cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin-top:1.2rem!important}
 .fbd__cat{display:flex;flex-direction:column;align-items:center;gap:.6rem;height:100%;padding:1rem .75rem 1.1rem;background:var(--cream);border:1px solid var(--line);border-radius:12px;text-align:center;transition:border-color .2s ease,box-shadow .2s ease}
 .fbd__cat:hover{border-color:var(--red);box-shadow:0 8px 22px rgba(11,23,36,.1)}
-.fbd__cat-media{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3}
-.fbd__cat-media img{max-height:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.fbd__cat-media{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(90px,9vw,130px)}
+.fbd .fbd__cat-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
 .fbd__cat strong{color:var(--ink);font-size:.92rem;font-weight:800;line-height:1.2}
 
 /* Install */
