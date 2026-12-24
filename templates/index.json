@@ -13,7 +13,6 @@
       "type": "fae-boxing-hero",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "hero_line_1": "Boxing Day",
         "hero_line_2": "Blowout",
         "hero_text": "",
@@ -66,8 +65,7 @@
     "boxing_trust": {
       "type": "fae-boxing-trust",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": ""
+        "starts_at": "2026-12-26T00:00:00+11:00"
       },
       "blocks": {
         "trust_1": {
@@ -123,7 +121,6 @@
       "type": "fae-boxing-deals",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "deals_kicker": "Boxing Day top deals",
         "deals_heading": "Massive savings on the gear you love."
       },
@@ -163,7 +160,6 @@
       "type": "fae-boxing-brands",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "brands_line_1": "Shop by",
         "brands_line_2": "Brand",
         "brands_text": "Big savings from the brands you know and trust.",
@@ -219,7 +215,6 @@
       "type": "fae-boxing-categories",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "cats_kicker": "Shop by category",
         "cats_heading": "Find a deal in every department."
       },
@@ -286,7 +281,6 @@
       "type": "fae-boxing-install",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "install_image": "shopify://shop_images/Installation_image.png",
         "install_heading": "Get it fitted before your next trip.",
         "install_button": "Book an Installation",
@@ -329,7 +323,6 @@
       "type": "fae-boxing-logos",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "logos_kicker": "Featured brands"
       },
       "blocks": {
@@ -404,7 +397,6 @@
       "type": "fae-boxing-gift-stores",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "gift_image": "shopify://shop_images/eGift-card.png",
         "gift_heading": "Frankies Gift Card",
         "gift_text": "The perfect gift for car, audio and adventure lovers.",
@@ -440,7 +432,6 @@
       "type": "fae-boxing-newsletter",
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
         "news_heading": "Stay in the loop.",
         "news_text": "Be the first to know about deals, new gear and upcoming events.",
         "news_placeholder": "Enter your email address",
