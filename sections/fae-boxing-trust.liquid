@@ -1,0 +1,129 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  <section class="fbd__trust" aria-label="Why shop with Frankies">
+    <ul class="fbd__frame fbd__trust-list" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'trust' -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="fbd__trust-ico">{%- render 'fae-boxing-icon', name: block.settings.icon -%}</span>
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Trust */
+.fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
+.fbd__trust-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fbd__trust-list li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.1rem .75rem;text-align:center}
+.fbd__trust-list li+li{border-left:1px solid var(--line)}
+.fbd__trust-ico{display:block;width:34px;height:34px;margin-bottom:.3rem;color:var(--ink)}
+.fbd__trust-ico svg{width:100%;height:100%}
+.fbd__trust-list strong{color:var(--ink);font-size:.98rem;font-weight:800}
+.fbd__trust-list span{color:var(--muted);font-size:.82rem;line-height:1.35}
+
+@media(max-width:989px){
+.fbd__trust-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fbd__trust-list li:nth-child(4){border-left:0}
+}
+@media(max-width:699px){
+.fbd__trust-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__trust-list li{border-left:0!important;border-top:1px solid var(--line)}
+.fbd__trust-list li:last-child:nth-child(odd){grid-column:1/-1}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day trust bar",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust item",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "tools",
+              "label": "Advice"
+            },
+            {
+              "value": "car",
+              "label": "Installation"
+            },
+            {
+              "value": "shield",
+              "label": "Trusted"
+            },
+            {
+              "value": "star",
+              "label": "Experience"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "AU-Wide Delivery"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day trust bar"
+    }
+  ]
+}
+{% endschema %}

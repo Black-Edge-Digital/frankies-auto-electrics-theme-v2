@@ -1,0 +1,129 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <div class="fbd__install">
+        <div class="fbd__install-media">
+          {%- if s.install_image != blank -%}
+            {{ s.install_image | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '(min-width: 750px) 58vw, 100vw', alt: '', loading: 'lazy' }}
+          {%- endif -%}
+        </div>
+        <div class="fbd__install-copy">
+          <h2>{{ s.install_heading | escape }}</h2>
+          <ul class="fbd__ticks" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'install_point' -%}
+                <li {{ block.shopify_attributes }}><span aria-hidden="true">✓</span>{{ block.settings.text | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if s.install_button != blank -%}
+            <a class="fbd__btn" href="{{ s.install_link | default: '/pages/book-installation' }}">{{ s.install_button | escape }} {%- render 'fae-boxing-icon', name: 'arrow' -%}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Install */
+.fbd__install{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden;border-radius:14px;background:var(--ink);color:#fff}
+.fbd__install-media{position:relative;min-height:240px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.fbd__install-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fbd__install-media::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:#2bb8ff}
+.fbd__install-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;padding:clamp(1.4rem,3vw,2.2rem)}
+.fbd__install-copy h2{max-width:16ch;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.fbd__ticks{display:grid;grid-template-columns:repeat(2,auto);gap:.5rem 1.6rem}
+.fbd__ticks li{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+.fbd__ticks span{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:.7rem;font-weight:900}
+
+@media(max-width:989px){
+.fbd__install{grid-template-columns:1fr}
+.fbd__install-media{clip-path:none}
+.fbd__install-media::after{display:none}
+}
+@media(max-width:699px){
+.fbd__ticks{grid-template-columns:1fr}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day installation",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    },
+    {
+      "type": "image_picker",
+      "id": "install_image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "install_heading",
+      "label": "Heading",
+      "default": "Get it fitted before your next trip."
+    },
+    {
+      "type": "text",
+      "id": "install_button",
+      "label": "Button",
+      "default": "Book an Installation"
+    },
+    {
+      "type": "url",
+      "id": "install_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "install_point",
+      "name": "Installation point",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Car audio"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day installation"
+    }
+  ]
+}
+{% endschema %}

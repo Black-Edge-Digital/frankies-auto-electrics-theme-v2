@@ -1,0 +1,127 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <p class="fbd__kicker">{{ s.cats_kicker | escape }}</p>
+      <h2 class="fbd__h2">{{ s.cats_heading | escape }}</h2>
+      <ul class="fbd__cats" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="fbd__cat" href="{{ block.settings.link }}">
+                <span class="fbd__cat-media">
+                  {%- if img != blank -%}{{ img | image_url: width: 400 | image_tag: widths: '200,300,400', sizes: '(min-width: 990px) 14vw, 30vw', alt: '', loading: 'lazy' }}{%- endif -%}
+                </span>
+                <strong>{{ block.settings.title | escape }}</strong>
+                <span class="fbd__round fbd__round--red">{%- render 'fae-boxing-icon', name: 'arrow' -%}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Categories */
+.fbd__cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin-top:1.2rem!important}
+.fbd__cat{display:flex;flex-direction:column;align-items:center;gap:.6rem;height:100%;padding:1rem .75rem 1.1rem;background:var(--cream);border:1px solid var(--line);border-radius:12px;text-align:center;transition:border-color .2s ease,box-shadow .2s ease}
+.fbd__cat:hover{border-color:var(--red);box-shadow:0 8px 22px rgba(11,23,36,.1)}
+.fbd__cat-media{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(90px,9vw,130px)}
+.fbd .fbd__cat-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.fbd__cat strong{color:var(--ink);font-size:.92rem;font-weight:800;line-height:1.2}
+
+@media(max-width:989px){
+.fbd__cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:699px){
+.fbd__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day shop by category",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    },
+    {
+      "type": "text",
+      "id": "cats_kicker",
+      "label": "Eyebrow",
+      "default": "Shop by category"
+    },
+    {
+      "type": "text",
+      "id": "cats_heading",
+      "label": "Heading",
+      "default": "Find a deal in every department."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category tile",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product photo"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day shop by category"
+    }
+  ]
+}
+{% endschema %}

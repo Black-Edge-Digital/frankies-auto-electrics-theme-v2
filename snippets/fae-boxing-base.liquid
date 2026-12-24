@@ -1,0 +1,25 @@
+{%- comment -%} Shared styles for the Boxing Day homepage sections. {%- endcomment -%}
+<style>
+.fbd{--ink:#0b1724;--ink-2:#132438;--red:#d7191f;--red-dark:#b01217;--yellow:#ffc72c;--cream:#f8f2ea;--line:#ece3d6;--text:#121c27;--muted:#5b6672;color:var(--text);font-family:inherit}
+.fbd *{box-sizing:border-box}
+.fbd a{color:inherit;text-decoration:none}
+.fbd a:focus-visible,.fbd button:focus-visible,.fbd input:focus-visible{outline:3px solid #2b8fd0;outline-offset:3px}
+.fbd ul{list-style:none;margin:0;padding:0}
+.fbd h1,.fbd h2,.fbd p{margin:0}
+.fbd img{display:block;max-width:100%}
+.fbd__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
+.fbd__sec{padding-block:clamp(1.75rem,3.5vw,2.75rem) 0}
+.fbd__sec--tight{padding-top:clamp(1.25rem,2.5vw,2rem)}
+.fbd__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbd__arw{width:1.1em;height:1.1em;flex:none}
+.fbd .fbd__btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.7rem 1.35rem;background:var(--red);color:#fff;font-size:.95rem;font-weight:800;line-height:1.1;border:0;border-radius:999px;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
+.fbd .fbd__btn:hover{background:var(--red-dark)}
+.fbd .fbd__btn--yellow{background:var(--yellow);color:#111;box-shadow:0 6px 22px rgba(255,199,44,.35)}
+.fbd .fbd__btn--yellow:hover{background:#ffd75e}
+.fbd__kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:.35rem!important;color:var(--red);font-size:.8rem;font-weight:900;font-style:italic;letter-spacing:.06em;text-transform:uppercase}
+.fbd__kicker::after{content:"";width:1.8rem;height:2px;background:currentColor}
+.fbd__kicker--plain::after{display:none}
+.fbd .fbd__h2{color:var(--ink);font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.fbd{display:block}
+@media(max-width:699px){.fbd__frame{width:calc(100% - 2rem)}}
+</style>

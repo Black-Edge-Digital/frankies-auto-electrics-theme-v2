@@ -1,0 +1,252 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  {%- if s.banner_desktop != blank -%}
+  <section class="fbd__banner" aria-label="{{ s.banner_alt | escape }}">
+    <a href="{{ s.banner_link | default: s.hero_link | default: '/collections/all' }}">
+      <picture>
+        {%- if s.banner_mobile != blank -%}
+          <source media="(max-width: 699px)" srcset="{{ s.banner_mobile | image_url: width: 750 }} 750w, {{ s.banner_mobile | image_url: width: 1100 }} 1100w" sizes="100vw" width="{{ s.banner_mobile.width }}" height="{{ s.banner_mobile.height }}">
+        {%- endif -%}
+        {{ s.banner_desktop | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: s.banner_alt, loading: 'eager', fetchpriority: 'high' }}
+      </picture>
+    </a>
+  </section>
+  {%- else -%}
+  <section class="fbd__hero{% if s.hero_image != blank %} fbd__hero--photo{% endif %}" aria-label="{{ s.hero_line_1 | escape }} {{ s.hero_line_2 | escape }}">
+    {%- if s.hero_image != blank -%}
+      <div class="fbd__hero-bg">
+        {{ s.hero_image | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+      </div>
+    {%- endif -%}
+    <div class="fbd__frame fbd__hero-in">
+      <div class="fbd__hero-copy">
+        <h1 class="fbd__hero-title"><span>{{ s.hero_line_1 | escape }}</span> <span class="fbd__hero-red">{{ s.hero_line_2 | escape }}</span></h1>
+        {%- if s.hero_text != blank -%}<p class="fbd__hero-text">{{ s.hero_text | escape }}</p>{%- endif -%}
+        {%- if s.hero_button != blank -%}
+          <a class="fbd__btn fbd__btn--yellow" href="{{ s.hero_link | default: '/collections/all' }}">{{ s.hero_button | escape }} {%- render 'fae-boxing-icon', name: 'arrow' -%}</a>
+        {%- endif -%}
+      </div>
+      <div class="fbd__hero-stage">
+        {%- if s.tag_big != blank -%}
+          <p class="fbd__tag"><span>{{ s.tag_top | escape }}</span><strong>{{ s.tag_big | escape }}</strong><span>{{ s.tag_bottom | escape }}</span></p>
+        {%- endif -%}
+        {%- unless s.hero_image != blank -%}
+          <ul class="fbd__hero-products" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'hero_product' -%}
+                {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+                {%- if img != blank -%}
+                  <li class="fbd__hp fbd__hp--{{ forloop.index }}" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.product.url | default: s.hero_link }}">
+                      {{ img | image_url: width: 600 | image_tag: widths: '240,360,480,600', sizes: '(min-width: 990px) 16vw, 30vw', alt: block.settings.product.title, loading: 'eager' }}
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endunless -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Hero */
+.fbd__hero{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 70% 40%,#1b3150 0%,#0d1a2a 55%,#070f19 100%);color:#fff;isolation:isolate}
+.fbd__hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 52%,rgba(43,143,208,.35) 52.3%,transparent 53.2%),linear-gradient(115deg,transparent 8%,rgba(215,25,31,.28) 8.2%,transparent 9.4%)}
+.fbd__hero-bg{position:absolute;inset:0;z-index:-1}
+.fbd__hero-bg img{width:100%;height:100%;object-fit:cover}
+.fbd__hero--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,15,25,.85),rgba(7,15,25,.2) 70%)}
+.fbd__hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:2rem;min-height:clamp(380px,34vw,470px);padding-block:clamp(2rem,4vw,3rem)}
+.fbd__hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem}
+.fbd .fbd__hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;font-size:clamp(2.8rem,6.2vw,5.6rem);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+.fbd__hero-title span:first-child{color:#fff;text-shadow:0 4px 0 #9aa6b4,0 10px 30px rgba(0,0,0,.45)}
+.fbd .fbd__hero-red{display:inline-block;padding:.08em .28em .1em;background:var(--red);color:#fff;transform:skewX(-8deg);box-shadow:0 10px 30px rgba(215,25,31,.4)}
+.fbd .fbd__hero-text{max-width:34ch;color:#d4dde7;font-size:1.05rem;line-height:1.45}
+.fbd__hero-stage{position:relative;min-height:380px}
+.fbd .fbd__tag{position:absolute;top:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(150px,15vw,200px);aspect-ratio:1;padding:1rem;background:var(--red);color:#fff;font-weight:900;font-style:italic;line-height:.9;text-transform:uppercase;text-align:center;border-radius:18px 18px 18px 50px;transform:rotate(8deg);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.fbd__tag span{font-size:clamp(1.1rem,1.7vw,1.6rem)}
+.fbd__tag strong{font-size:clamp(3rem,5vw,4.4rem);letter-spacing:-.04em}
+.fbd__hero-products{position:absolute;inset:0}
+.fbd__hp{position:absolute;width:26%;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff 0%,#eef2f6 62%,#d9e0e8 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
+.fbd__hp:hover{transform:translateY(-4px)}
+.fbd__hp a{display:block;width:100%;height:100%;padding:9%}
+.fbd__hp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.fbd__hp--1{left:0;top:36%;width:32%}
+.fbd__hp--2{left:35%;top:46%;width:26%}
+.fbd__hp--3{left:35%;top:0;width:24%}
+.fbd__hp--4{left:64%;top:52%;width:26%}
+.fbd__hp--5{left:5%;top:0;width:20%}
+
+/* Finished banner */
+.fbd__banner a{display:block}
+.fbd__banner img{width:100%;height:auto}
+
+@media(max-width:989px){
+.fbd__hero-in{grid-template-columns:1fr;gap:1rem}
+.fbd__hero-stage{min-height:300px;max-width:560px;width:100%;margin-inline:auto}
+}
+@media(max-width:699px){
+.fbd__hero-copy{align-items:center;text-align:center}
+.fbd .fbd__hero-title{align-items:center}
+.fbd__hero-stage{display:flex;flex-direction:column;align-items:center;gap:1rem;min-height:0}
+.fbd .fbd__tag{position:static;width:118px;border-radius:14px 14px 14px 36px;transform:rotate(-4deg)}
+.fbd__hero-products{position:static;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;width:100%}
+.fbd .fbd__hp{position:static;width:auto;border-radius:10px}
+.fbd__hp a{padding:6%}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day hero",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    },
+    {
+      "type": "header",
+      "content": "Finished banner image"
+    },
+    {
+      "type": "paragraph",
+      "content": "Upload a finished banner to use it as the whole hero. The headline, price tag, button and product photos are then hidden."
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_desktop",
+      "label": "Banner image (desktop)",
+      "info": "Wide image, about 2400 x 800px."
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_mobile",
+      "label": "Banner image (mobile)",
+      "info": "Optional. Square or tall, about 1200 x 1200px. Uses the desktop image when blank."
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner link",
+      "info": "Uses the hero button link when blank."
+    },
+    {
+      "type": "text",
+      "id": "banner_alt",
+      "label": "Banner description",
+      "default": "Boxing Day Blowout. Up to 50% off.",
+      "info": "Read out by screen readers."
+    },
+    {
+      "type": "header",
+      "content": "Built hero (text and product photos)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background photo (optional)",
+      "info": "Leave blank to show the product photos from the Hero product blocks."
+    },
+    {
+      "type": "text",
+      "id": "hero_line_1",
+      "label": "Headline line 1",
+      "default": "Boxing Day"
+    },
+    {
+      "type": "text",
+      "id": "hero_line_2",
+      "label": "Headline line 2",
+      "default": "Blowout"
+    },
+    {
+      "type": "text",
+      "id": "hero_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "hero_button",
+      "label": "Button",
+      "default": "Shop Boxing Day Deals"
+    },
+    {
+      "type": "url",
+      "id": "hero_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "tag_top",
+      "label": "Price tag top",
+      "default": "Up to"
+    },
+    {
+      "type": "text",
+      "id": "tag_big",
+      "label": "Price tag big",
+      "default": "50%"
+    },
+    {
+      "type": "text",
+      "id": "tag_bottom",
+      "label": "Price tag bottom",
+      "default": "Off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_product",
+      "name": "Hero product",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (optional)",
+          "info": "Uses the product's main photo when blank."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day hero"
+    }
+  ]
+}
+{% endschema %}

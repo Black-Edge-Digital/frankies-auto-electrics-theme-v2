@@ -1,0 +1,103 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <p class="fbd__kicker fbd__kicker--plain">{{ s.logos_kicker | escape }}</p>
+      <ul class="fbd__logos" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'logo' and block.settings.logo != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link }}">{{ block.settings.logo | image_url: width: 400 | image_tag: alt: block.settings.name, loading: 'lazy' }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Logos */
+.fbd__logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:.4rem}
+.fbd__logos img{height:38px;width:auto;object-fit:contain;transition:opacity .2s ease}
+.fbd__logos a:hover img{opacity:.7}
+
+@media(max-width:699px){
+.fbd__logos{justify-content:center}
+.fbd__logos img{height:30px}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day featured brands",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    },
+    {
+      "type": "text",
+      "id": "logos_kicker",
+      "label": "Eyebrow",
+      "default": "Featured brands"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Featured brand logo",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand",
+          "default": "Brand"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day featured brands"
+    }
+  ]
+}
+{% endschema %}

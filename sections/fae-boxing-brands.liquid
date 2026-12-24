@@ -1,0 +1,169 @@
+{%- capture live -%}{%- render 'fae-window', starts_at: section.settings.starts_at, ends_at: section.settings.ends_at -%}{%- endcapture -%}
+{%- if live contains 'yes' -%}
+{%- assign s = section.settings -%}
+<div class="fbd">
+  <section class="fbd__sec fbd__sec--tight">
+    <div class="fbd__frame">
+      <div class="fbd__brands">
+        <div class="fbd__brands-copy">
+          <h2><span>{{ s.brands_line_1 | escape }}</span> {{ s.brands_line_2 | escape }}</h2>
+          {%- if s.brands_text != blank -%}<p>{{ s.brands_text | escape }}</p>{%- endif -%}
+          {%- if s.brands_button != blank -%}
+            <a class="fbd__btn fbd__btn--yellow" href="{{ s.brands_link | default: '/collections/deals-you-cant-missed' }}">{{ s.brands_button | escape }} {%- render 'fae-boxing-icon', name: 'arrow' -%}</a>
+          {%- endif -%}
+        </div>
+        <ul class="fbd__brand-tiles" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'brand' -%}
+              {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+              <li {{ block.shopify_attributes }}>
+                <a class="fbd__brand" href="{{ block.settings.link }}">
+                  <span class="fbd__brand-logo">
+                    {%- if block.settings.logo != blank -%}
+                      {{ block.settings.logo | image_url: width: 400 | image_tag: alt: block.settings.name, loading: 'lazy' }}
+                    {%- else -%}
+                      {{ block.settings.name | escape }}
+                    {%- endif -%}
+                  </span>
+                  <span class="fbd__brand-media">
+                    {%- if img != blank -%}{{ img | image_url: width: 500 | image_tag: widths: '240,360,500', sizes: '(min-width: 990px) 15vw, 45vw', alt: '', loading: 'lazy' }}{%- endif -%}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
+</div>
+{% render 'fae-boxing-base' %}
+{%- endif -%}
+
+<style>
+/* Brands */
+.fbd__brands{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);overflow:hidden;border-radius:14px;background:linear-gradient(120deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff}
+.fbd__brands-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;padding:clamp(1.5rem,3vw,2.4rem)}
+.fbd__brands-copy h2{display:flex;flex-direction:column;font-size:clamp(2rem,3.8vw,3.3rem);font-weight:900;font-style:italic;line-height:.92;text-transform:uppercase;color:#7fe3ff}
+.fbd__brands-copy h2 span{font-size:.62em;color:#7fe3ff}
+.fbd__brands-copy p{max-width:26ch;color:#d4dde7;font-size:1rem;line-height:1.45}
+.fbd__brand-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fbd__brand{display:flex;flex-direction:column;height:100%;min-height:260px;border-left:4px solid var(--ink);background:linear-gradient(180deg,#1d3654 0%,#2f4a69 38%,#f3f5f8 38.2%,#fff 100%);transition:filter .2s ease}
+.fbd__brand:hover{filter:brightness(1.06)}
+.fbd__brand-logo{display:flex;align-items:center;justify-content:center;height:38%;padding:1rem;color:#fff;font-weight:900;font-size:1.2rem}
+.fbd__brand-logo img{max-height:48px;width:auto;filter:brightness(0) invert(1)}
+.fbd__brand-media{flex:1;display:flex;align-items:center;justify-content:center;padding:1rem}
+.fbd .fbd__brand-media img{max-height:150px;max-width:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+
+@media(max-width:989px){
+.fbd__brands{grid-template-columns:1fr}
+}
+@media(max-width:699px){
+.fbd__brand-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__brand{min-height:210px;border-top:4px solid var(--ink)}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Boxing Day shop by brand",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Show from (ISO 8601)",
+      "default": "2026-12-26T00:00:00+11:00",
+      "info": "Sydney time. Leave blank to keep hidden on the live store. Always visible in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Hide from (ISO 8601)",
+      "info": "Sydney time. Leave blank for no end."
+    },
+    {
+      "type": "text",
+      "id": "brands_line_1",
+      "label": "Heading line 1",
+      "default": "Shop by"
+    },
+    {
+      "type": "text",
+      "id": "brands_line_2",
+      "label": "Heading line 2",
+      "default": "Brand"
+    },
+    {
+      "type": "text",
+      "id": "brands_text",
+      "label": "Text",
+      "default": "Big savings from the brands you know and trust."
+    },
+    {
+      "type": "text",
+      "id": "brands_button",
+      "label": "Button",
+      "default": "View Brand Deals"
+    },
+    {
+      "type": "url",
+      "id": "brands_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand tile",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand",
+          "default": "Brand"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo",
+          "info": "Shown in white."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product photo"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxing Day shop by brand"
+    }
+  ]
+}
+{% endschema %}
