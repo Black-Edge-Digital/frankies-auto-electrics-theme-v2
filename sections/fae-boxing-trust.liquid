@@ -3,7 +3,8 @@
 {%- assign s = section.settings -%}
 <div class="fbd">
   <section class="fbd__trust" aria-label="Why shop with Frankies">
-    <ul class="fbd__frame fbd__trust-list" role="list">
+    <div class="fbd__frame">
+    <ul class="fbd__trust-list" role="list">
       {%- for block in section.blocks -%}
         {%- if block.type == 'trust' -%}
           <li {{ block.shopify_attributes }}>
@@ -14,6 +15,7 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
+    </div>
   </section>
 
   
@@ -24,7 +26,7 @@
 <style>
 /* Trust */
 .fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
-.fbd__trust-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fbd .fbd__trust-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .fbd__trust-list li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.1rem .75rem;text-align:center}
 .fbd__trust-list li+li{border-left:1px solid var(--line)}
 .fbd__trust-ico{display:block;width:34px;height:34px;margin-bottom:.3rem;color:var(--ink)}
