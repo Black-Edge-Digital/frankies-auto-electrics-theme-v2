@@ -11,7 +11,7 @@
           {%- if block.type == 'deal' -%}
             {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
             <li {{ block.shopify_attributes }}>
-              <a class="fbd__deal{% if block.settings.image == blank %} fbd__deal--product{% endif %}" href="{{ block.settings.link | default: '/collections/deals-you-cant-missed' }}">
+              <a class="fbd__deal{% if block.settings.image == blank %} fbd__deal--product{% else %} fbd__deal--photo{% endif %}" href="{{ block.settings.link | default: '/collections/deals-you-cant-missed' }}">
                 {%- if block.settings.badge != blank -%}<span class="fbd__deal-badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
                 <span class="fbd__deal-media">
                   {%- if img != blank -%}{{ img | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 750px) 32vw, 92vw', alt: '', loading: 'lazy' }}{%- endif -%}
@@ -48,6 +48,10 @@
 .fbd__deal-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;background:var(--ink);border-top:3px solid var(--red)}
 .fbd__deal-foot strong{font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:900;line-height:1.1}
 .fbd .fbd__deal .fbd__round{background:var(--red);color:#fff}
+/* Lifestyle photo: title over the photo */
+.fbd .fbd__deal--photo .fbd__deal-media{aspect-ratio:16/9}
+.fbd .fbd__deal--photo .fbd__deal-foot{position:absolute;inset:auto 0 0;padding-top:2.75rem;background:linear-gradient(transparent,rgba(5,12,20,.92));border-top:0}
+.fbd .fbd__deal--photo .fbd__round{background:#fff;color:var(--ink)}
 .fbd__deal-badge{position:absolute;top:.8rem;left:.8rem;z-index:2;padding:.3rem .6rem;background:var(--red);color:#fff;font-size:.78rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em;border-radius:6px;transform:rotate(-3deg)}
 
 @media(max-width:989px){
@@ -55,12 +59,18 @@
 .fbd__deal-foot{padding:.8rem .9rem}
 }
 @media(max-width:699px){
-.fbd .fbd__deals{grid-template-columns:1fr}
-.fbd .fbd__deal{flex-direction:row;align-items:stretch}
-.fbd .fbd__deal-media{flex:0 0 42%;aspect-ratio:1}
-.fbd .fbd__deal-foot{flex:1;border-top:0;border-left:3px solid var(--red)}
-.fbd .fbd__deal-foot strong{font-size:1.2rem}
-}</style>
+.fbd .fbd__deals{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.fbd .fbd__deal{border-radius:10px}
+.fbd .fbd__deal--photo .fbd__deal-media{aspect-ratio:1.35}
+.fbd .fbd__deal--product .fbd__deal-media{aspect-ratio:1.1}
+.fbd .fbd__deal-foot{gap:.25rem;padding:.45rem .5rem}
+.fbd .fbd__deal--photo .fbd__deal-foot{padding-top:1.6rem}
+.fbd .fbd__deal-foot strong{font-size:.78rem;line-height:1.1}
+.fbd .fbd__deal .fbd__round{width:22px;height:22px}
+.fbd .fbd__deal .fbd__round svg{width:12px;height:12px}
+.fbd__deal-badge{top:.4rem;left:.4rem;padding:.2rem .35rem;font-size:.6rem}
+}
+</style>
 
 {% schema %}
 {

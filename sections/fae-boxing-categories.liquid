@@ -43,8 +43,14 @@
 .fbd__cats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:699px){
-.fbd__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbd__cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.fbd .fbd__cat{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.4rem .2rem;padding:.6rem .2rem .7rem;border-radius:10px}
+.fbd .fbd__cat-media{flex:0 0 100%;height:64px}
+.fbd .fbd__cat strong{font-size:.68rem;letter-spacing:-.01em;white-space:nowrap}
+.fbd .fbd__cat .fbd__round{width:18px;height:18px}
+.fbd .fbd__cat .fbd__round svg{width:11px;height:11px}
 }
+
 </style>
 
 {% schema %}

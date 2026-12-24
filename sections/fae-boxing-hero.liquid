@@ -2,18 +2,38 @@
 {%- if live contains 'yes' -%}
 {%- assign s = section.settings -%}
 <div class="fbd">
-  {%- if s.banner_desktop != blank -%}
-  <section class="fbd__banner" aria-label="{{ s.banner_alt | escape }}">
+  {%- comment -%}
+    Finished banner images replace the built hero. Each works on its own: a desktop image alone shows on all screens;
+    a mobile image alone shows on phones while larger screens keep the built hero.
+  {%- endcomment -%}
+  {%- liquid
+    assign has_d = false
+    assign has_m = false
+    if s.banner_desktop != blank
+      assign has_d = true
+    endif
+    if s.banner_mobile != blank
+      assign has_m = true
+    endif
+  -%}
+  {%- if has_d or has_m -%}
+  <section class="fbd__banner{% unless has_d %} fbd__banner--phone-only{% endunless %}" aria-label="{{ s.banner_alt | escape }}">
     <a href="{{ s.banner_link | default: s.hero_link | default: '/collections/all' }}">
       <picture>
-        {%- if s.banner_mobile != blank -%}
+        {%- if has_m and has_d -%}
           <source media="(max-width: 699px)" srcset="{{ s.banner_mobile | image_url: width: 750 }} 750w, {{ s.banner_mobile | image_url: width: 1100 }} 1100w" sizes="100vw" width="{{ s.banner_mobile.width }}" height="{{ s.banner_mobile.height }}">
         {%- endif -%}
-        {{ s.banner_desktop | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: s.banner_alt, loading: 'eager', fetchpriority: 'high' }}
+        {%- if has_d -%}
+          {{ s.banner_desktop | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: s.banner_alt, loading: 'eager', fetchpriority: 'high' }}
+        {%- else -%}
+          {{ s.banner_mobile | image_url: width: 1100 | image_tag: widths: '500,750,1100', sizes: '100vw', alt: s.banner_alt, loading: 'eager', fetchpriority: 'high' }}
+        {%- endif -%}
       </picture>
     </a>
   </section>
-  {%- else -%}
+  {%- endif -%}
+  {%- unless has_d -%}
+  <div class="fbd__built{% if has_m %} fbd__built--wide-only{% endif %}">
   <section class="fbd__hero{% if s.hero_image != blank %} fbd__hero--photo{% endif %}" aria-label="{{ s.hero_line_1 | escape }} {{ s.hero_line_2 | escape }}">
     {%- if s.hero_image != blank -%}
       <div class="fbd__hero-bg">
@@ -51,7 +71,8 @@
       </div>
     </div>
   </section>
-  {%- endif -%}
+  </div>
+  {%- endunless -%}
 
   
 </div>
@@ -105,6 +126,8 @@
 .fbd .fbd__hp{position:static;width:auto;border-radius:10px}
 .fbd__hp a{padding:6%}
 }
+.fbd__banner--phone-only{display:none}
+@media(max-width:699px){.fbd__banner--phone-only{display:block}.fbd__built--wide-only{display:none}}
 </style>
 
 {% schema %}
@@ -153,7 +176,7 @@
       "type": "image_picker",
       "id": "banner_mobile",
       "label": "Banner image (mobile)",
-      "info": "Optional. Square or tall, about 1200 x 1200px. Uses the desktop image when blank."
+      "info": "Optional. Square or tall, about 1200 x 1200px. Phones use the desktop image when blank. Also works on its own: phones get the banner, larger screens keep the built hero."
     },
     {
       "type": "url",
