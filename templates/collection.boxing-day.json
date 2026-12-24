@@ -2,37 +2,11 @@
   "sections": {
     "boxing_top": {
       "type": "fae-boxing-collection",
+      "settings": {
+        "title": "Boxing Day Deals",
+        "intro": "Explore our Boxing Day offers on top brands and popular gear."
+      },
       "blocks": {
-        "hero_product_1": {
-          "type": "hero_product",
-          "settings": {
-            "product": "kenwood-dmx9021s"
-          }
-        },
-        "hero_product_2": {
-          "type": "hero_product",
-          "settings": {
-            "product": "rockford-fosgate-p2d4-15"
-          }
-        },
-        "hero_product_3": {
-          "type": "hero_product",
-          "settings": {
-            "product": "uniden-xtrak80adv"
-          }
-        },
-        "hero_product_4": {
-          "type": "hero_product",
-          "settings": {
-            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
-          }
-        },
-        "hero_product_5": {
-          "type": "hero_product",
-          "settings": {
-            "product": "ultra-vision-nm40s"
-          }
-        },
         "trust_1": {
           "type": "trust",
           "settings": {
@@ -75,24 +49,12 @@
         }
       },
       "block_order": [
-        "hero_product_1",
-        "hero_product_2",
-        "hero_product_3",
-        "hero_product_4",
-        "hero_product_5",
         "trust_1",
         "trust_2",
         "trust_3",
         "trust_4",
         "trust_5"
-      ],
-      "settings": {
-        "line_1": "Boxing Day",
-        "line_2": "Deals",
-        "tagline": "Massive savings across car audio, dash cams, 4WD gear and more.",
-        "title": "Boxing Day Deals",
-        "intro": "Explore our Boxing Day offers on top brands and popular gear."
-      }
+      ]
     },
     "main": {
       "type": "s_collection",
@@ -121,9 +83,57 @@
         "sidebar_as_drawer": false,
         "sidebar_width": 20
       }
+    },
+    "boxing_hero": {
+      "type": "fae-boxing-coll-hero",
+      "settings": {
+        "line_1": "Boxing Day",
+        "line_2": "Deals",
+        "tagline": "Massive savings across car audio, dash cams, 4WD gear and more."
+      },
+      "blocks": {
+        "hero_product_1": {
+          "type": "hero_product",
+          "settings": {
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "hero_product_2": {
+          "type": "hero_product",
+          "settings": {
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "hero_product_3": {
+          "type": "hero_product",
+          "settings": {
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "hero_product_4": {
+          "type": "hero_product",
+          "settings": {
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "hero_product_5": {
+          "type": "hero_product",
+          "settings": {
+            "product": "ultra-vision-nm40s"
+          }
+        }
+      },
+      "block_order": [
+        "hero_product_1",
+        "hero_product_2",
+        "hero_product_3",
+        "hero_product_4",
+        "hero_product_5"
+      ]
     }
   },
   "order": [
+    "boxing_hero",
     "boxing_top",
     "main"
   ]

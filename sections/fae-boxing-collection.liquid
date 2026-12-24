@@ -3,36 +3,6 @@
   assign page_title = s.title | default: collection.title
 -%}
 <div class="fbc">
-  <section class="fbc__hero{% if s.image != blank %} fbc__hero--photo{% endif %}">
-    {%- if s.image != blank -%}
-      <div class="fbc__hero-bg">
-        {{ s.image | image_url: width: 2400 | image_tag: widths: '750,1100,1500,2000,2400', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
-      </div>
-    {%- endif -%}
-    <div class="fbc__frame fbc__hero-in">
-      <div class="fbc__hero-copy">
-        <p class="fbc__hero-title"><span>{{ s.line_1 | escape }}</span> <span class="fbc__hero-red">{{ s.line_2 | escape }}</span></p>
-        {%- if s.tagline != blank -%}<p class="fbc__hero-text">{{ s.tagline | escape }}</p>{%- endif -%}
-      </div>
-      {%- unless s.image != blank -%}
-        <ul class="fbc__hero-products" role="list">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'hero_product' -%}
-              {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
-              {%- if img != blank -%}
-                <li class="fbc__hp fbc__hp--{{ forloop.index }}" {{ block.shopify_attributes }}>
-                  <a href="{{ block.settings.product.url }}">
-                    {{ img | image_url: width: 500 | image_tag: widths: '200,320,500', sizes: '(min-width: 990px) 13vw, 30vw', alt: block.settings.product.title, loading: 'eager' }}
-                  </a>
-                </li>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-      {%- endunless -%}
-    </div>
-  </section>
-
   <div class="fbc__frame fbc__intro">
     <nav class="fbc__crumbs" aria-label="Breadcrumb">
       <ol role="list">
@@ -60,32 +30,9 @@
     {%- if trust contains '<li' -%}<ul class="fbc__trust" role="list">{{ trust }}</ul>{%- endif -%}
   </div>
 </div>
+{% render 'fae-boxing-coll-base' %}
 
 <style>
-.fbc{--ink:#0b1724;--ink-2:#132438;--red:#d7191f;--line:#e6e9ee;--text:#121c27;--muted:#5b6672;color:var(--text)}
-.fbc *{box-sizing:border-box}
-.fbc a{color:inherit;text-decoration:none}
-.fbc ul,.fbc ol{list-style:none;margin:0;padding:0}
-.fbc p,.fbc h1{margin:0}
-.fbc img{display:block;max-width:100%}
-.fbc__frame{width:min(100% - 3rem,1320px);margin-inline:auto}
-.fbc__hero{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 70% 40%,#1b3150 0%,#0d1a2a 55%,#070f19 100%);color:#fff;isolation:isolate}
-.fbc__hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 56%,rgba(43,143,208,.35) 56.3%,transparent 57.2%),linear-gradient(115deg,transparent 6%,rgba(215,25,31,.28) 6.2%,transparent 7.4%)}
-.fbc__hero-bg{position:absolute;inset:0;z-index:-1}
-.fbc__hero-bg img{width:100%;height:100%;object-fit:cover}
-.fbc__hero--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,15,25,.85),rgba(7,15,25,.15) 70%)}
-.fbc__hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2rem;min-height:clamp(260px,24vw,340px);padding-block:clamp(1.5rem,3vw,2.25rem)}
-.fbc__hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-.fbc .fbc__hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;font-size:clamp(2.4rem,5vw,4.6rem);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
-.fbc__hero-title span:first-child{color:#fff;text-shadow:0 4px 0 #9aa6b4,0 10px 30px rgba(0,0,0,.45)}
-.fbc .fbc__hero-red{display:inline-block;padding:.08em .28em .1em;background:var(--red);color:#fff;transform:skewX(-8deg);box-shadow:0 10px 30px rgba(215,25,31,.4)}
-.fbc .fbc__hero-text{max-width:30ch;color:#e3e9f0;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:700;font-style:italic;line-height:1.3}
-.fbc__hero-products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:.7rem}
-.fbc__hp{aspect-ratio:1;border-radius:14px;background:radial-gradient(circle at 50% 45%,#fff 0%,#eef2f6 62%,#d9e0e8 100%);box-shadow:0 14px 32px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
-.fbc__hp:nth-child(odd){transform:translateY(-14px)}
-.fbc__hp:hover{transform:translateY(-18px)}
-.fbc__hp a{display:block;width:100%;height:100%;padding:10%}
-.fbc__hp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .fbc__intro{padding-block:1.1rem .6rem}
 .fbc__crumbs ol{display:flex;flex-wrap:wrap;gap:.4rem;color:var(--muted);font-size:.9rem}
 .fbc__crumbs li+li::before{content:"›";margin-right:.4rem}
@@ -103,16 +50,11 @@
 .fbc__trust-copy strong{color:var(--ink);font-size:.95rem;font-weight:800;line-height:1.15}
 .fbc__trust-copy span{color:var(--muted);font-size:.78rem;line-height:1.3}
 @media(max-width:989px){
-.fbc__hero-in{grid-template-columns:1fr;gap:1.2rem}
 .fbc__trust{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fbc__trust li:nth-child(4){border-left:0}
 .fbc__trust li:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media(max-width:699px){
-.fbc__frame{width:calc(100% - 2rem)}
-.fbc__hero-products{gap:.4rem}
-.fbc__hp{border-radius:10px}
-.fbc__hp:nth-child(odd){transform:none}
 .fbc__trust{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fbc__trust li{border-left:0!important;border-top:1px solid var(--line)}
 .fbc__trust li:nth-child(-n+2){border-top:0}
@@ -122,34 +64,80 @@
 
 {% schema %}
 {
-  "name": "Boxing Day collection top",
+  "name": "Collection title (Boxing)",
   "tag": "div",
-  "enabled_on": { "templates": ["collection"] },
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Banner photo (optional)", "info": "Leave blank to show the product photos from the Banner product blocks." },
-    { "type": "text", "id": "line_1", "label": "Banner line 1", "default": "Boxing Day" },
-    { "type": "text", "id": "line_2", "label": "Banner line 2", "default": "Deals" },
-    { "type": "text", "id": "tagline", "label": "Banner text", "default": "Massive savings across car audio, dash cams, 4WD gear and more." },
-    { "type": "text", "id": "title", "label": "Page heading", "info": "Leave blank to use the collection's title." },
-    { "type": "text", "id": "intro", "label": "Intro", "default": "Explore our Boxing Day offers on top brands and popular gear.", "info": "Leave blank to use the collection's description." }
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page heading",
+      "info": "Leave blank to use the collection's title."
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Explore our Boxing Day offers on top brands and popular gear.",
+      "info": "Leave blank to use the collection's description."
+    }
   ],
   "blocks": [
-    { "type": "hero_product", "name": "Banner product", "limit": 5, "settings": [
-      { "type": "product", "id": "product", "label": "Product" },
-      { "type": "image_picker", "id": "image", "label": "Photo (optional)" }
-    ] },
-    { "type": "trust", "name": "Trust item", "limit": 5, "settings": [
-      { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
-        { "value": "truck", "label": "Delivery" },
-        { "value": "tools", "label": "Advice" },
-        { "value": "car", "label": "Installation" },
-        { "value": "shield", "label": "Trusted" },
-        { "value": "star", "label": "Experience" }
-      ] },
-      { "type": "text", "id": "title", "label": "Title", "default": "AU-Wide Delivery" },
-      { "type": "text", "id": "text", "label": "Text" }
-    ] }
+    {
+      "type": "trust",
+      "name": "Trust item",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "tools",
+              "label": "Advice"
+            },
+            {
+              "value": "car",
+              "label": "Installation"
+            },
+            {
+              "value": "shield",
+              "label": "Trusted"
+            },
+            {
+              "value": "star",
+              "label": "Experience"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "AU-Wide Delivery"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "Boxing Day collection top" }]
+  "presets": [
+    {
+      "name": "Collection title (Boxing)"
+    }
+  ]
 }
 {% endschema %}
