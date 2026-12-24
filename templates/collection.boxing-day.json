@@ -1,11 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "boxing_hero": {
+      "type": "fae-boxing-coll-hero",
+      "blocks": {
+        "hero_product_1": {
+          "type": "hero_product",
+          "settings": {
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "hero_product_2": {
+          "type": "hero_product",
+          "settings": {
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "hero_product_3": {
+          "type": "hero_product",
+          "settings": {
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "hero_product_4": {
+          "type": "hero_product",
+          "settings": {
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "hero_product_5": {
+          "type": "hero_product",
+          "settings": {
+            "product": "ultra-vision-nm40s"
+          }
+        }
+      },
+      "block_order": [
+        "hero_product_1",
+        "hero_product_2",
+        "hero_product_3",
+        "hero_product_4",
+        "hero_product_5"
+      ],
+      "settings": {
+        "banner_desktop": "shopify://shop_images/Boxing_Day_Collection_Banner_fa8e3bf4-4e77-48b9-8481-87d490c145dc.png",
+        "banner_mobile": "shopify://shop_images/Boxing_Day_Collection_Mobile_Banner.png",
+        "banner_link": "",
+        "banner_alt": "",
+        "line_1": "",
+        "line_2": "",
+        "tagline": ""
+      }
+    },
     "boxing_top": {
       "type": "fae-boxing-collection",
-      "settings": {
-        "title": "Boxing Day Deals",
-        "intro": "Explore our Boxing Day offers on top brands and popular gear."
-      },
       "blocks": {
         "trust_1": {
           "type": "trust",
@@ -54,7 +110,11 @@
         "trust_3",
         "trust_4",
         "trust_5"
-      ]
+      ],
+      "settings": {
+        "title": "Boxing Day Deals",
+        "intro": "Explore Boxing Day Sale deals on car audio and automotive accessories at Frankies Auto Electrics in Australia. Compare selected car speakers and head units alongside dashcams, lighting and UHF radios. Check each product’s specifications and vehicle compatibility before ordering. Browse the collection for current prices and availability."
+      }
     },
     "main": {
       "type": "s_collection",
@@ -80,56 +140,10 @@
         "show_sort_dropdown": true,
         "show_active_filters": true,
         "show_stock_status": true,
+        "preorder_note": "",
         "sidebar_as_drawer": false,
         "sidebar_width": 20
       }
-    },
-    "boxing_hero": {
-      "type": "fae-boxing-coll-hero",
-      "settings": {
-        "line_1": "Boxing Day",
-        "line_2": "Deals",
-        "tagline": "Massive savings across car audio, dash cams, 4WD gear and more."
-      },
-      "blocks": {
-        "hero_product_1": {
-          "type": "hero_product",
-          "settings": {
-            "product": "kenwood-dmx9021s"
-          }
-        },
-        "hero_product_2": {
-          "type": "hero_product",
-          "settings": {
-            "product": "rockford-fosgate-p2d4-15"
-          }
-        },
-        "hero_product_3": {
-          "type": "hero_product",
-          "settings": {
-            "product": "uniden-xtrak80adv"
-          }
-        },
-        "hero_product_4": {
-          "type": "hero_product",
-          "settings": {
-            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
-          }
-        },
-        "hero_product_5": {
-          "type": "hero_product",
-          "settings": {
-            "product": "ultra-vision-nm40s"
-          }
-        }
-      },
-      "block_order": [
-        "hero_product_1",
-        "hero_product_2",
-        "hero_product_3",
-        "hero_product_4",
-        "hero_product_5"
-      ]
     }
   },
   "order": [
