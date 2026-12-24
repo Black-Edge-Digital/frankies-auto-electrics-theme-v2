@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "boxing_top": {
+      "type": "fae-boxing-collection",
+      "blocks": {
+        "hero_product_1": {
+          "type": "hero_product",
+          "settings": {
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "hero_product_2": {
+          "type": "hero_product",
+          "settings": {
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "hero_product_3": {
+          "type": "hero_product",
+          "settings": {
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "hero_product_4": {
+          "type": "hero_product",
+          "settings": {
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "hero_product_5": {
+          "type": "hero_product",
+          "settings": {
+            "product": "ultra-vision-nm40s"
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "title": "AU-Wide Delivery",
+            "text": "Get your gear wherever you are"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "tools",
+            "title": "Expert Advice",
+            "text": "Real support from our team"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "car",
+            "title": "Professional Installation",
+            "text": "At our Albion Park Rail and South Nowra stores"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "title": "Trusted Brands",
+            "text": "Quality gear you can rely on"
+          }
+        },
+        "trust_5": {
+          "type": "trust",
+          "settings": {
+            "icon": "star",
+            "title": "30+ Years",
+            "text": "Local experience you can trust"
+          }
+        }
+      },
+      "block_order": [
+        "hero_product_1",
+        "hero_product_2",
+        "hero_product_3",
+        "hero_product_4",
+        "hero_product_5",
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "trust_5"
+      ],
+      "settings": {
+        "line_1": "Boxing Day",
+        "line_2": "Deals",
+        "tagline": "Massive savings across car audio, dash cams, 4WD gear and more.",
+        "title": "Boxing Day Deals",
+        "intro": "Explore our Boxing Day offers on top brands and popular gear."
+      }
+    },
+    "main": {
+      "type": "s_collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "settings": {
+            "hide_out_of_stock_filter": false,
+            "color_swatches": false,
+            "collapse_filters": false,
+            "show_view_all": true
+          }
+        }
+      },
+      "block_order": [
+        "filters"
+      ],
+      "settings": {
+        "cards_view": "switchable",
+        "columns": 4,
+        "rows": 6,
+        "pagination_type": "default",
+        "show_sort_dropdown": true,
+        "show_active_filters": true,
+        "show_stock_status": true,
+        "sidebar_as_drawer": false,
+        "sidebar_width": 20
+      }
+    }
+  },
+  "order": [
+    "boxing_top",
+    "main"
+  ]
+}
