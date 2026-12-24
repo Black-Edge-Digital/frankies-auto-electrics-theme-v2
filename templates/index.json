@@ -136,6 +136,7 @@
           "settings": {
             "title": "Car Audio Deals",
             "link": "shopify://collections/deals-you-cant-missed",
+            "image": "shopify://shop_images/Car_Audio_on_Sale.png",
             "product": "rockford-fosgate-p2d4-15"
           }
         },
@@ -144,6 +145,7 @@
           "settings": {
             "title": "Head Unit Deals",
             "link": "shopify://collections/kenwood-on-sale",
+            "image": "shopify://shop_images/Headunit_on_Sale.png",
             "product": "kenwood-dmx9021s"
           }
         },
@@ -152,6 +154,7 @@
           "settings": {
             "title": "Dash Cam Deals",
             "link": "shopify://collections/dash-cameras",
+            "image": "shopify://shop_images/Dashcam_on_Sale.png",
             "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
           }
         }
@@ -221,7 +224,7 @@
         "brands_line_2": "Brand",
         "brands_text": "Big savings from the brands you know and trust.",
         "brands_button": "View Brand Deals",
-        "brands_link": "shopify://collections/deals-you-cant-missed"
+        "brands_link": "shopify://pages/brands"
       }
     },
     "boxing_categories": {
@@ -331,7 +334,7 @@
         "install_image": "shopify://shop_images/Installation_image.png",
         "install_heading": "Get it fitted before your next trip.",
         "install_button": "Book an Installation",
-        "install_link": "/pages/book-installation"
+        "install_link": "shopify://pages/book-installation"
       }
     },
     "boxing_logos": {
@@ -340,9 +343,9 @@
         "logo_1": {
           "type": "logo",
           "settings": {
-            "name": "Uniden",
-            "logo": "shopify://shop_images/BRAND-uniden.png",
-            "link": "shopify://collections/uniden"
+            "name": "Pioneer",
+            "logo": "shopify://shop_images/BRAND-pioneer.png",
+            "link": "shopify://collections/pioneer"
           }
         },
         "logo_2": {
@@ -364,9 +367,9 @@
         "logo_4": {
           "type": "logo",
           "settings": {
-            "name": "IROAD",
-            "logo": "shopify://shop_images/BRAND-iroad.png",
-            "link": "shopify://collections/iroad"
+            "name": "GNET",
+            "logo": "shopify://shop_images/gnet-logo.png",
+            "link": "shopify://pages/gnet"
           }
         },
         "logo_5": {
@@ -388,9 +391,9 @@
         "logo_7": {
           "type": "logo",
           "settings": {
-            "name": "Match",
-            "logo": "shopify://shop_images/match_logo_1.png",
-            "link": "shopify://collections/match"
+            "name": "Morel",
+            "logo": "shopify://shop_images/shop-by-brand-morel.png",
+            "link": "shopify://collections/morel"
           }
         }
       },
@@ -459,6 +462,7 @@
     },
     "christmas_hero": {
       "type": "fae-christmas-hero",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -789,6 +793,7 @@
         "drop_t8gJzB",
         "drop_DJhkXx"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -846,6 +851,7 @@
         "tile_2",
         "tile_3"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -896,6 +902,7 @@
         "budget_3",
         "budget_4"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -954,6 +961,7 @@
         "card_3",
         "card_4"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -965,6 +973,7 @@
     },
     "christmas_road_trip": {
       "type": "fae-christmas-road-trip",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -977,6 +986,7 @@
     },
     "christmas_gift_card": {
       "type": "fae-christmas-gift-card",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -1015,6 +1025,7 @@
         "store_1",
         "store_2"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
@@ -1024,6 +1035,7 @@
     },
     "christmas_newsletter": {
       "type": "fae-christmas-newsletter",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-24T00:00:00+11:00",
