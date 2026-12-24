@@ -179,7 +179,7 @@
           "settings": {
             "name": "Kenwood",
             "logo": "shopify://shop_images/BRAND-kenwood.png",
-            "link": "shopify://collections/kenwood-on-sale",
+            "link": "shopify://collections/kenwood",
             "product": "kenwood-dmx5023s"
           }
         },
@@ -206,7 +206,7 @@
           "settings": {
             "name": "eufy",
             "logo": "shopify://shop_images/BRAND-eufy.png",
-            "link": "shopify://collections/eufy-on-sale",
+            "link": "shopify://collections/eufy",
             "product": "eufy-e8851cd1"
           }
         }
