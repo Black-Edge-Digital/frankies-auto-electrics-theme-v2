@@ -12,7 +12,7 @@
     "boxing_hero": {
       "type": "fae-boxing-hero",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "hero_line_1": "Boxing Day",
         "hero_line_2": "Blowout",
         "hero_text": "",
@@ -66,7 +66,7 @@
     "boxing_trust": {
       "type": "fae-boxing-trust",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00"
+        "starts_at": "2026-12-24T00:00:00+11:00"
       },
       "blocks": {
         "trust_1": {
@@ -121,7 +121,7 @@
     "boxing_deals": {
       "type": "fae-boxing-deals",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "deals_kicker": "Boxing Day top deals",
         "deals_heading": "Massive savings on the gear you love."
       },
@@ -160,7 +160,7 @@
     "boxing_brands": {
       "type": "fae-boxing-brands",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "brands_line_1": "Shop by",
         "brands_line_2": "Brand",
         "brands_text": "Big savings from the brands you know and trust.",
@@ -215,7 +215,7 @@
     "boxing_categories": {
       "type": "fae-boxing-categories",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "cats_kicker": "Shop by category",
         "cats_heading": "Find a deal in every department."
       },
@@ -281,7 +281,7 @@
     "boxing_install": {
       "type": "fae-boxing-install",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "install_image": "shopify://shop_images/Installation_image.png",
         "install_heading": "Get it fitted before your next trip.",
         "install_button": "Book an Installation",
@@ -323,7 +323,7 @@
     "boxing_logos": {
       "type": "fae-boxing-logos",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "logos_kicker": "Featured brands"
       },
       "blocks": {
@@ -397,7 +397,7 @@
     "boxing_gift_stores": {
       "type": "fae-boxing-gift-stores",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "gift_image": "shopify://shop_images/eGift-card.png",
         "gift_heading": "Frankies Gift Card",
         "gift_text": "The perfect gift for car, audio and adventure lovers.",
@@ -432,7 +432,7 @@
     "boxing_newsletter": {
       "type": "fae-boxing-newsletter",
       "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
+        "starts_at": "2026-12-24T00:00:00+11:00",
         "news_heading": "Stay in the loop.",
         "news_text": "Be the first to know about deals, new gear and upcoming events.",
         "news_placeholder": "Enter your email address",
@@ -451,7 +451,7 @@
         "intro": "The good gear goes in first. Find gifts for the drivers who take the long way home.",
         "button_text": "Shop the Christmas Gift Guide",
         "button_link": "https://frankiesautoelectrics.com.au/collections/christmas-gift-guide",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_drops": {
@@ -790,7 +790,7 @@
         "hint_label": "Hint:",
         "reminder_text": "Get the next drop in your inbox",
         "reminder_link": "#christmas-newsletter",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_edit": {
@@ -834,7 +834,7 @@
         "kicker": "Hand-picked for Christmas",
         "heading": "The Frankie’s Christmas Edit.",
         "subheading": "Hand-picked ideas for the road, the beach and beyond.",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_gift_guide": {
@@ -888,7 +888,7 @@
         "button_text": "Find their gift",
         "button_link": "shopify://collections/christmas-summer-sale",
         "budget_title": "Shop by budget",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_gear": {
@@ -943,7 +943,7 @@
         "heading": "Good gear for the long way home.",
         "subheading": "Popular upgrades and essentials for summer driving, road trips and beyond.",
         "button_label": "View deal",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_road_trip": {
@@ -955,7 +955,7 @@
         "text": "Get it fitted right the first time. Our team can install your new audio, dash cam and 4WD gear.",
         "button_text": "Book an installation",
         "button_link": "/pages/book-installation",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_gift_card": {
@@ -967,7 +967,7 @@
         "text": "Not sure what to get? A Frankie’s Gift Card lets them choose the gear they really want.",
         "button_text": "Buy a Gift Card",
         "button_link": "shopify://products/frankies-auto-electics-gift-card",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_stores": {
@@ -1002,7 +1002,7 @@
         "starts_at": "2000-01-01T00:00:00+11:00",
         "kicker": "Visit us in store",
         "heading": "Your local auto electrics and car audio specialists.",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     },
     "christmas_newsletter": {
@@ -1014,7 +1014,7 @@
         "placeholder": "Enter your email address",
         "button_text": "Sign me up",
         "success_text": "Thanks, you’re on the list.",
-        "ends_at": "2026-12-26T00:00:00+11:00"
+        "ends_at": "2026-12-24T00:00:00+11:00"
       }
     }
   },
