@@ -56,7 +56,7 @@
         "hero_product_5"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "banner_desktop": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout_-_Hero.png",
         "banner_mobile": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout.png",
@@ -124,7 +124,7 @@
         "trust_5"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": ""
       }
     },
@@ -168,7 +168,7 @@
         "deal_3"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "deals_kicker": "Boxing Day top deals",
         "deals_heading": "Massive savings on the gear you love."
@@ -225,7 +225,7 @@
         "brand_4"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "brands_line_1": "Shop by",
         "brands_line_2": "Brand",
@@ -295,7 +295,7 @@
         "category_6"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "cats_kicker": "Shop by category",
         "cats_heading": "Find a deal in every department."
@@ -336,7 +336,7 @@
         "install_point_4"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "install_image": "shopify://shop_images/Installation_image.png",
         "install_heading": "Get it fitted before your next trip.",
@@ -414,7 +414,7 @@
         "logo_7"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "logos_kicker": "Featured brands"
       }
@@ -444,7 +444,7 @@
         "store_2"
       ],
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "gift_image": "shopify://shop_images/eGift-card.png",
         "gift_heading": "Frankies Gift Card",
@@ -458,7 +458,7 @@
     "boxing_newsletter": {
       "type": "fae-boxing-newsletter",
       "settings": {
-        "starts_at": "2026-12-24T00:00:00+11:00",
+        "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "news_heading": "Stay in the loop.",
         "news_text": "Be the first to know about deals, new gear and upcoming events.",
@@ -469,10 +469,9 @@
     },
     "christmas_hero": {
       "type": "fae-christmas-hero",
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "image": "shopify://shop_images/Santa_s_Beachside_LandCruiser_Adventure.png",
         "eyebrow": "Frankie’s Christmas",
         "headline": "Christmas takes",
@@ -800,10 +799,9 @@
         "drop_t8gJzB",
         "drop_DJhkXx"
       ],
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "start_date": "2026-12-01T00:00:00+11:00",
         "preview_day": 0,
         "kicker": "1 to 24 December",
@@ -858,10 +856,9 @@
         "tile_2",
         "tile_3"
       ],
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "kicker": "Hand-picked for Christmas",
         "heading": "The Frankie’s Christmas Edit.",
         "subheading": "Hand-picked ideas for the road, the beach and beyond."
@@ -909,10 +906,9 @@
         "budget_3",
         "budget_4"
       ],
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "image": "shopify://shop_images/Frankies_Beach_Sunset_Gift_Display.png",
         "kicker": "Christmas gift guide",
         "heading": "Find the right gear this Christmas.",
@@ -968,10 +964,9 @@
         "card_3",
         "card_4"
       ],
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "kicker": "Shop the essentials",
         "heading": "Good gear for the long way home.",
         "subheading": "Popular upgrades and essentials for summer driving, road trips and beyond.",
@@ -980,10 +975,9 @@
     },
     "christmas_road_trip": {
       "type": "fae-christmas-road-trip",
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "image": "shopify://shop_images/Installation_image.png",
         "heading": "Ready for the summer road trip?",
         "text": "Get it fitted right the first time. Our team can install your new audio, dash cam and 4WD gear.",
@@ -993,10 +987,9 @@
     },
     "christmas_gift_card": {
       "type": "fae-christmas-gift-card",
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "image": "shopify://shop_images/eGift-card.png",
         "heading": "Frankie’s Gift Card",
         "text": "Not sure what to get? A Frankie’s Gift Card lets them choose the gear they really want.",
@@ -1032,20 +1025,18 @@
         "store_1",
         "store_2"
       ],
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "kicker": "Visit us in store",
         "heading": "Your local auto electrics and car audio specialists."
       }
     },
     "christmas_newsletter": {
       "type": "fae-christmas-newsletter",
-      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
-        "ends_at": "2026-12-24T00:00:00+11:00",
+        "ends_at": "2026-12-26T00:00:00+11:00",
         "heading": "A little heads-up from Santa.",
         "text": "Be the first to know about Christmas deals, new gear and what’s coming up at Frankie’s.",
         "placeholder": "Enter your email address",
