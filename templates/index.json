@@ -66,7 +66,7 @@
         "hero_line_2": "",
         "hero_text": "",
         "hero_button": "",
-        "hero_link": "",
+        "hero_link": "shopify://collections/boxing-day-sale",
         "tag_top": "",
         "tag_big": "",
         "tag_bottom": "Of"
@@ -231,7 +231,7 @@
         "brands_line_2": "Brand",
         "brands_text": "Big savings from the brands you know and trust.",
         "brands_button": "View Brand Deals",
-        "brands_link": "shopify://pages/brands"
+        "brands_link": "shopify://collections/boxing-day-sale"
       }
     },
     "boxing_categories": {
