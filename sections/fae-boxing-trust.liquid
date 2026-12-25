@@ -21,12 +21,11 @@
   
 </div>
 {% render 'fae-boxing-base' %}
-{%- endif -%}
 
 <style>
-/* Trust */
-.rdc-home-page #MainContent .shopify-section:has(.fbd__trust){display:block}
-.rdc-home-page #MainContent .shopify-section:has(.fbd__trust) > .fbd{margin-top:0}
+/* Keep the visible homepage trust bar flush with the hero despite the default section margin. */
+.rdc-home-page #MainContent #shopify-section-{{ section.id }}{display:block}
+.rdc-home-page #MainContent #shopify-section-{{ section.id }} > .fbd{margin-top:0}
 .fbd__trust{background:var(--cream);border-bottom:1px solid var(--line)}
 .fbd .fbd__trust-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .fbd__trust-list li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.1rem .75rem;text-align:center}
@@ -51,6 +50,7 @@
 }
 
 </style>
+{%- endif -%}
 
 {% schema %}
 {
