@@ -1,0 +1,129 @@
+{%- assign s = section.settings -%}
+{%- assign feature_blocks = section.blocks | where: 'type', 'feature' -%}
+{%- assign category_blocks = section.blocks | where: 'type', 'category' -%}
+<div class="fny-shopping">
+  {%- if feature_blocks.size > 0 -%}
+    <ul class="fny-shopping__features" role="list">
+      {%- for block in feature_blocks -%}
+        {%- assign tile = block.settings -%}
+        {%- if tile.link == blank -%}{%- continue -%}{%- endif -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="fny-shopping__feature" href="{{ tile.link }}">
+            {%- if tile.image != blank -%}
+              {{ tile.image | image_url: width: 900 | image_tag: widths: '240,400,600,900', sizes: '(max-width: 749px) 50vw, 25vw', alt: '', loading: 'lazy' }}
+            {%- endif -%}
+            <h2>{{ tile.heading | escape }}{% if tile.accent != blank %}<span>{{ tile.accent | escape }}</span>{% endif %}</h2>
+            {%- if tile.button != blank -%}
+              <span class="fny-shopping__pill">{{ tile.button | escape }} {% render 'fae-boxing-icon', name: 'arrow' %}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  {%- if category_blocks.size > 0 -%}
+    <section class="fny-shopping__categories" aria-labelledby="NewYearCategories-{{ section.id }}">
+      <div class="fny-shopping__heading">
+        <h2 id="NewYearCategories-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {%- if s.link != blank and s.button != blank -%}<a href="{{ s.link }}">{{ s.button | escape }} {% render 'fae-boxing-icon', name: 'arrow' %}</a>{%- endif -%}
+      </div>
+      <ul class="fny-shopping__tiles" role="list">
+        {%- for block in category_blocks -%}
+          {%- liquid
+            assign category = block.settings.collection
+            assign target = block.settings.link | default: category.url
+            assign label = block.settings.title | default: category.title
+            assign photo = block.settings.image | default: block.settings.product.featured_image | default: category.featured_image
+            if target == blank or label == blank
+              continue
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="fny-shopping__tile" href="{{ target }}">
+              {%- if photo != blank -%}
+                {{ photo | image_url: width: 360 | image_tag: widths: '120,180,240,360', sizes: '(max-width: 479px) 31vw, (max-width: 749px) 23vw, 12vw', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              <strong>{{ label | escape }}</strong>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+.fny-shopping{color:#0b1724;background:#fff}
+main#MainContent:has(.fny-hero) .shopify-section:has(> .fny-shopping) > .fny-shopping{margin-top:0}
+.fny-shopping ul{padding:0;margin:0;list-style:none}
+.fny-shopping h2{margin:0;color:inherit}
+.fny-shopping a{color:inherit;text-decoration:none}
+.fny-shopping a:focus-visible{outline:2px solid #007b8e;outline-offset:-3px}
+.fny-shopping__features{--slant:clamp(1rem,3.2vw,2.7rem);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:#fff}
+.fny-shopping__features > li{--slant-start:var(--slant);--slant-end:var(--slant);min-width:0}
+.fny-shopping__features > li:first-child{--slant-start:0px}
+.fny-shopping__features > li:last-child{--slant-end:0px}
+.fny-shopping .fny-shopping__feature{--inset:clamp(.65rem,2vw,1.8rem);position:relative;isolation:isolate;display:flex;box-sizing:border-box;height:100%;min-height:clamp(145px,16vw,240px);flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.7rem;margin-inline:calc(-1 * var(--slant-start)) calc(-1 * var(--slant-end));padding:var(--inset);padding-inline-start:calc(var(--inset) + var(--slant-start));padding-inline-end:calc(var(--inset) + var(--slant-end));overflow:hidden;background:#0a2335;color:#fff;clip-path:polygon(calc(2 * var(--slant-start)) 0,100% 0,calc(100% - 2 * var(--slant-end)) 100%,0 100%)}
+.fny-shopping__feature img,.fny-shopping__feature::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.fny-shopping__feature img{object-fit:cover}
+.fny-shopping__feature::after{content:"";background:linear-gradient(112deg,#061522e8 0%,#06152291 42%,#06152224 100%)}
+.fny-shopping .fny-shopping__feature h2{margin-inline-start:var(--slant-start);font-size:clamp(1.05rem,2.1vw,2rem);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.02em}
+.fny-shopping__feature h2 span{display:block;text-transform:uppercase}
+.fny-shopping__pill{display:inline-flex;align-items:center;gap:.25rem;min-height:30px;margin-inline-end:var(--slant-end);padding:.3rem .6rem;border-radius:6px;background:#36ecf8;color:#061522;font-size:clamp(.75rem,1.2vw,.95rem);font-weight:800;line-height:1.15}
+.fny-shopping__feature:focus-visible .fny-shopping__pill{outline:2px solid #fff;outline-offset:3px}
+.fny-shopping svg{width:1em;height:1em;flex:none}
+.fny-shopping__categories{width:min(100% - 3rem,1320px);margin-inline:auto;padding-top:clamp(.9rem,2vw,1.35rem)}
+.fny-shopping__heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin-bottom:.65rem}
+.fny-shopping__heading h2{display:flex;align-items:center;gap:.55rem;font-size:clamp(1.35rem,2.6vw,2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.fny-shopping__heading h2::before{content:"";width:20px;height:5px;border-radius:9px;background:#00adc7;flex:none}
+.fny-shopping__heading a{display:inline-flex;align-items:center;gap:.3rem;font-weight:800;font-size:.88rem}
+.fny-shopping__tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4rem}
+.fny-shopping__tile{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.3rem;height:100%;padding:.55rem .35rem;border-radius:9px;background:#f2f4f6;text-align:center;line-height:1.12;font-size:.88rem;overflow-wrap:anywhere}
+.fny-shopping__tile img{display:block;width:100%;aspect-ratio:1.42;height:auto;object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:749px){
+  .fny-shopping__features{--slant:clamp(.5rem,2.6vw,1rem);grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fny-shopping__features > li:nth-child(odd){--slant-start:0px}
+  .fny-shopping__features > li:nth-child(even){--slant-end:0px}
+  .fny-shopping__features > li:last-child:nth-child(odd){grid-column:1/-1}
+  .fny-shopping__categories{width:calc(100% - 2rem)}
+  .fny-shopping__tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:479px){
+  .fny-shopping__tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "New Year shopping",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Categories heading", "default": "Shop by Category" },
+    { "type": "text", "id": "button", "label": "All categories label", "default": "View All Categories" },
+    { "type": "url", "id": "link", "label": "All categories link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature", "name": "Feature tile", "limit": 4,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Car Audio" },
+        { "type": "text", "id": "accent", "label": "Second line", "default": "Upgrades" },
+        { "type": "text", "id": "button", "label": "Link label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
+    },
+    {
+      "type": "category", "name": "Category", "limit": 8,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Display name" },
+        { "type": "product", "id": "product", "label": "Product photo fallback" },
+        { "type": "image_picker", "id": "image", "label": "Tile photo" },
+        { "type": "url", "id": "link", "label": "Override link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "New Year shopping" }]
+}
+{% endschema %}

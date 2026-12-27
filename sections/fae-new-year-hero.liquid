@@ -1,0 +1,74 @@
+{%- assign s = section.settings -%}
+<section class="fny-hero" aria-labelledby="NewYearHero-{{ section.id }}">
+  <div class="fny-hero__inner">
+    <div class="fny-hero__copy">
+      {%- if s.eyebrow != blank -%}<p class="fny-hero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="NewYearHero-{{ section.id }}">{{ s.heading | escape }}{% if s.accent != blank %}<span>{{ s.accent | escape }}</span>{% endif %}</h1>
+      {%- if s.text != blank -%}<p class="fny-hero__text">{{ s.text | escape }}</p>{%- endif -%}
+      {%- if s.button != blank and s.link != blank -%}
+        <a class="fny-hero__button" href="{{ s.link }}">{{ s.button | escape }} {% render 'fae-boxing-icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {%- if s.image != blank -%}
+      <div class="fny-hero__stage" aria-hidden="true">
+        <div class="fny-hero__main">
+          {{ s.image | image_url: width: 1400 | image_tag: widths: '400,600,800,1100,1400', sizes: '(max-width: 749px) 90vw, 52vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+        </div>
+        {%- if s.image_accent != blank -%}
+          <div class="fny-hero__accent">
+            {{ s.image_accent | image_url: width: 600 | image_tag: widths: '240,360,600', sizes: '(max-width: 749px) 32vw, 19vw', alt: '', loading: 'eager' }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.fny-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 100%,#123b5b,transparent 58%),linear-gradient(112deg,#061522,#0a2238 70%,#102b40);color:#fff}
+.fny-hero::before,.fny-hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(150px,28vw,390px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 6deg,transparent 0deg 8deg,#ffc675 9deg,transparent 10deg 18deg);mask-image:radial-gradient(circle,#000 3%,transparent 8%,#000 26%,transparent 68%)}
+.fny-hero::before{top:-27%;left:-5%;opacity:.6}
+.fny-hero::after{top:-34%;right:3%;opacity:.9}
+.fny-hero__inner{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(1rem,3vw,3rem);width:min(100% - 3rem,1320px);margin-inline:auto;padding-block:clamp(1.7rem,3.8vw,3.6rem)}
+.fny-hero__copy{position:relative;z-index:1}
+.fny-hero .fny-hero__eyebrow{margin:0 0 .65rem;color:#ffe0a2;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fny-hero h1{margin:0;color:#fff;font-size:clamp(2.6rem,6.1vw,6rem);font-weight:900;font-style:italic;letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+.fny-hero h1 span{display:block;color:#36ecf8}
+.fny-hero .fny-hero__text{max-width:30ch;margin:.8rem 0 1.1rem;color:#f0f7fc;font-size:clamp(1rem,1.8vw,1.45rem);line-height:1.35}
+.fny-hero .fny-hero__button{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.65rem 1rem;border-radius:7px;background:#36ecf8;color:#061522;font-weight:800;text-decoration:none}
+.fny-hero__button svg{width:1.1em;height:1.1em;flex:none}
+.fny-hero__button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fny-hero__stage{position:relative;min-width:0;padding:0 7% 3% 3%}
+.fny-hero__main,.fny-hero__accent{overflow:hidden;border:1px solid #81bcc57a;border-radius:14px;box-shadow:0 18px 36px #0007}
+.fny-hero__main{aspect-ratio:1.9;background:#10273d}
+.fny-hero__accent{position:absolute;right:0;bottom:0;width:37%;aspect-ratio:1.3;background:#10273d;transform:rotate(4deg)}
+.fny-hero__stage img{display:block;width:100%;height:100%;object-fit:cover}
+#MainContent:has(.fny-hero) .shopify-section:has(.fny-hero),#MainContent:has(.fny-hero) .shopify-section:has(.fbd__trust){display:block}
+#MainContent:has(.fny-hero) .shopify-section:has(.fbd__trust) > div.fbd{margin-top:0}
+#MainContent:has(.fny-hero) .fbd__trust{background:#f6f8fa}
+#MainContent:has(.fny-hero) .fbd__news-form button{background:#36ecf8;color:#061522}
+@media(max-width:749px){
+  .fny-hero__inner{grid-template-columns:minmax(0,1fr);gap:1.2rem;width:calc(100% - 2rem);padding-block:1.6rem}
+  .fny-hero h1{font-size:clamp(2.6rem,9vw,4.2rem)}
+  .fny-hero__stage{padding-left:0}
+  .fny-hero::after{top:0;right:-10%}
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "New Year hero",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Frankies New Year Sale" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Great gear" },
+    { "type": "text", "id": "accent", "label": "Highlighted line", "default": "Great year" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Start 2027 with savings worth celebrating." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Explore New Year Deals" },
+    { "type": "url", "id": "link", "label": "Deals link" },
+    { "type": "image_picker", "id": "image", "label": "Main hero image" },
+    { "type": "image_picker", "id": "image_accent", "label": "Secondary hero image" }
+  ],
+  "presets": [{ "name": "New Year hero" }]
+}
+{% endschema %}

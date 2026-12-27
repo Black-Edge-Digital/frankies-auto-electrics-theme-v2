@@ -1,0 +1,89 @@
+{%- assign s = section.settings -%}
+<div class="fny-favourites">
+  {%- if s.products.size > 0 -%}
+    <section aria-labelledby="NewYearFavourites-{{ section.id }}">
+      <div class="fny-favourites__header">
+        <div>
+          <h2 id="NewYearFavourites-{{ section.id }}">{{ s.heading | escape }}</h2>
+          {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+        </div>
+        {%- if s.products_link != blank and s.products_button != blank -%}
+          <a class="fny-favourites__browse" href="{{ s.products_link }}">{{ s.products_button | escape }} {% render 'fae-boxing-icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+      <ul class="fny-favourites__grid" role="list">
+        {%- for item in s.products -%}
+          <li>
+            <a class="fny-favourites__card" href="{{ item.url }}">
+              {%- if item.featured_image != blank -%}
+                {{ item.featured_image | image_url: width: 440 | image_tag: widths: '150,220,330,440', sizes: '(max-width: 599px) 48vw, (max-width: 899px) 32vw, 16vw', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              {%- if item.vendor != blank -%}<span class="fny-favourites__vendor">{{ item.vendor | escape }}</span>{%- endif -%}
+              <strong>{{ item.title | escape }}</strong>
+              {% render 'product-reviews', product: item, show_count: true %}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+  {%- if s.deal_heading != blank -%}
+    <section class="fny-favourites__banner" aria-labelledby="NewYearDeals-{{ section.id }}">
+      <div>
+        <h2 id="NewYearDeals-{{ section.id }}">{{ s.deal_heading | escape }}{% if s.deal_accent != blank %} <span>{{ s.deal_accent | escape }}</span>{% endif %}</h2>
+        {%- if s.deal_text != blank -%}<p>{{ s.deal_text | escape }}</p>{%- endif -%}
+      </div>
+      {%- if s.deal_button != blank and s.deal_link != blank -%}
+        <a class="fny-favourites__cta" href="{{ s.deal_link }}">{{ s.deal_button | escape }} {% render 'fae-boxing-icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+.fny-favourites{width:min(100% - 3rem,1320px);margin-inline:auto;padding-top:clamp(.85rem,2vw,1.35rem);color:#0b1724}
+.fny-favourites h2,.fny-favourites p{margin:0;color:inherit}
+.fny-favourites a{color:inherit;text-decoration:none}
+.fny-favourites a:focus-visible{outline:2px solid #007b8e;outline-offset:2px}
+.fny-favourites__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1rem;margin-bottom:.65rem}
+.fny-favourites__header h2{display:flex;align-items:center;gap:.55rem;font-size:clamp(1.35rem,2.6vw,2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.fny-favourites__header h2::before{content:"";width:20px;height:5px;border-radius:9px;background:#00adc7;flex:none}
+.fny-favourites__header p{margin-top:.25rem;color:#425466;font-size:.95rem;line-height:1.3}
+.fny-favourites__browse,.fny-favourites__cta{display:inline-flex;align-items:center;gap:.4rem;font-weight:800}
+.fny-favourites__browse svg,.fny-favourites__cta svg{width:1em;height:1em;flex:none}
+.fny-favourites__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;padding:0;margin:0;list-style:none}
+.fny-favourites__card{display:flex;height:100%;flex-direction:column;align-items:center;gap:.25rem;padding:.65rem;border-radius:9px;background:#f2f4f6;text-align:center;line-height:1.25}
+.fny-favourites__card img{display:block;width:100%;aspect-ratio:1.42;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.fny-favourites__vendor{font-weight:900;font-size:.95rem}
+.fny-favourites__card strong{font-size:.87rem;font-weight:600;overflow-wrap:anywhere}
+.fny-favourites__card [class="#product-reviews"]{margin-top:auto}
+.fny-favourites__banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.2rem;margin-top:1rem;padding:clamp(.9rem,2.4vw,1.7rem) clamp(1rem,3vw,2.2rem);border-radius:11px;background:radial-gradient(ellipse at 82% 100%,#1d5778,transparent 58%),linear-gradient(115deg,#061522,#102a42);color:#fff}
+.fny-favourites__banner h2{font-size:clamp(1.6rem,4vw,3.3rem);font-weight:900;font-style:italic;line-height:1;text-transform:uppercase;letter-spacing:-.025em}
+.fny-favourites__banner h2 span{color:#ffd47d}
+.fny-favourites__banner p{margin-top:.35rem;color:#e3edf6;line-height:1.35}
+.fny-favourites .fny-favourites__cta{min-height:44px;padding:.55rem .9rem;border-radius:999px;background:#ffd47d;color:#061522}
+.fny-favourites__cta:focus-visible{outline-color:#fff!important}
+@media(max-width:899px){.fny-favourites__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:749px){.fny-favourites{width:calc(100% - 2rem)}}
+@media(max-width:599px){.fny-favourites__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "New Year favourites",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Favourites" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Top picks for everyday driving and adventure." },
+    { "type": "product_list", "id": "products", "label": "Featured products", "limit": 6 },
+    { "type": "text", "id": "products_button", "label": "Products link label", "default": "Shop Best Sellers" },
+    { "type": "url", "id": "products_link", "label": "Products link" },
+    { "type": "text", "id": "deal_heading", "label": "Deals heading", "default": "New Year" },
+    { "type": "text", "id": "deal_accent", "label": "Highlighted word", "default": "Deals" },
+    { "type": "textarea", "id": "deal_text", "label": "Deals text", "default": "Big brands. Great savings. Start the year upgraded." },
+    { "type": "text", "id": "deal_button", "label": "Deals link label", "default": "Shop the Deals" },
+    { "type": "url", "id": "deal_link", "label": "Deals link" }
+  ],
+  "presets": [{ "name": "New Year favourites" }]
+}
+{% endschema %}

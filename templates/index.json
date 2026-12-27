@@ -9,8 +9,71 @@
  */
 {
   "sections": {
+    "new_year_hero": {
+      "type": "fae-new-year-hero",
+      "settings": {
+        "eyebrow": "Frankies New Year Sale",
+        "heading": "Great gear",
+        "accent": "Great year",
+        "text": "Start 2027 with savings worth celebrating.",
+        "button": "Explore New Year Deals",
+        "link": "shopify://collections/boxing-day-sale",
+        "image": "shopify://shop_images/Red-Trimmed_Subwoofer_and_LED_Panel.png",
+        "image_accent": "shopify://shop_images/Kenwood_3_44a04a3f-d4e4-4247-8496-06db3e0c5527.png"
+      }
+    },
+    "new_year_shopping": {
+      "type": "fae-new-year-shopping",
+      "blocks": {
+        "feature_audio": { "type": "feature", "settings": { "heading": "Car Audio", "accent": "Upgrades", "button": "Shop Car Audio", "link": "shopify://collections/in-car-entertainment", "image": "shopify://shop_images/Car_Audio_on_Sale.png" } },
+        "feature_4wd": { "type": "feature", "settings": { "heading": "4WD & Caravan", "accent": "Gear", "button": "Shop 4WD Gear", "link": "shopify://collections/4wd-and-caravan-accessories", "image": "shopify://shop_images/Rugged_Coastal_Off-Road_Adventure.png" } },
+        "feature_dash": { "type": "feature", "settings": { "heading": "Dash Cam", "accent": "Essentials", "button": "Shop Dash Cams", "link": "shopify://collections/dash-cameras", "image": "shopify://shop_images/Dash_Cam_Overlooking_Coastal_Roads.png" } },
+        "feature_lighting": { "type": "feature", "settings": { "heading": "Lighting", "accent": "Solutions", "button": "Shop Lighting", "link": "shopify://collections/lighting", "image": "shopify://shop_images/Lighting_-_Lifestyle_Banner.png" } },
+        "category_head_units": { "type": "category", "settings": { "title": "Head Units", "collection": "headunits", "product": "kenwood-dmx5023s" } },
+        "category_speakers": { "type": "category", "settings": { "title": "Speakers", "collection": "car-speakers", "product": "kenwood-kfc-ps1796" } },
+        "category_subwoofers": { "type": "category", "settings": { "title": "Subwoofers", "collection": "car-subwoofers", "product": "rockford-fosgate-p1s212" } },
+        "category_batteries": { "type": "category", "settings": { "title": "Batteries", "collection": "batteries", "image": "shopify://shop_images/Car_Automotive_Batteries.png" } },
+        "category_radios": { "type": "category", "settings": { "title": "UHF Radios", "collection": "cb-and-uhf-radios", "product": "uniden-xtrak80adv" } },
+        "category_phones": { "type": "category", "settings": { "title": "Phone Accessories", "collection": "phone-accessories", "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png" } },
+        "category_lighting": { "type": "category", "settings": { "title": "Lighting", "collection": "lighting", "product": "ultra-vision-nm40s" } },
+        "category_marine": { "type": "category", "settings": { "title": "Marine Audio", "collection": "marine", "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png" } }
+      },
+      "block_order": [
+        "feature_audio", "feature_4wd", "feature_dash", "feature_lighting",
+        "category_head_units", "category_speakers", "category_subwoofers", "category_batteries",
+        "category_radios", "category_phones", "category_lighting", "category_marine"
+      ],
+      "settings": {
+        "heading": "Shop by Category",
+        "button": "View All Categories",
+        "link": "/collections"
+      }
+    },
+    "new_year_favourites": {
+      "type": "fae-new-year-favourites",
+      "settings": {
+        "heading": "Customer Favourites",
+        "text": "Top picks for everyday driving and adventure.",
+        "products": [
+          "uniden-cam90r",
+          "pioneer-dmhz6350bt",
+          "kenwood-kfc-ps1796",
+          "projecta-is1500",
+          "amp-tech-at1270",
+          "led-autolamps-maxilampc3xrw"
+        ],
+        "products_button": "Shop Best Sellers",
+        "products_link": "/collections/all?sort_by=best-selling",
+        "deal_heading": "New Year",
+        "deal_accent": "Deals",
+        "deal_text": "Big brands. Great savings. Start the year upgraded.",
+        "deal_button": "Shop the Deals",
+        "deal_link": "shopify://collections/boxing-day-sale"
+      }
+    },
     "boxing_hero": {
       "type": "fae-boxing-hero",
+      "disabled": true,
       "blocks": {
         "hero_product_1": {
           "type": "hero_product",
@@ -130,6 +193,7 @@
     },
     "boxing_deals": {
       "type": "fae-boxing-deals",
+      "disabled": true,
       "blocks": {
         "deal_1": {
           "type": "deal",
@@ -176,6 +240,7 @@
     },
     "boxing_brands": {
       "type": "fae-boxing-brands",
+      "disabled": true,
       "blocks": {
         "brand_1": {
           "type": "brand",
@@ -236,6 +301,7 @@
     },
     "boxing_categories": {
       "type": "fae-boxing-categories",
+      "disabled": true,
       "blocks": {
         "category_1": {
           "type": "category",
@@ -346,6 +412,7 @@
     },
     "boxing_logos": {
       "type": "fae-boxing-logos",
+      "disabled": true,
       "blocks": {
         "logo_1": {
           "type": "logo",
@@ -469,6 +536,7 @@
     },
     "christmas_hero": {
       "type": "fae-christmas-hero",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -483,6 +551,7 @@
     },
     "christmas_drops": {
       "type": "fae-christmas-drops",
+      "disabled": true,
       "blocks": {
         "drop_1": {
           "type": "drop",
@@ -822,6 +891,7 @@
     },
     "christmas_edit": {
       "type": "fae-christmas-edit",
+      "disabled": true,
       "blocks": {
         "tile_1": {
           "type": "tile",
@@ -866,6 +936,7 @@
     },
     "christmas_gift_guide": {
       "type": "fae-christmas-gift-guide",
+      "disabled": true,
       "blocks": {
         "budget_1": {
           "type": "budget",
@@ -920,6 +991,7 @@
     },
     "christmas_gear": {
       "type": "fae-christmas-gear",
+      "disabled": true,
       "blocks": {
         "card_1": {
           "type": "card",
@@ -975,6 +1047,7 @@
     },
     "christmas_road_trip": {
       "type": "fae-christmas-road-trip",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -987,6 +1060,7 @@
     },
     "christmas_gift_card": {
       "type": "fae-christmas-gift-card",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -999,6 +1073,7 @@
     },
     "christmas_stores": {
       "type": "fae-christmas-stores",
+      "disabled": true,
       "blocks": {
         "store_1": {
           "type": "store",
@@ -1034,6 +1109,7 @@
     },
     "christmas_newsletter": {
       "type": "fae-christmas-newsletter",
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -1046,15 +1122,18 @@
     }
   },
   "order": [
-    "boxing_hero",
+    "new_year_hero",
     "boxing_trust",
+    "new_year_shopping",
+    "boxing_install",
+    "new_year_favourites",
+    "boxing_gift_stores",
+    "boxing_newsletter",
+    "boxing_hero",
     "boxing_deals",
     "boxing_brands",
     "boxing_categories",
-    "boxing_install",
     "boxing_logos",
-    "boxing_gift_stores",
-    "boxing_newsletter",
     "christmas_hero",
     "christmas_drops",
     "christmas_edit",
