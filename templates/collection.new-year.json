@@ -50,6 +50,7 @@
         "hero_product_4",
         "hero_product_5"
       ],
+      "name": "Collection hero (New Year)",
       "settings": {
         "banner_desktop": "shopify://shop_images/Boxing_Day_Collection_Banner_fa8e3bf4-4e77-48b9-8481-87d490c145dc.png",
         "banner_mobile": "shopify://shop_images/Boxing_Day_Collection_Mobile_Banner.png",
@@ -111,6 +112,7 @@
         "trust_4",
         "trust_5"
       ],
+      "name": "Collection title (New Year)",
       "settings": {
         "title": "Boxing Day Deals",
         "intro": "Explore our Boxing Day Offers on top brands and popular gear."
