@@ -21,9 +21,7 @@
         "accent": "Great year",
         "text": "Start 2027 with savings worth celebrating.",
         "button": "Explore New Year Deals",
-        "link": "shopify://collections/boxing-day-sale",
-        "image": "shopify://shop_images/Red-Trimmed_Subwoofer_and_LED_Panel.png",
-        "image_accent": "shopify://shop_images/Kenwood_3_44a04a3f-d4e4-4247-8496-06db3e0c5527.png"
+        "link": "shopify://collections/new-year-sale"
       }
     },
     "boxing_trust": {
@@ -280,8 +278,8 @@
         "deal_heading": "New Year",
         "deal_accent": "Deals",
         "deal_text": "Big brands. Great savings. Start the year upgraded.",
-        "deal_button": "Shop the Deals",
-        "deal_link": "shopify://collections/boxing-day-sale"
+        "deal_button": "Shop the New Year Deals",
+        "deal_link": "shopify://collections/new-year-sale"
       }
     },
     "boxing_gift_stores": {
