@@ -282,6 +282,82 @@
         "deal_link": "shopify://collections/new-year-sale"
       }
     },
+    "boxing_logos": {
+      "type": "fae-boxing-logos",
+      "blocks": {
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "name": "Pioneer",
+            "logo": "shopify://shop_images/BRAND-pioneer.png",
+            "link": "shopify://collections/pioneer"
+          }
+        },
+        "logo_7": {
+          "type": "logo",
+          "settings": {
+            "name": "Morel",
+            "logo": "shopify://shop_images/shop-by-brand-morel.png",
+            "link": "shopify://collections/morel"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "name": "Aerpro",
+            "logo": "shopify://shop_images/BRAND-aerpro.png",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "name": "Kenwood",
+            "logo": "shopify://shop_images/BRAND-kenwood.png",
+            "link": "shopify://collections/kenwood"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "name": "GNET",
+            "logo": "shopify://shop_images/gnet-logo.png",
+            "link": "shopify://pages/gnet"
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "name": "eufy",
+            "logo": "shopify://shop_images/BRAND-eufy.png",
+            "link": "shopify://collections/eufy"
+          }
+        },
+        "logo_6": {
+          "type": "logo",
+          "settings": {
+            "name": "Helix",
+            "logo": "shopify://shop_images/brand_helix.png",
+            "link": "shopify://collections/helix"
+          }
+        }
+      },
+      "block_order": [
+        "logo_1",
+        "logo_7",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5",
+        "logo_6"
+      ],
+      "name": "New Year Deals brand logos",
+      "settings": {
+        "starts_at": "2026-12-26T00:00:00+11:00",
+        "ends_at": "",
+        "logos_kicker": "Featured brands"
+      }
+    },
     "boxing_gift_stores": {
       "type": "fae-boxing-gift-stores",
       "blocks": {
@@ -570,10 +646,10 @@
         "cats_heading": "Find a deal in every department."
       }
     },
-    "boxing_logos": {
+    "fae_boxing_logos_UxMDDa": {
       "type": "fae-boxing-logos",
       "blocks": {
-        "logo_1": {
+        "logo_rFNHY8": {
           "type": "logo",
           "settings": {
             "name": "Pioneer",
@@ -581,7 +657,7 @@
             "link": "shopify://collections/pioneer"
           }
         },
-        "logo_2": {
+        "logo_47WTpX": {
           "type": "logo",
           "settings": {
             "name": "Aerpro",
@@ -589,7 +665,7 @@
             "link": "shopify://collections/aerpro"
           }
         },
-        "logo_3": {
+        "logo_egWXDR": {
           "type": "logo",
           "settings": {
             "name": "Kenwood",
@@ -597,7 +673,7 @@
             "link": "shopify://collections/kenwood"
           }
         },
-        "logo_4": {
+        "logo_nzyewF": {
           "type": "logo",
           "settings": {
             "name": "GNET",
@@ -605,7 +681,7 @@
             "link": "shopify://pages/gnet"
           }
         },
-        "logo_5": {
+        "logo_rAxCeJ": {
           "type": "logo",
           "settings": {
             "name": "eufy",
@@ -613,7 +689,7 @@
             "link": "shopify://collections/eufy"
           }
         },
-        "logo_6": {
+        "logo_gVMndK": {
           "type": "logo",
           "settings": {
             "name": "Helix",
@@ -621,7 +697,7 @@
             "link": "shopify://collections/helix"
           }
         },
-        "logo_7": {
+        "logo_XcTgmK": {
           "type": "logo",
           "settings": {
             "name": "Morel",
@@ -631,13 +707,13 @@
         }
       },
       "block_order": [
-        "logo_1",
-        "logo_2",
-        "logo_3",
-        "logo_4",
-        "logo_5",
-        "logo_6",
-        "logo_7"
+        "logo_rFNHY8",
+        "logo_47WTpX",
+        "logo_egWXDR",
+        "logo_nzyewF",
+        "logo_rAxCeJ",
+        "logo_gVMndK",
+        "logo_XcTgmK"
       ],
       "disabled": true,
       "settings": {
@@ -1239,13 +1315,14 @@
     "new_year_shopping",
     "boxing_install",
     "new_year_favourites",
+    "boxing_logos",
     "boxing_gift_stores",
     "boxing_newsletter",
     "boxing_hero",
     "boxing_deals",
     "boxing_brands",
     "boxing_categories",
-    "boxing_logos",
+    "fae_boxing_logos_UxMDDa",
     "christmas_hero",
     "christmas_drops",
     "christmas_edit",
