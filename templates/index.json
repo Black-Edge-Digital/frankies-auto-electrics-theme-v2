@@ -110,7 +110,7 @@
           "settings": {
             "heading": "Driving Aids",
             "accent": "Essentials",
-            "button": "Shop Dash Cams",
+            "button": "Shop Driving Aids",
             "link": "shopify://collections/driving-aids",
             "image": "shopify://shop_images/Driving_Aids_Essentials.png"
           }
@@ -130,7 +130,7 @@
           "settings": {
             "collection": "headunits",
             "title": "Head Units",
-            "product": "kenwood-dmx5023s",
+            "product": "jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics",
             "link": ""
           }
         },
@@ -157,8 +157,7 @@
           "settings": {
             "collection": "batteries",
             "title": "Batteries",
-            "product": "",
-            "image": "shopify://shop_images/Car_Automotive_Batteries.png",
+            "product": "supercharge-mf66h",
             "link": ""
           }
         },
@@ -166,7 +165,7 @@
           "type": "category",
           "settings": {
             "collection": "cb-and-uhf-radios",
-            "title": "UHF Radios",
+            "title": "CB and UHF Radios",
             "product": "uniden-xtrak80adv",
             "link": ""
           }
@@ -177,7 +176,6 @@
             "collection": "phone-accessories",
             "title": "Phone Accessories",
             "product": "",
-            "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
             "link": ""
           }
         },
@@ -196,7 +194,6 @@
             "collection": "marine",
             "title": "Marine Audio",
             "product": "",
-            "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png",
             "link": ""
           }
         }
