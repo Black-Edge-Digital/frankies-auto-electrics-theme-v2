@@ -276,6 +276,7 @@
         ],
         "products_button": "Shop Best Sellers",
         "products_link": "/collections/all?sort_by=best-selling",
+        "deal_image": "shopify://shop_images/New_Year_Deals.png",
         "deal_heading": "New Year",
         "deal_accent": "Deals",
         "deal_text": "Big brands. Great savings. Start the year upgraded.",
