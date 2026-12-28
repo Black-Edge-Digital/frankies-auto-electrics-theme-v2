@@ -12,7 +12,11 @@
     "new_year_hero": {
       "type": "fae-new-year-hero",
       "settings": {
-        "eyebrow": "Frankies New Year Sale",
+        "banner_desktop": "shopify://shop_images/FAE_New_Year_2027_3600_x_900_px.png",
+        "banner_mobile": "shopify://shop_images/FAE_New_Year_2027_800_x_800_px.png",
+        "banner_link": "",
+        "banner_alt": "",
+        "eyebrow": "",
         "heading": "Great gear",
         "accent": "Great year",
         "text": "Start 2027 with savings worth celebrating.",
@@ -88,7 +92,7 @@
             "accent": "Upgrades",
             "button": "Shop In-Car Entertainment",
             "link": "shopify://collections/in-car-entertainment",
-            "image": "shopify://shop_images/Car_Audio_on_Sale.png"
+            "image": "shopify://shop_images/Car_Audio_Upgrades.png"
           }
         },
         "feature_4wd": {
