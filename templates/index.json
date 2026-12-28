@@ -102,17 +102,17 @@
             "accent": "Gear",
             "button": "Shop 4WD Gear",
             "link": "shopify://collections/4wd-and-caravan-accessories",
-            "image": "shopify://shop_images/Rugged_Coastal_Off-Road_Adventure.png"
+            "image": "shopify://shop_images/4WD_Caravan_Gear.png"
           }
         },
         "feature_dash": {
           "type": "feature",
           "settings": {
-            "heading": "Dash Cam",
+            "heading": "Driving Aids",
             "accent": "Essentials",
             "button": "Shop Dash Cams",
-            "link": "shopify://collections/dash-cameras",
-            "image": "shopify://shop_images/Dash_Cam_Overlooking_Coastal_Roads.png"
+            "link": "shopify://collections/driving-aids",
+            "image": "shopify://shop_images/Driving_Aids_Essentials.png"
           }
         },
         "feature_lighting": {
@@ -122,7 +122,7 @@
             "accent": "Solutions",
             "button": "Shop Lighting",
             "link": "shopify://collections/lighting",
-            "image": "shopify://shop_images/Lighting_-_Lifestyle_Banner.png"
+            "image": "shopify://shop_images/Lighting_Solutions.png"
           }
         },
         "category_head_units": {
