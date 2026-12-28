@@ -22,119 +22,6 @@
         "image_accent": "shopify://shop_images/Kenwood_3_44a04a3f-d4e4-4247-8496-06db3e0c5527.png"
       }
     },
-    "new_year_shopping": {
-      "type": "fae-new-year-shopping",
-      "blocks": {
-        "feature_audio": { "type": "feature", "settings": { "heading": "Car Audio", "accent": "Upgrades", "button": "Shop Car Audio", "link": "shopify://collections/in-car-entertainment", "image": "shopify://shop_images/Car_Audio_on_Sale.png" } },
-        "feature_4wd": { "type": "feature", "settings": { "heading": "4WD & Caravan", "accent": "Gear", "button": "Shop 4WD Gear", "link": "shopify://collections/4wd-and-caravan-accessories", "image": "shopify://shop_images/Rugged_Coastal_Off-Road_Adventure.png" } },
-        "feature_dash": { "type": "feature", "settings": { "heading": "Dash Cam", "accent": "Essentials", "button": "Shop Dash Cams", "link": "shopify://collections/dash-cameras", "image": "shopify://shop_images/Dash_Cam_Overlooking_Coastal_Roads.png" } },
-        "feature_lighting": { "type": "feature", "settings": { "heading": "Lighting", "accent": "Solutions", "button": "Shop Lighting", "link": "shopify://collections/lighting", "image": "shopify://shop_images/Lighting_-_Lifestyle_Banner.png" } },
-        "category_head_units": { "type": "category", "settings": { "title": "Head Units", "collection": "headunits", "product": "kenwood-dmx5023s" } },
-        "category_speakers": { "type": "category", "settings": { "title": "Speakers", "collection": "car-speakers", "product": "kenwood-kfc-ps1796" } },
-        "category_subwoofers": { "type": "category", "settings": { "title": "Subwoofers", "collection": "car-subwoofers", "product": "rockford-fosgate-p1s212" } },
-        "category_batteries": { "type": "category", "settings": { "title": "Batteries", "collection": "batteries", "image": "shopify://shop_images/Car_Automotive_Batteries.png" } },
-        "category_radios": { "type": "category", "settings": { "title": "UHF Radios", "collection": "cb-and-uhf-radios", "product": "uniden-xtrak80adv" } },
-        "category_phones": { "type": "category", "settings": { "title": "Phone Accessories", "collection": "phone-accessories", "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png" } },
-        "category_lighting": { "type": "category", "settings": { "title": "Lighting", "collection": "lighting", "product": "ultra-vision-nm40s" } },
-        "category_marine": { "type": "category", "settings": { "title": "Marine Audio", "collection": "marine", "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png" } }
-      },
-      "block_order": [
-        "feature_audio", "feature_4wd", "feature_dash", "feature_lighting",
-        "category_head_units", "category_speakers", "category_subwoofers", "category_batteries",
-        "category_radios", "category_phones", "category_lighting", "category_marine"
-      ],
-      "settings": {
-        "heading": "Shop by Category",
-        "button": "View All Categories",
-        "link": "/collections"
-      }
-    },
-    "new_year_favourites": {
-      "type": "fae-new-year-favourites",
-      "settings": {
-        "heading": "Customer Favourites",
-        "text": "Top picks for everyday driving and adventure.",
-        "products": [
-          "uniden-cam90r",
-          "pioneer-dmhz6350bt",
-          "kenwood-kfc-ps1796",
-          "projecta-is1500",
-          "amp-tech-at1270",
-          "led-autolamps-maxilampc3xrw"
-        ],
-        "products_button": "Shop Best Sellers",
-        "products_link": "/collections/all?sort_by=best-selling",
-        "deal_heading": "New Year",
-        "deal_accent": "Deals",
-        "deal_text": "Big brands. Great savings. Start the year upgraded.",
-        "deal_button": "Shop the Deals",
-        "deal_link": "shopify://collections/boxing-day-sale"
-      }
-    },
-    "boxing_hero": {
-      "type": "fae-boxing-hero",
-      "disabled": true,
-      "blocks": {
-        "hero_product_1": {
-          "type": "hero_product",
-          "disabled": true,
-          "settings": {
-            "product": "kenwood-dmx9021s"
-          }
-        },
-        "hero_product_2": {
-          "type": "hero_product",
-          "disabled": true,
-          "settings": {
-            "product": "rockford-fosgate-p2d4-15"
-          }
-        },
-        "hero_product_3": {
-          "type": "hero_product",
-          "disabled": true,
-          "settings": {
-            "product": "uniden-xtrak80adv"
-          }
-        },
-        "hero_product_4": {
-          "type": "hero_product",
-          "disabled": true,
-          "settings": {
-            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
-          }
-        },
-        "hero_product_5": {
-          "type": "hero_product",
-          "disabled": true,
-          "settings": {
-            "product": "ultra-vision-nm40s"
-          }
-        }
-      },
-      "block_order": [
-        "hero_product_1",
-        "hero_product_2",
-        "hero_product_3",
-        "hero_product_4",
-        "hero_product_5"
-      ],
-      "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
-        "banner_desktop": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout_-_Hero.png",
-        "banner_mobile": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout.png",
-        "banner_link": "shopify://collections/boxing-day-sale",
-        "banner_alt": "",
-        "hero_line_1": "",
-        "hero_line_2": "",
-        "hero_text": "",
-        "hero_button": "",
-        "hero_link": "shopify://collections/boxing-day-sale",
-        "tag_top": "",
-        "tag_big": "",
-        "tag_bottom": "Of"
-      }
-    },
     "boxing_trust": {
       "type": "fae-boxing-trust",
       "blocks": {
@@ -191,9 +78,324 @@
         "ends_at": ""
       }
     },
+    "new_year_shopping": {
+      "type": "fae-new-year-shopping",
+      "blocks": {
+        "feature_audio": {
+          "type": "feature",
+          "settings": {
+            "heading": "Car Audio",
+            "accent": "Upgrades",
+            "button": "Shop In-Car Entertainment",
+            "link": "shopify://collections/in-car-entertainment",
+            "image": "shopify://shop_images/Car_Audio_on_Sale.png"
+          }
+        },
+        "feature_4wd": {
+          "type": "feature",
+          "settings": {
+            "heading": "4WD & Caravan",
+            "accent": "Gear",
+            "button": "Shop 4WD Gear",
+            "link": "shopify://collections/4wd-and-caravan-accessories",
+            "image": "shopify://shop_images/Rugged_Coastal_Off-Road_Adventure.png"
+          }
+        },
+        "feature_dash": {
+          "type": "feature",
+          "settings": {
+            "heading": "Dash Cam",
+            "accent": "Essentials",
+            "button": "Shop Dash Cams",
+            "link": "shopify://collections/dash-cameras",
+            "image": "shopify://shop_images/Dash_Cam_Overlooking_Coastal_Roads.png"
+          }
+        },
+        "feature_lighting": {
+          "type": "feature",
+          "settings": {
+            "heading": "Lighting",
+            "accent": "Solutions",
+            "button": "Shop Lighting",
+            "link": "shopify://collections/lighting",
+            "image": "shopify://shop_images/Lighting_-_Lifestyle_Banner.png"
+          }
+        },
+        "category_head_units": {
+          "type": "category",
+          "settings": {
+            "collection": "headunits",
+            "title": "Head Units",
+            "product": "kenwood-dmx5023s",
+            "link": ""
+          }
+        },
+        "category_speakers": {
+          "type": "category",
+          "settings": {
+            "collection": "car-speakers",
+            "title": "Speakers",
+            "product": "kenwood-kfc-ps1796",
+            "link": ""
+          }
+        },
+        "category_subwoofers": {
+          "type": "category",
+          "settings": {
+            "collection": "car-subwoofers",
+            "title": "Subwoofers",
+            "product": "rockford-fosgate-p1s212",
+            "link": ""
+          }
+        },
+        "category_batteries": {
+          "type": "category",
+          "settings": {
+            "collection": "batteries",
+            "title": "Batteries",
+            "product": "",
+            "image": "shopify://shop_images/Car_Automotive_Batteries.png",
+            "link": ""
+          }
+        },
+        "category_radios": {
+          "type": "category",
+          "settings": {
+            "collection": "cb-and-uhf-radios",
+            "title": "UHF Radios",
+            "product": "uniden-xtrak80adv",
+            "link": ""
+          }
+        },
+        "category_phones": {
+          "type": "category",
+          "settings": {
+            "collection": "phone-accessories",
+            "title": "Phone Accessories",
+            "product": "",
+            "image": "shopify://shop_images/Quad_Lock_Phone_Cases_and_Accessories.png",
+            "link": ""
+          }
+        },
+        "category_lighting": {
+          "type": "category",
+          "settings": {
+            "collection": "lighting",
+            "title": "Lighting",
+            "product": "ultra-vision-nm40s",
+            "link": ""
+          }
+        },
+        "category_marine": {
+          "type": "category",
+          "settings": {
+            "collection": "marine",
+            "title": "Marine Audio",
+            "product": "",
+            "image": "shopify://shop_images/MARINE_SPEAKERS_AND_ACCESSORIES.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_audio",
+        "feature_4wd",
+        "feature_dash",
+        "feature_lighting",
+        "category_head_units",
+        "category_speakers",
+        "category_subwoofers",
+        "category_batteries",
+        "category_radios",
+        "category_phones",
+        "category_lighting",
+        "category_marine"
+      ],
+      "settings": {
+        "heading": "Shop by Category",
+        "button": "View All Categories",
+        "link": "/collections"
+      }
+    },
+    "boxing_install": {
+      "type": "fae-boxing-install",
+      "blocks": {
+        "install_point_1": {
+          "type": "install_point",
+          "settings": {
+            "text": "Car audio"
+          }
+        },
+        "install_point_2": {
+          "type": "install_point",
+          "settings": {
+            "text": "Dash cams"
+          }
+        },
+        "install_point_3": {
+          "type": "install_point",
+          "settings": {
+            "text": "UHF / CB radios"
+          }
+        },
+        "install_point_4": {
+          "type": "install_point",
+          "settings": {
+            "text": "4WD gear"
+          }
+        }
+      },
+      "block_order": [
+        "install_point_1",
+        "install_point_2",
+        "install_point_3",
+        "install_point_4"
+      ],
+      "settings": {
+        "starts_at": "2026-12-26T00:00:00+11:00",
+        "ends_at": "",
+        "install_image": "shopify://shop_images/Installation_image.png",
+        "install_heading": "Get it fitted before your next trip.",
+        "install_button": "Book an Installation",
+        "install_link": "shopify://pages/book-installation"
+      }
+    },
+    "new_year_favourites": {
+      "type": "fae-new-year-favourites",
+      "settings": {
+        "heading": "Customer Favourites",
+        "text": "Top picks for everyday driving and adventure.",
+        "products": [
+          "uniden-cam90r",
+          "pioneer-dmhz6350bt",
+          "kenwood-kfc-ps1796",
+          "projecta-is1500",
+          "amp-tech-at1270",
+          "led-autolamps-maxilampc3xrw"
+        ],
+        "products_button": "Shop Best Sellers",
+        "products_link": "/collections/all?sort_by=best-selling",
+        "deal_heading": "New Year",
+        "deal_accent": "Deals",
+        "deal_text": "Big brands. Great savings. Start the year upgraded.",
+        "deal_button": "Shop the Deals",
+        "deal_link": "shopify://collections/boxing-day-sale"
+      }
+    },
+    "boxing_gift_stores": {
+      "type": "fae-boxing-gift-stores",
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "name": "Albion Park Rail",
+            "image": "shopify://shop_images/home_page_banner_12_store.png",
+            "link": "/pages/contact"
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "name": "South Nowra",
+            "image": "shopify://shop_images/frankies_auto_electrics_store.png",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "store_1",
+        "store_2"
+      ],
+      "settings": {
+        "starts_at": "2026-12-26T00:00:00+11:00",
+        "ends_at": "",
+        "gift_image": "shopify://shop_images/eGift-card.png",
+        "gift_heading": "Frankies Gift Card",
+        "gift_text": "The perfect gift for car, audio and adventure lovers.",
+        "gift_button": "Buy a Gift Card",
+        "gift_link": "shopify://products/frankies-auto-electics-gift-card",
+        "stores_heading": "Visit Our Stores",
+        "stores_text": "Get expert advice, see the gear in person and book your install."
+      }
+    },
+    "boxing_newsletter": {
+      "type": "fae-boxing-newsletter",
+      "settings": {
+        "starts_at": "2026-12-26T00:00:00+11:00",
+        "ends_at": "",
+        "news_heading": "Stay in the loop.",
+        "news_text": "Be the first to know about deals, new gear and upcoming events.",
+        "news_placeholder": "Enter your email address",
+        "news_button": "Sign me up",
+        "news_success": "Thanks, you’re on the list."
+      }
+    },
+    "boxing_hero": {
+      "type": "fae-boxing-hero",
+      "blocks": {
+        "hero_product_1": {
+          "type": "hero_product",
+          "disabled": true,
+          "settings": {
+            "product": "kenwood-dmx9021s"
+          }
+        },
+        "hero_product_2": {
+          "type": "hero_product",
+          "disabled": true,
+          "settings": {
+            "product": "rockford-fosgate-p2d4-15"
+          }
+        },
+        "hero_product_3": {
+          "type": "hero_product",
+          "disabled": true,
+          "settings": {
+            "product": "uniden-xtrak80adv"
+          }
+        },
+        "hero_product_4": {
+          "type": "hero_product",
+          "disabled": true,
+          "settings": {
+            "product": "iroad-x10-pro-uhd-4k-1080p-dual-channel-recording-dashcam"
+          }
+        },
+        "hero_product_5": {
+          "type": "hero_product",
+          "disabled": true,
+          "settings": {
+            "product": "ultra-vision-nm40s"
+          }
+        }
+      },
+      "block_order": [
+        "hero_product_1",
+        "hero_product_2",
+        "hero_product_3",
+        "hero_product_4",
+        "hero_product_5"
+      ],
+      "disabled": true,
+      "settings": {
+        "starts_at": "2026-12-26T00:00:00+11:00",
+        "ends_at": "",
+        "banner_desktop": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout_-_Hero.png",
+        "banner_mobile": "shopify://shop_images/Frankie_s_Boxing_Day_Blowout.png",
+        "banner_link": "shopify://collections/boxing-day-sale",
+        "banner_alt": "",
+        "hero_line_1": "",
+        "hero_line_2": "",
+        "hero_text": "",
+        "hero_button": "",
+        "hero_link": "shopify://collections/boxing-day-sale",
+        "tag_top": "",
+        "tag_big": "",
+        "tag_bottom": "Of"
+      }
+    },
     "boxing_deals": {
       "type": "fae-boxing-deals",
-      "disabled": true,
       "blocks": {
         "deal_1": {
           "type": "deal",
@@ -231,6 +433,7 @@
         "deal_2",
         "deal_3"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
@@ -240,7 +443,6 @@
     },
     "boxing_brands": {
       "type": "fae-boxing-brands",
-      "disabled": true,
       "blocks": {
         "brand_1": {
           "type": "brand",
@@ -289,6 +491,7 @@
         "brand_3",
         "brand_4"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
@@ -301,7 +504,6 @@
     },
     "boxing_categories": {
       "type": "fae-boxing-categories",
-      "disabled": true,
       "blocks": {
         "category_1": {
           "type": "category",
@@ -360,6 +562,7 @@
         "category_5",
         "category_6"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
@@ -367,52 +570,8 @@
         "cats_heading": "Find a deal in every department."
       }
     },
-    "boxing_install": {
-      "type": "fae-boxing-install",
-      "blocks": {
-        "install_point_1": {
-          "type": "install_point",
-          "settings": {
-            "text": "Car audio"
-          }
-        },
-        "install_point_2": {
-          "type": "install_point",
-          "settings": {
-            "text": "Dash cams"
-          }
-        },
-        "install_point_3": {
-          "type": "install_point",
-          "settings": {
-            "text": "UHF / CB radios"
-          }
-        },
-        "install_point_4": {
-          "type": "install_point",
-          "settings": {
-            "text": "4WD gear"
-          }
-        }
-      },
-      "block_order": [
-        "install_point_1",
-        "install_point_2",
-        "install_point_3",
-        "install_point_4"
-      ],
-      "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
-        "install_image": "shopify://shop_images/Installation_image.png",
-        "install_heading": "Get it fitted before your next trip.",
-        "install_button": "Book an Installation",
-        "install_link": "shopify://pages/book-installation"
-      }
-    },
     "boxing_logos": {
       "type": "fae-boxing-logos",
-      "disabled": true,
       "blocks": {
         "logo_1": {
           "type": "logo",
@@ -480,58 +639,11 @@
         "logo_6",
         "logo_7"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
         "logos_kicker": "Featured brands"
-      }
-    },
-    "boxing_gift_stores": {
-      "type": "fae-boxing-gift-stores",
-      "blocks": {
-        "store_1": {
-          "type": "store",
-          "settings": {
-            "name": "Albion Park Rail",
-            "image": "shopify://shop_images/home_page_banner_12_store.png",
-            "link": "/pages/contact"
-          }
-        },
-        "store_2": {
-          "type": "store",
-          "settings": {
-            "name": "South Nowra",
-            "image": "shopify://shop_images/frankies_auto_electrics_store.png",
-            "link": "/pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "store_1",
-        "store_2"
-      ],
-      "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
-        "gift_image": "shopify://shop_images/eGift-card.png",
-        "gift_heading": "Frankies Gift Card",
-        "gift_text": "The perfect gift for car, audio and adventure lovers.",
-        "gift_button": "Buy a Gift Card",
-        "gift_link": "shopify://products/frankies-auto-electics-gift-card",
-        "stores_heading": "Visit Our Stores",
-        "stores_text": "Get expert advice, see the gear in person and book your install."
-      }
-    },
-    "boxing_newsletter": {
-      "type": "fae-boxing-newsletter",
-      "settings": {
-        "starts_at": "2026-12-26T00:00:00+11:00",
-        "ends_at": "",
-        "news_heading": "Stay in the loop.",
-        "news_text": "Be the first to know about deals, new gear and upcoming events.",
-        "news_placeholder": "Enter your email address",
-        "news_button": "Sign me up",
-        "news_success": "Thanks, you’re on the list."
       }
     },
     "christmas_hero": {
@@ -551,7 +663,6 @@
     },
     "christmas_drops": {
       "type": "fae-christmas-drops",
-      "disabled": true,
       "blocks": {
         "drop_1": {
           "type": "drop",
@@ -868,6 +979,7 @@
         "drop_t8gJzB",
         "drop_DJhkXx"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -891,7 +1003,6 @@
     },
     "christmas_edit": {
       "type": "fae-christmas-edit",
-      "disabled": true,
       "blocks": {
         "tile_1": {
           "type": "tile",
@@ -926,6 +1037,7 @@
         "tile_2",
         "tile_3"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -936,7 +1048,6 @@
     },
     "christmas_gift_guide": {
       "type": "fae-christmas-gift-guide",
-      "disabled": true,
       "blocks": {
         "budget_1": {
           "type": "budget",
@@ -977,6 +1088,7 @@
         "budget_3",
         "budget_4"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -991,7 +1103,6 @@
     },
     "christmas_gear": {
       "type": "fae-christmas-gear",
-      "disabled": true,
       "blocks": {
         "card_1": {
           "type": "card",
@@ -1036,6 +1147,7 @@
         "card_3",
         "card_4"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
@@ -1073,7 +1185,6 @@
     },
     "christmas_stores": {
       "type": "fae-christmas-stores",
-      "disabled": true,
       "blocks": {
         "store_1": {
           "type": "store",
@@ -1100,6 +1211,7 @@
         "store_1",
         "store_2"
       ],
+      "disabled": true,
       "settings": {
         "starts_at": "2000-01-01T00:00:00+11:00",
         "ends_at": "2026-12-26T00:00:00+11:00",
