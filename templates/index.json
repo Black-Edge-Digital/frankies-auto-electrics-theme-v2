@@ -255,7 +255,7 @@
       "settings": {
         "starts_at": "2026-12-26T00:00:00+11:00",
         "ends_at": "",
-        "install_image": "shopify://shop_images/Installation_image.png",
+        "install_image": "shopify://shop_images/Installation_Image_920bb2f9-a3e6-4178-8488-60d924c7841b.png",
         "install_heading": "Get it fitted before your next trip.",
         "install_button": "Book an Installation",
         "install_link": "shopify://pages/book-installation"
