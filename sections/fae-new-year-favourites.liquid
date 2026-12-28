@@ -29,6 +29,11 @@
   {%- endif -%}
   {%- if s.deal_heading != blank -%}
     <section class="fny-favourites__banner" aria-labelledby="NewYearDeals-{{ section.id }}">
+      {%- if s.deal_image != blank -%}
+        <div class="fny-favourites__banner-media" aria-hidden="true">
+          {{ s.deal_image | image_url: width: 2400 | image_tag: widths: '400,640,900,1320,1800,2400', sizes: '(max-width: 749px) calc(100vw - 2rem), (max-width: 1368px) calc(100vw - 3rem), 1320px', alt: '', loading: 'lazy' }}
+        </div>
+      {%- endif -%}
       <div>
         <h2 id="NewYearDeals-{{ section.id }}">{{ s.deal_heading | escape }}{% if s.deal_accent != blank %} <span>{{ s.deal_accent | escape }}</span>{% endif %}</h2>
         {%- if s.deal_text != blank -%}<p>{{ s.deal_text | escape }}</p>{%- endif -%}
@@ -57,7 +62,10 @@
 .fny-favourites__vendor{font-weight:900;font-size:.95rem}
 .fny-favourites__card strong{font-size:.87rem;font-weight:600;overflow-wrap:anywhere}
 .fny-favourites__card [class="#product-reviews"]{margin-top:auto}
-.fny-favourites__banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.2rem;margin-top:1rem;padding:clamp(.9rem,2.4vw,1.7rem) clamp(1rem,3vw,2.2rem);border-radius:11px;background:radial-gradient(ellipse at 82% 100%,#1d5778,transparent 58%),linear-gradient(115deg,#061522,#102a42);color:#fff}
+.fny-favourites__banner{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.2rem;margin-top:1rem;padding:clamp(.9rem,2.4vw,1.7rem) clamp(1rem,3vw,2.2rem);border-radius:11px;background:radial-gradient(ellipse at 82% 100%,#1d5778,transparent 58%),linear-gradient(115deg,#061522,#102a42);color:#fff}
+.fny-favourites__banner-media{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.fny-favourites__banner-media img{display:block;width:100%;height:100%;object-fit:cover}
+.fny-favourites__banner-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,21,34,.86),rgba(6,21,34,.64) 50%,rgba(6,21,34,.42))}
 .fny-favourites__banner h2{font-size:clamp(1.6rem,4vw,3.3rem);font-weight:900;font-style:italic;line-height:1;text-transform:uppercase;letter-spacing:-.025em}
 .fny-favourites__banner h2 span{color:#ffd47d}
 .fny-favourites__banner p{margin-top:.35rem;color:#e3edf6;line-height:1.35}
@@ -65,7 +73,10 @@
 .fny-favourites__cta:focus-visible{outline-color:#fff!important}
 @media(max-width:899px){.fny-favourites__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:749px){.fny-favourites{width:calc(100% - 2rem)}}
-@media(max-width:599px){.fny-favourites__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){
+  .fny-favourites__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fny-favourites__banner-media::after{background:rgba(6,21,34,.72)}
+}
 {% endstylesheet %}
 
 {% schema %}
@@ -78,6 +89,8 @@
     { "type": "product_list", "id": "products", "label": "Featured products", "limit": 6 },
     { "type": "text", "id": "products_button", "label": "Products link label", "default": "Shop Best Sellers" },
     { "type": "url", "id": "products_link", "label": "Products link" },
+    { "type": "header", "content": "New Year Deals banner" },
+    { "type": "image_picker", "id": "deal_image", "label": "Banner background image", "info": "Choose a wide image without text. The banner crops to fit and keeps its heading and button on top." },
     { "type": "text", "id": "deal_heading", "label": "Deals heading", "default": "New Year" },
     { "type": "text", "id": "deal_accent", "label": "Highlighted word", "default": "Deals" },
     { "type": "textarea", "id": "deal_text", "label": "Deals text", "default": "Big brands. Great savings. Start the year upgraded." },
