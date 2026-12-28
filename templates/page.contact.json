@@ -27,6 +27,46 @@
         "font_scale": 100
       }
     },
+    "d_rich_text_4Rz4Uy": {
+      "type": "d_rich-text",
+      "blocks": {
+        "subheading_b9NgXP": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Please note our adjusted trading hours during the festive season."
+          }
+        },
+        "heading_hKkWpG": {
+          "type": "heading",
+          "settings": {
+            "heading": "&nbsp;Christmas & New Year Trading Hours&nbsp;",
+            "heading_scale": 85
+          }
+        },
+        "text_xYWBTp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Friday, 25 December: Closed<br/>Saturday, 26 December: Closed<br/>Sunday, 27 December: Closed<br/>Monday, 28 December: Closed<br/>Tuesday, 29 December: Normal trading hours<br/>Wednesday, 30 December: Normal trading hours<br/>Thursday, 31 December: Normal trading hours<br/>Friday, 1 January 2027: Closed<br/><br/><br/>These holiday trading hours apply to both our Albion Park Rail and South Nowra stores.<br/><br/></p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "subheading_b9NgXP",
+        "heading_hKkWpG",
+        "text_xYWBTp"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "color_scheme": "main",
+        "content_width": 100,
+        "text_align": "center",
+        "custom_class": "",
+        "pattern": "none",
+        "pattern_scale": 100,
+        "pattern_animation": "none"
+      }
+    },
     "d_custom_html_A8QEpW": {
       "type": "d_custom-html",
       "settings": {
@@ -186,6 +226,7 @@
   "order": [
     "header",
     "main",
+    "d_rich_text_4Rz4Uy",
     "d_custom_html_A8QEpW",
     "95e70b35-5499-4923-bc8f-0d25402732ca",
     "d_icon_features_xVnQfg",
