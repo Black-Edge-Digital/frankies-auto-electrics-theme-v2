@@ -355,23 +355,23 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/FB2-SNWFM-500-01.webp",
-            "title": "CLEAN",
-            "subtitle": "Everyday Cleaning",
-            "text": "Remove dirt, dust and road grime with quality car wash and cleaning products for a spotless finish.",
-            "link_label": "SHOP WASH AND MAINTAIN",
-            "link": "shopify://collections/wash-and-maintain"
+            "image": "shopify://shop_images/01-77_74660396-10f4-44dd-bfc2-d0ec25bc8c87.webp",
+            "title": "PROTECT",
+            "subtitle": "Smart Home Security",
+            "text": "Keep your property secure with security cameras, video doorbells and surveillance systems.",
+            "link_label": "SHOP HOME SECURITY",
+            "link": "shopify://collections/home-security"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/pshs_01_PeelShield_Parent.jpg",
-            "title": "PROTECT",
-            "subtitle": "Lasting Protection",
-            "text": "Help protect your vehicle against excess heat, rust and everyday road exposure with heat shields and protective coatings.",
-            "link_label": "SHOP HEAT SHIELD AND UNDERBODY SPRAY",
-            "link": "shopify://collections/heat-shield-and-underbody-spray"
+            "image": "shopify://shop_images/1_76dbdfb4-266b-498b-9166-8a1ceb09b40b.webp",
+            "title": "MONITOR",
+            "subtitle": "Everyday Peace of Mind",
+            "text": "Keep an eye on your loved ones and stay connected with reliable baby monitors and indoor cameras.",
+            "link_label": "SHOP BABY MONITORS",
+            "link": "shopify://collections/baby-monitor"
           }
         },
         "step_3": {
