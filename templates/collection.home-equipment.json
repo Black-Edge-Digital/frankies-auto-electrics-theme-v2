@@ -278,29 +278,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Wash and Maintain",
-            "collection": "wash-and-maintain"
+            "label": "Security Camera",
+            "collection": "security-cameras"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Applicators, Cloths, Chamois and Sponges",
-            "collection": "applicators-cloths-chamois-and-sponges"
+            "label": "Baby Monitor",
+            "collection": "baby-monitor"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Underbody Spray",
-            "collection": "heat-shield-and-underbody-spray"
+            "label": "Video Doorbell",
+            "collection": "doorbell"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Paint and Aerosols",
-            "collection": "paint-and-aerosols"
+            "label": "Drones",
+            "collection": "drones"
           }
         }
       },
