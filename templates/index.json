@@ -265,12 +265,12 @@
         "heading": "Customer Favourites",
         "text": "Top picks for everyday driving and adventure.",
         "products": [
-          "pioneer-rcamavic",
           "ctek-mxs5-0",
           "aerpro-app9pio8",
           "gme-xrs-370c4p",
           "pioneer-dmh-a5650bt",
-          "gme-mb207"
+          "gme-mb207",
+          "axis-sd20"
         ],
         "products_button": "Shop Best Sellers",
         "products_link": "/collections/all?sort_by=best-selling",
