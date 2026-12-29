@@ -1,0 +1,895 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/EXTERIOR_ACCESSORIES.png",
+        "mobile_image": "shopify://shop_images/EXTERIOR_ACCESSORIES_MOBILE_VERSION.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "EXTERIOR ACCESSORIES",
+        "text": "<p><strong>Upgrade Your Look. Enhance Your Drive.<br/></strong>Keep your vehicle looking its best with quality exterior accessories, care products, protective coatings and paints. From a spotless finish to added protection underneath, we’ve got what you need to clean, protect and refresh your ride.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT ARE EXTERIOR ACCESSORIES?",
+        "text": "<p>Exterior accessories are products that help you clean, protect and personalise the outside of your vehicle, including <a href=\"/collections/car-care\" title=\"Car Care\">car care products</a>, <a href=\"/collections/heat-shield-and-underbody-spray\" title=\"Heat Shield and Underbody Spray\">heat shield and underbody spray</a>, and <a href=\"/collections/paint-and-aerosols\" title=\"Paint and Aerosols\">paint and aerosols</a>.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/CAR_CARE.png",
+            "eyebrow": "",
+            "title": "CAR CARE",
+            "text": "Keep your vehicle clean, polished and looking its best.",
+            "button_label": "",
+            "link": "shopify://collections/bluetooth-kits-and-accessories"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/HEAT_SHIELD_AND_UNDERBODY_SPRAY.png",
+            "eyebrow": "",
+            "title": "HEAT SHIELD AND UNDERBODY SPRAY",
+            "text": "Protect your vehicle against heat, rust and road grime.",
+            "button_label": "",
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
+          }
+        },
+        "card_jhEJLX": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/PAINT_AND_AEROSOLS.png",
+            "eyebrow": "",
+            "title": "PAINT AND AEROSOLS",
+            "text": "Secure mounting for every drive and adventure.",
+            "button_label": "",
+            "link": "shopify://collections/paint-and-aerosols"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "card_jhEJLX"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP EXTERIOR ACCESSORIES",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our range of exterior care, protection and paint solutions.",
+        "card_style": "overlay",
+        "columns": "3",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brake_Parts.png",
+            "eyebrow": "",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
+            "button_label": "",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration.png",
+            "eyebrow": "",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
+            "button_label": "",
+            "link": "shopify://collections/filtration"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "3",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "check",
+            "title": "I want to keep my car clean and shiny",
+            "link_label": "Explore car care products",
+            "link": "shopify://collections/car-care"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "sun",
+            "title": "I want to protect my vehicle from excess heat",
+            "link_label": "Explore heat shields",
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "star",
+            "title": "I want to keep my car smelling fresh",
+            "link_label": "Explore air fresheners",
+            "link": "shopify://collections/air-fresheners"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "shield-check",
+            "title": "I want to restore or refresh my vehicle's paintwork",
+            "link_label": "Explore paint and aerosols",
+            "link": "shopify://collections/paint-and-aerosols"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Wash and Maintain",
+            "collection": "wash-and-maintain"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Applicators, Cloths, Chamois and Sponges",
+            "collection": "applicators-cloths-chamois-and-sponges"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Underbody Spray",
+            "collection": "heat-shield-and-underbody-spray"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Paint and Aerosols",
+            "collection": "paint-and-aerosols"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/Lifestyle_Banner_-_CLEAN_PROTECT_AND_REFRESH_YOUR_RIDE..png",
+        "mobile_image": "shopify://shop_images/Lifestyle_Mobile_Banner_-_CLEAN_PROTECT_AND_REFRESH_YOUR_RIDE..png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "LASTING PROTECTION. SUPERIOR SHINE. EVERYDAY CARE.",
+        "heading": "CLEAN, PROTECT AND REFRESH YOUR RIDE.",
+        "heading_size": "medium",
+        "text": "<p>From routine washes to protective coatings and paint touch-ups, discover exterior care essentials that keep your vehicle looking its best, wherever the road takes you.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/FB2-SNWFM-500-01.webp",
+            "title": "CLEAN",
+            "subtitle": "Everyday Cleaning",
+            "text": "Remove dirt, dust and road grime with quality car wash and cleaning products for a spotless finish.",
+            "link_label": "SHOP WASH AND MAINTAIN",
+            "link": "shopify://collections/wash-and-maintain"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/pshs_01_PeelShield_Parent.jpg",
+            "title": "PROTECT",
+            "subtitle": "Lasting Protection",
+            "text": "Help protect your vehicle against excess heat, rust and everyday road exposure with heat shields and protective coatings.",
+            "link_label": "SHOP HEAT SHIELD AND UNDERBODY SPRAY",
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/carrep_heat_01_CARREP_HEP.jpg",
+            "title": "REFRESH",
+            "subtitle": "Paint Restoration",
+            "text": "Restore and refresh your vehicle’s finish with automotive paints, primers and aerosols.",
+            "link_label": "SHOP PAINT AND AEROSOLS",
+            "link": "shopify://collections/paint-and-aerosols"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/FB-TDT-70X90-01.webp",
+            "title": "MAINTAIN",
+            "subtitle": "Finishing Touches",
+            "text": "Keep your vehicle looking polished with quality applicators, microfibre cloths, chamois and sponges.",
+            "link_label": "SHOP APPLICATORS, CLOTHS, CHAMOIS AND SPONGES",
+            "link": "shopify://collections/applicators-cloths-chamois-and-sponges"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "cable",
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "speaker",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "volume",
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "wrench",
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Keep your vehicle looking its best with the right products for everyday cleaning, lasting protection, paint restoration and ongoing maintenance.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/CAR_CARE_ESSENTIALS_6e759743-dab9-49e4-b0aa-97db1eb27360.png",
+            "eyebrow": "CAR CARE ESSENTIALS",
+            "title": "CLEAN. SHINE. PROTECT.",
+            "text": "Give your vehicle the care it deserves with quality car washes, detailing products and cleaning accessories for a spotless, showroom-worthy finish.",
+            "button_label": "SHOP CAR CARE",
+            "link": "shopify://collections/car-care"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/UNDERBODY_PROTECTION.png",
+            "eyebrow": "UNDERBODY PROTECTION",
+            "title": "STAY CHARGED.STAY CONNECTED.",
+            "text": "Keep your devices powered and ready with wireless chargers, multi-port charging solutions and everyday charging accessories for home, work and travel.",
+            "button_label": "SHOP UNDERBODY SPRAY",
+            "link": "shopify://collections/heat-shield-and-underbody-spray"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-bendix.png",
+            "title": "Bendix",
+            "text": "",
+            "link": "shopify://collections/bendix"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
+        "brand_3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/fireballLogo.svg",
+            "title": "Fireball",
+            "text": "",
+            "link": "shopify://collections/fireball"
+          }
+        },
+        "brand_4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/brand-Meguiars.jpg",
+            "title": "Meguiar's",
+            "text": "",
+            "link": "shopify://collections/meguiars"
+          }
+        },
+        "brand_5": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/brand-salty_captain.png",
+            "title": "Salty Captain",
+            "text": "",
+            "link": "shopify://collections/salty-captain"
+          }
+        },
+        "brand_6": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/carbuilders-logo.webp",
+            "title": "Car Builders",
+            "text": "",
+            "link": "shopify://collections/car-builders"
+          }
+        },
+        "brand_8": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-Autobac-1200x300-3.png",
+            "title": "Autobacs",
+            "text": "",
+            "link": "shopify://collections/autobacs"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_7",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "8",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the right car care products for my vehicle?",
+            "answer": "<p>Consider your vehicle’s paint finish, surface condition and cleaning needs. We offer a range of car washes, detailing products, applicators and protective coatings to help keep your vehicle looking its best.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the difference between heat shields and underbody sprays?",
+            "answer": "<p>Heat shields help reduce heat transfer from components such as exhaust systems, while suitable underbody sprays help protect against moisture, corrosion and road grime.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are car care products safe for all paint finishes?",
+            "answer": "<p>Many car care products are suitable for modern automotive paint finishes. Always check the product specifications and application instructions to ensure suitability for your vehicle’s surface.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of automotive paint or aerosol should I choose?",
+            "answer": "<p>Consider the surface material, existing paint finish and intended application. We offer automotive paints, primers and aerosols for surface preparation, touch-ups and restoration projects.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help me choose the right exterior accessories?",
+            "answer": "<p>Absolutely. Our team can help you find suitable car care products, heat shields, protective coatings and automotive paints based on your vehicle, needs and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
