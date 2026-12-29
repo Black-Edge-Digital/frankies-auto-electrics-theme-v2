@@ -115,8 +115,8 @@
           "settings": {
             "image": "shopify://shop_images/CAR_CARE.png",
             "eyebrow": "",
-            "title": "CAR CARE",
-            "text": "Keep your vehicle clean, polished and looking its best.",
+            "title": "HOME SECURITY",
+            "text": "Protect your home and stay connected wherever you are.",
             "button_label": "",
             "link": "shopify://collections/bluetooth-kits-and-accessories"
           }
@@ -126,8 +126,8 @@
           "settings": {
             "image": "shopify://shop_images/HEAT_SHIELD_AND_UNDERBODY_SPRAY.png",
             "eyebrow": "",
-            "title": "HEAT SHIELD AND UNDERBODY SPRAY",
-            "text": "Protect your vehicle against heat, rust and road grime.",
+            "title": "DRONES",
+            "text": "Explore new perspectives and capture every adventure.",
             "button_label": "",
             "link": "shopify://collections/heat-shield-and-underbody-spray"
           }
@@ -137,10 +137,10 @@
           "settings": {
             "image": "shopify://shop_images/PAINT_AND_AEROSOLS.png",
             "eyebrow": "",
-            "title": "PAINT AND AEROSOLS",
-            "text": "Secure mounting for every drive and adventure.",
+            "title": "OUTDOOR LIGHTING",
+            "text": "Brighten your outdoor spaces with style and confidence.",
             "button_label": "",
-            "link": "shopify://collections/paint-and-aerosols"
+            "link": "shopify://collections/outdoor-lighting"
           }
         }
       },
@@ -151,11 +151,11 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "SHOP EXTERIOR ACCESSORIES",
+        "heading": "SHOP HOME EQUIPMENT",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
-        "note": "Explore our range of exterior care, protection and paint solutions.",
+        "note": "Explore our range of home security, drones and outdoor lighting solutions.",
         "card_style": "overlay",
         "columns": "3",
         "card_height": 280,
