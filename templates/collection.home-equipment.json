@@ -113,29 +113,29 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/CAR_CARE.png",
+            "image": "shopify://shop_images/home_security.png",
             "eyebrow": "",
             "title": "HOME SECURITY",
             "text": "Protect your home and stay connected wherever you are.",
             "button_label": "",
-            "link": "shopify://collections/bluetooth-kits-and-accessories"
+            "link": "shopify://collections/home-security"
           }
         },
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/HEAT_SHIELD_AND_UNDERBODY_SPRAY.png",
+            "image": "shopify://shop_images/drones.png",
             "eyebrow": "",
             "title": "DRONES",
             "text": "Explore new perspectives and capture every adventure.",
             "button_label": "",
-            "link": "shopify://collections/heat-shield-and-underbody-spray"
+            "link": "shopify://collections/drones"
           }
         },
         "card_jhEJLX": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/PAINT_AND_AEROSOLS.png",
+            "image": "shopify://shop_images/outdoor_lighting.png",
             "eyebrow": "",
             "title": "OUTDOOR LIGHTING",
             "text": "Brighten your outdoor spaces with style and confidence.",
