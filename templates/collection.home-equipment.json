@@ -377,23 +377,23 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/carrep_heat_01_CARREP_HEP.jpg",
-            "title": "REFRESH",
-            "subtitle": "Paint Restoration",
-            "text": "Restore and refresh your vehicle’s finish with automotive paints, primers and aerosols.",
-            "link_label": "SHOP PAINT AND AEROSOLS",
-            "link": "shopify://collections/paint-and-aerosols"
+            "image": "shopify://shop_images/eufyT8L02C21PermanentOutdoorLightE22_30M_2.webp",
+            "title": "ILLUMINATE",
+            "subtitle": "Smarter Outdoor Lighting",
+            "text": "Enhance your outdoor spaces with smart lighting that combines convenience, visibility and ambience.",
+            "link_label": "SHOP OUTDOOR LIGHTING",
+            "link": "shopify://collections/outdoor-lighting"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/FB-TDT-70X90-01.webp",
-            "title": "MAINTAIN",
-            "subtitle": "Finishing Touches",
-            "text": "Keep your vehicle looking polished with quality applicators, microfibre cloths, chamois and sponges.",
-            "link_label": "SHOP APPLICATORS, CLOTHS, CHAMOIS AND SPONGES",
-            "link": "shopify://collections/applicators-cloths-chamois-and-sponges"
+            "image": "shopify://shop_images/ZXSPT-1.webp",
+            "title": "EXPLORE",
+            "subtitle": "A New Perspective",
+            "text": "Discover new possibilities and capture memorable moments from above with our range of drones.",
+            "link_label": "SHOP DRONES",
+            "link": "shopify://collections/drones"
           }
         },
         "addon_1": {
@@ -451,7 +451,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Keep your vehicle looking its best with the right products for everyday cleaning, lasting protection, paint restoration and ongoing maintenance.",
+        "note": "Create a smarter, safer and more connected home with the right equipment for security, monitoring, outdoor lighting and everyday exploration.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
