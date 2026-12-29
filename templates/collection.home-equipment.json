@@ -216,37 +216,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "check",
-            "title": "I want to keep my car clean and shiny",
-            "link_label": "Explore car care products",
-            "link": "shopify://collections/car-care"
+            "icon": "shield-check",
+            "title": "I want to keep my home secure",
+            "link_label": "See security cameras",
+            "link": "shopify://collections/security-cameras"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "sun",
-            "title": "I want to protect my vehicle from excess heat",
-            "link_label": "Explore heat shields",
-            "link": "shopify://collections/heat-shield-and-underbody-spray"
+            "icon": "eye",
+            "title": "I want to see who's at my door",
+            "link_label": "See video doorbells",
+            "link": "shopify://collections/doorbell"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "star",
-            "title": "I want to keep my car smelling fresh",
-            "link_label": "Explore air fresheners",
-            "link": "shopify://collections/air-fresheners"
+            "icon": "camera",
+            "title": "I want to capture a new perspective",
+            "link_label": "See drones",
+            "link": "shopify://collections/drones"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "shield-check",
-            "title": "I want to restore or refresh my vehicle's paintwork",
-            "link_label": "Explore paint and aerosols",
-            "link": "shopify://collections/paint-and-aerosols"
+            "icon": "sun",
+            "title": "I want to brighten my outdoor spaces",
+            "link_label": "See outdoor lighting",
+            "link": "shopify://collections/outdoor-lighting"
           }
         }
       },
