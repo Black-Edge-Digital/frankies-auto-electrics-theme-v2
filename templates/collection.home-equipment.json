@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/EXTERIOR_ACCESSORIES.png",
-        "mobile_image": "shopify://shop_images/EXTERIOR_ACCESSORIES_MOBILE_VERSION.png",
+        "image": "shopify://shop_images/home_equipment.png",
+        "mobile_image": "shopify://shop_images/home_equipment_mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "EXTERIOR ACCESSORIES",
-        "text": "<p><strong>Upgrade Your Look. Enhance Your Drive.<br/></strong>Keep your vehicle looking its best with quality exterior accessories, care products, protective coatings and paints. From a spotless finish to added protection underneath, we’ve got what you need to clean, protect and refresh your ride.</p>",
+        "heading": "HOME EQUIPMENT",
+        "text": "<p><strong>Smarter Living. Greater Peace of Mind.</strong><br/>Discover our range of home security systems, drones and outdoor lighting. Protect what matters, stay connected and enjoy greater convenience, whether you're at home or away.<br/><br/></p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT ARE EXTERIOR ACCESSORIES?",
-        "text": "<p>Exterior accessories are products that help you clean, protect and personalise the outside of your vehicle, including <a href=\"/collections/car-care\" title=\"Car Care\">car care products</a>, <a href=\"/collections/heat-shield-and-underbody-spray\" title=\"Heat Shield and Underbody Spray\">heat shield and underbody spray</a>, and <a href=\"/collections/paint-and-aerosols\" title=\"Paint and Aerosols\">paint and aerosols</a>.</p>",
+        "heading": "WHAT IS HOME EQUIPMENT?",
+        "text": "<p>Home equipment includes <a href=\"/collections/home-security\" title=\"Home Security\">smart security systems</a>, <a href=\"/collections/drones\" title=\"Drones\">drones</a> and <a href=\"/collections/outdoor-lighting\" title=\"Outdoor Lighting\">outdoor lighting</a>, designed to help you protect your property, stay connected and enjoy greater convenience and peace of mind.</p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
