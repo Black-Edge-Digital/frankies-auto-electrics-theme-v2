@@ -332,15 +332,15 @@
     "factory": {
       "type": "landing-banner",
       "settings": {
-        "image": "shopify://shop_images/lifestyle_banner_-_home_equipment.png",
-        "mobile_image": "shopify://shop_images/lifestyle_mobile_banner_-_home_equipment.png",
+        "image": "shopify://shop_images/Accessories_Lifestyle_Banner.png",
+        "mobile_image": "shopify://shop_images/Accessories_Lifestyle_Mobile_Banner.png",
         "overlay": 80,
         "content_position": "right",
         "logo_width": 220,
-        "eyebrow": "SMART TECHNOLOGY. EVERYDAY SECURITY. GREATER PEACE OF MIND.",
-        "heading": "A SMARTER, SAFER HOME.",
+        "eyebrow": "SECURE MOUNTS. RELIABLE CONNECTIONS. PORTABLE POWER.",
+        "heading": "KEEP YOUR TECH READY FOR THE ROAD.",
         "heading_size": "medium",
-        "text": "<p>From smart security cameras and video doorbells to baby monitors and outdoor lighting, discover innovative home equipment that helps you protect what matters, stay connected and enjoy everyday convenience.</p>",
+        "text": "<p>From camera cables and phone mounts to USB chargers and power banks, find the right accessories to keep your devices secure, connected and charged on every journey.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
@@ -356,12 +356,12 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/01-77_74660396-10f4-44dd-bfc2-d0ec25bc8c87.webp",
-            "title": "PROTECT",
-            "subtitle": "Smart Home Security",
-            "text": "Keep your property secure with security cameras, video doorbells and surveillance systems.",
-            "link_label": "SHOP HOME SECURITY",
-            "link": "shopify://collections/home-security"
+            "image": "shopify://shop_images/CH9-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Reliable Camera Connections",
+            "text": "Complete your camera setup with compatible cables and adaptors designed for reliable connectivity.",
+            "link_label": "SHOP CAMERAS",
+            "link": "shopify://collections/cameras"
           }
         },
         "step_2": {
