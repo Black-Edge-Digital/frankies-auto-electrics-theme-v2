@@ -367,12 +367,12 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/1_76dbdfb4-266b-498b-9166-8a1ceb09b40b.webp",
-            "title": "MONITOR",
-            "subtitle": "Everyday Peace of Mind",
-            "text": "Keep an eye on your loved ones and stay connected with reliable baby monitors and indoor cameras.",
-            "link_label": "SHOP BABY MONITORS",
-            "link": "shopify://collections/baby-monitor"
+            "image": "shopify://shop_images/BKT102_4d6692ec-7a8a-4f4c-b058-0120c0f176f6.webp",
+            "title": "MOUNT",
+            "subtitle": "Secure and Convenient Access",
+            "text": "Keep your phone securely positioned and within easy reach with our range of car mounts.",
+            "link_label": "SHOP CAR MOUNTS",
+            "link": "shopify://collections/car-mount"
           }
         },
         "step_3": {
@@ -452,7 +452,7 @@
         "eyebrow": "",
         "heading": "Build your system",
         "heading_align": "split",
-        "note": "Create a smarter, safer and more connected home with the right equipment for security, monitoring, outdoor lighting and everyday exploration.",
+        "note": "Keep your camera system connected and your mobile devices secure and powered with the right cables, mounts and charging accessories for everyday use and longer journeys.",
         "image_height": 160,
         "button_label": "",
         "button_link": "",
