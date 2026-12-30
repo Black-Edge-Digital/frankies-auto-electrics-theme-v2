@@ -258,6 +258,7 @@
         "option_3",
         "option_4"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/incarentertainment_installation.png",
         "image_position": "left",
@@ -280,12 +281,13 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Mobile Phone Car Charger",
-            "collection": "mobile-phone-car-chargers"
+            "label": "Wearables",
+            "collection": "wearables"
           }
         },
         "tab_speakers": {
           "type": "tab",
+          "disabled": true,
           "settings": {
             "label": "Car Mount",
             "collection": "car-mount"
@@ -293,6 +295,7 @@
         },
         "tab_subwoofers": {
           "type": "tab",
+          "disabled": true,
           "settings": {
             "label": "Power Bank",
             "collection": "power-banks"
@@ -300,6 +303,7 @@
         },
         "tab_amplifiers": {
           "type": "tab",
+          "disabled": true,
           "settings": {
             "label": "Cameras",
             "collection": "cameras"
