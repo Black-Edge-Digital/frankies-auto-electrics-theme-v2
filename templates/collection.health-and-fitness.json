@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/Accessories.png",
-        "mobile_image": "shopify://shop_images/Accessories_-_Mobile_Version.png",
+        "image": "shopify://shop_images/health_and_fitness.png",
+        "mobile_image": "shopify://shop_images/health_and_fitness_mobile.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "ACCESSORIES",
-        "text": "<p><strong>Capture More. Stay Connected. Keep Charged.</strong><br/>From action and inspection cameras to phone mounts, charging cables and portable power banks, discover practical accessories that keep your devices ready for work, travel and everyday life.</p>",
+        "heading": "HEALTH AND FITNESS",
+        "text": "<p><strong>Train Smarter. Make Every Move Count.</strong><br/>From wearable heart rate monitors to boxing and resistance training equipment, find the right gear to measure your performance, build strength and get more out of every workout.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
