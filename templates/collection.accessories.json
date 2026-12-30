@@ -478,7 +478,7 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/home_security_-_banner2.png",
+            "image": "shopify://shop_images/cable_adaptors.png",
             "eyebrow": "CABLE ADAPTORS",
             "title": "MAKE THE RIGHT CONNECTION.",
             "text": "Connect your devices with ease using our range of cable adaptors. Find the right connection for your charging, audio and everyday connectivity needs.",
@@ -489,12 +489,12 @@
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/home_security_accessories.png",
-            "eyebrow": "HOME SECURITY ACCESSORIES",
-            "title": "MORE THAN JUST CAMERAS.",
-            "text": "Manage access to your home, keep your cameras powered and enhance your monitoring capabilities with smart locks, motion sensors, solar panels and recording solutions.",
-            "button_label": "Shop Home Security Accessories",
-            "link": "shopify://collections/home-security-accessories"
+            "image": "shopify://shop_images/earphones.png",
+            "eyebrow": "EARPHONES",
+            "title": "YOUR SOUND. YOUR WORLD.",
+            "text": "Enjoy your favourite music, podcasts and calls wherever life takes you. Explore our range of earphones designed for everyday listening, comfort and convenience.",
+            "button_label": "SHOP EARPHONES",
+            "link": "shopify://collections/earphones"
           }
         },
         "promo_4": {
