@@ -390,11 +390,11 @@
           "type": "step",
           "settings": {
             "image": "shopify://shop_images/ZXSPT-1.webp",
-            "title": "EXPLORE",
-            "subtitle": "A New Perspective",
-            "text": "Discover new possibilities and capture memorable moments from above with our range of drones.",
-            "link_label": "SHOP DRONES",
-            "link": "shopify://collections/drones"
+            "title": "POWER",
+            "subtitle": "Portable Power Wherever You Go",
+            "text": "Keep your devices powered when you're away from your vehicle with convenient and reliable power banks.",
+            "link_label": "SHOP POWER BANKS",
+            "link": "shopify://collections/power-banks"
           }
         },
         "addon_1": {
