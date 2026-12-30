@@ -279,29 +279,29 @@
         "tab_headunits": {
           "type": "tab",
           "settings": {
-            "label": "Security Camera",
-            "collection": "security-cameras"
+            "label": "Mobile Phone Car Charger",
+            "collection": "mobile-phone-car-chargers"
           }
         },
         "tab_speakers": {
           "type": "tab",
           "settings": {
-            "label": "Baby Monitor",
-            "collection": "baby-monitor"
+            "label": "Car Mount",
+            "collection": "car-mount"
           }
         },
         "tab_subwoofers": {
           "type": "tab",
           "settings": {
-            "label": "Video Doorbell",
-            "collection": "doorbell"
+            "label": "Power Bank",
+            "collection": "power-banks"
           }
         },
         "tab_amplifiers": {
           "type": "tab",
           "settings": {
-            "label": "Drones",
-            "collection": "drones"
+            "label": "Cameras",
+            "collection": "cameras"
           }
         }
       },
