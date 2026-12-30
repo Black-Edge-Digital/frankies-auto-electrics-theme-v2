@@ -790,22 +790,22 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "What camera and mobile phone accessories do you stock?",
-            "answer": "<p>We stock a range of camera cables, car mounts, cable adaptors, earphones, charging cables, mobile phone car chargers and power banks to keep your devices connected, secure and powered.</p>"
+            "question": "Can I track my heart rate without wearing a smartwatch?",
+            "answer": "<p>Yes. An armband heart rate monitor, such as the <strong>Scosche RHYTHM+</strong>, allows you to monitor your heart rate without wearing a smartwatch. It can connect to compatible fitness apps and training devices.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Which car mount is best for my phone?",
-            "answer": "<p>The right <strong>car mount</strong> depends on your phone size, vehicle interior and preferred mounting position. Choose a mount that holds your device securely without obstructing your view of the road.</p>"
+            "question": "Can I connect a heart rate monitor to my phone?",
+            "answer": "<p>Yes, compatible Bluetooth heart rate monitors can connect to supported iOS and Android fitness apps, allowing you to monitor your heart rate and track your training sessions. Check the product specifications for compatibility.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "Can I charge my phone and other devices in my car?",
-            "answer": "<p>Yes. Our range of <strong>mobile phone car chargers, USB port chargers and charging cables</strong> includes options for compatible Apple and Android devices. Check the connector type and power requirements before purchasing.</p>"
+            "question": "How can I monitor my performance during a workout?",
+            "answer": "<p>A wearable heart rate monitor helps you track your heart rate and training intensity during activities such as running, cycling and gym workouts. Pair it with a compatible fitness app to monitor your progress over time.</p>"
           }
         },
         "faq_4": {
@@ -834,8 +834,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can Frankie's Auto Electrics help me choose the right accessories?",
-            "answer": "<p>Yes. Our team can help you find compatible camera cables, phone mounts, cable adaptors and charging accessories. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or visit our Albion Park Rail or South Nowra store for expert advice.</p>"
+            "question": "Can Frankie’s help me choose the right fitness equipment?",
+            "answer": "<p>Yes. Whether you're looking for a wearable heart rate monitor or equipment for your home workouts, our team can help you find the right products for your training needs and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or visit us in-store at Albion Park Rail or South Nowra.</p>"
           }
         }
       },
