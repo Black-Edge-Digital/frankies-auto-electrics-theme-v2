@@ -477,23 +477,23 @@
         "promo_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/CAR_CARE_ESSENTIALS_6e759743-dab9-49e4-b0aa-97db1eb27360.png",
-            "eyebrow": "CAR CARE ESSENTIALS",
-            "title": "CLEAN. SHINE. PROTECT.",
-            "text": "Give your vehicle the care it deserves with quality car washes, detailing products and cleaning accessories for a spotless, showroom-worthy finish.",
-            "button_label": "SHOP CAR CARE",
-            "link": "shopify://collections/car-care"
+            "image": "shopify://shop_images/home_security_-_banner2.png",
+            "eyebrow": "HOME SECURITY",
+            "title": "KNOW WHAT'S HAPPENING AT HOME.",
+            "text": "See who's at the door, check in while you're away and keep an eye on your property with intelligent security cameras, video doorbells and monitoring systems.",
+            "button_label": "SHOP HOME SECURITY",
+            "link": "shopify://collections/home-security"
           }
         },
         "promo_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/UNDERBODY_PROTECTION.png",
-            "eyebrow": "UNDERBODY PROTECTION",
-            "title": "STAY CHARGED.STAY CONNECTED.",
-            "text": "Keep your devices powered and ready with wireless chargers, multi-port charging solutions and everyday charging accessories for home, work and travel.",
-            "button_label": "SHOP UNDERBODY SPRAY",
-            "link": "shopify://collections/heat-shield-and-underbody-spray"
+            "image": "shopify://shop_images/home_security_accessories.png",
+            "eyebrow": "HOME SECURITY ACCESSORIES",
+            "title": "MORE THAN JUST CAMERAS.",
+            "text": "Manage access to your home, keep your cameras powered and enhance your monitoring capabilities with smart locks, motion sensors, solar panels and recording solutions.",
+            "button_label": "Shop Home Security Accessories",
+            "link": "shopify://collections/home-security-accessories"
           }
         },
         "promo_4": {
