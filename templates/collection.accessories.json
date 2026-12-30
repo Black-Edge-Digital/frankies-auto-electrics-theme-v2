@@ -25,13 +25,13 @@
     "hero": {
       "type": "landing-hero",
       "settings": {
-        "image": "shopify://shop_images/home_equipment.png",
-        "mobile_image": "shopify://shop_images/home_equipment_mobile.png",
+        "image": "shopify://shop_images/Accessories.png",
+        "mobile_image": "shopify://shop_images/Accessories_-_Mobile_Version.png",
         "overlay": 75,
         "logo_width": 240,
         "eyebrow": "Frankies Auto Electrics",
-        "heading": "HOME EQUIPMENT",
-        "text": "<p><strong>Smarter Living. Greater Peace of Mind.</strong><br/>Discover our range of home security systems, drones and outdoor lighting. Protect what matters, stay connected and enjoy greater convenience, whether you're at home or away.<br/><br/></p>",
+        "heading": "ACCESSORIES",
+        "text": "<p><strong>Capture More. Stay Connected. Keep Charged.</strong><br/>From action and inspection cameras to phone mounts, charging cables and portable power banks, discover practical accessories that keep your devices ready for work, travel and everyday life.</p>",
         "primary_label": "",
         "primary_link": "",
         "secondary_label": "",
