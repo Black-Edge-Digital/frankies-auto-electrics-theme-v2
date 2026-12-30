@@ -100,8 +100,8 @@
       "settings": {
         "icon": "question",
         "eyebrow": "Quick answer",
-        "heading": "WHAT ARE ACCESSORIES?",
-        "text": "<p>Accessories are add-on products that improve the way you capture, connect and use your devices, including <a href=\"/collections/cameras\" title=\"Cameras\">camera cables</a>, <a href=\"/collections/car-mount\" title=\"Car Mount\">mounts</a> and <a href=\"/collections/mobile-phone-accessories\" title=\"Mobile Phone Accessories\">mobile phone accessories</a> for your vehicle and everyday use.</p>",
+        "heading": "WHAT IS HEALTH AND FITNESS EQUIPMENT?",
+        "text": "<p>Health and fitness equipment includes wearable devices and training gear that help you exercise, track your activity, monitor your progress and support your everyday wellbeing.</p>",
         "color_scheme": "soft",
         "padding_top": 16,
         "padding_bottom": 16
@@ -113,16 +113,17 @@
         "cat_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/camera_accessories.png",
+            "image": "shopify://shop_images/Wearables.png",
             "eyebrow": "",
             "title": "CAMERA",
-            "text": "Capture every detail with cameras, cables and accessories for your vehicle and everyday use.",
+            "text": "Track your heart rate, monitor your performance and make every workout count with wearable fitness technology.",
             "button_label": "",
             "link": "shopify://collections/cameras"
           }
         },
         "cat_2": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/mobile_phone_accessories.png",
             "eyebrow": "",
@@ -152,11 +153,11 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "SHOP ACCESSORIES",
+        "heading": "SHOP HEALTH AND FITNESS",
         "heading_align": "split",
         "link_label": "",
         "link_url": "",
-        "note": "Explore our range of camera and mobile phone accessories.",
+        "note": "Explore our range of health and fitness equipment.",
         "card_style": "overlay",
         "columns": "2",
         "card_height": 280,
