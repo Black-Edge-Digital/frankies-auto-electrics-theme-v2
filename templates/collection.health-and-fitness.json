@@ -1,0 +1,874 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/Accessories.png",
+        "mobile_image": "shopify://shop_images/Accessories_-_Mobile_Version.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "ACCESSORIES",
+        "text": "<p><strong>Capture More. Stay Connected. Keep Charged.</strong><br/>From action and inspection cameras to phone mounts, charging cables and portable power banks, discover practical accessories that keep your devices ready for work, travel and everyday life.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT ARE ACCESSORIES?",
+        "text": "<p>Accessories are add-on products that improve the way you capture, connect and use your devices, including <a href=\"/collections/cameras\" title=\"Cameras\">camera cables</a>, <a href=\"/collections/car-mount\" title=\"Car Mount\">mounts</a> and <a href=\"/collections/mobile-phone-accessories\" title=\"Mobile Phone Accessories\">mobile phone accessories</a> for your vehicle and everyday use.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/camera_accessories.png",
+            "eyebrow": "",
+            "title": "CAMERA",
+            "text": "Capture every detail with cameras, cables and accessories for your vehicle and everyday use.",
+            "button_label": "",
+            "link": "shopify://collections/cameras"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/mobile_phone_accessories.png",
+            "eyebrow": "",
+            "title": "MOBILE PHONE ACCESSORIES",
+            "text": "Keep your devices secure, charged and connected wherever you go.",
+            "button_label": "",
+            "link": "shopify://collections/mobile-phone-accessories"
+          }
+        },
+        "card_jhEJLX": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/outdoor_lighting.png",
+            "eyebrow": "",
+            "title": "OUTDOOR LIGHTING",
+            "text": "Brighten your outdoor spaces with style and confidence.",
+            "button_label": "",
+            "link": "shopify://collections/outdoor-lighting"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "card_jhEJLX"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP ACCESSORIES",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our range of camera and mobile phone accessories.",
+        "card_style": "overlay",
+        "columns": "2",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brake_Parts.png",
+            "eyebrow": "",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
+            "button_label": "",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration.png",
+            "eyebrow": "",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
+            "button_label": "",
+            "link": "shopify://collections/filtration"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "3",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "cable",
+            "title": "I need cables for my camera",
+            "link_label": "See camera cables",
+            "link": "shopify://collections/cameras"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "shield-check",
+            "title": "I want to keep my phone secure",
+            "link_label": "See car mounts",
+            "link": "shopify://collections/car-mount"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "smartphone",
+            "title": "I want to charge my phone on the road",
+            "link_label": "See car chargers",
+            "link": "shopify://collections/mobile-phone-car-chargers"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "bolt",
+            "title": "I need portable power on the go",
+            "link_label": "See powerbanks",
+            "link": "shopify://collections/power-banks"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Mobile Phone Car Charger",
+            "collection": "mobile-phone-car-chargers"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Car Mount",
+            "collection": "car-mount"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Power Bank",
+            "collection": "power-banks"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Cameras",
+            "collection": "cameras"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/Accessories_Lifestyle_Banner.png",
+        "mobile_image": "shopify://shop_images/Accessories_Lifestyle_Mobile_Banner.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "SECURE MOUNTS. RELIABLE CONNECTIONS. PORTABLE POWER.",
+        "heading": "KEEP YOUR TECH READY FOR THE ROAD.",
+        "heading_size": "medium",
+        "text": "<p>From camera cables and phone mounts to USB chargers and power banks, find the right accessories to keep your devices secure, connected and charged on every journey.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/CH9-1.webp",
+            "title": "CONNECT",
+            "subtitle": "Reliable Camera Connections",
+            "text": "Complete your camera setup with compatible cables and adaptors designed for reliable connectivity.",
+            "link_label": "SHOP CAMERAS",
+            "link": "shopify://collections/cameras"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/BKT102_4d6692ec-7a8a-4f4c-b058-0120c0f176f6.webp",
+            "title": "MOUNT",
+            "subtitle": "Secure and Convenient Access",
+            "text": "Keep your phone securely positioned and within easy reach with our range of car mounts.",
+            "link_label": "SHOP CAR MOUNTS",
+            "link": "shopify://collections/car-mount"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MCC7492-2.webp",
+            "title": "CHARGE",
+            "subtitle": "Power Throughout Your Journey",
+            "text": "Keep your devices charged with mobile phone car chargers, USB port chargers and charging cables.",
+            "link_label": "SHOP CAR CHARGERS",
+            "link": "shopify://collections/mobile-phone-car-chargers"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/A1311H11-1.webp",
+            "title": "POWER",
+            "subtitle": "Portable Power Wherever You Go",
+            "text": "Keep your devices powered when you're away from your vehicle with convenient and reliable power banks.",
+            "link_label": "SHOP POWER BANKS",
+            "link": "shopify://collections/power-banks"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "cable",
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "speaker",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "volume",
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "wrench",
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Keep your camera system connected and your mobile devices secure and powered with the right cables, mounts and charging accessories for everyday use and longer journeys.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cable_adaptors.png",
+            "eyebrow": "CABLE ADAPTORS",
+            "title": "MAKE THE RIGHT CONNECTION.",
+            "text": "Connect your devices with ease using our range of cable adaptors. Find the right connection for your charging, audio and everyday connectivity needs.",
+            "button_label": "SHOP CABLE ADAPTORS",
+            "link": "shopify://collections/cable-adaptors"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/earphones.png",
+            "eyebrow": "EARPHONES",
+            "title": "YOUR SOUND. YOUR WORLD.",
+            "text": "Enjoy your favourite music, podcasts and calls wherever life takes you. Explore our range of earphones designed for everyday listening, comfort and convenience.",
+            "button_label": "SHOP EARPHONES",
+            "link": "shopify://collections/earphones"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "item_Dezmxw": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-aerpro.png",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "item_hwJWeC": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-anker.png",
+            "title": "Anker",
+            "text": "",
+            "link": "shopify://collections/anker"
+          }
+        },
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-mcdodo.png",
+            "title": "McDodo",
+            "text": "",
+            "link": "shopify://collections/mcdodo"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-quad-lock.png",
+            "title": "Quad Lock",
+            "text": "",
+            "link": "shopify://collections/quad-lock"
+          }
+        },
+        "item_KGf93N": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
+            "text": "",
+            "link": "shopify://collections/scosche"
+          }
+        }
+      },
+      "block_order": [
+        "item_Dezmxw",
+        "item_hwJWeC",
+        "brand_7",
+        "brand_1",
+        "brand_2",
+        "item_KGf93N"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "6",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What camera and mobile phone accessories do you stock?",
+            "answer": "<p>We stock a range of camera cables, car mounts, cable adaptors, earphones, charging cables, mobile phone car chargers and power banks to keep your devices connected, secure and powered.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Which car mount is best for my phone?",
+            "answer": "<p>The right <strong>car mount</strong> depends on your phone size, vehicle interior and preferred mounting position. Choose a mount that holds your device securely without obstructing your view of the road.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I charge my phone and other devices in my car?",
+            "answer": "<p>Yes. Our range of <strong>mobile phone car chargers, USB port chargers and charging cables</strong> includes options for compatible Apple and Android devices. Check the connector type and power requirements before purchasing.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the difference between a cable adaptor and a charging cable?",
+            "answer": "<p>A cable adaptor allows you to connect devices with different connector types, while a charging cable supplies power to your device. Some adaptors also support audio, data transfer and charging, depending on the model.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can Frankie's Auto Electrics help me choose the right accessories?",
+            "answer": "<p>Yes. Our team can help you find compatible camera cables, phone mounts, cable adaptors and charging accessories. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or visit our Albion Park Rail or South Nowra store for expert advice.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
