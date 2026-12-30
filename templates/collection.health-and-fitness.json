@@ -453,6 +453,7 @@
         "addon_3",
         "addon_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Build your system",
@@ -520,6 +521,7 @@
         "promo_3",
         "promo_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "",
