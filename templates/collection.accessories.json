@@ -217,37 +217,37 @@
         "option_1": {
           "type": "option",
           "settings": {
-            "icon": "shield-check",
-            "title": "I want to keep my home secure",
-            "link_label": "See security cameras",
-            "link": "shopify://collections/security-cameras"
+            "icon": "cable",
+            "title": "I need cables for my camera",
+            "link_label": "See camera cables",
+            "link": "shopify://collections/cameras"
           }
         },
         "option_2": {
           "type": "option",
           "settings": {
-            "icon": "eye",
-            "title": "I want to see who's at my door",
-            "link_label": "See video doorbells",
-            "link": "shopify://collections/doorbell"
+            "icon": "shield-check",
+            "title": "I want to keep my phone secure",
+            "link_label": "See car mounts",
+            "link": "shopify://collections/car-mount"
           }
         },
         "option_3": {
           "type": "option",
           "settings": {
-            "icon": "camera",
-            "title": "I want to capture a new perspective",
-            "link_label": "See drones",
-            "link": "shopify://collections/drones"
+            "icon": "smartphone",
+            "title": "I want to charge my phone on the road",
+            "link_label": "See car chargers",
+            "link": "shopify://collections/mobile-phone-car-chargers"
           }
         },
         "option_4": {
           "type": "option",
           "settings": {
-            "icon": "sun",
-            "title": "I want to brighten my outdoor spaces",
-            "link_label": "See outdoor lighting",
-            "link": "shopify://collections/outdoor-lighting"
+            "icon": "bolt",
+            "title": "I need portable power on the go",
+            "link_label": "See powerbanks",
+            "link": "shopify://collections/power-banks"
           }
         }
       },
