@@ -118,18 +118,18 @@
             "title": "CAMERA",
             "text": "Capture every detail with cameras, cables and accessories for your vehicle and everyday use.",
             "button_label": "",
-            "link": "shopify://collections/home-security"
+            "link": "shopify://collections/cameras"
           }
         },
         "cat_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/drones.png",
+            "image": "shopify://shop_images/mobile_phone_accessories.png",
             "eyebrow": "",
-            "title": "DRONES",
-            "text": "Explore new perspectives and capture every adventure.",
+            "title": "MOBILE PHONE ACCESSORIES",
+            "text": "Keep your devices secure, charged and connected wherever you go.",
             "button_label": "",
-            "link": "shopify://collections/drones"
+            "link": "shopify://collections/mobile-phone-accessories"
           }
         },
         "card_jhEJLX": {
