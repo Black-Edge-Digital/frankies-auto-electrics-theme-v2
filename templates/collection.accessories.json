@@ -479,11 +479,11 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/home_security_-_banner2.png",
-            "eyebrow": "HOME SECURITY",
-            "title": "KNOW WHAT'S HAPPENING AT HOME.",
-            "text": "See who's at the door, check in while you're away and keep an eye on your property with intelligent security cameras, video doorbells and monitoring systems.",
-            "button_label": "SHOP HOME SECURITY",
-            "link": "shopify://collections/home-security"
+            "eyebrow": "CABLE ADAPTORS",
+            "title": "MAKE THE RIGHT CONNECTION.",
+            "text": "Connect your devices with ease using our range of cable adaptors. Find the right connection for your charging, audio and everyday connectivity needs.",
+            "button_label": "SHOP CABLE ADAPTORS",
+            "link": "shopify://collections/cable-adaptors"
           }
         },
         "promo_3": {
