@@ -533,6 +533,26 @@
     "brands": {
       "type": "landing-icon-grid",
       "blocks": {
+        "item_Dezmxw": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-aerpro.png",
+            "title": "Aerpro",
+            "text": "",
+            "link": "shopify://collections/aerpro"
+          }
+        },
+        "item_hwJWeC": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-anker.png",
+            "title": "Anker",
+            "text": "",
+            "link": "shopify://collections/anker"
+          }
+        },
         "brand_7": {
           "type": "item",
           "settings": {
@@ -547,27 +567,40 @@
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-eufy.png",
-            "title": "Eufy",
+            "image": "shopify://shop_images/BRAND-mcdodo.png",
+            "title": "McDodo",
             "text": "",
-            "link": "shopify://collections/eufy"
+            "link": "shopify://collections/mcdodo"
           }
         },
         "brand_2": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-uniden.png",
-            "title": "Uniden",
+            "image": "shopify://shop_images/BRAND-quad-lock.png",
+            "title": "Quad Lock",
             "text": "",
-            "link": "shopify://collections/uniden"
+            "link": "shopify://collections/quad-lock"
+          }
+        },
+        "item_KGf93N": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
+            "text": "",
+            "link": "shopify://collections/scosche"
           }
         }
       },
       "block_order": [
+        "item_Dezmxw",
+        "item_hwJWeC",
         "brand_7",
         "brand_1",
-        "brand_2"
+        "brand_2",
+        "item_KGf93N"
       ],
       "settings": {
         "eyebrow": "",
@@ -577,7 +610,7 @@
         "layout": "logos",
         "marquee_duration": 40,
         "marquee_grayscale": true,
-        "grid_columns": "3",
+        "grid_columns": "6",
         "icon_size": 40,
         "accent_icons": false,
         "color_scheme": "light",
