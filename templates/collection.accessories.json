@@ -1,0 +1,840 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand": {
+      "type": "landing-brand",
+      "settings": {
+        "accent": "#22c3f3",
+        "accent_text": "#0b0b0c",
+        "accent_link": "#0a8fc2",
+        "dark": "#0b0b0c",
+        "soft": "#f4f4f5",
+        "star": "#f5a623",
+        "radius": 8,
+        "uppercase_headings": true
+      }
+    },
+    "hero": {
+      "type": "landing-hero",
+      "settings": {
+        "image": "shopify://shop_images/home_equipment.png",
+        "mobile_image": "shopify://shop_images/home_equipment_mobile.png",
+        "overlay": 75,
+        "logo_width": 240,
+        "eyebrow": "Frankies Auto Electrics",
+        "heading": "HOME EQUIPMENT",
+        "text": "<p><strong>Smarter Living. Greater Peace of Mind.</strong><br/>Discover our range of home security systems, drones and outdoor lighting. Protect what matters, stay connected and enjoy greater convenience, whether you're at home or away.<br/><br/></p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 560,
+        "padding_top": 56,
+        "padding_bottom": 120
+      }
+    },
+    "trust": {
+      "type": "landing-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Australia-wide delivery"
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "text": "Expert advice"
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "text": "Professional installation"
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Trusted car audio brands"
+          }
+        },
+        "item_Pxwjic": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "30+ years experience"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "item_Pxwjic"
+      ],
+      "settings": {
+        "accent_icons": false,
+        "overlap": 80,
+        "color_scheme": "dark",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "quick_answer": {
+      "type": "landing-quick-answer",
+      "settings": {
+        "icon": "question",
+        "eyebrow": "Quick answer",
+        "heading": "WHAT IS HOME EQUIPMENT?",
+        "text": "<p>Home equipment includes <a href=\"/collections/home-security\" title=\"Home Security\">smart security systems</a>, <a href=\"/collections/drones\" title=\"Drones\">drones</a> and <a href=\"/collections/outdoor-lighting\" title=\"Outdoor Lighting\">outdoor lighting</a>, designed to help you protect your property, stay connected and enjoy greater convenience and peace of mind.</p>",
+        "color_scheme": "soft",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "categories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "cat_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/home_security.png",
+            "eyebrow": "",
+            "title": "HOME SECURITY",
+            "text": "Protect your home and stay connected wherever you are.",
+            "button_label": "",
+            "link": "shopify://collections/home-security"
+          }
+        },
+        "cat_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/drones.png",
+            "eyebrow": "",
+            "title": "DRONES",
+            "text": "Explore new perspectives and capture every adventure.",
+            "button_label": "",
+            "link": "shopify://collections/drones"
+          }
+        },
+        "card_jhEJLX": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/outdoor_lighting.png",
+            "eyebrow": "",
+            "title": "OUTDOOR LIGHTING",
+            "text": "Brighten your outdoor spaces with style and confidence.",
+            "button_label": "",
+            "link": "shopify://collections/outdoor-lighting"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "card_jhEJLX"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "SHOP HOME EQUIPMENT",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "note": "Explore our range of home security, drones and outdoor lighting solutions.",
+        "card_style": "overlay",
+        "columns": "3",
+        "card_height": 280,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 16
+      }
+    },
+    "subcategories": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "sub_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brake_Parts.png",
+            "eyebrow": "",
+            "title": "Brake Parts",
+            "text": "Stop with confidence. Drive with peace of mind.",
+            "button_label": "",
+            "link": "shopify://collections/brake-parts"
+          }
+        },
+        "sub_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Filtration.png",
+            "eyebrow": "",
+            "title": "Filtration",
+            "text": "Keep your engine clean and performing at its best.",
+            "button_label": "",
+            "link": "shopify://collections/filtration"
+          }
+        }
+      },
+      "block_order": [
+        "sub_1",
+        "sub_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "tile",
+        "columns": "3",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "guide": {
+      "type": "landing-guide",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "icon": "shield-check",
+            "title": "I want to keep my home secure",
+            "link_label": "See security cameras",
+            "link": "shopify://collections/security-cameras"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "icon": "eye",
+            "title": "I want to see who's at my door",
+            "link_label": "See video doorbells",
+            "link": "shopify://collections/doorbell"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "icon": "camera",
+            "title": "I want to capture a new perspective",
+            "link_label": "See drones",
+            "link": "shopify://collections/drones"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "sun",
+            "title": "I want to brighten my outdoor spaces",
+            "link_label": "See outdoor lighting",
+            "link": "shopify://collections/outdoor-lighting"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3",
+        "option_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/incarentertainment_installation.png",
+        "image_position": "left",
+        "eyebrow": "",
+        "heading": "Not sure what you need?",
+        "text": "Tell us what you want to improve. We'll point you in the right direction.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "footnote": "<p>Still not sure? <a href=\"/pages/contact\">Talk to our team</a></p>",
+        "color_scheme": "soft",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "popular": {
+      "type": "landing-product-tabs",
+      "blocks": {
+        "tab_headunits": {
+          "type": "tab",
+          "settings": {
+            "label": "Security Camera",
+            "collection": "security-cameras"
+          }
+        },
+        "tab_speakers": {
+          "type": "tab",
+          "settings": {
+            "label": "Baby Monitor",
+            "collection": "baby-monitor"
+          }
+        },
+        "tab_subwoofers": {
+          "type": "tab",
+          "settings": {
+            "label": "Video Doorbell",
+            "collection": "doorbell"
+          }
+        },
+        "tab_amplifiers": {
+          "type": "tab",
+          "settings": {
+            "label": "Drones",
+            "collection": "drones"
+          }
+        }
+      },
+      "block_order": [
+        "tab_headunits",
+        "tab_speakers",
+        "tab_subwoofers",
+        "tab_amplifiers"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Popular upgrades",
+        "note": "Start with what other drivers are upgrading.",
+        "link_label": "",
+        "link_url": "",
+        "per_view": "4",
+        "limit": 4,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "factory": {
+      "type": "landing-banner",
+      "settings": {
+        "image": "shopify://shop_images/lifestyle_banner_-_home_equipment.png",
+        "mobile_image": "shopify://shop_images/lifestyle_mobile_banner_-_home_equipment.png",
+        "overlay": 80,
+        "content_position": "right",
+        "logo_width": 220,
+        "eyebrow": "SMART TECHNOLOGY. EVERYDAY SECURITY. GREATER PEACE OF MIND.",
+        "heading": "A SMARTER, SAFER HOME.",
+        "heading_size": "medium",
+        "text": "<p>From smart security cameras and video doorbells to baby monitors and outdoor lighting, discover innovative home equipment that helps you protect what matters, stay connected and enjoy everyday convenience.</p>",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "build": {
+      "type": "landing-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/01-77_74660396-10f4-44dd-bfc2-d0ec25bc8c87.webp",
+            "title": "PROTECT",
+            "subtitle": "Smart Home Security",
+            "text": "Keep your property secure with security cameras, video doorbells and surveillance systems.",
+            "link_label": "SHOP HOME SECURITY",
+            "link": "shopify://collections/home-security"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/1_76dbdfb4-266b-498b-9166-8a1ceb09b40b.webp",
+            "title": "MONITOR",
+            "subtitle": "Everyday Peace of Mind",
+            "text": "Keep an eye on your loved ones and stay connected with reliable baby monitors and indoor cameras.",
+            "link_label": "SHOP BABY MONITORS",
+            "link": "shopify://collections/baby-monitor"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/eufyT8L02C21PermanentOutdoorLightE22_30M_2.webp",
+            "title": "ILLUMINATE",
+            "subtitle": "Smarter Outdoor Lighting",
+            "text": "Enhance your outdoor spaces with smart lighting that combines convenience, visibility and ambience.",
+            "link_label": "SHOP OUTDOOR LIGHTING",
+            "link": "shopify://collections/outdoor-lighting"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ZXSPT-1.webp",
+            "title": "EXPLORE",
+            "subtitle": "A New Perspective",
+            "text": "Discover new possibilities and capture memorable moments from above with our range of drones.",
+            "link_label": "SHOP DRONES",
+            "link": "shopify://collections/drones"
+          }
+        },
+        "addon_1": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "cable",
+            "title": "Ignition",
+            "subtitle": "Engine Performance",
+            "link": "shopify://collections/ignition"
+          }
+        },
+        "addon_2": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "speaker",
+            "title": "Oil and Fuel Caps",
+            "subtitle": "Fluid Protection",
+            "link": "shopify://collections/oil-and-fuel-caps"
+          }
+        },
+        "addon_3": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "volume",
+            "title": "Air Conditioning",
+            "subtitle": "Driving Comfort",
+            "link": "shopify://collections/air-conditioning"
+          }
+        },
+        "addon_4": {
+          "type": "addon",
+          "disabled": true,
+          "settings": {
+            "icon": "wrench",
+            "title": "Sensors and Senders",
+            "subtitle": "Accurate Monitoring",
+            "link": "shopify://collections/sensors-and-senders"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "addon_1",
+        "addon_2",
+        "addon_3",
+        "addon_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Build your system",
+        "heading_align": "split",
+        "note": "Create a smarter, safer and more connected home with the right equipment for security, monitoring, outdoor lighting and everyday exploration.",
+        "image_height": 160,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "promos": {
+      "type": "landing-image-cards",
+      "blocks": {
+        "promo_1": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "Package deals",
+            "title": "Take the guesswork out of your upgrade.",
+            "text": "Carefully matched car audio packages make it easier to build a complete system.",
+            "button_label": "Shop package deals",
+            "link": ""
+          }
+        },
+        "promo_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/home_security_-_banner2.png",
+            "eyebrow": "HOME SECURITY",
+            "title": "KNOW WHAT'S HAPPENING AT HOME.",
+            "text": "See who's at the door, check in while you're away and keep an eye on your property with intelligent security cameras, video doorbells and monitoring systems.",
+            "button_label": "SHOP HOME SECURITY",
+            "link": "shopify://collections/home-security"
+          }
+        },
+        "promo_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/home_security_accessories.png",
+            "eyebrow": "HOME SECURITY ACCESSORIES",
+            "title": "MORE THAN JUST CAMERAS.",
+            "text": "Manage access to your home, keep your cameras powered and enhance your monitoring capabilities with smart locks, motion sensors, solar panels and recording solutions.",
+            "button_label": "Shop Home Security Accessories",
+            "link": "shopify://collections/home-security-accessories"
+          }
+        },
+        "promo_4": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DSP & competition",
+            "title": "For those who want more.",
+            "text": "High-output car audio equipment for enthusiasts who want the best from their system.",
+            "button_label": "Explore DSP & competition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "heading_align": "center",
+        "link_label": "",
+        "link_url": "",
+        "note": "",
+        "card_style": "large",
+        "columns": "2",
+        "card_height": 300,
+        "color_scheme": "light",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "brands": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "brand_7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-dna.png",
+            "title": "DNA",
+            "text": "",
+            "link": "shopify://collections/dna"
+          }
+        },
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-eufy.png",
+            "title": "Eufy",
+            "text": "",
+            "link": "shopify://collections/eufy"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
+            "text": "",
+            "link": "shopify://collections/uniden"
+          }
+        }
+      },
+      "block_order": [
+        "brand_7",
+        "brand_1",
+        "brand_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by brand",
+        "heading_align": "split",
+        "note": "Explore our full range. Brands you can trust.",
+        "layout": "logos",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "3",
+        "icon_size": 40,
+        "accent_icons": false,
+        "color_scheme": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "install": {
+      "type": "landing-banner",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional fitment",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "cable",
+            "title": "Clean wiring",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "sliders",
+            "title": "System setup",
+            "text": ""
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert advice",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/installation_banner.png",
+        "mobile_image": "shopify://shop_images/installation_banner_mob.png",
+        "overlay": 80,
+        "content_position": "center",
+        "logo_width": 220,
+        "eyebrow": "Got the gear. Need it installed?",
+        "heading": "We'll take care of the rest.",
+        "heading_size": "medium",
+        "text": "<p>Professional installation at our Albion Park Rail and South Nowra stores.</p>",
+        "primary_label": "Contact us for installation",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "",
+        "secondary_link": "",
+        "min_height": 420,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shop_all": {
+      "type": "landing-products",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop all in-car entertainment",
+        "heading_align": "split",
+        "link_label": "View all",
+        "link_url": "",
+        "note": "",
+        "layout": "grid",
+        "columns": "4",
+        "compact": true,
+        "collection": "",
+        "limit": 8,
+        "show_rating": true,
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "view_label": "View details",
+        "best_for_label": "Best for:",
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "why_frankies": {
+      "type": "landing-icon-grid",
+      "blocks": {
+        "why_1": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "Expert product advice",
+            "text": "Help choosing the right system for your car.",
+            "link": ""
+          }
+        },
+        "why_2": {
+          "type": "item",
+          "settings": {
+            "icon": "wrench",
+            "title": "Professional installation",
+            "text": "Installed properly by our experienced team.",
+            "link": ""
+          }
+        },
+        "why_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Leading car audio brands",
+            "text": "Genuine products from brands you trust.",
+            "link": ""
+          }
+        },
+        "why_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Australia-wide delivery",
+            "text": "Fast shipping to your door.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why buy from Frankie's?",
+        "heading_align": "split",
+        "note": "",
+        "layout": "inline",
+        "marquee_duration": 40,
+        "marquee_grayscale": true,
+        "grid_columns": "4",
+        "icon_size": 32,
+        "accent_icons": true,
+        "color_scheme": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Which car entertainment system is right for my vehicle?",
+            "answer": "<p>It depends on your car and what you want out of it. If you just want wireless Apple CarPlay or Android Auto, a touchscreen head unit like the <a href=\"/products/jvc-6-8-capacitive-touch-monitor-apple-carplay-android-auto-wireless-mirroring-digital-media-receiver-frankies-auto-electrics\" title=\"JVC KW-M690BW | 6.8&quot; Head Unit | Capacitive Touch Monitor Apple CarPlay/Android Auto Wireless Mirroring Digital Media Receiver\"><strong>JVC KW-M690BW</strong></a> or <a href=\"/products/pioneer-dmha4450bt\" title=\"Pioneer DMH-A4450BT Apple CarPlay & Android™ Auto Head Unit\"><strong>Pioneer DMH-A4450BT</strong></a> bolts straight in with the right fascia and harness. If you're chasing better sound, pairing a head unit with dedicated speakers and an amplifier (like the Pioneer or Hertz range) makes the bigger difference. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> and we can match a system to your car and budget.<br/><br/></p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What home equipment do you stock?",
+            "answer": "<p>We stock a range of home security cameras, video doorbells, baby monitors, drones, outdoor lighting and home security accessories from trusted brands such as eufy, Uniden and DNA.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I expand my existing home security system?",
+            "answer": "<p>Yes. Depending on compatibility, you can expand your system with additional cameras, motion sensors, smart locks, solar panels and recording devices. Check out our <a href=\"/collections/home-security-accessories\" title=\"Home Security Accessories\"><strong>Home Security Accessories</strong></a> collection to find suitable upgrades.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need WiFi for my home security cameras?",
+            "answer": "<p>It depends on the model. Many wireless security cameras use WiFi for remote viewing and notifications, while wired surveillance systems can connect through Ethernet cables and network video recorders.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do solar panels work with all security cameras?",
+            "answer": "<p>No. Solar panels are designed to work with specific camera models. Always check the connection type, power requirements and manufacturer compatibility before purchasing.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "What's the difference between component and coaxial speakers?",
+            "answer": "<p><strong>Coaxial speakers</strong> have the tweeter mounted on top of the woofer in one unit, so they're an easy swap for factory speakers. <strong>Component speakers</strong> separate the tweeter and woofer, which gives more precise sound placement and generally better audio quality, but takes more installation work to mount the tweeter separately.<br/><br/></p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "question": "Do I need a fascia or wiring harness?",
+            "answer": "<p>Yes, for a clean factory-look installation. A fascia is the trim piece that makes the new head unit fit your dash opening, and a wiring harness (like Aerpro's ISO harnesses) connects the new unit to your car's existing wiring without cutting factory wires.<br/><br/></p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help me choose the right home equipment?",
+            "answer": "<p>Absolutely. Whether you're upgrading your home security, choosing a baby monitor or improving your outdoor lighting, our team can help you find suitable products based on your needs and budget.<a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> for expert product advice.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_5",
+        "faq_4",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "heading_align": "split",
+        "link_label": "",
+        "link_url": "",
+        "columns": "2",
+        "enable_schema": false,
+        "color_scheme": "light",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "brand",
+    "hero",
+    "trust",
+    "quick_answer",
+    "categories",
+    "subcategories",
+    "guide",
+    "popular",
+    "factory",
+    "build",
+    "promos",
+    "brands",
+    "install",
+    "shop_all",
+    "why_frankies",
+    "faq"
+  ]
+}
