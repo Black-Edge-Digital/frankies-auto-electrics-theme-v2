@@ -550,18 +550,29 @@
             "link": "shopify://collections/aerpro"
           }
         },
+        "item_KGf93N": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-scosche.png",
+            "title": "Scosche",
+            "text": "",
+            "link": "shopify://collections/scosche"
+          }
+        },
         "item_hwJWeC": {
           "type": "item",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/BRAND-anker.png",
-            "title": "Anker",
+            "image": "shopify://shop_images/BRAND-smai.png",
+            "title": "SMAI",
             "text": "",
-            "link": "shopify://collections/anker"
+            "link": "shopify://collections/smai"
           }
         },
         "brand_7": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/BRAND-dna.png",
@@ -572,6 +583,7 @@
         },
         "brand_1": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/BRAND-mcdodo.png",
@@ -582,6 +594,7 @@
         },
         "brand_2": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/BRAND-quad-lock.png",
@@ -589,25 +602,15 @@
             "text": "",
             "link": "shopify://collections/quad-lock"
           }
-        },
-        "item_KGf93N": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/BRAND-scosche.png",
-            "title": "Scosche",
-            "text": "",
-            "link": "shopify://collections/scosche"
-          }
         }
       },
       "block_order": [
         "item_Dezmxw",
+        "item_KGf93N",
         "item_hwJWeC",
         "brand_7",
         "brand_1",
-        "brand_2",
-        "item_KGf93N"
+        "brand_2"
       ],
       "settings": {
         "eyebrow": "",
@@ -617,7 +620,7 @@
         "layout": "logos",
         "marquee_duration": 40,
         "marquee_grayscale": true,
-        "grid_columns": "6",
+        "grid_columns": "3",
         "icon_size": 40,
         "accent_icons": false,
         "color_scheme": "light",
