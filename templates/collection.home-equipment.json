@@ -561,67 +561,12 @@
             "text": "",
             "link": "shopify://collections/dna"
           }
-        },
-        "brand_3": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/fireballLogo.svg",
-            "title": "Fireball",
-            "text": "",
-            "link": "shopify://collections/fireball"
-          }
-        },
-        "brand_4": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/brand-Meguiars.jpg",
-            "title": "Meguiar's",
-            "text": "",
-            "link": "shopify://collections/meguiars"
-          }
-        },
-        "brand_5": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/brand-salty_captain.png",
-            "title": "Salty Captain",
-            "text": "",
-            "link": "shopify://collections/salty-captain"
-          }
-        },
-        "brand_6": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/carbuilders-logo.webp",
-            "title": "Car Builders",
-            "text": "",
-            "link": "shopify://collections/car-builders"
-          }
-        },
-        "brand_8": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/BRAND-Autobac-1200x300-3.png",
-            "title": "Autobacs",
-            "text": "",
-            "link": "shopify://collections/autobacs"
-          }
         }
       },
       "block_order": [
         "brand_1",
         "brand_2",
-        "brand_7",
-        "brand_3",
-        "brand_4",
-        "brand_5",
-        "brand_6",
-        "brand_8"
+        "brand_7"
       ],
       "settings": {
         "eyebrow": "",
@@ -631,7 +576,7 @@
         "layout": "logos",
         "marquee_duration": 40,
         "marquee_grayscale": true,
-        "grid_columns": "8",
+        "grid_columns": "3",
         "icon_size": 40,
         "accent_icons": false,
         "color_scheme": "light",
@@ -801,29 +746,29 @@
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "How do I choose the right car care products for my vehicle?",
-            "answer": "<p>Consider your vehicle’s paint finish, surface condition and cleaning needs. We offer a range of car washes, detailing products, applicators and protective coatings to help keep your vehicle looking its best.</p>"
+            "question": "What home equipment do you stock?",
+            "answer": "<p>We stock a range of home security cameras, video doorbells, baby monitors, drones, outdoor lighting and home security accessories from trusted brands such as eufy, Uniden and DNA.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "What is the difference between heat shields and underbody sprays?",
-            "answer": "<p>Heat shields help reduce heat transfer from components such as exhaust systems, while suitable underbody sprays help protect against moisture, corrosion and road grime.</p>"
+            "question": "Can I expand my existing home security system?",
+            "answer": "<p>Yes. Depending on compatibility, you can expand your system with additional cameras, motion sensors, smart locks, solar panels and recording devices. Check out our <a href=\"/collections/home-security-accessories\" title=\"Home Security Accessories\"><strong>Home Security Accessories</strong></a> collection to find suitable upgrades.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "Are car care products safe for all paint finishes?",
-            "answer": "<p>Many car care products are suitable for modern automotive paint finishes. Always check the product specifications and application instructions to ensure suitability for your vehicle’s surface.</p>"
+            "question": "Do I need WiFi for my home security cameras?",
+            "answer": "<p>It depends on the model. Many wireless security cameras use WiFi for remote viewing and notifications, while wired surveillance systems can connect through Ethernet cables and network video recorders.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "What type of automotive paint or aerosol should I choose?",
-            "answer": "<p>Consider the surface material, existing paint finish and intended application. We offer automotive paints, primers and aerosols for surface preparation, touch-ups and restoration projects.</p>"
+            "question": "Do solar panels work with all security cameras?",
+            "answer": "<p>No. Solar panels are designed to work with specific camera models. Always check the connection type, power requirements and manufacturer compatibility before purchasing.</p>"
           }
         },
         "faq_6": {
@@ -845,8 +790,8 @@
         "faq_8": {
           "type": "faq",
           "settings": {
-            "question": "Can you help me choose the right exterior accessories?",
-            "answer": "<p>Absolutely. Our team can help you find suitable car care products, heat shields, protective coatings and automotive paints based on your vehicle, needs and budget. <a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> or drop by either store to ask directly.</p>"
+            "question": "Can you help me choose the right home equipment?",
+            "answer": "<p>Absolutely. Whether you're upgrading your home security, choosing a baby monitor or improving your outdoor lighting, our team can help you find suitable products based on your needs and budget.<a href=\"/pages/contact\" title=\"Contact\"><strong>Get in touch</strong></a> for expert product advice.</p>"
           }
         }
       },
