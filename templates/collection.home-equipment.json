@@ -532,26 +532,6 @@
     "brands": {
       "type": "landing-icon-grid",
       "blocks": {
-        "brand_1": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/aerpro-official-tdj-brand-logo.jpg",
-            "title": "Aerpro",
-            "text": "",
-            "link": "shopify://collections/aerpro"
-          }
-        },
-        "brand_2": {
-          "type": "item",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/BRAND-bendix.png",
-            "title": "Bendix",
-            "text": "",
-            "link": "shopify://collections/bendix"
-          }
-        },
         "brand_7": {
           "type": "item",
           "settings": {
@@ -561,12 +541,32 @@
             "text": "",
             "link": "shopify://collections/dna"
           }
+        },
+        "brand_1": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-eufy.png",
+            "title": "Eufy",
+            "text": "",
+            "link": "shopify://collections/eufy"
+          }
+        },
+        "brand_2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "image": "shopify://shop_images/BRAND-uniden.png",
+            "title": "Uniden",
+            "text": "",
+            "link": "shopify://collections/uniden"
+          }
         }
       },
       "block_order": [
+        "brand_7",
         "brand_1",
-        "brand_2",
-        "brand_7"
+        "brand_2"
       ],
       "settings": {
         "eyebrow": "",
