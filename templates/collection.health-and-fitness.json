@@ -337,8 +337,8 @@
     "factory": {
       "type": "landing-banner",
       "settings": {
-        "image": "shopify://shop_images/Accessories_Lifestyle_Banner.png",
-        "mobile_image": "shopify://shop_images/Accessories_Lifestyle_Mobile_Banner.png",
+        "image": "shopify://shop_images/lifestyle_banner_-_health_and_fitness.png",
+        "mobile_image": "shopify://shop_images/lifestyle_mobile_banner_-_health_and_fitness.png",
         "overlay": 80,
         "content_position": "right",
         "logo_width": 220,
