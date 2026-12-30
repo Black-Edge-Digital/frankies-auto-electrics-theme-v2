@@ -378,12 +378,12 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/eufyT8L02C21PermanentOutdoorLightE22_30M_2.webp",
-            "title": "ILLUMINATE",
-            "subtitle": "Smarter Outdoor Lighting",
-            "text": "Enhance your outdoor spaces with smart lighting that combines convenience, visibility and ambience.",
-            "link_label": "SHOP OUTDOOR LIGHTING",
-            "link": "shopify://collections/outdoor-lighting"
+            "image": "shopify://shop_images/MCC7492-2.webp",
+            "title": "CHARGE",
+            "subtitle": "Power Throughout Your Journey",
+            "text": "Keep your devices charged with mobile phone car chargers, USB port chargers and charging cables.",
+            "link_label": "SHOP CAR CHARGERS",
+            "link": "shopify://collections/mobile-phone-car-chargers"
           }
         },
         "step_4": {
